@@ -1,39 +1,31 @@
 {
- "note": "Sól og hægviðri í dag og út vikuna samkvæmt Snow-Forecast, enginn nýr snjór í kortunum; 80 cm í Val Thorens-þorpi og 150 cm efst eftir 1 cm föl 30. nóv. Snjóflóðahætta 2/5 í Val Thorens en 3/5 í Courchevel.",
+ "note": "Sól og hægviðri fram yfir helgi og enginn nýr snjór í kortunum (næst um 2 cm spáð 14. des.); 80 cm í Val Thorens-þorpi og 150 cm efst. Milt á toppnum í dag (allt að +5° á Cime Caron) en kólnar um helgina; snjóflóðahætta 2/5 í Val Thorens, 3/5 í Courchevel.",
  "resorts": [
   {
    "avalanche": 2,
    "forecast": [
     {
-     "day": "Þri",
-     "icon": "sol",
-     "snow_cm": 0,
-     "t_max": -3,
-     "t_min": -4,
-     "wind": 10
-    },
-    {
      "day": "Mið",
      "icon": "sol",
      "snow_cm": 0,
-     "t_max": -2,
-     "t_min": -2,
+     "t_max": -1,
+     "t_min": -1,
      "wind": 5
     },
     {
      "day": "Fim",
      "icon": "lettskyjad",
      "snow_cm": 0,
-     "t_max": -3,
-     "t_min": -4,
-     "wind": 10
+     "t_max": -2,
+     "t_min": -2,
+     "wind": 5
     },
     {
      "day": "Fös",
      "icon": "sol",
      "snow_cm": 0,
      "t_max": -2,
-     "t_min": -3,
+     "t_min": -2,
      "wind": 5
     },
     {
@@ -43,9 +35,17 @@
      "t_max": -2,
      "t_min": -3,
      "wind": 5
+    },
+    {
+     "day": "Sun",
+     "icon": "sol",
+     "snow_cm": 0,
+     "t_max": -3,
+     "t_min": -4,
+     "wind": 10
     }
    ],
-   "freezing_m": 2300,
+   "freezing_m": 2900,
    "id": "vt",
    "levels": [
     {
@@ -54,9 +54,9 @@
      "icon_am": "sol",
      "icon_pm": "sol",
      "name": "Þorp 2300 m",
-     "sky": "Sól, hægviðri",
-     "temp_am": -5,
-     "temp_pm": -1,
+     "sky": "Heiðskírt, hægviðri",
+     "temp_am": -3,
+     "temp_pm": 3,
      "wind": "4 km/klst N"
     },
     {
@@ -65,10 +65,10 @@
      "icon_am": "sol",
      "icon_pm": "sol",
      "name": "Cime Caron 3200 m",
-     "sky": "Sól, hægviðri",
-     "temp_am": 1,
-     "temp_pm": 1,
-     "wind": "4 km/klst A"
+     "sky": "Heiðskírt, hægviðri",
+     "temp_am": 4,
+     "temp_pm": 5,
+     "wind": "7 km/klst SA"
     }
    ],
    "name": "Val Thorens",
@@ -79,47 +79,47 @@
    "avalanche": null,
    "forecast": [
     {
-     "day": "Þri",
-     "icon": "sol",
-     "snow_cm": 0,
-     "t_max": -2,
-     "t_min": -3,
-     "wind": 5
-    },
-    {
      "day": "Mið",
      "icon": "sol",
      "snow_cm": 0,
      "t_max": 0,
      "t_min": -1,
-     "wind": 0
+     "wind": 5
     },
     {
      "day": "Fim",
-     "icon": "lettskyjad",
+     "icon": "skyjad",
      "snow_cm": 0,
      "t_max": -1,
-     "t_min": -2,
+     "t_min": -1,
      "wind": 5
     },
     {
      "day": "Fös",
      "icon": "sol",
      "snow_cm": 0,
-     "t_max": -2,
-     "t_min": -3,
+     "t_max": -1,
+     "t_min": -1,
      "wind": 5
     },
     {
      "day": "Lau",
      "icon": "sol",
      "snow_cm": 0,
-     "t_max": -4,
-     "t_min": -5,
+     "t_max": -1,
+     "t_min": -2,
      "wind": 5
+    },
+    {
+     "day": "Sun",
+     "icon": "lettskyjad",
+     "snow_cm": 0,
+     "t_max": -2,
+     "t_min": -3,
+     "wind": 10
     }
    ],
-   "freezing_m": 2250,
+   "freezing_m": 2900,
    "id": "me",
    "levels": [
     {
@@ -128,9 +128,9 @@
      "icon_am": "sol",
      "icon_pm": "sol",
      "name": "Méribel 1450 m",
-     "sky": "Sól, logn",
+     "sky": "Heiðskírt, logn",
      "temp_am": -3,
-     "temp_pm": 4,
+     "temp_pm": 7,
      "wind": "4 km/klst N"
     },
     {
@@ -139,10 +139,10 @@
      "icon_am": "sol",
      "icon_pm": "sol",
      "name": "Mont Vallon 2952 m",
-     "sky": "Sól",
-     "temp_am": -1,
-     "temp_pm": -2,
-     "wind": "9 km/klst"
+     "sky": "Heiðskírt",
+     "temp_am": 0,
+     "temp_pm": 2,
+     "wind": "3 km/klst"
     }
    ],
    "name": "Méribel",
@@ -153,24 +153,16 @@
    "avalanche": 3,
    "forecast": [
     {
-     "day": "Þri",
-     "icon": "sol",
-     "snow_cm": 0,
-     "t_max": -2,
-     "t_min": -2,
-     "wind": 5
-    },
-    {
      "day": "Mið",
      "icon": "sol",
      "snow_cm": 0,
      "t_max": 1,
-     "t_min": -1,
-     "wind": 0
+     "t_min": 0,
+     "wind": 5
     },
     {
      "day": "Fim",
-     "icon": "sol",
+     "icon": "lettskyjad",
      "snow_cm": 0,
      "t_max": 0,
      "t_min": -1,
@@ -181,7 +173,7 @@
      "icon": "sol",
      "snow_cm": 0,
      "t_max": 1,
-     "t_min": 0,
+     "t_min": -1,
      "wind": 5
     },
     {
@@ -189,23 +181,31 @@
      "icon": "sol",
      "snow_cm": 0,
      "t_max": 0,
-     "t_min": -1,
-     "wind": 0
+     "t_min": -2,
+     "wind": 5
+    },
+    {
+     "day": "Sun",
+     "icon": "sol",
+     "snow_cm": 0,
+     "t_max": -1,
+     "t_min": -3,
+     "wind": 5
     }
    ],
-   "freezing_m": 2250,
+   "freezing_m": 2850,
    "id": "co",
    "levels": [
     {
-     "depth_cm": 49,
+     "depth_cm": 46,
      "fresh_cm": null,
      "icon_am": "sol",
      "icon_pm": "sol",
      "name": "Courchevel 1850",
-     "sky": "Sól",
-     "temp_am": -4,
-     "temp_pm": 4,
-     "wind": "4 km/klst N"
+     "sky": "Heiðskírt, logn",
+     "temp_am": -2,
+     "temp_pm": 6,
+     "wind": "0 km/klst"
     },
     {
      "depth_cm": 118,
@@ -213,10 +213,10 @@
      "icon_am": "sol",
      "icon_pm": "sol",
      "name": "Saulire 2700 m",
-     "sky": "Sól",
-     "temp_am": -1,
-     "temp_pm": -1,
-     "wind": "8 km/klst V"
+     "sky": "Heiðskírt",
+     "temp_am": 1,
+     "temp_pm": 2,
+     "wind": "4 km/klst V"
     }
    ],
    "name": "Courchevel",
@@ -224,7 +224,7 @@
    "snow_next_cm": 0
   }
  ],
- "season": "Val Thorens og Orelle opin síðan 21. nóv. – 24 af 29 lyftum og 53 af 84 brautum á skrá. Courchevel opnar 4. des.; Méribel, Les Menuires og 3 Vallées-tengingar 5. des.",
+ "season": "Val Thorens og Orelle opin síðan 21. nóv. – 24 af 29 lyftum og 52 af 84 brautum á skrá. Courchevel opnar 4. des.; Méribel, Les Menuires og 3 Vallées-tengingar 5. des.",
  "sources": [
   {
    "title": "3 Vallées veður – Val Thorens",
@@ -327,19 +327,19 @@
    "roc_de_fer": "closed",
    "tete_ronde": null
   },
-  "updated": "2026-12-01T17:55:00+01:00"
+  "updated": "2026-12-02T07:05:00+01:00"
  },
  "suggest": {
   "area": "vt",
   "date": "2027-01-07",
   "text": "Drög fyrir 7. jan.: hátt uppi í Val Thorens (Péclet, Cime Caron) – þar er besti snjógrunnurinn núna, 80 cm í þorpinu og 150 cm efst, og svæðið opið síðan 21. nóv. Endanlegt val ræðst af skyggni, vindi og opnum lyftum nær ferð."
  },
- "updated": "2026-12-01T17:55:00+01:00",
+ "updated": "2026-12-02T07:05:00+01:00",
  "answers": {
-  "today": "Í dag, þriðjudag, er sól og hægviðri um allt svæðið.\n\n• Val Thorens: −5° í þorpinu í morgun og −1° síðdegis. Á Cime Caron (3200 m) er um 1° og vindur um 6 km/klst. Snjódýpt er 80 cm í þorpinu og 150 cm uppi.\n• Méribel: sól og logn, −2° til 6° niðri og −2° á Mont Vallon.\n• Courchevel: sól að mestu, −4° til 4° í 1850 og −1° á Saulire.\n\nSnjóflóðahætta er 2 af 5 (nokkur) í Val Thorens og 3 af 5 í Courchevel. Val Thorens og Orelle eru opin með 24 af 29 lyftum og 53 brautum. Courchevel opnar á föstudag, 4. des., og Méribel, Les Menuires og tengingarnar á laugardag, 5. des.",
-  "tomorrow": "Á morgun, miðvikudag, er aftur spáð sól og logni.\n\n• Val Thorens: sól, −3° til −2°, hægur vindur.\n• Méribel: sól, −1° til 0°, logn.\n• Courchevel: sól, −1° til 1°, logn.\n\nFrábær skíðadagur. Haldið ykkur á troðnum brautum.",
-  "next3": "Miðvikudagur: sól og logn, −3° til −2° í Val Thorens.\n\nFimmtudagur: léttskýjað, −4° til −3°, vindur um 10 km/klst.\n\nFöstudagur: sól, −3° til −2°, hægur vindur. Courchevel opnar.\n\nFyrir skíðin: sól og þurrt alla vikuna, en enginn nýr snjór í kortunum.",
-  "plan": "Það er of snemmt að breyta planinu. Veðurspár ná bara um 6 daga fram í tímann og ferðin er eftir um 5 vikur.\n\nSnjógrunnurinn er góður, 150 cm við Cime Caron og 80 cm í þorpinu, en enginn nýr snjór er í kortunum þessa vikuna. Courchevel opnar á föstudaginn 4. des. og Méribel, Les Menuires og tengingarnar milli dalanna á laugardaginn 5. des.",
-  "best": "Á morgun eru bara Val Thorens og Orelle opin, og það er sól og logn: kjörið til að fara hátt upp, t.d. upp Cime Caron, og njóta útsýnisins. Haldið ykkur á troðnum brautum. (Á við næstu daga, ekki ferðadagana.)"
+  "today": "Í dag, miðvikudag, er heiðskírt og logn um allt svæðið, og óvenju milt uppi.\n\n• Val Thorens: −3° í þorpinu í morgun og 3° síðdegis. Á Cime Caron (3200 m) er 4° til 5° og vindur um 7 km/klst. Snjódýpt er 80 cm í þorpinu og 150 cm uppi.\n• Méribel: −3° til 7° niðri og 0° til 2° á Mont Vallon.\n• Courchevel: −2° til 6° í 1850, logn, og 1° til 2° á Saulire.\n\nSnjórinn getur orðið mjúkur og þungur síðdegis vegna hlýindanna. Snjóflóðahætta er 2 af 5 í Val Thorens og 3 af 5 í Courchevel. Val Thorens og Orelle eru opin með 24 af 29 lyftum. Courchevel opnar á föstudag, 4. des., og Méribel, Les Menuires og tengingarnar á laugardag, 5. des.",
+  "tomorrow": "Á morgun, fimmtudag, verður léttskýjað og hægviðri.\n\n• Val Thorens: léttskýjað, um −2°, hægur vindur.\n• Méribel: skýjað, um −1°.\n• Courchevel: léttskýjað, −1° til 0°.\n\nGóður skíðadagur, en brautirnar geta verið harðar í morgunsárið eftir hlýindin.",
+  "next3": "Fimmtudagur: léttskýjað, um −2° í Val Thorens, hægviðri.\n\nFöstudagur: sól, um −2°, hægviðri. Courchevel opnar.\n\nLaugardagur: sól, −3° til −2°. Méribel, Les Menuires og tengingarnar opna.\n\nFyrir skíðin: sól og þurrt fram yfir helgi. Enginn nýr snjór í kortunum fyrr en í fyrsta lagi um miðjan desember.",
+  "plan": "Það er of snemmt að breyta planinu. Veðurspár ná bara um 6 daga fram í tímann og ferðin er eftir um 5 vikur.\n\nSnjógrunnurinn er góður, 150 cm við Cime Caron og 80 cm í þorpinu, en þurrt er í spánni fram yfir helgi. Courchevel opnar á föstudaginn og Méribel, Les Menuires og tengingarnar milli dalanna á laugardaginn, svo öll 3 Vallées verða opin um helgina.",
+  "best": "Á morgun eru bara Val Thorens og Orelle opin. Það verður léttskýjað og hægviðri. Brautirnar geta verið harðar í morgunsárið eftir hlýindin í dag, svo byrjið í sólarhlíðunum og leyfið snjónum að mýkjast. Haldið ykkur á troðnum brautum. (Á við næstu daga, ekki ferðadagana.)"
  }
 }
