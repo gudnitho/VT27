@@ -1027,6 +1027,7 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
     <button role="tab" aria-selected="false" data-tab="marielle">Marielle</button>
     <button role="tab" aria-selected="false" data-tab="hopur">Hópurinn</button>
     <button role="tab" aria-selected="false" data-tab="vedur">Veður</button>
+    <button role="tab" aria-selected="false" data-tab="lyftur">Lyftur &amp; myndavélar</button>
     <button role="tab" aria-selected="false" data-tab="apres">Après Ski</button>
     <button role="tab" aria-selected="false" data-tab="veitingar">Veitingar</button>
     <button role="tab" aria-selected="false" data-tab="svaedid">Svæðið</button>
@@ -1178,19 +1179,7 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
       <p class="note" style="margin:8px 0 0">Claude svarar út frá nýjustu veðurtölum í appinu og dagskránni. Svarið er ekki ný veðurspá.</p>
       <div class="chat" id="chat" aria-live="polite"></div>
     </div>
-    <button type="button" class="btn ghost" style="width:100%;margin-bottom:14px" onclick="document.querySelector('#tab-vedur .webcams').scrollIntoView({behavior:'smooth',block:'start'})">Sjá vefmyndavélar →</button>
-    <div class="box"><h3>Lyftur í dag</h3><div id="liftBoard"></div></div>
     <div id="wxResorts"></div>
-    <div class="box webcams">
-      <h3>Vefmyndavélar – skyggnið núna</h3>
-      <p class="note" style="margin:0 0 10px">Sjáðu skyggnið með eigin augum áður en þið leggið af stað. Myndavélarnar opnast á vef 3 Vallées.</p>
-      <div class="wc-g"><div class="wc-h"><b>Val Thorens</b> <span>Hótelið og Cime Caron</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/val-thorens?webcam=webcam-val-thorens-cime-caron#webcam-list" target="_blank" rel="noopener">Cime Caron · 3200 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/val-thorens?webcam=webcam-val-thorens-station#webcam-list" target="_blank" rel="noopener">Þorpið (Station) · 2300 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/val-thorens?webcam=webcam-val-thorens-tyrolienne-la-bee#webcam-list" target="_blank" rel="noopener">La Bee · 2400 m</a></div></div>
-      <div class="wc-g"><div class="wc-h"><b>Orelle</b> <span>Plan Bouchet og Coraïa</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/orelle?webcam=webcam-orelle-plan-bouchet#webcam-list" target="_blank" rel="noopener">Plan Bouchet · 2346 m</a></div></div>
-      <div class="wc-g"><div class="wc-h"><b>Les Menuires</b> <span>La Masse og þorpið</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-la-masse#webcam-list" target="_blank" rel="noopener">La Masse · 2804 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-les-enverses#webcam-list" target="_blank" rel="noopener">Les Enverses · 2108 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-lac-du-lou#webcam-list" target="_blank" rel="noopener">Lac du Lou · 2005 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-le-clocher#webcam-list" target="_blank" rel="noopener">Le Clocher · 1850 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/saint-martin-de-belleville?webcam=webcam-saint-martin-saint-martin-de-belleville#webcam-list" target="_blank" rel="noopener">St Martin · 1450 m</a></div></div>
-      <div class="wc-g"><div class="wc-h"><b>Méribel</b> <span>Mont Vallon, Tougnète og Saulire</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-bouquetin#webcam-list" target="_blank" rel="noopener">Bouquetin · 2426 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-tougnete#webcam-list" target="_blank" rel="noopener">Tougnète · 2434 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-roc-de-fer#webcam-list" target="_blank" rel="noopener">Roc de Fer · 2290 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-versant-saulire#webcam-list" target="_blank" rel="noopener">Saulire-hlíðin · 2117 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-chaudanne#webcam-list" target="_blank" rel="noopener">Chaudanne · 1440 m</a></div></div>
-      <div class="wc-g"><div class="wc-h"><b>Courchevel</b> <span>Athugið Col de la Loze og Chenus fyrir laugardaginn</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-col-de-la-loze#webcam-list" target="_blank" rel="noopener">Col de la Loze · 2304 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-les-chenus#webcam-list" target="_blank" rel="noopener">Les Chenus · 2240 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-signal#webcam-list" target="_blank" rel="noopener">Le Signal · 2250 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-la-croisette#webcam-list" target="_blank" rel="noopener">La Croisette · 1850 m</a></div></div>
-      <p class="note" style="margin:10px 0 0"><a href="https://www.les3vallees.com/en/live/webcams" target="_blank" rel="noopener">Allar vefmyndavélar 3 Vallées →</a></p>
-    </div>
     <div class="box" id="snowHist">
       <h3>Snjór í Val Thorens í janúar</h3>
       <p style="margin:0 0 10px">Meðaltal í janúar er um <b>130 cm</b> efst og <b>86 cm</b> í neðri hluta svæðisins. Svona var það síðustu ár, borið saman við stöðuna í dag:</p>
@@ -1208,6 +1197,22 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
         <li><a href="https://www.les3vallees.com/en/live/weather/courchevel" target="_blank" rel="noopener">Courchevel 1850 og Saulire – 3 Vallées</a></li>
         <li><a href="https://www.snow-forecast.com/resorts/Val-Thorens/6day/mid" target="_blank" rel="noopener">Snjóspá 6 daga – Snow-Forecast</a></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- LYFTUR & MYNDAVÉLAR -->
+  <section id="tab-lyftur" role="tabpanel" hidden>
+    <h2 class="sec-title">Lyftur &amp; myndavélar</h2>
+    <div class="box"><h3>Lyftur í dag</h3><div id="liftBoard"></div></div>
+    <div class="box webcams">
+      <h3>Vefmyndavélar – skyggnið núna</h3>
+      <p class="note" style="margin:0 0 10px">Sjáðu skyggnið með eigin augum áður en þið leggið af stað. Myndavélarnar opnast á vef 3 Vallées.</p>
+      <div class="wc-g"><div class="wc-h"><b>Val Thorens</b> <span>Hótelið og Cime Caron</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/val-thorens?webcam=webcam-val-thorens-cime-caron#webcam-list" target="_blank" rel="noopener">Cime Caron · 3200 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/val-thorens?webcam=webcam-val-thorens-station#webcam-list" target="_blank" rel="noopener">Þorpið (Station) · 2300 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/val-thorens?webcam=webcam-val-thorens-tyrolienne-la-bee#webcam-list" target="_blank" rel="noopener">La Bee · 2400 m</a></div></div>
+      <div class="wc-g"><div class="wc-h"><b>Orelle</b> <span>Plan Bouchet og Coraïa</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/orelle?webcam=webcam-orelle-plan-bouchet#webcam-list" target="_blank" rel="noopener">Plan Bouchet · 2346 m</a></div></div>
+      <div class="wc-g"><div class="wc-h"><b>Les Menuires</b> <span>La Masse og þorpið</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-la-masse#webcam-list" target="_blank" rel="noopener">La Masse · 2804 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-les-enverses#webcam-list" target="_blank" rel="noopener">Les Enverses · 2108 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-lac-du-lou#webcam-list" target="_blank" rel="noopener">Lac du Lou · 2005 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/les-menuires?webcam=webcam-les-menuires-le-clocher#webcam-list" target="_blank" rel="noopener">Le Clocher · 1850 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/saint-martin-de-belleville?webcam=webcam-saint-martin-saint-martin-de-belleville#webcam-list" target="_blank" rel="noopener">St Martin · 1450 m</a></div></div>
+      <div class="wc-g"><div class="wc-h"><b>Méribel</b> <span>Mont Vallon, Tougnète og Saulire</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-bouquetin#webcam-list" target="_blank" rel="noopener">Bouquetin · 2426 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-tougnete#webcam-list" target="_blank" rel="noopener">Tougnète · 2434 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-roc-de-fer#webcam-list" target="_blank" rel="noopener">Roc de Fer · 2290 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-versant-saulire#webcam-list" target="_blank" rel="noopener">Saulire-hlíðin · 2117 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/meribel?webcam=webcam-meribel-chaudanne#webcam-list" target="_blank" rel="noopener">Chaudanne · 1440 m</a></div></div>
+      <div class="wc-g"><div class="wc-h"><b>Courchevel</b> <span>Athugið Col de la Loze og Chenus fyrir laugardaginn</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-col-de-la-loze#webcam-list" target="_blank" rel="noopener">Col de la Loze · 2304 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-les-chenus#webcam-list" target="_blank" rel="noopener">Les Chenus · 2240 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-signal#webcam-list" target="_blank" rel="noopener">Le Signal · 2250 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-la-croisette#webcam-list" target="_blank" rel="noopener">La Croisette · 1850 m</a></div></div>
+      <p class="note" style="margin:10px 0 0"><a href="https://www.les3vallees.com/en/live/webcams" target="_blank" rel="noopener">Allar vefmyndavélar 3 Vallées →</a></p>
     </div>
   </section>
 
@@ -1499,7 +1504,7 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
   <div class="msheet-card">
     <div class="msheet-h"><b>Meira</b><button type="button" class="msheet-x" data-close aria-label="Loka">✕</button></div>
     <div class="msheet-grid">
-      <button type="button" data-go="apres"><span>Après Ski</span><small>Folie Douce, 360, F7</small></button><button type="button" data-go="veitingar"><span>Veitingar</span><small>Hádegisstaðir eftir svæðum</small></button>
+      <button type="button" data-go="lyftur"><span>Lyftur &amp; myndavélar</span><small>Opnar lyftur og skyggnið núna</small></button><button type="button" data-go="apres"><span>Après Ski</span><small>Folie Douce, 360, F7</small></button><button type="button" data-go="veitingar"><span>Veitingar</span><small>Hádegisstaðir eftir svæðum</small></button>
       <button type="button" data-go="marielle"><span>Marielle</span><small>Hótelið, 112 og spa</small></button>
       <button type="button" data-go="hopur"><span>Hópurinn</span><small>Fjölskyldurnar þrjár</small></button>
       <button type="button" data-go="svaedid"><span>Svæðið</span><small>3 Vallées í tölum og góð ráð</small></button>
@@ -1961,7 +1966,7 @@ document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("clic
 function showTab(t){document.querySelectorAll("nav.tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===t);if(b.dataset.tab===t&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
  document.querySelectorAll("section[role=tabpanel]").forEach(s=>{s.hidden=s.id!=="tab-"+t;if(!s.hidden){s.classList.remove("enter");void s.offsetWidth;s.classList.add("enter")}});store.set("vt-tab",t);if(typeof syncBnav==="function")syncBnav(t);if(t==="idag"&&typeof renderIdag==="function")renderIdag()}
 const hashTab=(location.hash||"").slice(1);
-var bootTab=["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","slopes","pakk"].includes(hashTab)?hashTab:store.get("vt-tab","idag");if(!["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","slopes","pakk"].includes(bootTab))bootTab=bootTab==="myndir"?"slopes":bootTab==="vefmyndavelar"?"vedur":"idag";
+var bootTab=["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","slopes","pakk","lyftur"].includes(hashTab)?hashTab:store.get("vt-tab","idag");if(!["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","slopes","pakk","lyftur"].includes(bootTab))bootTab=bootTab==="myndir"?"slopes":bootTab==="vefmyndavelar"?"lyftur":"idag";
 
 /* days */
 const todayStr=new Date().toISOString().slice(0,10);
@@ -3273,7 +3278,7 @@ function renderIdag(){const out=document.getElementById("idagOut");if(!out)retur
   <div class="box"><h3>Taktur dagsins</h3><div class="id-rhythm">${R.map(([t,x,c])=>`<div><em style="color:${c}">${esc(t)}</em><i style="background:${c}"></i><span>${esc(x)}</span></div>`).join("")}</div></div>`;
  out.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.day){cur=b.dataset.day;renderStrip();renderDay()}showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
 }
-function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go]").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===t||(b.dataset.go==="more"&&["apres","veitingar","marielle","hopur","svaedid","slopes","pakk"].includes(t))?"page":"false")})}
+function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go]").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===t||(b.dataset.go==="more"&&["apres","veitingar","marielle","hopur","svaedid","slopes","pakk","lyftur"].includes(t))?"page":"false")})}
 (function(){const sh=document.getElementById("msheet");
  const open=()=>{sh.hidden=false;const f=sh.querySelector(".msheet-grid button");if(f)f.focus()},close=()=>{sh.hidden=true};
  document.querySelectorAll(".bnav [data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.go==="more"){open();return}showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
