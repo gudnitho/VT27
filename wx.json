@@ -320,10 +320,28 @@
  },
  "updated": "2026-12-03T07:05:00+01:00",
  "answers": {
-  "today": "Í dag, fimmtudag, er að mestu sólríkt og hægviðri, og áfram milt uppi.\n\n• Val Thorens: −1° í þorpinu í morgun og 2° síðdegis. Á Cime Caron (3200 m) er um 5° og vindur um 6 km/klst, gott skyggni. Snjódýpt er 80 cm í þorpinu og 150 cm uppi.\n• Méribel: skýjað fyrir hádegi en sól síðdegis, 0° til 7° niðri og 1° til 2° á Mont Vallon, logn.\n• Courchevel: að mestu sólríkt, 0° til 6° í 1850 og um 2° á Saulire.\n\nSnjórinn getur orðið mjúkur síðdegis vegna hlýindanna. Snjóflóðahætta er 2 af 5 í Val Thorens og 3 af 5 í Courchevel. Val Thorens og Orelle eru opin með 23–24 af 29 lyftum. Courchevel opnar á morgun, 4. des., og Méribel, Les Menuires og tengingarnar á laugardag, 5. des.",
-  "tomorrow": "Á morgun, föstudag, er spáð sól og það kólnar aðeins.\n\n• Val Thorens: sól, um −2°, vindur um 10 km/klst.\n• Méribel: sól, −2° til −1°.\n• Courchevel: sól, −1° til 0°. Courchevel opnar á morgun.\n\nGóður skíðadagur, en brautirnar geta verið harðar í morgunsárið.",
-  "next3": "Föstudagur: sól, um −2° í Val Thorens. Courchevel opnar.\n\nLaugardagur: sól, −3° til −1°, hægviðri. Méribel, Les Menuires og tengingarnar opna.\n\nSunnudagur: sól, −4° til −3°, vindur um 10 km/klst.\n\nFyrir skíðin: sól og þurrt fram yfir helgi og kólnar smám saman. Fyrsti nýi snjórinn í kortunum er um 11.–14. des.",
-  "plan": "Það er of snemmt að breyta planinu. Veðurspár ná bara um 6 daga fram í tímann og ferðin er eftir um 5 vikur.\n\nSnjógrunnurinn er góður, 150 cm við Cime Caron og 80 cm í þorpinu. Courchevel opnar á morgun og Méribel, Les Menuires og tengingarnar milli dalanna á laugardaginn, svo öll 3 Vallées verða opin um helgina. Fyrsti nýi snjórinn í kortunum er um 11.–14. des.",
-  "best": "Á morgun eru Val Thorens, Orelle og Courchevel opin, með sól og hægviðri. Val Thorens er öruggasti kosturinn þar sem tengingarnar yfir í hina dalina opna ekki fyrr en á laugardag. Brautirnar geta verið harðar í morgunsárið, svo byrjið í sólarhlíðunum. Haldið ykkur á troðnum brautum. (Á við næstu daga, ekki ferðadagana.)"
+  "today": {
+   "intro": "Í dag, fimmtudag, er að mestu sólríkt og hægviðri um allt svæðið, og áfram milt uppi.",
+   "vt": "Í þorpinu (2300 m) er −1° í morgun og 2° síðdegis, að mestu sólríkt með stöku skýjum.\n\nÁ Cime Caron (3200 m) er um 5° allan daginn, vindur aðeins 6 km/klst og gott skyggni.\n\nSnjódýpt er 80 cm í þorpinu og 150 cm uppi. Snjóflóðahætta er 2 af 5 (nokkur). 23–24 af 29 lyftum eru opnar.",
+   "me": "Skýjað fyrir hádegi en sól síðdegis.\n\nNiðri í Méribel (1450 m) fer hitinn úr 0° í 7° síðdegis. Á Mont Vallon (2952 m) er 1° til 2° og logn.\n\nMéribel opnar á laugardag, 5. des.",
+   "co": "Að mestu sólríkt og hægviðri.\n\nÍ Courchevel 1850 fer hitinn úr 0° í 6° síðdegis. Á Saulire (2700 m) er um 2° og logn.\n\nSnjódýpt er 46 cm í 1850 og 118 cm á Saulire. Snjóflóðahætta er 3 af 5 (töluverð). Courchevel opnar á morgun, 4. des.",
+   "outro": "Snjórinn getur orðið mjúkur og þungur síðdegis vegna hlýindanna. Haldið ykkur á troðnum brautum."
+  },
+  "tomorrow": {
+   "intro": "Á morgun, föstudag, er spáð sól um allt svæðið og það kólnar aðeins.",
+   "vt": "Sól, um −2° og vindur um 10 km/klst.\n\nBrautirnar geta verið harðar í morgunsárið eftir hlýindin. Byrjið í sólarhlíðunum og leyfið snjónum að mýkjast.",
+   "me": "Sól, −2° til −1° og hægur vindur.\n\nMéribel opnar ekki fyrr en á laugardag.",
+   "co": "Sól, −1° til 0° og hægur vindur.\n\nCourchevel opnar á morgun, en tengingin frá Val Thorens opnar ekki fyrr en á laugardag.",
+   "outro": "Góður skíðadagur, en enginn nýr snjór."
+  },
+  "next3": {
+   "intro": "Sól og þurrt fram yfir helgi og kólnar smám saman. Fyrsti nýi snjórinn í kortunum er um 11.–14. des.",
+   "vt": "• Föstudagur: sól, um −2°, vindur um 10 km/klst.\n• Laugardagur: sól, −3° til −1°, hægviðri.\n• Sunnudagur: sól, −4° til −3°, vindur um 10 km/klst.",
+   "me": "• Föstudagur: sól, −2° til −1°.\n• Laugardagur: sól, −2° til −1°. Méribel opnar.\n• Sunnudagur: léttskýjað, −3° til −2°.",
+   "co": "• Föstudagur: sól, −1° til 0°. Courchevel opnar.\n• Laugardagur: sól, −3° til −1°, logn.\n• Sunnudagur: sól, −4° til −2°.",
+   "outro": "Fyrir skíðin: bjart og þurrt, en brautirnar geta orðið harðar á morgnana."
+  },
+  "plan": "Það er of snemmt að breyta planinu. Veðurspár ná bara um 6 daga fram í tímann og ferðin er eftir um 5 vikur.\n\nSnjógrunnurinn er góður, 150 cm við Cime Caron og 80 cm í þorpinu.\n\nCourchevel opnar á morgun og Méribel, Les Menuires og tengingarnar milli dalanna á laugardaginn, svo öll 3 Vallées verða opin um helgina. Fyrsti nýi snjórinn í kortunum er um 11.–14. des.",
+  "best": "Val Thorens er besti kosturinn á morgun.\n\nCourchevel opnar líka á morgun, en tengingarnar yfir í hina dalina opna ekki fyrr en á laugardag, svo Val Thorens og Orelle eru það sem hægt er að skíða frá Val Thorens.\n\nSól og hægviðri. Brautirnar geta verið harðar í morgunsárið, svo byrjið í sólarhlíðunum.\n\n(Á við næstu daga, ekki ferðadagana.)"
  }
 }

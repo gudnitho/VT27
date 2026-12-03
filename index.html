@@ -155,6 +155,60 @@ tr.me td{font-weight:700}
 .links a{color:var(--glacier)}
 .ask .qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .ask .qbtns .btn{text-transform:none;letter-spacing:.02em;font-size:16px;text-align:left;line-height:1.2}
+/* Veðursvör með flipum */
+.ask .qbtns .btn.on{background:var(--accent);color:var(--accent-ink)}
+.wxp{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.wxp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.wxp-h b{font:800 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.wxp-h small{color:var(--muted);font-size:13px}
+.wxp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wxp-tabs::-webkit-scrollbar{display:none}
+.wxp-tabs button{justify-content:center;border:0;border-radius:999px;padding:10px 14px;font:700 15px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;background:var(--chip);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.wxp-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.wxp-tabs i,.wxs-n i{width:9px;height:9px;border-radius:50%;background:var(--glacier);display:inline-block}
+.wxp-tabs i.z-ME,.wxs-n i.z-ME{background:var(--green)}.wxp-tabs i.z-CO,.wxs-n i.z-CO{background:var(--accent)}
+.wxp-body{display:flex;flex-direction:column;gap:12px;animation:fadeup .3s ease}
+.wxp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.wxp-grid.one{grid-template-columns:1fr}
+.wxc{background:var(--bg);border:0;color:inherit;font:inherit;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0;cursor:pointer}
+.wxc[tabindex="-1"]{cursor:default}
+.wxp-grid.one .wxc{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:14px}
+.wxp-grid.one .wxc .n{flex-basis:100%}
+.wxc{position:relative}.wxc.pick{box-shadow:0 0 0 2px var(--accent) inset}.wxc .pk{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font:700 10px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.wxc .n{font:700 13px/1.15 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wxc .wi{width:52px;height:52px}
+.wxc .wt{font:800 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.wxc .s{font-size:13px;color:var(--muted);white-space:nowrap}
+.wxc .s.snow,.wxs small.snow{color:var(--glacier);font-weight:700}
+.wxp-cap{margin:-4px 0 0;font-size:13px;color:var(--muted)}
+.wxl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.wxl>div{background:var(--bg);border-radius:16px;padding:12px;min-width:0}
+.wxl .ln{font:700 13px/1.1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wxl .ap{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.wxl .ap>div{display:flex;flex-direction:column;align-items:center}
+.wxl .ap .wi{width:44px;height:44px}
+.wxl .ap b{font:800 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.wxl .ap small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wxl .meta{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+.wxl .meta b{color:var(--ink)}
+.wxp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wxp-chips>span{background:var(--chip);border-radius:999px;padding:6px 10px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.wxp-chips .risk b{width:18px;height:18px;font-size:12px}
+.wxp-text{font-size:16px;line-height:1.65}
+.wxp-text p{margin:0 0 12px}
+.wxp-text p:last-child{margin-bottom:0}
+.wxp-text ul{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.wxp-text li{background:var(--bg);border-radius:12px;padding:10px 12px;line-height:1.55}
+.wxp-text li b{display:block;font:700 13px/1.2 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--glacier);margin-bottom:3px}
+.wxs{display:flex;flex-direction:column;gap:8px}
+.wxs-r{background:var(--bg);border-radius:14px;padding:10px 12px}
+.wxs-n{display:flex;align-items:center;gap:7px;font:700 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.wxs-d{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:4px;text-align:center}
+.wxs-d>div{display:flex;flex-direction:column;align-items:center;min-width:0}
+.wxs-d small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.wxs-d .wi.sm{width:32px;height:32px;margin:2px auto}
+.wxs-d b{font:800 17px/1 var(--display);font-variant-numeric:tabular-nums}
+
 .ask form{display:flex;flex-direction:column;gap:6px}
 .chat{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .chat .q{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:12px 12px 2px 12px;padding:8px 12px;max-width:85%;overflow-wrap:anywhere}
@@ -1530,6 +1584,79 @@ setTimeout(function(){
    if(ca){a.textContent=ca;var m=document.createElement("small");m.style.cssText="display:block;margin-top:8px;opacity:.7";m.textContent="Claude · "+(window.wxAnswersAt?fmt(new Date(window.wxAnswersAt).getTime()):"");a.appendChild(m)}else a.textContent=fn();
    chat.innerHTML="";chat.appendChild(q);chat.appendChild(a)})});
 },50);
+
+/* ===== Veðursvör: flipar fyrir hvert svæði, myndrænt + texti ===== */
+setTimeout(function(){
+ var box=document.getElementById("askBox"),chat=document.getElementById("chat");if(!box||!chat)return;
+ var AREAS=[["vt","Val Thorens","VT"],["me","Méribel","ME"],["co","Courchevel","CO"]];
+ var KEY={"Veðrið í dag":"today","Veðrið á morgun":"tomorrow","Næstu 3 dagar":"next3","Þarf að breyta planinu?":"plan","Besta svæðið á morgun":"best"};
+ function W(){return (typeof wxData!=="undefined"&&wxData)?wxData:null}
+ function R(id){var w=W();return w&&w.resorts?w.resorts.find(function(r){return r.id===id}):null}
+ function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function dg(v){return typeof v==="number"?Math.round(v)+"°":"–"}
+ function NM(k){return (typeof ICONNAME!=="undefined"&&ICONNAME[k])||""}
+ function ICO(k,cls){try{return k&&typeof iconSVG==="function"?'<span class="wi'+(cls?" "+cls:"")+'">'+iconSVG(k)+'</span>':'<span class="wi'+(cls?" "+cls:"")+'"></span>'}catch(e){return'<span class="wi"></span>'}}
+ function lvIcon(l,pm){var k=pm?(l.icon_pm||l.icon_am):(l.icon_am||l.icon_pm);try{return typeof wxIcon==="function"?wxIcon(k,l.sky,l.fresh_cm):k}catch(e){return k}}
+ function ans(key){var a=window.wxAnswers;return a&&a[key]!=null?a[key]:null}
+ /* texti: auðir línubil = málsgreinar, "• " = punktar */
+ function fmtText(s){if(!s)return"";var out="";String(s).split(/\n\s*\n/).forEach(function(b){var L=b.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(!L.length)return;
+   var bul=L.filter(function(x){return/^[•\-]\s/.test(x)}),pl=L.filter(function(x){return!/^[•\-]\s/.test(x)});
+   if(pl.length)out+="<p>"+pl.map(E).join("<br>")+"</p>";
+   if(bul.length)out+="<ul>"+bul.map(function(x){x=x.replace(/^[•\-]\s+/,"");var m=x.match(/^([^:]{2,40}):\s*(.+)$/);return"<li>"+(m?"<b>"+E(m[1])+"</b>"+E(m[2]):E(x))+"</li>"}).join("")+"</ul>"});
+  return out}
+ /* texti fyrir eitt svæði: úr skipulögðu svari, úr punkti í textanum, eða reiknað */
+ function areaText(key,id,name){var a=ans(key);
+  if(a&&typeof a==="object"&&a[id])return a[id];
+  if(typeof a==="string"){var L=a.split("\n"),hit=null;L.forEach(function(x){var t=x.trim().replace(/^[•\-]\s+/,"");if(!hit&&t.indexOf(name+":")===0)hit=t.slice(name.length+1).trim()});if(hit)return hit}
+  return calcText(key,id)}
+ function introText(key){var a=ans(key);if(a&&typeof a==="object")return [a.intro,a.outro].filter(Boolean).join("\n\n");return typeof a==="string"?a:null}
+ function dayTxt(f){if(!f)return"";return NM(f.icon)+", "+dg(f.t_min)+" til "+dg(f.t_max)+(f.snow_cm?", "+f.snow_cm+" cm nýr snjór":", enginn nýr snjór")+(f.wind!=null?", vindur allt að "+Math.round(f.wind)+" km/klst":"")+"."}
+ function calcText(key,id){var r=R(id);if(!r)return"Engin gögn.";var F=r.forecast||[];
+  if(key==="today"){return(r.levels||[]).map(function(l){return"• "+l.name+": "+dg(l.temp_am)+" í morgun og "+dg(l.temp_pm)+" síðdegis. "+(l.sky||NM(lvIcon(l,1)))+(l.wind?". Vindur "+l.wind:"")+"."}).join("\n")}
+  if(key==="tomorrow")return F[1]?dayTxt(F[1]):"Spáin nær ekki svo langt.";
+  if(key==="next3")return[1,2,3].filter(function(i){return F[i]}).map(function(i){return"• "+F[i].day+": "+dayTxt(F[i])}).join("\n");
+  return""}
+ function chips(r,extra){var c=[];if(typeof r.avalanche==="number")c.push('<span class="risk"><b class="r'+r.avalanche+'">'+r.avalanche+'</b>Snjóflóðahætta af 5</span>');
+  if(typeof r.freezing_m==="number")c.push("<span>Frostmark "+r.freezing_m+" m</span>");if(extra)c.push(extra);return c.length?'<div class="wxp-chips">'+c.join("")+"</div>":""}
+ /* myndrænt */
+ function cap(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
+ function pickId(){var w=W(),a=w&&w.suggest&&w.suggest.area;if(!a)return null;return /^me/.test(a)?"me":a==="co"?"co":"vt"}
+ function dayCard(f,label,id,pk){if(!f)return'<div class="wxc"><span class="n">'+E(label)+'</span><span class="s">Engin spá</span></div>';
+  return'<button type="button" class="wxc'+(pk?" pick":"")+'"'+(id?' data-go="'+id+'"':' tabindex="-1"')+'>'+(pk?'<span class="pk">Tillaga</span>':"")+'<span class="n">'+E(label)+"</span>"+ICO(f.icon)+'<span class="wt">'+dg(f.t_max)+'</span><span class="s">lægst '+dg(f.t_min)+"</span>"+
+   '<span class="s'+(f.snow_cm?" snow":"")+'">❄ '+(f.snow_cm||0)+" cm</span>"+(f.wind!=null?'<span class="s">💨 '+Math.round(f.wind)+" km/klst</span>":"")+"</button>"}
+ function levelCards(r){return'<div class="wxl">'+(r.levels||[]).map(function(l){
+   return'<div><span class="ln">'+E(l.name)+'</span><div class="ap"><div>'+ICO(lvIcon(l,0))+'<b>'+dg(l.temp_am)+'</b><small>Morgun</small></div><div>'+ICO(lvIcon(l,1))+'<b>'+dg(l.temp_pm)+'</b><small>Síðdegis</small></div></div>'+
+   '<div class="meta">'+(l.sky?"<span>"+E(l.sky)+"</span>":"")+(l.wind?"<span>💨 "+E(l.wind)+"</span>":"")+(l.depth_cm!=null?"<span>Snjódýpt <b>"+l.depth_cm+" cm</b></span>":"")+(l.fresh_cm?"<span>Nýsnævi "+l.fresh_cm+" cm</span>":"")+"</div></div>"}).join("")+"</div>"}
+ function overviewGrid(i,pk){return'<div class="wxp-grid">'+AREAS.map(function(a){var r=R(a[0]),f=r&&(r.forecast||[])[i];
+   if(i===0&&r&&r.levels&&r.levels[1]){var l=r.levels[1],k=lvIcon(l,1);f={icon:k,t_max:Math.max(l.temp_am==null?-99:l.temp_am,l.temp_pm==null?-99:l.temp_pm),t_min:Math.min(l.temp_am==null?99:l.temp_am,l.temp_pm==null?99:l.temp_pm),snow_cm:l.fresh_cm||0,wind:parseInt(l.wind)||null};if(f.t_max===-99)f.t_max=null;if(f.t_min===99)f.t_min=null}
+   return dayCard(f,a[1],a[0],pk&&pk===a[0])}).join("")+"</div>"+(i===0?'<p class="wxp-cap">Tölurnar sýna efsta mælistaðinn á hverju svæði. Ýttu á svæði til að sjá meira.</p>':'<p class="wxp-cap">Ýttu á svæði til að sjá meira.</p>')}
+ function stripRows(n){return'<div class="wxs">'+AREAS.map(function(a){var r=R(a[0]);if(!r)return"";
+   return'<div class="wxs-r"><span class="wxs-n"><i class="z-'+a[2]+'"></i>'+E(a[1])+'</span><div class="wxs-d">'+(r.forecast||[]).slice(0,n).map(function(f){return'<div><small>'+E(f.day)+"</small>"+ICO(f.icon,"sm")+"<b>"+dg(f.t_max)+"</b>"+(f.snow_cm?'<small class="snow">'+f.snow_cm+" cm</small>":"<small>&nbsp;</small>")+"</div>"}).join("")+"</div></div>"}).join("")+"</div>"}
+ function areaView(key,id,name){var r=R(id);if(!r)return'<p class="note">Engin gögn fyrir '+E(name)+".</p>";var F=r.forecast||[],vis="";
+  if(key==="today")vis=levelCards(r);
+  else if(key==="tomorrow")vis='<div class="wxp-grid one">'+dayCard(F[1],"Á morgun · "+(F[1]?F[1].day:""))+"</div>";
+  else vis='<div class="wxp-grid">'+[1,2,3].map(function(i){return dayCard(F[i],F[i]?F[i].day:"–")}).join("")+"</div>";
+  return vis+chips(r,typeof r.snow_next_cm==="number"?"<span>❄ "+r.snow_next_cm+" cm næstu daga</span>":"")+'<div class="wxp-text">'+fmtText(cap(areaText(key,id,name)))+"</div>"}
+ function render(lbl){var key=KEY[lbl];if(!key)return;var w=W();
+  var at=window.wxAnswersAt||(w&&w.updated),when="";try{when=at?fmt(new Date(at).getTime()):""}catch(e){}
+  var h='<div class="wxp"><div class="wxp-h"><b>'+E(lbl)+"</b>"+(when?"<small>Uppfært "+E(when)+"</small>":"")+"</div>";
+  if(!w){chat.innerHTML=h+'<p class="note">Engin veðurgögn enn.</p></div>';return}
+  if(key==="plan"||key==="best"){var t=ans(key);if(t&&typeof t==="object")t=[t.intro,t.vt,t.me,t.co,t.outro].filter(Boolean).join("\n\n");
+   var vis="";if(key==="best"){var s=w.suggest;vis=overviewGrid(1,pickId())}else vis=stripRows(6);
+   chat.innerHTML=h+vis+'<div class="wxp-text">'+(fmtText(t)||'<p class="note">Ekkert svar tiltækt.</p>')+"</div></div>";wire();return}
+  var tabs='<div class="wxp-tabs" role="tablist"><button type="button" role="tab" data-t="all" aria-selected="true">Yfirlit</button>'+AREAS.map(function(a){return'<button type="button" role="tab" data-t="'+a[0]+'" aria-selected="false"><i class="z-'+a[2]+'"></i>'+E(a[1])+"</button>"}).join("")+"</div>";
+  chat.innerHTML=h+tabs+'<div class="wxp-body"></div></div>';
+  var body=chat.querySelector(".wxp-body");
+  function show(t){chat.querySelectorAll(".wxp-tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.t===t))});
+   if(t==="all"){var it=introText(key);body.innerHTML=(key==="next3"?stripRows(4):overviewGrid(key==="today"?0:1))+'<div class="wxp-text">'+(fmtText(it)||AREAS.map(function(a){return"<p><b>"+E(a[1])+":</b> "+E(areaText(key,a[0],a[1]).replace(/^•\s*/gm,""))+"</p>"}).join(""))+"</div>"}
+   else{var a=AREAS.find(function(x){return x[0]===t});body.innerHTML=areaView(key,a[0],a[1])}
+   body.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})})}
+  chat.querySelectorAll(".wxp-tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t)})});
+  show("all");chat.scrollIntoView({behavior:"smooth",block:"start"})}
+ function wire(){chat.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){render("Veðrið á morgun");var t=chat.querySelector('.wxp-tabs [data-t="'+b.dataset.go+'"]');if(t)t.click()})})}
+ box.querySelectorAll(".qbtns button").forEach(function(b){var c=b.cloneNode(true);b.replaceWith(c);
+  c.addEventListener("click",function(){box.querySelectorAll(".qbtns button").forEach(function(x){x.classList.toggle("on",x===c)});render(c.textContent.trim())})});
+},120);
 
 /* ===== Kortið í fullum gæðum með zoom ===== */
 setTimeout(function(){
