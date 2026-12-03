@@ -1196,9 +1196,9 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
       <p style="margin:0 0 10px">Meðaltal í janúar er um <b>130 cm</b> efst og <b>86 cm</b> í neðri hluta svæðisins. Svona var það síðustu ár, borið saman við stöðuna í dag:</p>
       <div class="sh-leg"><span><i class="up"></i>Efst</span><span><i class="lo"></i>Neðst</span></div>
       <div class="sh" id="shJan"></div>
-      <h4 class="sh-h">Á sama tíma árs – byrjun desember</h4>
+      <h4 class="sh-h" id="shDecH">Á sama tíma árs</h4>
       <div class="sh" id="shDec"></div>
-      <p class="note" style="margin:10px 0 0">2018/19–2021/22: meðaltal janúar (sno.co.uk). 2022/23–2025/26: mæling á einum degi í janúar (Weather to Ski). Desember: Weather to Ski og seevalthorens.com. Staðan í dag: veðurgögn appsins (Cime Caron og þorpið). Mælistaðir geta verið misjafnir eftir heimildum.</p>
+      <p class="note" style="margin:10px 0 0">2018/19–2021/22: meðaltal janúar (sno.co.uk). 2022/23–2025/26: mæling á einum degi í janúar (Weather to Ski). Sama tíma árs: næsta mæling við daginn í dag hjá hverju tímabili (dagsetning undir ártalinu); fleiri mælingum er bætt við jafnóðum. Staðan í dag: veðurgögn appsins (Cime Caron og þorpið). Mælistaðir geta verið misjafnir eftir heimildum.</p>
     </div>
     <div class="box links">
       <h3>Opinberar veðursíður</h3>
@@ -1676,7 +1676,13 @@ setTimeout(function(){
 /* ===== Snjósaga: fyrri ár og staðan í dag ===== */
 (function(){
  var JAN=[["2018/19","meðaltal jan.",116,82],["2019/20","meðaltal jan.",151,99],["2021/22","meðaltal jan.",124,78],["2022/23","12. jan.",140,90],["2023/24","18. jan.",210,150],["2024/25","24. jan.",190,140],["2025/26","9. jan.",180,120]];
- var DEC=[["2024/25","12. des.",115,75],["2025/26","5. des.",125,75]];
+ /* mælingar fyrri ára [tímabil, ISO-dagur, efst, neðst]; bætt við jafnóðum (líka úr wx.json "hist") */
+ var HIST=[["2022/23","2023-01-12",140,90],["2022/23","2023-01-18",150,100],["2023/24","2024-01-18",210,150],["2024/25","2024-12-12",115,75],["2024/25","2025-01-24",190,140],["2025/26","2025-12-05",125,75],["2025/26","2026-01-09",180,120]];
+ var MN=["jan.","feb.","mar.","apr.","maí","jún.","júl.","ág.","sep.","okt.","nóv.","des."];
+ function lab(iso){var d=new Date(iso+"T12:00:00Z");return d.getUTCDate()+". "+MN[d.getUTCMonth()]}
+ function sday(iso){var d=new Date(iso+"T12:00:00Z"),y=d.getUTCMonth()>=6?d.getUTCFullYear():d.getUTCFullYear()-1;return Math.round((d-new Date(Date.UTC(y,6,1,12)))/864e5)}
+ function sameTime(ref){var all=HIST.concat(window.HIST_EXTRA||[]),by={};all.forEach(function(h){var k=h[0],dd=Math.abs(sday(h[1])-ref);if(!by[k]||dd<by[k].dd)by[k]={dd:dd,h:h}});
+  return Object.keys(by).sort().filter(function(k){return by[k].dd<=10}).map(function(k){var h=by[k].h;return[k,lab(h[1]),h[2],h[3]]})}
  function now(){try{var w=(typeof wxData!=="undefined"&&wxData)||JSON.parse(document.getElementById("wxEmbed").textContent);var vt=(w.resorts||[]).find(function(r){return r.id==="vt"});if(!vt||!vt.levels)return null;
    var lo=vt.levels[0]&&vt.levels[0].depth_cm,up=vt.levels[1]&&vt.levels[1].depth_cm;if(typeof up!=="number"&&typeof lo!=="number")return null;
    var d=w.updated?new Date(w.updated):null,lab=d&&!isNaN(d)?d.getDate()+". "+["jan.","feb.","mar.","apr.","maí","jún.","júl.","ág.","sep.","okt.","nóv.","des."][d.getMonth()]:"";
@@ -1684,7 +1690,8 @@ setTimeout(function(){
  function row(r,max){function bar(v,c){return'<div><i class="'+c+'" style="width:'+(typeof v==="number"?Math.max(2,v/max*100):0)+'%"></i><b>'+(typeof v==="number"?v+" cm":"–")+"</b></div>"}
   return'<div class="sh-r'+(r[4]?" now":"")+'"><span class="sh-l">'+r[0]+"<small>"+r[1]+'</small></span><div class="sh-b">'+bar(r[2],"up")+bar(r[3],"lo")+"</div></div>"}
  function render(){var a=document.getElementById("shJan"),b=document.getElementById("shDec");if(!a||!b)return;var n=now();
-  var J=JAN.slice(),D=DEC.slice();if(n){J.push(n);D.push(n)}var max=Math.max.apply(null,J.concat(D).map(function(r){return r[2]||0}))*1.18;
+  var ref=sday(new Date().toISOString().slice(0,10)),hd=document.getElementById("shDecH");if(hd)hd.textContent="Á sama tíma árs – í kringum "+lab(new Date().toISOString().slice(0,10));
+  var J=JAN.slice(),D=sameTime(ref);if(n){J.push(n);D.push(n)}var max=Math.max.apply(null,J.concat(D).map(function(r){return r[2]||0}))*1.18;
   a.innerHTML=J.map(function(r){return row(r,max)}).join("");b.innerHTML=D.map(function(r){return row(r,max)}).join("")}
  window.renderSnowHist=render;render();setTimeout(render,1500);setTimeout(render,5000);
 })();
@@ -2518,6 +2525,7 @@ try{const emb=JSON.parse($("#wxEmbed").textContent);renderWx(emb)}catch(e){}
  var ids=Object.keys(PTS),jobs=[];ids.forEach(function(id){PTS[id].forEach(function(p){jobs.push(get(p))})});
  var claudeWx=fetch("wx.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){
   if(j&&j.updated&&Array.isArray(j.resorts)&&(!emb.updated||new Date(j.updated)>=new Date(emb.updated))){emb=j;if(j.answers){window.wxAnswers=j.answers;window.wxAnswersAt=j.updated}renderWx(j)}
+  if(j&&Array.isArray(j.hist)){window.HIST_EXTRA=j.hist;try{window.renderSnowHist&&renderSnowHist()}catch(e){}}
   if(j&&(j.suggest||j.status)){wxData=Object.assign({},wxData||{},j.suggest?{suggest:j.suggest}:{},j.status?{status:j.status}:{});if(typeof AREA_KEYS!=="undefined"&&AREA_KEYS){try{renderSuggest();renderDayStatus();renderLiftBoard()}catch(e){}}}});
  claudeWx.then(function(){return Promise.all(jobs)}).then(function(res){
   var now=parisHour(),embAge=emb.updated?(Date.now()-new Date(emb.updated).getTime())/36e5:999,fresh=embAge<36;
