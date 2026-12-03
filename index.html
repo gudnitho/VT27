@@ -152,6 +152,13 @@ tr.me td{font-weight:700}
 .risk b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;color:#111;font-weight:800}
 .r1{background:#cfe8a9}.r2{background:#ffe066}.r3{background:#ffa94d}.r4{background:#ff6b6b}.r5{background:#c92a2a;color:#fff!important}.r0{background:var(--chip)}
 .hist td,.hist th{font-variant-numeric:tabular-nums}
+.ltabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:4;padding:6px 0;background:var(--bg)}
+.ltabs button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 14px;font:700 15px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.ltabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.ltabs i{width:9px;height:9px;border-radius:50%;background:var(--glacier)}.ltabs i.z-ME{background:var(--green)}.ltabs i.z-CO{background:var(--accent)}
+.ltabs button[aria-selected="true"] i{box-shadow:0 0 0 2px var(--accent-ink)}
+#tab-lyftur .lb-area.lb-first{border-top:0}
+#tab-lyftur .webcams .wc-g{margin-top:0;padding-top:0;border-top:0}
 .sh-leg{display:flex;gap:14px;font-size:13px;color:var(--muted);margin:0 0 8px}
 .sh-leg span{display:inline-flex;align-items:center;gap:6px}
 .sh-leg i,.sh-b i{display:block;height:100%;border-radius:4px}
@@ -1203,6 +1210,13 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
   <!-- LYFTUR & MYNDAVÉLAR -->
   <section id="tab-lyftur" role="tabpanel" hidden>
     <h2 class="sec-title">Lyftur &amp; myndavélar</h2>
+    <div class="ltabs" role="tablist" aria-label="Svæði">
+      <button type="button" role="tab" data-a="vt" aria-selected="true"><i class="z-VT"></i>Val Thorens</button>
+      <button type="button" role="tab" data-a="orelle" aria-selected="false"><i class="z-VT"></i>Orelle</button>
+      <button type="button" role="tab" data-a="lm" aria-selected="false"><i class="z-VT"></i>Les Menuires</button>
+      <button type="button" role="tab" data-a="me" aria-selected="false"><i class="z-ME"></i>Méribel</button>
+      <button type="button" role="tab" data-a="co" aria-selected="false"><i class="z-CO"></i>Courchevel</button>
+    </div>
     <div class="box"><h3>Lyftur í dag</h3><div id="liftBoard"></div></div>
     <div class="box webcams">
       <h3>Vefmyndavélar – skyggnið núna</h3>
@@ -1700,6 +1714,22 @@ setTimeout(function(){
   a.innerHTML=J.map(function(r){return row(r,max)}).join("");b.innerHTML=D.map(function(r){return row(r,max)}).join("")}
  window.renderSnowHist=render;render();setTimeout(render,1500);setTimeout(render,5000);
 })();
+/* ===== Lyftur & myndavélar: flipi fyrir hvert svæði ===== */
+setTimeout(function(){
+ var sec=document.getElementById("tab-lyftur");if(!sec)return;
+ var LIFT={vt:["vt"],orelle:["orelle"],lm:["menuires"],me:["me1","me2"],co:["co"]};
+ var CAM={"Val Thorens":"vt","Orelle":"orelle","Les Menuires":"lm","Méribel":"me","Courchevel":"co"};
+ sec.querySelectorAll(".webcams .wc-g").forEach(function(g){var b=g.querySelector(".wc-h b");g.dataset.a=b?CAM[b.textContent.trim()]||"":""});
+ var cur=null;try{cur=localStorage.getItem("vt-ltab")}catch(e){}if(!LIFT[cur])cur="vt";
+ function apply(){var seen={};sec.querySelectorAll("#liftBoard .lb-area").forEach(function(el){var k=el.dataset.k,show=LIFT[cur].indexOf(k)>=0;el.hidden=!show;if(show)seen[k]=1});
+  var first=true;sec.querySelectorAll("#liftBoard .lb-area:not([hidden])").forEach(function(el){el.classList.toggle("lb-first",first);first=false});
+  sec.querySelectorAll(".webcams .wc-g").forEach(function(g){g.hidden=g.dataset.a!==cur});
+  sec.querySelectorAll(".ltabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.a===cur))})}
+ sec.querySelectorAll(".ltabs button").forEach(function(b){b.addEventListener("click",function(){cur=b.dataset.a;try{localStorage.setItem("vt-ltab",cur)}catch(e){}apply()})});
+ var lb=document.getElementById("liftBoard");if(lb&&window.MutationObserver)new MutationObserver(function(){apply()}).observe(lb,{childList:true});
+ apply();
+},150);
+
 /* ===== Kortið í fullum gæðum með zoom ===== */
 setTimeout(function(){
  var mapEl=document.getElementById("svMap");if(!mapEl)return;
@@ -3185,7 +3215,7 @@ function renderSuggest(){
 function renderLiftBoard(){
  const box=document.getElementById("liftBoard");if(!box)return;const st=wxData&&wxData.status;
  if(!st||!st.lifts){box.innerHTML=`<p class="note" style="margin:0">Staða lyftna og brekkna birtist hér þegar svæðin opna og sjálfvirka uppfærslan hefst 30. desember.</p>`;return}
- box.innerHTML=AREA_ORDER.map(k=>{const A=AREAS[k],K=AREA_KEYS[k];return `<div class="lb-area"><div class="lb-h"><i class="lb-dot z-${A.zone}"></i>${esc(A.chip)}</div><div>${K.lifts.map(x=>stateChip(LIFTN[x],(st.lifts||{})[x])).join("")}</div></div>`}).join("")+(st.updated?`<p class="note" style="margin:8px 0 0">Uppfært ${fmt(new Date(st.updated).getTime())}</p>`:"");
+ box.innerHTML=AREA_ORDER.map(k=>{const A=AREAS[k],K=AREA_KEYS[k];return `<div class="lb-area" data-k="${k}"><div class="lb-h"><i class="lb-dot z-${A.zone}"></i>${esc(A.chip)}</div><div>${K.lifts.map(x=>stateChip(LIFTN[x],(st.lifts||{})[x])).join("")}</div></div>`}).join("")+(st.updated?`<p class="note" style="margin:8px 0 0">Uppfært ${fmt(new Date(st.updated).getTime())}</p>`:"");
 }
 
 renderDay();renderHome();renderSuggest();renderLiftBoard();
