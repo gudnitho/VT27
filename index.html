@@ -152,6 +152,23 @@ tr.me td{font-weight:700}
 .risk b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;color:#111;font-weight:800}
 .r1{background:#cfe8a9}.r2{background:#ffe066}.r3{background:#ffa94d}.r4{background:#ff6b6b}.r5{background:#c92a2a;color:#fff!important}.r0{background:var(--chip)}
 .hist td,.hist th{font-variant-numeric:tabular-nums}
+.sh-leg{display:flex;gap:14px;font-size:13px;color:var(--muted);margin:0 0 8px}
+.sh-leg span{display:inline-flex;align-items:center;gap:6px}
+.sh-leg i,.sh-b i{display:block;height:100%;border-radius:4px}
+.sh-leg i{width:14px;height:8px}
+.sh-leg .up,.sh-b .up{background:var(--glacier)}.sh-leg .lo,.sh-b .lo{background:color-mix(in srgb,var(--glacier) 40%,var(--surface))}
+.sh{display:flex;flex-direction:column;gap:10px}
+.sh-r{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center}
+.sh-l{font:700 15px/1.1 var(--display);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.sh-l small{display:block;font:500 11px/1.2 var(--body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.sh-b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sh-b div{display:flex;align-items:center;gap:6px;height:12px}
+.sh-b b{font:700 13px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sh-r.now{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:12px;padding:8px;margin:0 -8px}
+.sh-r.now .sh-l{color:var(--accent)}
+.sh-r.now .up{background:var(--accent)}.sh-r.now .lo{background:color-mix(in srgb,var(--accent) 45%,var(--surface))}
+.sh-h{font:700 14px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+
 .links a{color:var(--glacier)}
 .ask .qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .ask .qbtns .btn{text-transform:none;letter-spacing:.02em;font-size:16px;text-align:left;line-height:1.2}
@@ -1174,16 +1191,14 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
       <div class="wc-g"><div class="wc-h"><b>Courchevel</b> <span>Athugið Col de la Loze og Chenus fyrir laugardaginn</span></div><div class="lacts"><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-col-de-la-loze#webcam-list" target="_blank" rel="noopener">Col de la Loze · 2304 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-les-chenus#webcam-list" target="_blank" rel="noopener">Les Chenus · 2240 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-signal#webcam-list" target="_blank" rel="noopener">Le Signal · 2250 m</a><a class="lbtn" href="https://www.les3vallees.com/en/live/webcams/courchevel?webcam=webcam-courchevel-la-croisette#webcam-list" target="_blank" rel="noopener">La Croisette · 1850 m</a></div></div>
       <p class="note" style="margin:10px 0 0"><a href="https://www.les3vallees.com/en/live/webcams" target="_blank" rel="noopener">Allar vefmyndavélar 3 Vallées →</a></p>
     </div>
-    <div class="box">
+    <div class="box" id="snowHist">
       <h3>Snjór í Val Thorens í janúar</h3>
-      <p style="margin:0 0 8px">Meðaltal í janúar er um <b>130 cm</b> efst og <b>86 cm</b> í neðri hluta svæðisins. Svona var það síðustu ár:</p>
-      <div class="tw"><table class="hist">
-        <tr><th>Tímabil</th><th class="n">Efst</th><th class="n">Neðst</th></tr>
-        <tr><td>2018/19</td><td class="n">116 cm</td><td class="n">82 cm</td></tr>
-        <tr><td>2019/20</td><td class="n">151 cm</td><td class="n">99 cm</td></tr>
-        <tr><td>2021/22</td><td class="n">124 cm</td><td class="n">78 cm</td></tr>
-      </table></div>
-      <p class="note" style="margin:8px 0 0">Heimild: sno.co.uk snjósaga Val Thorens.</p>
+      <p style="margin:0 0 10px">Meðaltal í janúar er um <b>130 cm</b> efst og <b>86 cm</b> í neðri hluta svæðisins. Svona var það síðustu ár, borið saman við stöðuna í dag:</p>
+      <div class="sh-leg"><span><i class="up"></i>Efst</span><span><i class="lo"></i>Neðst</span></div>
+      <div class="sh" id="shJan"></div>
+      <h4 class="sh-h">Á sama tíma árs – byrjun desember</h4>
+      <div class="sh" id="shDec"></div>
+      <p class="note" style="margin:10px 0 0">2018/19–2021/22: meðaltal janúar (sno.co.uk). 2022/23–2025/26: mæling á einum degi í janúar (Weather to Ski). Desember: Weather to Ski og seevalthorens.com. Staðan í dag: veðurgögn appsins (Cime Caron og þorpið). Mælistaðir geta verið misjafnir eftir heimildum.</p>
     </div>
     <div class="box links">
       <h3>Opinberar veðursíður</h3>
@@ -1658,6 +1673,21 @@ setTimeout(function(){
   c.addEventListener("click",function(){box.querySelectorAll(".qbtns button").forEach(function(x){x.classList.toggle("on",x===c)});render(c.textContent.trim())})});
 },120);
 
+/* ===== Snjósaga: fyrri ár og staðan í dag ===== */
+(function(){
+ var JAN=[["2018/19","meðaltal jan.",116,82],["2019/20","meðaltal jan.",151,99],["2021/22","meðaltal jan.",124,78],["2022/23","12. jan.",140,90],["2023/24","18. jan.",210,150],["2024/25","24. jan.",190,140],["2025/26","9. jan.",180,120]];
+ var DEC=[["2024/25","12. des.",115,75],["2025/26","5. des.",125,75]];
+ function now(){try{var w=(typeof wxData!=="undefined"&&wxData)||JSON.parse(document.getElementById("wxEmbed").textContent);var vt=(w.resorts||[]).find(function(r){return r.id==="vt"});if(!vt||!vt.levels)return null;
+   var lo=vt.levels[0]&&vt.levels[0].depth_cm,up=vt.levels[1]&&vt.levels[1].depth_cm;if(typeof up!=="number"&&typeof lo!=="number")return null;
+   var d=w.updated?new Date(w.updated):null,lab=d&&!isNaN(d)?d.getDate()+". "+["jan.","feb.","mar.","apr.","maí","jún.","júl.","ág.","sep.","okt.","nóv.","des."][d.getMonth()]:"";
+   return["Í dag",lab,up,lo,1]}catch(e){return null}}
+ function row(r,max){function bar(v,c){return'<div><i class="'+c+'" style="width:'+(typeof v==="number"?Math.max(2,v/max*100):0)+'%"></i><b>'+(typeof v==="number"?v+" cm":"–")+"</b></div>"}
+  return'<div class="sh-r'+(r[4]?" now":"")+'"><span class="sh-l">'+r[0]+"<small>"+r[1]+'</small></span><div class="sh-b">'+bar(r[2],"up")+bar(r[3],"lo")+"</div></div>"}
+ function render(){var a=document.getElementById("shJan"),b=document.getElementById("shDec");if(!a||!b)return;var n=now();
+  var J=JAN.slice(),D=DEC.slice();if(n){J.push(n);D.push(n)}var max=Math.max.apply(null,J.concat(D).map(function(r){return r[2]||0}))*1.18;
+  a.innerHTML=J.map(function(r){return row(r,max)}).join("");b.innerHTML=D.map(function(r){return row(r,max)}).join("")}
+ window.renderSnowHist=render;render();setTimeout(render,1500);setTimeout(render,5000);
+})();
 /* ===== Kortið í fullum gæðum með zoom ===== */
 setTimeout(function(){
  var mapEl=document.getElementById("svMap");if(!mapEl)return;
