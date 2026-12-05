@@ -152,6 +152,20 @@ tr.me td{font-weight:700}
 .risk b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:4px;color:#111;font-weight:800}
 .r1{background:#cfe8a9}.r2{background:#ffe066}.r3{background:#ffa94d}.r4{background:#ff6b6b}.r5{background:#c92a2a;color:#fff!important}.r0{background:var(--chip)}
 .hist td,.hist th{font-variant-numeric:tabular-nums}
+.rata-f{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.rata-f label{display:flex;flex-direction:column;gap:4px;font:700 12px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:0}
+.rata-f select{font:600 16px/1.2 var(--body);padding:11px 10px;border-radius:12px;min-width:0;width:100%;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--bg)}
+.rata-swap{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.rata-easy{display:flex;gap:8px;align-items:center;margin:12px 0 4px;font-size:15px;cursor:pointer}
+.rata-easy input{width:20px;height:20px;accent-color:var(--accent)}
+.rata-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.rata-sum div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.rata-sum b{display:block;font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}
+.rata-sum span{font:600 11px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rata-warn{background:color-mix(in srgb,#f0a400 18%,var(--surface));border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.rata .rmap{margin:10px 0 0}
+.rata-time{margin:12px 0 10px;font-size:15px}.rata-time b{font:800 20px/1 var(--display)}
+
 .ltabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:4;padding:6px 0;background:var(--bg)}
 .ltabs button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:10px 14px;font:700 15px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
 .ltabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
@@ -1334,6 +1348,17 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
 
   <section id="tab-svaedid" role="tabpanel" hidden>
     <h2 class="sec-title">Svæðið</h2>
+    <div class="box rata" id="rata">
+      <h3>Rataðu á milli staða</h3>
+      <p class="note" style="margin:0 0 10px">Veldu hvaðan og hvert. Appið finnur stystu leiðina eftir lyftum og brekkum og sýnir hana á korti.</p>
+      <div class="rata-f">
+        <label>Frá<select id="rataFrom"></select></label>
+        <button type="button" class="rata-swap" id="rataSwap" aria-label="Víxla frá og til"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg></button>
+        <label>Til<select id="rataTo"></select></label>
+      </div>
+      <label class="rata-easy"><input type="checkbox" id="rataEasy"> Forðast rauðar og svartar brekkur þar sem hægt er</label>
+      <div id="rataOut"></div>
+    </div>
     <div class="sv-chips" id="svChips" role="group" aria-label="Veldu svæði"></div>
     <div class="sv-hero">
       <div class="sv-k">Les 3 Vallées · stærsta samtengda skíðasvæði heims</div>
@@ -1729,6 +1754,54 @@ setTimeout(function(){
  var lb=document.getElementById("liftBoard");if(lb&&window.MutationObserver)new MutationObserver(function(){apply()}).observe(lb,{childList:true});
  apply();
 },150);
+
+/* ===== Rataðu: leið á milli tveggja staða (Svæðið) ===== */
+setTimeout(function(){
+ if(typeof RN==="undefined"||!RN||typeof S!=="function")return;
+ RCOL.u=RCOL.u||"#8a9bb0";
+ var EXTRA=[S("lift","C18","CLZ","Loze-stólalyftan upp á Col de la Loze"),S("run","CLZ","LTA","Niður til La Tania","u",4,1),S("run","C18","CVI","Niður til Courchevel Village","u",2.5,1),S("run","C18","LPR","Niður til Le Praz","u",4,1)];
+ var GROUPS=[["Val Thorens og Orelle",["VT","PEC","CC","CTH","BOU","ROS","PLB"]],["Les Menuires og St Martin",["LM","PM","CHB","TOU","SM"]],["Méribel",["MOT","MV","PDM","RDF","MER","ALT","SA"]],["Courchevel",["C18","CHE","ARI","MOR","CLZ","CVI","LPR","LTA"]]];
+ var edges=null;
+ function build(){if(edges)return edges;edges={};var seen={};
+  var all=[];try{Object.values(PLANS).forEach(function(p){all=all.concat(p.segs)})}catch(e){}
+  try{Object.values(HOMESEGS).forEach(function(a){all=all.concat(a)})}catch(e){}
+  all=all.concat(EXTRA);
+  all.forEach(function(g){if(g.f===g.to||!RN[g.f]||!RN[g.to])return;var k=g.f+">"+g.to+">"+g.n;if(seen[k])return;seen[k]=1;(edges[g.f]=edges[g.f]||[]).push(g)});
+  return edges}
+ function cost(g,easy){if(g.t==="lift")return 9;var m=2+(g.km||2)*3.5;if(easy){if(g.c==="r")m*=2.2;if(g.c==="k")m*=8}return m}
+ function find(a,b,easy){var E=build(),dist={},prev={},done={},Q=[a];dist[a]=0;
+  while(Q.length){Q.sort(function(x,y){return dist[x]-dist[y]});var u=Q.shift();if(done[u])continue;done[u]=1;if(u===b)break;
+   (E[u]||[]).forEach(function(g){var d=dist[u]+cost(g,easy);if(dist[g.to]==null||d<dist[g.to]){dist[g.to]=d;prev[g.to]=g;Q.push(g.to)}})}
+  if(dist[b]==null)return null;var path=[],x=b;while(x!==a){var g=prev[x];path.unshift(g);x=g.f}return path}
+ function nm(k){return RN[k]?RN[k][3]:k}
+ function steps(segs){var acc=function(n){return n.replace(/-kláfurinn/g,"-kláfinn").replace(/-stólalyftan/g,"-stólalyftuna")},col=function(c){var w={b:"blá",r:"rauð",k:"svört",g:"græn"}[c];return w?" ("+w+")":""};
+  return segs.map(function(g){var to=nm(g.to);
+   if(g.t==="lift")return["lift",/ upp /.test(g.n)?"Taktu "+acc(g.n)+".":"Taktu "+acc(g.n)+" upp að "+to+"."];
+   if(/^(Niður|Yfir)/.test(g.n))return["run","Skíðaðu "+g.n.charAt(0).toLowerCase()+g.n.slice(1)+col(g.c)+"."];
+   if(/ heim| til /.test(g.n))return["run","Skíðaðu "+g.n+col(g.c)+"."];
+   return["run","Skíðaðu "+g.n+col(g.c)+" að "+to+"."]})}
+ var IC={lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5l18-2M12 4v5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M6 14h12"/></svg>',run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20L20 8M8 20l10-7"/><circle cx="15" cy="5" r="2"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg>'};
+ function render(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),o=document.getElementById("rataOut");if(!f||!t||!o)return;
+  var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked;
+  try{localStorage.setItem("vt-rata",JSON.stringify([a,b,easy]))}catch(e){}
+  if(a===b){o.innerHTML='<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>';return}
+  var p=find(a,b,easy);if(!p){o.innerHTML='<p class="note" style="margin:12px 0 0">Engin leið fannst á milli þessara staða í gögnum appsins.</p>';return}
+  var lifts=p.filter(function(g){return g.t==="lift"}).length,km=p.reduce(function(s,g){return s+(g.t==="run"?g.km||0:0)},0),mins=Math.round(p.reduce(function(s,g){return s+cost(g,false)},0)/5)*5;
+  var hard=p.filter(function(g){return g.c==="r"||g.c==="k"}),unk=p.some(function(g){return g.c==="u"});
+  o.innerHTML='<p class="rata-time">Áætlaður tími: <b>~'+(mins>=60?Math.floor(mins/60)+" klst "+(mins%60?mins%60+" mín":""):mins+" mín")+'</b> · '+lifts+(lifts===1?' lyfta':' lyftur')+'</p>'+
+   (hard.length?'<div class="rata-warn">Á leiðinni '+(hard.some(function(g){return g.c==="k"})?"er svört brekka":"eru rauðar brekkur")+'. '+(easy?"Engin auðveldari leið fannst.":"Hakaðu við „Forðast rauðar og svartar“ til að leita að auðveldari leið.")+'</div>':"")+
+   '<div class="rmap" id="rataMap"></div>'+
+   '<p class="note" style="margin:10px 0 0">Tíminn er gróf áætlun án biðraða og hádegishlés. Athugið að lyfturnar séu opnar í flipanum Lyftur &amp; myndavélar'+(unk?", og litur brekkunnar niður til lægri þorpa Courchevel er ekki skráður í appinu":"")+'.</p>';
+  try{mountRoute(document.getElementById("rataMap"),p,{aspect:1.3,duration:Math.max(4000,p.length*1200)})}catch(e){}}
+ function init(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo");if(!f||!t)return;
+  var opts=GROUPS.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].filter(function(k){return RN[k]}).map(function(k){return'<option value="'+k+'">'+nm(k)+(k==="VT"?" (hótelið)":"")+'</option>'}).join("")+'</optgroup>'}).join("");
+  f.innerHTML=opts;t.innerHTML=opts;var sv=["VT","SA",false];try{var x=JSON.parse(localStorage.getItem("vt-rata"));if(x&&RN[x[0]]&&RN[x[1]])sv=x}catch(e){}
+  f.value=sv[0];t.value=sv[1];document.getElementById("rataEasy").checked=!!sv[2];
+  f.onchange=t.onchange=document.getElementById("rataEasy").onchange=render;
+  document.getElementById("rataSwap").onclick=function(){var v=f.value;f.value=t.value;t.value=v;render()};
+  render()}
+ init();
+},200);
 
 /* ===== Kortið í fullum gæðum með zoom ===== */
 setTimeout(function(){
