@@ -1017,6 +1017,29 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
 .tal-tx span{margin-top:14px;font:800 24px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .lw{display:none!important}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* kortin: málaða brekkukortið í 2D og 3D */
+.rm-stage{background:#dfeefa}
+.rm-3d{background:linear-gradient(180deg,#5aa2e0 0%,#93c6ef 34%,#cfe6f8 58%,#e9f3fc 100%)}
+.rm-svg .rpill{fill:rgba(255,255,255,.93);stroke:rgba(13,34,54,.22);stroke-width:.5}
+.rm-svg .rpill.home{fill:#ff5a36;stroke:#fff}
+.rm-svg .rlbl2{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:.03em;fill:#0d2236}
+.rm-svg .rnode:has(.rpill.home) .rlbl2,.rm-svg .rnode:has(.rpill.home) .ralt2{fill:#fff}
+.rm-svg .ralt2{font-weight:600;fill:#4a6580}
+.rm-zoom{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;z-index:3}
+.rm-zoom button{width:32px;height:32px;border:0;border-radius:10px;background:rgba(13,34,54,.8);color:#fff;font:800 21px/1 var(--display);cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.45);display:grid;place-items:center;padding:0}
+.rm-3dhint{background:rgba(255,255,255,.78);padding:5px 8px;border-radius:8px;opacity:0;animation:rmhint 5s ease 1s both}
+@keyframes rmhint{0%{opacity:0}12%{opacity:.9}80%{opacity:.9}100%{opacity:0}}
+.rm-3dl span{font-size:11px;padding:3px 6px}.rm-3dl small{font-size:9px}.rm-3dl .sl{font-size:11px;padding:3px 8px 3px 5px}.rm-3dl .sl.on{font-size:13px;padding:5px 10px 5px 7px}
+.rm-3dl span.home{background:#ff5a36;color:#fff}.rm-3dl span.home small{color:#ffe1d8}
+.rm-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 12px;border-top:1px solid var(--line);font:700 12px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.rm-legend span{display:inline-flex;align-items:center;gap:6px}
+.rm-legend i{display:inline-block;width:20px;height:7px;border-radius:4px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(13,34,54,.2)}
+.rm-legend .lg-b{background:#2f7de1}.rm-legend .lg-r{background:#e0393e}.rm-legend .lg-k{background:#1b1f24}.rm-legend .lg-g{background:#2aa45c}
+.rm-legend .lg-l{height:3px;background:#12263a;box-shadow:0 0 0 2px #fff}
+.rm-legend .lg-d{background:#ffd34d}
+.rm-legend .lg-p,.rm-legend .lg-h{width:12px;height:12px;border-radius:50%;background:#ff5a36}
+.rm-legend .lg-p{box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(255,90,54,.3)}
 </style>
 
 <header class="hero" id="hero">
@@ -2867,6 +2890,11 @@ function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"
  segs.forEach(s=>{if(s.t==="run"&&s.laps>1)lifts+=s.laps-1});return{km,vert,lifts}}
 function fmtKm(v){return v.toLocaleString("is-IS",{maximumFractionDigits:1,minimumFractionDigits:v%1?1:0})}
 
+var KORT3D_SRC="kort-3d.jpg";
+var SKYL={s:14.9453,y:[225.5, 221.3, 219.0, 214.3, 210.1, 209.7, 209.7, 207.8, 204.1, 201.7, 199.4, 197.5, 196.1, 196.1, 196.1, 197.5, 200.8, 203.6, 206.9, 209.2, 211.1, 211.1, 211.5, 208.7, 210.6, 201.7, 194.2, 190.5, 196.6, 203.6, 214.8, 208.7, 206.9, 208.3, 212.0, 211.5, 207.3, 199.9, 195.2, 197.1, 196.1, 199.4, 200.3, 201.7, 200.8, 200.8, 208.3, 210.6, 210.1, 213.4, 216.7, 218.5, 220.9, 220.9, 221.3, 225.1, 224.6, 225.5, 224.6, 224.1, 223.7, 221.3, 208.3, 201.7, 198.0, 195.7, 188.2, 202.2, 183.0, 193.8, 170.0, 167.2, 159.7, 215.3, 175.1, 176.0, 162.5, 155.0, 155.5, 160.2, 154.6, 156.4, 182.1, 187.7, 197.5, 205.5, 210.6, 213.4, 217.1, 217.6, 220.9, 221.8, 202.2, 202.2, 202.2, 202.2, 29.0, 29.0, 29.0, 29.0, 24.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 18.2, 338.1]};
+function skyY(x){const f=Math.max(0,Math.min(SKYL.y.length-1.001,x/SKYL.s)),i=Math.floor(f),u=f-i;return SKYL.y[i]*(1-u)+SKYL.y[i+1]*u}
+/* 0–1: hversu langt bak við málaða sjóndeildarhringinn punkturinn er (Orelle-hliðin undanskilin) */
+function behindSky(x,y){const wo=1-Math.max(0,Math.min(1,(x-1380)/60));if(!wo)return 0;return Math.max(0,Math.min(1,(skyY(x)-y-4)/40))*wo}
 /* background art (drawn once, cropped per route by viewBox) */
 var RBG=null;
 function rSmooth(pts,close){let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]},${p2[1]}`}return d+(close?"Z":"")}
@@ -2922,7 +2950,7 @@ function mountRoute(host,segs,opt){
  let xs=[],ys=[];geo.forEach(g=>g.p.forEach(([x,y])=>{xs.push(x);ys.push(y)}));
  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const pad=Math.max(90,(x1-x0)*.12);x0-=pad;x1+=pad;y0-=pad*1.1;y1+=pad*.9;
- const narrow=(host.clientWidth||600)<560;const AR=narrow?1.05:(opt.aspect||1.45);let w=x1-x0,h=y1-y0;if(w/h<AR){const nw=h*AR;x0-=(nw-w)/2;w=nw}else{const nh=w/AR;y0-=(nh-h)/2;h=nh}
+ const narrow=Math.min(host.clientWidth||9999,window.innerWidth||9999)<560;const AR=narrow?1.05:(opt.aspect||1.45);let w=x1-x0,h=y1-y0;if(w/h<AR){const nw=h*AR;x0-=(nw-w)/2;w=nw}else{const nh=w/AR;y0-=(nh-h)/2;h=nh}
  if(w<620){const k=620/w;const cx=x0+w/2,cy=y0+h/2;w*=k;h*=k;x0=cx-w/2;y0=cy-h/2}
  const fs=w/(narrow?34:48);
  // stats
@@ -2931,16 +2959,16 @@ function mountRoute(host,segs,opt){
  const allPts=geo.flatMap(g=>g.p);
  let segSvg="";
  segs.forEach((s,i)=>{const d=rd(geo[i].p);
-  if(s.t==="lift"){segSvg+=`<path d="${d}" stroke="#12263a" stroke-width="${fs*.16}" fill="none" stroke-linecap="round"/>`;
+  if(s.t==="lift"){segSvg+=`<path d="${d}" stroke="#fff" stroke-width="${fs*.46}" fill="none" stroke-linecap="round" opacity=".9"/><path d="${d}" stroke="#12263a" stroke-width="${fs*.22}" fill="none" stroke-linecap="round"/>`;
    const [a,b]=[geo[i].p[0],geo[i].p[geo[i].p.length-1]];const n=Math.max(2,Math.round(geo[i].L/90));
    for(let k=1;k<n;k++){const u=k/n;const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;segSvg+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+fs*.55}" stroke="#12263a" stroke-width="${fs*.1}"/>`}
    segSvg+=`<g class="cabins" data-i="${i}"></g>`}
-  else{segSvg+=`<path d="${d}" stroke="#fff" stroke-width="${fs*.62}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/><path d="${d}" stroke="${RCOL[s.c]||"#2f7de1"}" stroke-width="${fs*.34}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  else{segSvg+=`<path d="${d}" stroke="#0a1d31" stroke-width="${fs*1.08}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".3"/><path d="${d}" stroke="#fff" stroke-width="${fs*.8}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/><path d="${d}" stroke="${RCOL[s.c]||"#2f7de1"}" stroke-width="${fs*.48}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
    if(s.laps>1){const m=geo[i].p[Math.floor(geo[i].p.length/2)];segSvg+=`<g transform="translate(${m[0]} ${m[1]})"><circle r="${fs*.9}" fill="${RCOL[s.c]}" stroke="#fff" stroke-width="${fs*.15}"/><text text-anchor="middle" dy="${fs*.36}" font-size="${fs*1}" font-weight="800" fill="#fff" font-family="Barlow Condensed,sans-serif">${s.laps}×</text></g>`}}
  });
  const nodeSvg=[...used].map(k=>{const [x,y,alt,name,major]=RN[k];if(!name||k==="CARb")return"";const hotel=k==="VT";
   return `<g class="rnode" transform="translate(${x} ${y})">${hotel?`<circle r="${fs*.95}" fill="#ff5a36" stroke="#fff" stroke-width="${fs*.22}"/><path d="M${-fs*.42},${fs*.18} L0,${-fs*.42} L${fs*.42},${fs*.18} Z" fill="#fff"/>`:`<circle r="${fs*.42}" fill="#fff" stroke="#12263a" stroke-width="${fs*.16}"/>`}
-   <text class="rlbl" y="${-fs*1.3}" text-anchor="middle" font-size="${fs*.95}">${esc(name)}</text>${alt?`<text class="ralt" y="${fs*1.75}" text-anchor="middle" font-size="${fs*.62}">${alt} m</text>`:""}</g>`}).join("");
+   ${(()=>{const fz=fs*.8,txt=name.toUpperCase(),at=alt?alt+" m":"",tw=txt.length*fz*.54+(at?at.length*fz*.44+fz*.4:0)+fz*1.3,th=fz*1.6;return `<g transform="translate(0 ${(-fs*1.75).toFixed(1)})"><rect class="rpill${hotel?" home":""}" x="${(-tw/2).toFixed(1)}" y="${(-th/2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${(th/2).toFixed(1)}"/><text class="rlbl2" text-anchor="middle" y="${(fz*.35).toFixed(1)}" font-size="${fz.toFixed(1)}">${esc(txt)}${at?`<tspan class="ralt2" dx="${(fz*.4).toFixed(1)}" font-size="${(fz*.78).toFixed(1)}">${at}</tspan>`:""}</text></g>`})()}</g>`}).join("");
  const near=(x,y)=>[...used].some(k=>Math.hypot(RN[k][0]-x,RN[k][1]-y)<fs*5);const vis=(x,y)=>x>x0&&x<x0+w&&y>y0&&y<y0+h&&!near(x,y);
  const labSvg=segs.map((sg,i)=>{const g=geo[i].p;const at=sg.t==="run"&&sg.laps>1?.3:.5;const m=g[Math.round(at*(g.length-1))];
   const txt=sg.n+(sg.t==="run"&&sg.laps>1?" "+sg.laps+"×":"");const fz=fs*.78,wd=txt.length*fz*.5+fz*2.1,ht=fz*1.7;
@@ -2952,18 +2980,19 @@ function mountRoute(host,segs,opt){
   <div class="rm-stats"><div><b>${fmtKm(st.km)}</b><span>km á skíðum (áætl.)</span></div><div><b>${st.vert.toLocaleString("is-IS")}</b><span>m fall</span></div><div><b>${st.lifts}</b><span>lyftuferðir</span></div></div>
   <div class="rm-stage">
    <svg class="rm-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="Leiðakort: ${esc(segs.map(s=>s.n).join(", "))}">
-    ${rBg()}${peakSvg}
+    ${rBg()}<image href="${KORT3D_SRC}" x="0" y="0" width="1913" height="1003" preserveAspectRatio="none"/><rect x="-300" y="-400" width="2600" height="1800" fill="#f4f8fc" opacity=".32"/>
     <g class="rm-route">${segSvg}</g>
     <path class="rm-done" d="${rd(allPts)}" fill="none" stroke="#ffd34d" stroke-width="${fs*.2}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
     ${nodeSvg}
     <g class="rm-labels">${labSvg}</g>
     <g class="rm-marker"><circle r="${fs*1.15}" fill="#ff5a36" opacity=".25"><animate attributeName="r" values="${fs*.9};${fs*1.7};${fs*.9}" dur="1.6s" repeatCount="indefinite"/></circle><circle r="${fs*.62}" fill="#ff5a36" stroke="#fff" stroke-width="${fs*.2}"/></g>
    </svg>
-   <div class="rm-3d" hidden><canvas></canvas><div class="rm-3dl"></div><div class="rm-3dhint">Dragðu til að snúa</div></div>
+   <div class="rm-3d" hidden><canvas></canvas><div class="rm-3dl"></div><div class="rm-zoom"><button type="button" data-z="in" aria-label="Þysja inn">+</button><button type="button" data-z="out" aria-label="Þysja út">−</button><button type="button" data-z="fit" aria-label="Fylgja leiðinni">◎</button></div><div class="rm-3dhint">Dragðu til að snúa · klíptu til að þysja</div></div>
    <div class="rm-mode" role="group" aria-label="Sýn"><button type="button" data-m="2d" aria-pressed="true">Kort</button><button type="button" data-m="3d" aria-pressed="false">3D</button></div>
    <div class="rm-hud"><span class="rm-clock">09:00</span><span class="rm-now"></span></div>
    <div class="rm-badge" hidden>Hádegismatur</div>
   </div>
+  <div class="rm-legend">${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[c]} brekka</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to==="VT")?`<span><i class="lg-h"></i>Hótelið</span>`:""}</div>
   <div class="rm-ctrl">
    <button type="button" class="rm-play" aria-label="Spila">❚❚</button>
    <input type="range" class="rm-seek" min="0" max="1000" value="0" aria-label="Staða á leiðinni">
@@ -3126,6 +3155,8 @@ function terrainGrid(){if(T3.grid)return T3.grid;
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){let s=0,c=0;for(let k=-r;k<=r;k++){const jj=j+k;if(jj<0||jj>=ny)continue;s+=t[jj*nx+i];c++}o[j*nx+i]=s/c}return o};
  const B=blur(blur(H,6),6);
  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const m=om(i*step,j*step);if(!m)continue;const k=j*nx+i;let v=H[k]*(1-.65*m)+B[k]*.65*m;v=2500+(v-2500)*(1-.5*m);H[k]=v}
+ const H0=H.slice(),hAt=(x,y)=>{const fx=Math.max(0,Math.min(nx-1.001,x/step)),fy=Math.max(0,Math.min(ny-1.001,y/step)),i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j;return H0[j*nx+i]*(1-u)*(1-v)+H0[j*nx+i+1]*u*(1-v)+H0[(j+1)*nx+i]*(1-u)*v+H0[(j+1)*nx+i+1]*u*v};
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=i*step,y=j*step,ys=skyY(x),d=ys-y;if(d<=0)continue;const wo=1-Math.max(0,Math.min(1,(x-1380)/60));if(!wo)continue;const k=j*nx+i;const tg=Math.min(H[k],hAt(x,ys)+6-d*9);H[k]=H[k]*(1-wo)+tg*wo}
  T3.grid={step,nx,ny,H};return T3.grid}
 function altAt(x,y){const g=terrainGrid();const fx=Math.max(0,Math.min(g.nx-1.001,x/g.step)),fy=Math.max(0,Math.min(g.ny-1.001,y/g.step));const i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j;
  const h=(a,b)=>g.H[b*g.nx+a];return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v}
@@ -3151,77 +3182,109 @@ function gBox(g,c,sx,sy,sz,col){const base=g.p.length/3;const F=[[[1,0,0],[0,1,0
 function gSphere(g,r,col){const base=g.p.length/3,R=14,S=10;for(let j=0;j<=S;j++){const v=j/S*Math.PI;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2;const n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];g.p.push(...V.mul(n,r));g.n.push(...n);g.c.push(...col)}}
  for(let j=0;j<S;j++)for(let i=0;i<R;i++){const a=base+j*(R+1)+i,b=a+R+1;g.i.push(a,b,a+1,a+1,b,b+1)}}
 function gRing(g,r0,r1,col){const base=g.p.length/3,R=32;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2,c=Math.cos(u),s=Math.sin(u);g.p.push(c*r0,0,s*r0,c*r1,0,s*r1);g.n.push(0,1,0,0,1,0);g.c.push(...col,...col)}for(let i=0;i<R;i++){const a=base+i*2;g.i.push(a,a+1,a+2,a+1,a+3,a+2)}}
+function kortImg(cb){const I=T3.img;if(I&&I.complete&&I.naturalWidth){cb(I);return}
+ if(!I){T3.cbs=[];const im=new Image();im.decoding="async";im.onload=()=>{const c=T3.cbs||[];T3.cbs=[];c.forEach(f=>{try{f(im)}catch(e){}})};im.onerror=()=>{T3.img=null};T3.img=im;im.src=KORT3D_SRC}
+ T3.cbs.push(cb)}
+function gRibbon(g,p2,wd,col,lift){const base=g.p.length/3,N=p2.length,W2=wd/2,E=wd*.22,offs=[-W2,-W2+E,W2-E,W2],white=[1,1,1];
+ for(let k=0;k<N;k++){const a=p2[Math.max(0,k-1)],b=p2[Math.min(N-1,k+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l;
+  offs.forEach((o,j)=>{g.p.push(...t3pos(p2[k][0]+px*o,p2[k][1]+py*o,lift));g.n.push(0,1,0);g.c.push(...(j===0||j===3?white:col))})}
+ for(let k=0;k<N-1;k++)for(let j=0;j<3;j++){const a=base+k*4+j,b=a+1,c=a+4,d=c+1;g.i.push(a,c,b,b,c,d)}}
+function rResample(p2,st){const out=[p2[0]];for(let k=1;k<p2.length;k++){const a=p2[k-1],b=p2[k],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));for(let j=1;j<=n;j++){const u=j/n;out.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}}return out}
 function create3D(stage,segs,geo,opts){
  const wrap=stage.querySelector(".rm-3d"),canvas=wrap.querySelector("canvas"),labelsEl=wrap.querySelector(".rm-3dl");
  const gl=canvas.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false})||canvas.getContext("experimental-webgl");if(!gl)throw new Error("webgl");
  const ext=gl.getExtension("OES_element_index_uint");
- const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;uniform mat4 uVP;uniform vec3 uOff;uniform float uScale;varying vec3 vN;varying vec3 vC;varying vec3 vW;
- void main(){vec3 w=aP*uScale+uOff;vW=w;vN=aN;vC=aC;gl_Position=uVP*vec4(w,1.0);}`;
- const fs=`precision mediump float;varying vec3 vN;varying vec3 vC;varying vec3 vW;uniform vec3 uL;uniform vec3 uCam;uniform vec3 uFog;uniform vec2 uFogR;uniform float uUnlit;uniform float uAlpha;
- void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(uL)),0.0);float h=.5+.5*n.y;vec3 lit=vC*(vec3(.5,.56,.68)*h+vec3(.3,.34,.42)*(1.0-h)+vec3(1.0,.95,.86)*d*.78);
-  vec3 c=mix(lit,vC,uUnlit);float f=smoothstep(uFogR.x,uFogR.y,distance(vW,uCam));gl_FragColor=vec4(mix(c,uFog,f*.85),uAlpha);}`;
+ const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec3 aT;uniform mat4 uVP;uniform vec3 uOff;uniform float uScale;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;
+ void main(){vec3 w=aP*uScale+uOff;vW=w;vN=aN;vC=aC;vT=aT;gl_Position=uVP*vec4(w,1.0);}`;
+ const fs=`precision mediump float;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;uniform vec3 uL;uniform vec3 uCam;uniform vec3 uFog;uniform vec2 uFogR;uniform float uUnlit;uniform float uAlpha;uniform sampler2D uTex;uniform float uTexOn;
+ void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(uL)),0.0);float h=.5+.5*n.y;vec3 c;
+  if(uTexOn>.5){vec3 t=texture2D(uTex,vT.xy).rgb;float l=dot(t,vec3(.3,.59,.11));t=mix(t,vec3(l),.22)*.9+.1;c=t*(.76+.36*d)*(.9+.1*h);}
+  else{vec3 lit=vC*(vec3(.5,.56,.68)*h+vec3(.3,.34,.42)*(1.0-h)+vec3(1.0,.95,.86)*d*.78);c=mix(lit,vC,uUnlit);}
+  c=mix(c,uFog,vT.z);float f=smoothstep(uFogR.x,uFogR.y,distance(vW,uCam));gl_FragColor=vec4(mix(c,uFog,f*.75),uAlpha);}`;
  function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
- const prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prg);gl.useProgram(prg);
- const A={p:gl.getAttribLocation(prg,"aP"),n:gl.getAttribLocation(prg,"aN"),c:gl.getAttribLocation(prg,"aC")};
- const U={};["uVP","uOff","uScale","uL","uCam","uFog","uFogR","uUnlit","uAlpha"].forEach(k=>U[k]=gl.getUniformLocation(prg,k));
+ const prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(prg,0,"aP");gl.linkProgram(prg);gl.useProgram(prg);
+ const A={p:gl.getAttribLocation(prg,"aP"),n:gl.getAttribLocation(prg,"aN"),c:gl.getAttribLocation(prg,"aC"),t:gl.getAttribLocation(prg,"aT")};
+ const U={};["uVP","uOff","uScale","uL","uCam","uFog","uFogR","uUnlit","uAlpha","uTex","uTexOn"].forEach(k=>U[k]=gl.getUniformLocation(prg,k));
  const bufs=[];
  function upload(g){const big=g.p.length/3>65535;if(big&&!ext)return null;const m={};
-  [["p",g.p],["n",g.n],["c",g.c]].forEach(([k,arr])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);m[k]=b;bufs.push(b)});
+  const arrs=[["p",g.p],["n",g.n],["c",g.c]];if(g.t)arrs.push(["t",g.t]);
+  arrs.forEach(([k,arr])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);m[k]=b;bufs.push(b)});
   const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(g.i):new Uint16Array(g.i),gl.STATIC_DRAW);bufs.push(ib);
   m.i=ib;m.count=g.i.length;m.type=big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT;return m}
- function draw(m,o){if(!m)return;o=o||{};gl.uniform3fv(U.uOff,o.off||[0,0,0]);gl.uniform1f(U.uScale,o.scale||1);gl.uniform1f(U.uUnlit,o.unlit||0);gl.uniform1f(U.uAlpha,o.alpha==null?1:o.alpha);
+ function draw(m,o){if(!m)return;o=o||{};gl.uniform3fv(U.uOff,o.off||[0,0,0]);gl.uniform1f(U.uScale,o.scale||1);gl.uniform1f(U.uUnlit,o.unlit||0);gl.uniform1f(U.uAlpha,o.alpha==null?1:o.alpha);gl.uniform1f(U.uTexOn,o.tex?1:0);
   [["p",A.p],["n",A.n],["c",A.c]].forEach(([k,loc])=>{gl.bindBuffer(gl.ARRAY_BUFFER,m[k]);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0)});
+  if(A.t>=0){if(m.t){gl.bindBuffer(gl.ARRAY_BUFFER,m.t);gl.enableVertexAttribArray(A.t);gl.vertexAttribPointer(A.t,3,gl.FLOAT,false,0,0)}else{gl.disableVertexAttribArray(A.t);gl.vertexAttrib3f(A.t,0,0,0)}}
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.drawElements(gl.TRIANGLES,o.count==null?m.count:o.count,m.type,0)}
- // terrain
- const step=12,nx=Math.ceil(1913/step)+1,ny=Math.ceil(1003/step)+1,T=gNew();
- const HP=new Float32Array(nx*ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=Math.min(1913,i*step),y=Math.min(1003,j*step);const p=t3pos(x,y);T.p.push(...p);HP[j*nx+i]=p[1]}
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const h=(a,b)=>HP[Math.max(0,Math.min(ny-1,b))*nx+Math.max(0,Math.min(nx-1,a))];const dx=h(i+1,j)-h(i-1,j),dz=h(i,j+1)-h(i,j-1);const n=V.norm([-dx,2*step,-dz]);T.n.push(...n);
-  const x=i*step,y=j*step,a=HP[j*nx+i]/T3S+T3B;let c=[.95,.97,.99];const forest=a<1950&&vnoise(x/9,y/9)>.38-(1950-a)/900;
+ // landslag: brekkukortið lagt yfir hæðarlíkanið
+ // jaðar utan kortsins (500 einingar) svo landið endi ekki í beinni brún; hverfur í móðu
+ const gx=[],gy=[];for(let v=-500;v<0;v+=50)gx.push(v);for(let v=0;v<1913;v+=6)gx.push(v);gx.push(1913);for(let v=1963;v<=2413;v+=50)gx.push(v);
+ for(let v=-500;v<0;v+=50)gy.push(v);for(let v=0;v<1003;v+=6)gy.push(v);gy.push(1003);for(let v=1053;v<=1503;v+=50)gy.push(v);
+ const nx=gx.length,ny=gy.length,T=gNew();T.t=[];const PP=[];
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=gx[i],y=gy[j];const p=t3pos(x,y);T.p.push(...p);PP.push(p);
+  const o=Math.max(0,-x,x-1913,-y,y-1003),hz=Math.min(1,o/160);const mx=x<0?-x:x>1913?2*1913-x:x,my=y<0?-y:y>1003?2*1003-y:y;T.t.push(Math.max(0,Math.min(1,mx/1913)),Math.max(0,Math.min(1,my/1003)),Math.max(behindSky(Math.max(0,Math.min(1913,x)),y)*.96,hz*.97))}
+ const P_=(i,j)=>PP[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const n=V.norm(V.cross(V.sub(P_(i,j+1),P_(i,j-1)),V.sub(P_(i+1,j),P_(i-1,j))));T.n.push(...n);
+  const x=gx[i],y=gy[j],a=PP[j*nx+i][1]/T3S+T3B;let c=[.95,.97,.99];const forest=a<1950&&vnoise(x/9,y/9)>.38-(1950-a)/900;
   if(forest){const t=Math.min(1,(1950-a)/300);c=[.95-.6*t,.97-.52*t,.99-.6*t]}
   if(n[1]<.72&&!forest){const t=Math.min(1,(.72-n[1])/.25)*.7;c=[c[0]*(1-t)+.5*t,c[1]*(1-t)+.55*t,c[2]*(1-t)+.62*t]}
   T.c.push(...c)}
  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;T.i.push(a,c,b,b,c,d)}
  const mTerrain=upload(T);
- // route
- const PC3={b:0x2f7de1,r:0xe0393e,k:0x1b1f24,g:0x2aa45c};const R=gNew();const all=[],lifts=[];
+ let tex=null;
+ kortImg(im=>{if(!alive)return;let src=im;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048;
+  if(mx<im.naturalWidth){const c=document.createElement("canvas");c.width=Math.min(2048,mx);c.height=c.width/2;c.getContext("2d").drawImage(im,0,0,c.width,c.height);src=c}
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)}catch(e){return}
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  const pot=(src.width&(src.width-1))===0&&(src.height&(src.height-1))===0;
+  if(pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  const af=gl.getExtension("EXT_texture_filter_anisotropic")||gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  tex=tx;wrap.classList.add("tex")});
+ // leiðin: brekkur sem borðar á landinu (hvítir kantar), lyftur sem kaplar með möstrum
+ const PC3={b:0x2f7de1,r:0xe0393e,k:0x1b1f24,g:0x2aa45c};const R=gNew(),RB=gNew();const all=[],lifts=[];
  segs.forEach((s,i)=>{const p2=geo[i].p;let pts;
   if(s.t==="lift"){const a=t3pos(...p2[0]),b=t3pos(...p2[p2.length-1]);const ha=a[1]+16,hb=b[1]+16;pts=p2.map((q,k)=>{const u=k/(p2.length-1);const x=a[0]+(b[0]-a[0])*u,z=a[2]+(b[2]-a[2])*u;const gy=t3pos(x+956,z+500)[1];return[x,Math.max(ha+(hb-ha)*u-Math.sin(u*Math.PI)*6,gy+12),z]});
-   gTube(R,pts,.8,5,hex3(0x12263a));
+   gTube(R,pts,1.4,5,hex3(0x12263a));
    const L=V.len(V.sub(pts[pts.length-1],pts[0])),n=Math.max(2,Math.round(L/70));
    for(let k=0;k<=n;k++){const q=pts[Math.round(k/n*(pts.length-1))];const gy=t3pos(q[0]+956,q[2]+500)[1];const h=Math.max(4,q[1]-gy);gBox(R,[q[0],gy+h/2,q[2]],1.8,h,1.8,hex3(0x31475c))}
    lifts.push(pts)}
-  else{pts=p2.map(q=>t3pos(q[0],q[1],2.6));gTube(R,pts,2.3,6,hex3(PC3[s.c]||0x2f7de1))}
+  else{const q2=rResample(p2,3);gRibbon(RB,q2,10,hex3(PC3[s.c]||0x2f7de1),1.6);pts=q2.map(q=>t3pos(q[0],q[1],2.4))}
   all.push(pts)});
- // hotel pin
- const vt=t3pos(RN.VT[0],RN.VT[1]);gBox(R,[vt[0],vt[1]+9,vt[2]],7,18,7,hex3(0xff5a36));
- const mRoute=upload(R);
- // trail
- const flat=all.flat().map(p=>[p[0],p[1]+1.4,p[2]]),TR=gNew();gTube(TR,flat,1.25,5,hex3(0xffd34d));const mTrail=upload(TR);
+ const vt=t3pos(RN.VT[0],RN.VT[1]);gBox(R,[vt[0],vt[1]+9,vt[2]],7,18,7,hex3(0xff5a36));gBox(R,[vt[0],vt[1]+20,vt[2]],10,4,10,hex3(0xffffff));
+ const mRoute=upload(R),mRib=upload(RB);
+ const flat=all.flat().map(p=>[p[0],p[1]+.6,p[2]]),TR=gNew();gTube(TR,flat,1.5,5,hex3(0xffd34d));const mTrail=upload(TR);
  const cum=[0];for(let k=1;k<flat.length;k++)cum.push(cum[k-1]+V.len(V.sub(flat[k],flat[k-1])));
- // marker, halo, cabin
- const MB=gNew();gSphere(MB,4.4,hex3(0xff5a36));const mBall=upload(MB);
- const HR=gNew();gRing(HR,6.5,9,hex3(0xff5a36));const mHalo=upload(HR);
+ const MB=gNew();gSphere(MB,4.6,hex3(0xff5a36));const mBall=upload(MB);
+ const HR=gNew();gRing(HR,6.5,9.5,hex3(0xff5a36));const mHalo=upload(HR);
  const CB=gNew();gBox(CB,[0,0,0],4.6,4,4.6,hex3(0xffc531));const mCab=upload(CB);const CB2=gNew();gBox(CB2,[0,0,0],4.6,4,4.6,hex3(0xff5a36));const mCab2=upload(CB2);
- // labels
+ // merkingar (raðað eftir mikilvægi, þær sem skarast faldar)
  const used=[...new Set(segs.flatMap(s=>[s.f,s.to]))].filter(k=>RN[k][3]&&k!=="CARb");
- labelsEl.innerHTML=used.map(k=>`<span data-k="${k}">${esc(RN[k][3])}<small>${RN[k][2]} m</small></span>`).join("");
- const lab=[...labelsEl.children].map(el=>({el,v:t3pos(RN[el.dataset.k][0],RN[el.dataset.k][1],12)}));
- // run/lift name labels at segment midpoints
+ labelsEl.innerHTML=used.map(k=>`<span data-k="${k}"${k==="VT"?' class="home"':""}>${esc(RN[k][3])}<small>${RN[k][2]} m</small></span>`).join("");
+ const first=segs[0].f,lastK=segs[segs.length-1].to;
+ const lab=[...labelsEl.children].map(el=>{const k=el.dataset.k;return{el,v:t3pos(RN[k][0],RN[k][1],12),pri:k==="VT"||k===first||k===lastK?1:2}});
  const CN={b:"Blá",r:"Rauð",k:"Svört",g:"Græn"};
  const segLab=segs.map((sg,i)=>{const pts=all[i],m=pts[Math.floor(pts.length/2)];const el=document.createElement("span");el.className="sl "+(sg.t==="lift"?"lift":"run c-"+(sg.c||"b"));
-  el.innerHTML=sg.t==="lift"?`<i></i>${esc(sg.n)}`:`<i></i>${esc(sg.n)}${sg.laps>1?` <em>${sg.laps}×</em>`:""}`;el.title=sg.t==="lift"?"Lyfta":(CN[sg.c]||"");labelsEl.appendChild(el);return{el,v:[m[0],m[1]+(sg.t==="lift"?8:12),m[2]],lift:sg.t==="lift"}});
- // camera
- const narrowV=(wrap.clientWidth||600)<560;let yaw=.55,pitch=narrowV?.92:.78,dist=narrowV?470:440,follow=true,drag=null,tgt=null,cpos=null;
+  el.innerHTML=sg.t==="lift"?`<i></i>${esc(sg.n)}`:`<i></i>${esc(sg.n)}${sg.laps>1?` <em>${sg.laps}×</em>`:""}`;el.title=sg.t==="lift"?"Lyfta":(CN[sg.c]||"");labelsEl.appendChild(el);return{el,v:[m[0],m[1]+(sg.t==="lift"?8:10),m[2]],lift:sg.t==="lift"}});
+ // myndavél: alltaf horft „framan á“ kortið eins og á brekkukortinu
+ const narrowV=Math.min(wrap.clientWidth||9999,window.innerWidth||9999)<560;let yaw=.3,pitch=narrowV?.8:.74,dist=narrowV?880:800,follow=true,drag=null,tgt=null,cpos=null,yt=0;
+ const YAW=1.05,clampYaw=v=>Math.max(-YAW,Math.min(YAW,v)),clampD=v=>Math.max(150,Math.min(1150,v));
  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};follow=false;try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
- canvas.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag.yaw-(e.clientX-drag.x)*.006;pitch=Math.max(.18,Math.min(1.3,drag.pitch+(e.clientY-drag.y)*.004))});
- canvas.addEventListener("pointerup",()=>{drag=null});canvas.addEventListener("pointercancel",()=>{drag=null});
- canvas.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(140,Math.min(900,dist*(1+Math.sign(e.deltaY)*.1)))},{passive:false});
+ const ptrs=new Map();let pinch=null;
+ canvas.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);follow=false;try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),dist};drag=null}else drag={x:e.clientX,y:e.clientY,yaw,pitch}});
+ canvas.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>10)dist=clampD(pinch.dist*pinch.d/d);return}
+  if(!drag)return;yaw=clampYaw(drag.yaw-(e.clientX-drag.x)*.006);pitch=Math.max(.3,Math.min(1.3,drag.pitch+(e.clientY-drag.y)*.004))});
+ const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)drag=null;else if(ptrs.size===1){const [p]=[...ptrs.values()];drag={x:p[0],y:p[1],yaw,pitch}}};
+ canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
+ canvas.addEventListener("wheel",e=>{e.preventDefault();dist=clampD(dist*(1+Math.sign(e.deltaY)*.1))},{passive:false});
+ wrap.querySelectorAll(".rm-zoom button").forEach(b=>b.addEventListener("click",()=>{const z=b.dataset.z;if(z==="in")dist=clampD(dist*.78);else if(z==="out")dist=clampD(dist*1.28);else{follow=true;dist=narrowV?880:800;pitch=narrowV?.8:.74;yaw=.3;yt=0}}));
  let si=0,su=0,alive=true,last=performance.now();
  const segLen=all.map(pts=>{let L=0;for(let k=1;k<pts.length;k++)L+=V.len(V.sub(pts[k],pts[k-1]));return L});
  function at(i,u){const pts=all[i],f=u*(pts.length-1),k=Math.min(pts.length-2,Math.floor(f));return V.lerp(pts[k],pts[k+1],f-k)}
  function doneIndexCount(){let L=0;for(let j=0;j<si;j++)L+=segLen[j];L+=segLen[si]*su;let k=0;while(k<cum.length-1&&cum[k+1]<L)k++;return k*5*6}
- const FOG=[.81,.89,.96];
+ const FOG=[.83,.91,.97];
+ function size(el){const on=el.classList.contains("on")?1:0;if(!el["_w"+on]){el["_w"+on]=el.offsetWidth;el["_h"+on]=el.offsetHeight}return[el["_w"+on],el["_h"+on]]}
  function frame(ts){if(!alive)return;if(!stage.isConnected){dispose();return}
   const dt=Math.min(80,ts-last);last=ts;
   if(!wrap.hidden){
@@ -3229,27 +3292,35 @@ function create3D(stage,segs,geo,opts){
    if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
    gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
    const mp=at(si,su);
-   if(follow&&!reduce&&opts.isPlaying())yaw+=dt*.00007;
+   if(follow&&!reduce&&opts.isPlaying()){yt+=dt*.00012;yaw=.3+Math.sin(yt)*.4}
    tgt=tgt?V.lerp(tgt,mp,.07):mp;
    const want=[tgt[0]+Math.sin(yaw)*Math.cos(pitch)*dist,tgt[1]+Math.sin(pitch)*dist,tgt[2]+Math.cos(yaw)*Math.cos(pitch)*dist];
    cpos=cpos?V.lerp(cpos,want,.09):want;
-   const VP=m4mul(m4persp(.75,W/H,3,4000),m4look(cpos,tgt,[0,1,0]));
-   gl.uniformMatrix4fv(U.uVP,false,new Float32Array(VP));gl.uniform3fv(U.uL,[.62,.55,-.45]);gl.uniform3fv(U.uCam,cpos);gl.uniform3fv(U.uFog,FOG);gl.uniform2fv(U.uFogR,[dist*1.1,dist*1.1+1300]);
+   const VP=m4mul(m4persp(.75,W/H,3,5000),m4look(cpos,tgt,[0,1,0]));
+   gl.uniformMatrix4fv(U.uVP,false,new Float32Array(VP));gl.uniform3fv(U.uL,[-.55,.7,.45]);gl.uniform3fv(U.uCam,cpos);gl.uniform3fv(U.uFog,FOG);gl.uniform2fv(U.uFogR,[dist*1.3,dist*1.3+1800]);
    gl.disable(gl.BLEND);
-   draw(mTerrain);draw(mRoute);draw(mTrail,{unlit:.6,count:doneIndexCount()});
+   if(tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0)}
+   draw(mTerrain,{tex:!!tex});
+   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-8);draw(mRib,{unlit:.55});gl.disable(gl.POLYGON_OFFSET_FILL);
+   draw(mRoute);draw(mTrail,{unlit:.6,count:doneIndexCount()});
    lifts.forEach((pts,li)=>{for(let c=0;c<3;c++){const u=((ts/14000)+c/3+li*.17)%1,f=u*(pts.length-1),k=Math.min(pts.length-2,Math.floor(f));const q=V.lerp(pts[k],pts[k+1],f-k);draw(c%2?mCab2:mCab,{off:[q[0],q[1]-4.5,q[2]]})}});
-   draw(mBall,{off:mp,unlit:.5});
+   const ks=Math.max(1,dist/480);draw(mBall,{off:mp,unlit:.5,scale:ks});
    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   draw(mHalo,{off:[mp[0],mp[1]-2,mp[2]],scale:1+.3*Math.sin(ts/260),unlit:1,alpha:.45});gl.depthMask(true);
-   segLab.forEach((o,j)=>{const q=m4xf(VP,o.v);const show=(!o.lift||j===si)&&q[3]>0&&q[0]>-1.15&&q[0]<1.15&&q[1]>-1.15&&q[1]<1.15;o.el.style.display=show?"":"none";o.el.classList.toggle("on",j===si);o.el.classList.toggle("past",j<si);if(show)o.el.style.transform=`translate(${((q[0]+1)/2*W).toFixed(0)}px,${((1-q[1])/2*H).toFixed(0)}px) translate(-50%,-50%)`});
-   lab.forEach(({el,v})=>{const q=m4xf(VP,v);const vis=q[3]>0&&q[0]>-1.1&&q[0]<1.1&&q[1]>-1.1&&q[1]<1.1;el.style.display=vis?"":"none";if(vis)el.style.transform=`translate(${((q[0]+1)/2*W).toFixed(0)}px,${((1-q[1])/2*H).toFixed(0)}px) translate(-50%,-125%)`});
+   draw(mHalo,{off:[mp[0],mp[1]-2,mp[2]],scale:ks*(1+.3*Math.sin(ts/260)),unlit:1,alpha:.45});gl.depthMask(true);
+   const cand=[];
+   segLab.forEach((o,j)=>{const q=m4xf(VP,o.v);const ok=(!o.lift||j===si)&&q[3]>0&&q[0]>-1.1&&q[0]<1.1&&q[1]>-1.1&&q[1]<1.1;o.el.classList.toggle("on",j===si);o.el.classList.toggle("past",j<si);
+    if(!ok){o.el.style.display="none";return}if(j===si){const m=m4xf(VP,[mp[0],mp[1]+6,mp[2]]);cand.push({el:o.el,x:(m[0]+1)/2*W,y:(1-m[1])/2*H-14,pri:0,oy:-1});return}cand.push({el:o.el,x:(q[0]+1)/2*W,y:(1-q[1])/2*H,pri:3,oy:-.5})});
+   lab.forEach(o=>{const q=m4xf(VP,o.v);if(!(q[3]>0&&q[0]>-1.1&&q[0]<1.1&&q[1]>-1.1&&q[1]<1.1)){o.el.style.display="none";return}cand.push({el:o.el,x:(q[0]+1)/2*W,y:(1-q[1])/2*H,pri:o.pri,oy:-1.2})});
+   cand.sort((a,b)=>a.pri-b.pri);const placed=[];
+   cand.forEach(c=>{c.el.style.display="";const [w,h]=size(c.el);const l=c.x-w/2,t=c.y+c.oy*h;
+    const hit=c.pri>0&&placed.some(r=>l<r[2]+3&&l+w>r[0]-3&&t<r[3]+3&&t+h>r[1]-3);
+    if(hit){c.el.style.display="none";return}placed.push([l,t,l+w,t+h]);c.el.style.transform=`translate(${l.toFixed(0)}px,${t.toFixed(0)}px)`});
   }
   requestAnimationFrame(frame)}
  requestAnimationFrame(frame);
- function dispose(){alive=false;bufs.forEach(b=>gl.deleteBuffer(b));gl.deleteProgram(prg);const l=gl.getExtension("WEBGL_lose_context");if(l)l.loseContext()}
+ function dispose(){alive=false;bufs.forEach(b=>gl.deleteBuffer(b));if(tex)gl.deleteTexture(tex);gl.deleteProgram(prg);const l=gl.getExtension("WEBGL_lose_context");if(l)l.loseContext()}
  return{set(i,u){si=i;su=u},refollow(){follow=true},dispose};
 }
-
 /* ===== Lyftustaða + tillaga morgundagsins ===== */
 var LIFTN={peclet:"Funitel Péclet",cime_caron:"Cime Caron",caron:"Caron",cascades:"Cascades",grand_fond:"Grand Fond",thorens:"Funitel Thorens",portette:"Portette",bouchet:"Bouchet",peyron:"Peyron",rosael:"Rosaël",orelle_caron:"Orelle-Caron",f3v:"Funitel 3 Vallées",plein_sud:"Plein Sud",pointe_masse:"Pointe de la Masse",roc1:"Roc 1",roc2:"Roc 2",st_martin_1:"St Martin 1",st_martin_express:"St Martin Express",menuires:"Menuires",mont_chambre:"Mont de la Chambre",mont_vallon:"Mont Vallon",pas_du_lac:"Pas du Lac",saulire_express:"Saulire Express",tougnete:"Tougnète",legends:"Legends",olympic:"Olympic",plattieres:"Plattières",cote_brune:"Côte Brune",vizelle:"Vizelle",chenus:"Chenus",ariondaz:"Ariondaz"};
 var RUNN={coraia:"Coraïa",lory:"Lory",mauriennaise:"Mauriennaise",col_audzin:"Col de l'Audzin",cime:"Cime",christine:"Christine",tete_ronde:"Tête Ronde",falaise:"Falaise",fred_covili:"Fred Covili",lac_noir:"Lac Noir",bouquetin:"Bouquetin",jerusalem:"Jérusalem",combe_vallon:"Combe du Vallon",roc_de_fer:"Roc de Fer",alouette:"Alouette",mauduit:"Mauduit",biolley:"Biolley",creux:"Creux",combe_saulire:"Combe Saulire",pluviometre:"Pluviomètre"};
