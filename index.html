@@ -1063,8 +1063,11 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
 .rm-err{margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);background:color-mix(in srgb,#f0a400 12%,var(--surface))}
 .rm-clock{font-size:16px!important;white-space:nowrap}
 
-.orelle-card{display:flex;gap:14px;align-items:center;width:100%;margin:14px 0 0;padding:10px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-align:left;cursor:zoom-in;font:inherit}
-.orelle-card img{width:112px;height:114px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+.orelle-card{margin:14px 0 0;padding:14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.oc-th{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.oc-th button{border:0;padding:0;background:none;color:var(--ink);cursor:zoom-in;text-align:left;font:inherit;min-width:0}
+.oc-th img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;box-shadow:0 2px 8px rgba(10,29,49,.15)}
+.oc-th span{display:block;margin-top:6px;font:700 13px/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase}
 .orelle-card b{display:block;font:800 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
 .orelle-card small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
 .rm-legend .rm-orelle{margin-left:auto;border:0;border-radius:999px;padding:7px 12px;background:var(--ink);color:var(--bg);font:700 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
@@ -1929,7 +1932,7 @@ setTimeout(function(){
    juicy:["<b>Courchevel 1850</b> er þekktasta lúxusskíðaþorp Alpanna, með <b>sjö Michelin-veitingastaði</b> (fjórir þeirra með tvær stjörnur) og hönnunarbúðir við brekkuræturnar.", "Brekkurnar eru breiðar og vel troðnar, með skógi neðst.", "Fjögur þorp í einum dal: <b>1300 (Le Praz), 1550, 1650 (Moriond) og 1850</b>.", "Í <b>Le Praz</b> eru stökkpallarnir þar sem skíðastökk og norræn tvíkeppni fóru fram á Ólympíuleikunum 1992.", "Gilin (<b>couloirs</b>) frá Saulire eru talin meðal erfiðustu svörtu brekka heims. Kíkið niður þau frá toppnum, en skíðið þau aðeins ef aðstæður og geta leyfa.", "<b>Altiport-flugbrautin</b> er aðeins 525 m löng með 18,5% halla, ein sú brattasta í heimi.", "<b>Lengst frá hótelinu:</b> 40–90 mínútur hvora leið með tveimur dalaskiptingum. Leiðin heim liggur upp Saulire og yfir til Méribel. Snúið heim ekki seinna en kl. 14:00."]}
  };
  var ORDER=["all","vt","lm","me","co"];
- var ORELLE_CARD='<button type="button" class="orelle-card"><img src="'+ORELLE_SRC+'" alt="" loading="lazy"><span><b>Orelle-kortið</b><small>Orelle-hliðin er falin bak við hrygginn á aðalkortinu. Hér sést hún: 3 Vallées Express frá Orelle, Plan Bouchet, Peyron og Bouchet upp á Sommet des 3 Vallées, Rosaël, Lory, Coraïa og Mauriennaise. Ýttu til að stækka.</small></span></button>';
+ var ORELLE_CARD='<div class="orelle-card"><div class="oc-tx"><b>Orelle-hliðin</b><small>Orelle er falin bak við hrygginn á aðalkortinu. Hér eru tvö kort af henni: sérkort Orelle sem sýnir allan dalinn niður í þorpið, og innskotið af aðalkortinu með lyftunúmerunum OR1–OR5 eins og á skiltunum. Ýttu á kort til að stækka.</small></div><div class="oc-th"><button type="button" data-o="1"><img src="'+ORELLE_SRC+'" alt="" loading="lazy"><span>Orelle-kortið</span></button><button type="button" data-o="2"><img src="'+ORELLE2_SRC+'" alt="" loading="lazy"><span>Á aðalkortinu · OR1–OR5</span></button></div></div>';
  function e(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function nf(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
  function heroHTML(a){var t=a.g+a.b+a.r+a.s;
@@ -1950,7 +1953,7 @@ setTimeout(function(){
   return '<div class="sva" style="border-top:4px solid '+a.c+'"><h3 style="margin:0 0 10px;font-size:20px;line-height:1.2">Gott að vita um '+e(a.name)+'</h3><ul style="margin:0 0 12px">'+a.juicy.map(function(j){return'<li>'+j+'</li>'}).join("")+'</ul><div class="lacts"><button type="button" class="lbtn" data-eat="'+a.eat+'">Veitingastaðir á svæðinu</button></div></div>'}
  function render(sel){
   chips.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.a===sel)});
-  hero.innerHTML=heroHTML(A[sel]);mapEl.innerHTML=mapHTML(sel);out.innerHTML=card(sel)+(sel==="vt"?ORELLE_CARD:"");var oc=out.querySelector(".orelle-card");if(oc)oc.addEventListener("click",function(){if(window.mzOpen)window.mzOpen(ORELLE_SRC,980,1002,"Brekkukort Orelle")});
+  hero.innerHTML=heroHTML(A[sel]);mapEl.innerHTML=mapHTML(sel);out.innerHTML=card(sel)+(sel==="vt"?ORELLE_CARD:"");out.querySelectorAll(".orelle-card [data-o]").forEach(function(b){b.addEventListener("click",function(){if(!window.mzOpen)return;if(b.dataset.o==="2")window.mzOpen(ORELLE2_SRC,1180,760,"Orelle á brekkukorti 3 Vallées");else window.mzOpen(ORELLE_SRC,980,1002,"Brekkukort Orelle")})});
   var eb=out.querySelector("[data-eat]");if(eb)eb.addEventListener("click",function(){showTab("veitingar");setTimeout(function(){var el=document.getElementById("eat-"+eb.dataset.eat);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)});
  }
  chips.innerHTML=ORDER.map(function(k){return'<button type="button" data-a="'+k+'" aria-pressed="false"><i style="background:'+A[k].c+'"></i>'+e(A[k].name)+'</button>'}).join("");
@@ -2924,6 +2927,7 @@ function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"
  segs.forEach(s=>{if(s.t==="run"&&s.laps>1)lifts+=s.laps-1});return{km,vert,lifts}}
 function fmtKm(v){return v.toLocaleString("is-IS",{maximumFractionDigits:1,minimumFractionDigits:v%1?1:0})}
 
+var ORELLE2_SRC="kort-orelle-inset.jpg";
 var ORELLE_SRC="kort-orelle.jpg";
 var KORT3D_SRC="kort-3d.jpg";
 var SKYL={s:14.9453,y:[225.5, 221.3, 219.0, 214.3, 210.1, 209.7, 209.7, 207.8, 204.1, 201.7, 199.4, 197.5, 196.1, 196.1, 196.1, 197.5, 200.8, 203.6, 206.9, 209.2, 211.1, 211.1, 211.5, 208.7, 210.6, 201.7, 194.2, 190.5, 196.6, 203.6, 214.8, 208.7, 206.9, 208.3, 212.0, 211.5, 207.3, 199.9, 195.2, 197.1, 196.1, 199.4, 200.3, 201.7, 200.8, 200.8, 208.3, 210.6, 210.1, 213.4, 216.7, 218.5, 220.9, 220.9, 221.3, 225.1, 224.6, 225.5, 224.6, 224.1, 223.7, 221.3, 208.3, 201.7, 198.0, 195.7, 188.2, 202.2, 183.0, 193.8, 170.0, 167.2, 159.7, 215.3, 175.1, 176.0, 162.5, 155.0, 155.5, 160.2, 154.6, 156.4, 182.1, 187.7, 197.5, 205.5, 210.6, 213.4, 217.1, 217.6, 220.9, 221.8, 202.2, 202.2, 202.2, 202.2, 29.0, 29.0, 29.0, 29.0, 24.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 18.2, 338.1]};
