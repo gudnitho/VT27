@@ -1,6 +1,6 @@
 /* Vistar appið svo það opnist líka án netsambands. Nær alltaf í nýjustu útgáfu þegar net er til staðar. */
-var C="vt27-v25";
-self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./kort-heim.jpg","./kort-3d.jpg"])}))});
+var C="vt27-v26";
+self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./kort-heim.jpg","./kort-3d.jpg","./kort-orelle.jpg"])}))});
 self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim())});
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);
  if(u.origin!==location.origin&&!/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))return;

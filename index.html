@@ -1062,6 +1062,12 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
 
 .rm-err{margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);background:color-mix(in srgb,#f0a400 12%,var(--surface))}
 .rm-clock{font-size:16px!important;white-space:nowrap}
+
+.orelle-card{display:flex;gap:14px;align-items:center;width:100%;margin:14px 0 0;padding:10px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-align:left;cursor:zoom-in;font:inherit}
+.orelle-card img{width:112px;height:114px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+.orelle-card b{display:block;font:800 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.orelle-card small{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+.rm-legend .rm-orelle{margin-left:auto;border:0;border-radius:999px;padding:7px 12px;background:var(--ink);color:var(--bg);font:700 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 </style>
 
 <header class="hero" id="hero">
@@ -1852,7 +1858,7 @@ setTimeout(function(){
 /* ===== Kortið í fullum gæðum með zoom ===== */
 setTimeout(function(){
  var mapEl=document.getElementById("svMap");if(!mapEl)return;
- var HD="kort-3vallees-hd.jpg",W=5600,H=2937,MAXS=1.4;
+ var HD="kort-3vallees-hd.jpg",W=5600,H=2937,MAXS=1.4,CUR=HD;
  var ov=document.createElement("div");ov.className="mz";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Brekkukort Les 3 Vallées");
  ov.innerHTML='<div class="mz-stage"><img class="mz-img" alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn" draggable="false" width="'+W+'" height="'+H+'" style="width:'+W+'px;height:'+H+'px"></div>'+
   '<button class="mz-x" type="button" aria-label="Loka korti">✕</button>'+
@@ -1868,12 +1874,16 @@ setTimeout(function(){
  function apply(){clamp();img.style.transform="translate3d("+x+"px,"+y+"px,0) scale("+s+")"}
  function zoomTo(ns,cx,cy){ns=Math.max(min,Math.min(MAXS,ns));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply()}
  function fit(){var r=R();min=Math.min(r.width/W,r.height/H);s=min;x=0;y=0;apply()}
+ function dims(w,h){W=w;H=h;img.setAttribute("width",w);img.setAttribute("height",h);img.style.width=w+"px";img.style.height=h+"px"}
+ window.mzOpen=function(src,w,h,alt){dims(w,h);MAXS=2.5;CUR=src;img.alt=alt||"";img.src=src;load.hidden=true;ov.setAttribute("aria-label",alt||"Kort");
+  ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";fit();tip.style.opacity=".9";setTimeout(function(){tip.style.opacity="0"},3200);ov.querySelector(".mz-x").focus()};
  function open(){
+  dims(5600,2937);MAXS=1.4;CUR=HD;img.alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn";ov.setAttribute("aria-label","Brekkukort Les 3 Vallées");
   var low=mapEl.querySelector("img");
-  if(!hdLoaded&&low)img.src=low.src;
+  if(hdLoaded)img.src=HD;else if(low)img.src=low.src;
   ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
   fit();tip.style.opacity=".9";setTimeout(function(){tip.style.opacity="0"},3200);
-  if(!hdLoaded){load.hidden=false;var hi=new Image();hi.onload=function(){img.src=HD;hdLoaded=true;load.hidden=true};hi.onerror=function(){load.hidden=true};hi.src=HD}
+  if(!hdLoaded){load.hidden=false;var hi=new Image();hi.onload=function(){if(CUR===HD)img.src=HD;hdLoaded=true;load.hidden=true};hi.onerror=function(){load.hidden=true};hi.src=HD}
   ov.querySelector(".mz-x").focus()}
  function close(){ov.hidden=true;document.body.style.overflow=prevOverflow;P={};pinch=null}
  mapEl.addEventListener("click",open);
@@ -1919,6 +1929,7 @@ setTimeout(function(){
    juicy:["<b>Courchevel 1850</b> er þekktasta lúxusskíðaþorp Alpanna, með <b>sjö Michelin-veitingastaði</b> (fjórir þeirra með tvær stjörnur) og hönnunarbúðir við brekkuræturnar.", "Brekkurnar eru breiðar og vel troðnar, með skógi neðst.", "Fjögur þorp í einum dal: <b>1300 (Le Praz), 1550, 1650 (Moriond) og 1850</b>.", "Í <b>Le Praz</b> eru stökkpallarnir þar sem skíðastökk og norræn tvíkeppni fóru fram á Ólympíuleikunum 1992.", "Gilin (<b>couloirs</b>) frá Saulire eru talin meðal erfiðustu svörtu brekka heims. Kíkið niður þau frá toppnum, en skíðið þau aðeins ef aðstæður og geta leyfa.", "<b>Altiport-flugbrautin</b> er aðeins 525 m löng með 18,5% halla, ein sú brattasta í heimi.", "<b>Lengst frá hótelinu:</b> 40–90 mínútur hvora leið með tveimur dalaskiptingum. Leiðin heim liggur upp Saulire og yfir til Méribel. Snúið heim ekki seinna en kl. 14:00."]}
  };
  var ORDER=["all","vt","lm","me","co"];
+ var ORELLE_CARD='<button type="button" class="orelle-card"><img src="'+ORELLE_SRC+'" alt="" loading="lazy"><span><b>Orelle-kortið</b><small>Orelle-hliðin er falin bak við hrygginn á aðalkortinu. Hér sést hún: 3 Vallées Express frá Orelle, Plan Bouchet, Peyron og Bouchet upp á Sommet des 3 Vallées, Rosaël, Lory, Coraïa og Mauriennaise. Ýttu til að stækka.</small></span></button>';
  function e(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function nf(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
  function heroHTML(a){var t=a.g+a.b+a.r+a.s;
@@ -1939,7 +1950,7 @@ setTimeout(function(){
   return '<div class="sva" style="border-top:4px solid '+a.c+'"><h3 style="margin:0 0 10px;font-size:20px;line-height:1.2">Gott að vita um '+e(a.name)+'</h3><ul style="margin:0 0 12px">'+a.juicy.map(function(j){return'<li>'+j+'</li>'}).join("")+'</ul><div class="lacts"><button type="button" class="lbtn" data-eat="'+a.eat+'">Veitingastaðir á svæðinu</button></div></div>'}
  function render(sel){
   chips.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.a===sel)});
-  hero.innerHTML=heroHTML(A[sel]);mapEl.innerHTML=mapHTML(sel);out.innerHTML=card(sel);
+  hero.innerHTML=heroHTML(A[sel]);mapEl.innerHTML=mapHTML(sel);out.innerHTML=card(sel)+(sel==="vt"?ORELLE_CARD:"");var oc=out.querySelector(".orelle-card");if(oc)oc.addEventListener("click",function(){if(window.mzOpen)window.mzOpen(ORELLE_SRC,980,1002,"Brekkukort Orelle")});
   var eb=out.querySelector("[data-eat]");if(eb)eb.addEventListener("click",function(){showTab("veitingar");setTimeout(function(){var el=document.getElementById("eat-"+eb.dataset.eat);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},350)});
  }
  chips.innerHTML=ORDER.map(function(k){return'<button type="button" data-a="'+k+'" aria-pressed="false"><i style="background:'+A[k].c+'"></i>'+e(A[k].name)+'</button>'}).join("");
@@ -2913,6 +2924,7 @@ function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"
  segs.forEach(s=>{if(s.t==="run"&&s.laps>1)lifts+=s.laps-1});return{km,vert,lifts}}
 function fmtKm(v){return v.toLocaleString("is-IS",{maximumFractionDigits:1,minimumFractionDigits:v%1?1:0})}
 
+var ORELLE_SRC="kort-orelle.jpg";
 var KORT3D_SRC="kort-3d.jpg";
 var SKYL={s:14.9453,y:[225.5, 221.3, 219.0, 214.3, 210.1, 209.7, 209.7, 207.8, 204.1, 201.7, 199.4, 197.5, 196.1, 196.1, 196.1, 197.5, 200.8, 203.6, 206.9, 209.2, 211.1, 211.1, 211.5, 208.7, 210.6, 201.7, 194.2, 190.5, 196.6, 203.6, 214.8, 208.7, 206.9, 208.3, 212.0, 211.5, 207.3, 199.9, 195.2, 197.1, 196.1, 199.4, 200.3, 201.7, 200.8, 200.8, 208.3, 210.6, 210.1, 213.4, 216.7, 218.5, 220.9, 220.9, 221.3, 225.1, 224.6, 225.5, 224.6, 224.1, 223.7, 221.3, 208.3, 201.7, 198.0, 195.7, 188.2, 202.2, 183.0, 193.8, 170.0, 167.2, 159.7, 215.3, 175.1, 176.0, 162.5, 155.0, 155.5, 160.2, 154.6, 156.4, 182.1, 187.7, 197.5, 205.5, 210.6, 213.4, 217.1, 217.6, 220.9, 221.8, 202.2, 202.2, 202.2, 202.2, 29.0, 29.0, 29.0, 29.0, 24.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 18.2, 338.1]};
 function shortN(n){return String(n).replace(/\s*\([^)]*\)/g,"")}
@@ -3016,7 +3028,7 @@ function mountRoute(host,segs,opt){
    <div class="rm-hud"><span class="rm-clock"${opt.lunchAfter==null?" hidden":""} title="Áætlaður tími dags á leiðinni">kl. 09:00</span><span class="rm-now"></span></div>
    <div class="rm-badge" hidden>Hádegismatur</div>
   </div>
-  <div class="rm-legend">${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[c]} brekka</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to==="VT")?`<span><i class="lg-h"></i>Hótelið</span>`:""}</div>
+  <div class="rm-legend">${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[c]} brekka</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to==="VT")?`<span><i class="lg-h"></i>Hótelið</span>`:""}${segs.some(s=>["PLB","BOU"].includes(s.f)||["PLB","BOU"].includes(s.to))?`<button type="button" class="rm-orelle">Orelle-kortið</button>`:""}</div>
   <div class="rm-ctrl">
    <button type="button" class="rm-play" aria-label="Spila">❚❚</button>
    <input type="range" class="rm-seek" min="0" max="1000" value="0" aria-label="Staða á leiðinni">
@@ -3117,6 +3129,7 @@ function mountRoute(host,segs,opt){
 
  // 2D / 3D toggle
  const modeBtns=[...host.querySelectorAll(".rm-mode button")],svgEl=host.querySelector(".rm-svg"),wrap3=host.querySelector(".rm-3d");
+ {const ob=host.querySelector(".rm-orelle");if(ob)ob.addEventListener("click",()=>{if(window.mzOpen)window.mzOpen(ORELLE_SRC,980,1002,"Brekkukort Orelle")})}
  const errEl=document.createElement("p");errEl.className="rm-err";errEl.hidden=true;host.querySelector(".rm-legend").after(errEl);
  const me={host,off(){if(v3){try{v3.dispose()}catch(e){}v3=null}if(!wrap3.hidden){wrap3.hidden=true;svgEl.style.visibility="";modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m==="2d")))}}};
  T3.live=(T3.live||[]).filter(o=>o.host.isConnected);T3.live.push(me);
