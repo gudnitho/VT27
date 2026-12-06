@@ -1059,6 +1059,9 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
 .rm-fs-bar .rm-fs-x{background:#ff5a36}
 .rm-fs:not(.rot):not(.norot) .rm-fs-rot{display:none}
 @media (orientation:landscape){.rm-fs-rot{display:none!important}}
+
+.rm-err{margin:0;padding:10px 12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);background:color-mix(in srgb,#f0a400 12%,var(--surface))}
+.rm-clock{font-size:16px!important;white-space:nowrap}
 </style>
 
 <header class="hero" id="hero">
@@ -1801,7 +1804,7 @@ setTimeout(function(){
 setTimeout(function(){
  if(typeof RN==="undefined"||!RN||typeof S!=="function")return;
  RCOL.u=RCOL.u||"#8a9bb0";
- var EXTRA=[S("lift","C18","CLZ","Loze-stólalyftan upp á Col de la Loze"),S("run","CLZ","LTA","Niður til La Tania","u",4,1),S("run","C18","CVI","Niður til Courchevel Village","u",2.5,1),S("run","C18","LPR","Niður til Le Praz","u",4,1)];
+ var EXTRA=[S("lift","C18","CLZ","Loze-stólalyftan upp á Col de la Loze"),S("run","CLZ","LTA","Folyères (blá) niður til La Tania","b",4,1),S("run","C18","CVI","Tovets (blá) niður til Courchevel Village","b",2.5,1),S("run","C18","LPR","Déviation 1550, Amoureux og Brigues (rauðar) til Le Praz","r",4,1)];
  var GROUPS=[["Val Thorens og Orelle",["VT","PEC","CC","CTH","BOU","ROS","PLB"]],["Les Menuires og St Martin",["LM","PM","CHB","TOU","SM"]],["Méribel",["MOT","MV","PDM","RDF","MER","ALT","SA"]],["Courchevel",["C18","CHE","ARI","MOR","CLZ","CVI","LPR","LTA"]]];
  var edges=null;
  function build(){if(edges)return edges;edges={};var seen={};
@@ -1816,12 +1819,13 @@ setTimeout(function(){
    (E[u]||[]).forEach(function(g){var d=dist[u]+cost(g,easy);if(dist[g.to]==null||d<dist[g.to]){dist[g.to]=d;prev[g.to]=g;Q.push(g.to)}})}
   if(dist[b]==null)return null;var path=[],x=b;while(x!==a){var g=prev[x];path.unshift(g);x=g.f}return path}
  function nm(k){return RN[k]?RN[k][3]:k}
- function steps(segs){var acc=function(n){return n.replace(/-kláfurinn/g,"-kláfinn").replace(/-stólalyftan/g,"-stólalyftuna")},col=function(c){var w={b:"blá",r:"rauð",k:"svört",g:"græn"}[c];return w?" ("+w+")":""};
+ function steps(segs){var acc=function(n){return n.replace(/-kláfurinn/g,"-kláfinn").replace(/-stólalyftan/g,"-stólalyftuna").replace(/-lyftan/g,"-lyftuna").replace(/ \+ /g," og svo ")},col=function(c){var w={b:"blá",r:"rauð",k:"svört",g:"græn"}[c];return w?" ("+w+")":""};
   return segs.map(function(g){var to=nm(g.to);
    if(g.t==="lift")return["lift",/ upp /.test(g.n)?"Taktu "+acc(g.n)+".":"Taktu "+acc(g.n)+" upp að "+to+"."];
-   if(/^(Niður|Yfir)/.test(g.n))return["run","Skíðaðu "+g.n.charAt(0).toLowerCase()+g.n.slice(1)+col(g.c)+"."];
-   if(/ heim| til /.test(g.n))return["run","Skíðaðu "+g.n+col(g.c)+"."];
-   return["run","Skíðaðu "+g.n+col(g.c)+" að "+to+"."]})}
+   var cc=/\(/.test(g.n)?"":col(g.c);
+   if(/^(Niður|Yfir|Tengileið)/.test(g.n))return["run","Skíðaðu "+g.n.charAt(0).toLowerCase()+g.n.slice(1)+cc+"."];
+   if(/ heim| til | að | í /.test(g.n))return["run","Skíðaðu "+g.n+cc+"."];
+   return["run","Skíðaðu "+g.n+cc+" að "+to+"."]})}
  var IC={lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5l18-2M12 4v5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M6 14h12"/></svg>',run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20L20 8M8 20l10-7"/><circle cx="15" cy="5" r="2"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg>'};
  function render(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),o=document.getElementById("rataOut");if(!f||!t||!o)return;
   var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked;
@@ -1965,10 +1969,10 @@ const AREAS={
   sub:"Heimasvæðið: Péclet-jökullinn, Cime Caron í 3200 m og langar rauðar með stórkostlegu útsýni.",
   items:[
    ["09:00","Funitel Péclet","Christine (rauð) og Tête Ronde (blá) af Péclet-jöklinum."],
-   ["10:30","Cime Caron (3200 m)","Col de l'Audzin og Cime — tvær langar rauðar af hæsta punktinum."],
+   ["10:30","Caron + Cime Caron (3200 m)","Cairn (blá) niður að Caron-kláfnum, Caron- og Cime Caron-kláfarnir upp og svo Col de l'Audzin og Cime — tvær langar rauðar af hæsta punktinum."],
    ["12:15","Cascades-stólalyftan","Upp að hádegisstaðnum."],
    ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
-   ["13:45","Dalles og 2 Combes","Léttar leiðir niður í þorpið."],
+   ["13:45","Cascades-stólalyftan","Upp og Dalles og 2 Combes (grænar) niður í þorpið."],
    ["14:30","Grand Fond","Falaise (rauð) og Chamois (blá) frá Col de Rosaël."]],
   runs:[["r","Col de l'Audzin","Löng rauð frá Cime Caron með útsýni yfir allan Belleville-dalinn"],["r","Cime","Ný rauð frá toppi Cime Caron (3200 m)"],["r","Christine","Rauð af Péclet-jöklinum"],["b","Tête Ronde","Breið blá af Péclet"],["r","Falaise","Löng rauð frá Col de Rosaël"],["b","Chamois","Blá við Col de Rosaël"],["k","Combe de Caron","Fræga svarta brekkan — fyrir þá sterkustu"]],
   lunches:["marine","peclet","lacs","fruitiere","pepe"],
@@ -1976,14 +1980,14 @@ const AREAS={
  orelle:{id:"orelle",zone:"VT",chip:"Val Thorens + Orelle",title:"Orelle – Lory, Coraïa og Mauriennaise",
   sub:"Fjórði dalurinn: hæsta brekka 3 Vallées frá 3230 m og langar leiðir niður í Plan Bouchet.",
   items:[
-   ["09:00","Portette + Funitel Thorens","Upp á Col de Thorens (3002 m)."],
+   ["09:00","Portette-stólalyftan + Funitel Thorens","Upp á Col de Thorens (3002 m)."],
    ["09:30","Lory","Blá niður í Plan Bouchet Orelle-megin."],
-   ["10:00","Peyron + Bouchet","Upp á Sommet des 3 Vallées (3230 m) og 2× Coraïa."],
+   ["10:00","Peyron-stólalyftan + Bouchet-stólalyftan","Upp á Sommet des 3 Vallées (3230 m) og 2× Coraïa."],
    ["11:30","Rosaël","Upp á Col de Rosaël og Mauriennaise (rauð) niður."],
    ["12:15","Orelle-Caron-kláfurinn","Upp á Cime Caron (3200 m)."],
    ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
-   ["14:00","Col de l'Audzin","Rauð niður til Val Thorens."],
-   ["15:00","Funitel Péclet","Christine í lok dags."]],
+   ["14:00","Col de l'Audzin","Col de l'Audzin (rauð) niður til Val Thorens."],
+   ["15:00","Funitel Péclet","Christine (rauð) niður í þorpið í lok dags."]],
   runs:[["r","Coraïa","Hæsta brekka 3 Vallées frá 3230 m — löng og með einstöku útsýni"],["b","Lory","Blá frá Col de Thorens niður í Plan Bouchet"],["r","Mauriennaise","Rauð frá Col de Rosaël niður í Plan Bouchet"],["r","Col de l'Audzin","Rauð heim frá Cime Caron"],["k","Combe Rosaël","Svört frá Cime Caron fyrir þá sterkustu"]],
   lunches:["caron3200","caron","peclet","lacs"],
   tips:["Bouchet og Cime Caron loka í roki — veljið þennan dag í góðu veðri.","Brettafólk: haldið hraða á flatari köflunum neðst í Coraïa og Lory."]},
@@ -1995,50 +1999,50 @@ const AREAS={
    ["12:15","Roc 1-kláfurinn","Upp að Roc Seven."],
    ["12:30","Hádegismatur","Roc Seven — sjá tillögur hér fyrir neðan."],
    ["14:00","Roc 2 → Grand Lac, Pelozet og Jérusalem","Bláar niður til St Martin."],
-   ["15:00","St Martin 1 + St Martin Express","Upp og niður til Les Menuires."],
-   ["15:30","Menuires + Mont de la Chambre","Upp og Pluviomètre (blá) heim til Val Thorens."]],
+   ["15:00","St Martin 1-lyftan + St Martin Express-stólalyftan","Upp á Tougnète og Gros Tougne (blá) og Violette (græn) niður til Les Menuires."],
+   ["15:30","Menuires-lyftan + Mont de la Chambre-stólalyftan","Upp og Pluviomètre (blá) heim til Val Thorens."]],
   runs:[["r","Fred Covili","Breið og krefjandi rauð, 2,4 km og 641 m fall — kennd við heimamanninn og heimsbikarsigurvegarann"],["k","Lac Noir","Svört og brött á austurhlíð Masse — fyrir þá sem treysta sér"],["b","Bouquetin","Löng og þægileg blá af Pointe de la Masse"],["b","Jérusalem","Blá niður til St Martin"],["b","Pluviomètre","Blá heim til Val Thorens"]],
   lunches:["roc7","pepe","le2800","bouche","etoile"],
   tips:["Pointe de la Masse er einn besti útsýnisstaður 3 Vallées.","Masse-hliðin heldur snjónum vel — skíðið hana fyrir hádegi."]},
  me1:{id:"me1",zone:"ME",chip:"Méribel · Mont Vallon",title:"Méribel – Combe du Vallon og Roc de Fer",
   sub:"Combe du Vallon frá 2952 m og útsýnið af Roc de Fer.",
   items:[
-   ["09:00","Plein Sud + Funitel 3 Vallées","Upp á Col de la Chambre (2850 m) og Lac de la Chambre (blá) niður."],
+   ["09:00","Plein Sud-stólalyftan + Funitel 3 Vallées","Upp á Col de la Chambre (2850 m) og Lac de la Chambre (blá) niður."],
    ["10:00","Mont Vallon-kláfurinn","3× Combe du Vallon (rauð)."],
    ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
    ["13:45","Ours og Truite","Niður til Mottaret og áfram til Méribel."],
-   ["14:15","Legends + Olympic","Upp á Roc de Fer (2294 m) og 2× Roc de Fer (blá)."],
-   ["15:00","Tougnète → Mottaret","Upp og niður til Mottaret."],
-   ["15:30","Plattières + Côte Brune","Pluviomètre (blá) heim til Val Thorens."]],
+   ["14:15","Legends-lyftan + Olympic-kláfurinn","Upp á Roc de Fer (2294 m) og 2× Roc de Fer (blá)."],
+   ["15:00","Tougnète-kláfurinn","Upp á Tougnète og Martre (blá) niður til Mottaret."],
+   ["15:30","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."]],
   runs:[["r","Combe du Vallon","Ein lengsta rauða brekka 3 Vallées, um 1000 m fall frá 2952 m"],["b","Lac de la Chambre","Blá frá útsýnisstaðnum Col de la Chambre"],["b","Roc de Fer","Blá frá útsýnisstaðnum Roc de Fer"],["b","Ours","Blá niður skóginn til Mottaret"]],
   lunches:["plandesmains","monchu","pierres","mottaret","rondpoint","blanchot"],
   tips:["Skógurinn fyrir neðan Mottaret er besti staðurinn í þoku.","Heimferðin er fasti dagsins: komin í Mottaret ekki seinna en 15:30."]},
  me2:{id:"me2",zone:"ME",chip:"Méribel · Saulire",title:"Méribel – Saulire, Mauduit og St Martin",
   sub:"Alouette, útsýnið af Saulire, Mauduit niður í Méribel og hádegi á leiðinni til St Martin.",
   items:[
-   ["09:00","Plein Sud + Funitel 3 Vallées","Upp á Col de la Chambre og Alouette (rauð) niður til Mottaret."],
+   ["09:00","Plein Sud-stólalyftan + Funitel 3 Vallées","Upp á Col de la Chambre og Alouette (rauð) niður til Mottaret."],
    ["09:45","Pas du Lac-kláfurinn","Upp á Saulire (2738 m) og Mauduit (rauð) niður í Méribel."],
    ["10:45","Saulire Express","Aftur upp og Biche (blá) og Blanchot niður um Altiport."],
    ["12:00","Tougnète-kláfurinn","Biolley (blá) niður til St Martin."],
    ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
-   ["14:00","St Martin 1 + St Martin Express","Upp og niður til Les Menuires."],
-   ["15:15","Menuires + Mont de la Chambre","Pluviomètre (blá) heim til Val Thorens."]],
+   ["14:00","St Martin 1-lyftan + St Martin Express-stólalyftan","Upp á Tougnète og Gros Tougne (blá) og Violette (græn) niður til Les Menuires."],
+   ["15:15","Menuires-lyftan + Mont de la Chambre-stólalyftan","Pluviomètre (blá) heim til Val Thorens."]],
   runs:[["r","Alouette","Rauð frá Col de la Chambre niður til Mottaret"],["r","Mauduit","Löng rauð frá Saulire alla leið niður í Méribel"],["b","Biche","Blá frá Saulire"],["b","Biolley","Blá niður til St Martin"]],
   lunches:["laloy","maya","monchu","pierres","beefbar","blanchot","rondpoint"],
   tips:["Saulire er einn besti útsýnisstaður 3 Vallées — þar sést yfir alla dalina.","Farið ekki of seint frá St Martin."]},
  co:{id:"co",zone:"CO",chip:"Courchevel",title:"Courchevel – Creux, Combe Saulire og Signal",
   sub:"Best á laugardegi þegar fáir eru í brekkunum. Löng Creux-brautin, Combe Saulire og útsýnið af Signal.",
   items:[
-   ["09:00","Plein Sud + Funitel 3 Vallées","Lac de la Chambre og Ours niður til Mottaret."],
+   ["09:00","Plein Sud-stólalyftan + Funitel 3 Vallées","Lac de la Chambre og Ours niður til Mottaret."],
    ["09:45","Pas du Lac-kláfurinn","Upp á Saulire (2738 m)."],
    ["10:00","Creux","Löng blá frá Saulire niður til Courchevel 1850."],
    ["10:45","Vizelle-kláfurinn","Aftur upp og Combe Saulire (rauð) niður."],
-   ["11:30","Chenus-kláfurinn","Lac Bleu (blá) og niður til Moriond."],
+   ["11:30","Chenus-kláfurinn","Lac Bleu (blá) niður til 1850 og blá tengileið áfram niður til Moriond."],
    ["12:15","Ariondaz-kláfurinn","Upp frá Moriond."],
    ["12:30","Petites Bosses og Altiport","Bláar yfir að Altiport."],
    ["12:45","Hádegismatur á Cap Horn","Við Altiport — pantið borð fyrirfram."],
-   ["14:00","LEGGJA AF STAÐ HEIM","Vizelle upp á Saulire og niður til Mottaret."],
-   ["15:30","Plattières + Côte Brune","Pluviomètre (blá) heim til Val Thorens."]],
+   ["14:00","LEGGJA AF STAÐ HEIM","Vizelle-kláfurinn upp á Saulire og Marcassin og Aigle (rauðar) niður til Mottaret."],
+   ["15:30","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."]],
   runs:[["b","Creux","Ein lengsta brekka Courchevel, frá Saulire niður til 1850"],["r","Combe Saulire","Rauð og nýtroðin á morgnana"],["b","Lac Bleu","Blá frá Chenus"],["b","Altiport","Blá yfir til 1850"]],
   lunches:["caphorn","creux","soucoupe","angelina","belair","pierres","chaletpierres"],
   tips:["Krefst þess að Saulire sé opin — ef vindur eða þoka, veljið annað svæði.","Lokatími tengilyftna er fasti dagsins — athugið hann um morguninn."]}
@@ -2878,32 +2882,32 @@ var RCOL={b:"#2f7de1",r:"#e0393e",k:"#1b1f24",g:"#2aa45c"};
 /* segment: [type, from, to, name, color(run), km(run), laps] */
 function S(t,f,to,n,c,km,laps){return{t,f,to,n,c:c||null,km:km||0,laps:laps||1}}
 var PLANS={
- vt:{lunchAfter:9,segs:[S("lift","VT","PEC","Funitel Péclet"),S("run","PEC","VT","Christine","r",4,1),S("lift","VT","PEC","Funitel Péclet"),S("run","PEC","VT","Tête Ronde","b",4,1),S("run","VT","CARb","Yfir að Caron-lyftunum","b",0.6),S("lift","CARb","CC","Caron + Cime Caron"),S("run","CC","VT","Col de l'Audzin","r",6,1),S("lift","CARb","CC","Caron + Cime Caron"),S("run","CC","VT","Cime","r",5,1),S("lift","VT","CAS","Cascades-stólalyftan"),S("run","CAS","VT","Dalles og 2 Combes","g",2.5,1),S("lift","VT","ROS","Grand Fond"),S("run","ROS","VT","Falaise","r",5,1),S("lift","VT","ROS","Grand Fond"),S("run","ROS","VT","Chamois","b",5,1)]},
- orelle:{lunchAfter:6,segs:[S("lift","VT","CTH","Portette + Funitel Thorens"),S("run","CTH","PLB","Lory","b",5,1),S("lift","PLB","BOU","Peyron + Bouchet"),S("run","BOU","PLB","Coraïa","r",5,2),S("lift","PLB","ROS","Rosaël"),S("run","ROS","PLB","Mauriennaise","r",4.5,1),S("lift","PLB","CC","Orelle-Caron-kláfurinn"),S("run","CC","VT","Col de l'Audzin","r",6,1),S("lift","VT","PEC","Funitel Péclet"),S("run","PEC","VT","Christine","r",4,1)]},
- menuires:{lunchAfter:7,segs:[S("run","VT","LM","Cairn og Boulevard Cumin","b",6,1),S("lift","LM","PM","Pointe de la Masse-kláfurinn"),S("run","PM","LM","Fred Covili","r",4,1),S("lift","LM","PM","Pointe de la Masse-kláfurinn"),S("run","PM","LM","Lac Noir","k",4,1),S("lift","LM","PM","Pointe de la Masse-kláfurinn"),S("run","PM","LM","Bouquetin","b",5,1),S("lift","LM","TOU","Roc 1 (Roc Seven) + Roc 2"),S("run","TOU","SM","Grand Lac, Pelozet og Jérusalem","b",6,1),S("lift","SM","TOU","St Martin 1 + St Martin Express"),S("run","TOU","LM","Niður til Les Menuires","b",4,1),S("lift","LM","CHB","Menuires + Mont de la Chambre"),S("run","CHB","VT","Pluviomètre","b",4,1)]},
- me1:{lunchAfter:3,segs:[S("lift","VT","CHB","Plein Sud + Funitel 3 Vallées"),S("run","CHB","PDM","Lac de la Chambre","b",4,1),S("lift","PDM","MV","Mont Vallon-kláfurinn"),S("run","MV","PDM","Combe du Vallon","r",3,3),S("run","PDM","MOT","Ours","b",2.5,1),S("run","MOT","MER","Truite","g",3,1),S("lift","MER","RDF","Legends + Olympic"),S("run","RDF","MER","Roc de Fer","b",4,2),S("lift","MER","TOU","Tougnète-kláfurinn"),S("run","TOU","MOT","Niður til Mottaret","b",3,1),S("lift","MOT","PLA","Plattières"),S("lift","PLA","CHB","Côte Brune"),S("run","CHB","VT","Pluviomètre","b",4,1)]},
- me2:{lunchAfter:8,segs:[S("lift","VT","CHB","Plein Sud + Funitel 3 Vallées"),S("run","CHB","MOT","Alouette","r",5,1),S("lift","MOT","SA","Pas du Lac-kláfurinn"),S("run","SA","MER","Mauduit","r",5.5,1),S("lift","MER","SA","Saulire Express"),S("run","SA","ALT","Biche","b",4,1),S("run","ALT","MER","Blanchot","g",1.5,1),S("lift","MER","TOU","Tougnète-kláfurinn"),S("run","TOU","SM","Biolley","b",5,1),S("lift","SM","TOU","St Martin 1 + St Martin Express"),S("run","TOU","LM","Niður til Les Menuires","b",4,1),S("lift","LM","CHB","Menuires + Mont de la Chambre"),S("run","CHB","VT","Pluviomètre","b",4,1)]},
- co:{lunchAfter:10,segs:[S("lift","VT","CHB","Plein Sud + Funitel 3 Vallées"),S("run","CHB","MOT","Lac de la Chambre og Ours","b",6,1),S("lift","MOT","SA","Pas du Lac-kláfurinn"),S("run","SA","C18","Creux","b",6,1),S("lift","C18","SA","Vizelle-kláfurinn"),S("run","SA","C18","Combe Saulire","r",4.5,1),S("lift","C18","CHE","Chenus-kláfurinn"),S("run","CHE","C18","Lac Bleu","b",3,1),S("run","C18","MOR","Niður til Moriond","b",2.5,1),S("lift","MOR","ARI","Ariondaz-kláfurinn"),S("run","ARI","C18","Petites Bosses og Altiport","b",4,1),S("lift","C18","SA","Vizelle-kláfurinn"),S("run","SA","MOT","Niður undir Pas du Lac til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières"),S("lift","PLA","CHB","Côte Brune"),S("run","CHB","VT","Pluviomètre","b",4,1)]}
+ vt:{lunchAfter:9,segs:[S("lift","VT","PEC","Funitel Péclet"),S("run","PEC","VT","Christine","r",4,1),S("lift","VT","PEC","Funitel Péclet"),S("run","PEC","VT","Tête Ronde","b",4,1),S("run","VT","CARb","Cairn (blá) niður að Caron-kláfnum","b",0.6),S("lift","CARb","CC","Caron-kláfurinn + Cime Caron-kláfurinn"),S("run","CC","VT","Col de l'Audzin","r",6,1),S("lift","CARb","CC","Caron-kláfurinn + Cime Caron-kláfurinn"),S("run","CC","VT","Cime","r",5,1),S("lift","VT","CAS","Cascades-stólalyftan"),S("run","CAS","VT","Dalles og 2 Combes","g",2.5,1),S("lift","VT","ROS","Funitel Grand Fond"),S("run","ROS","VT","Falaise","r",5,1),S("lift","VT","ROS","Funitel Grand Fond"),S("run","ROS","VT","Chamois","b",5,1)]},
+ orelle:{lunchAfter:6,segs:[S("lift","VT","CTH","Portette-stólalyftan + Funitel Thorens"),S("run","CTH","PLB","Lory","b",5,1),S("lift","PLB","BOU","Peyron-stólalyftan + Bouchet-stólalyftan"),S("run","BOU","PLB","Coraïa","r",5,2),S("lift","PLB","ROS","Rosaël-stólalyftan"),S("run","ROS","PLB","Mauriennaise","r",4.5,1),S("lift","PLB","CC","Orelle-Caron-kláfurinn"),S("run","CC","VT","Col de l'Audzin","r",6,1),S("lift","VT","PEC","Funitel Péclet"),S("run","PEC","VT","Christine","r",4,1)]},
+ menuires:{lunchAfter:7,segs:[S("run","VT","LM","Cairn og Boulevard Cumin","b",6,1),S("lift","LM","PM","Pointe de la Masse-kláfurinn"),S("run","PM","LM","Fred Covili","r",4,1),S("lift","LM","PM","Pointe de la Masse-kláfurinn"),S("run","PM","LM","Lac Noir","k",4,1),S("lift","LM","PM","Pointe de la Masse-kláfurinn"),S("run","PM","LM","Bouquetin","b",5,1),S("lift","LM","TOU","Roc 1-kláfurinn (Roc Seven) + Roc 2-lyftan"),S("run","TOU","SM","Grand Lac, Pelozet og Jérusalem","b",6,1),S("lift","SM","TOU","St Martin 1-lyftan + St Martin Express-stólalyftan"),S("run","TOU","LM","Gros Tougne (blá) og Violette (græn) til Les Menuires","b",4,1),S("lift","LM","CHB","Menuires-lyftan + Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre","b",4,1)]},
+ me1:{lunchAfter:3,segs:[S("lift","VT","CHB","Plein Sud-stólalyftan + Funitel 3 Vallées"),S("run","CHB","PDM","Lac de la Chambre","b",4,1),S("lift","PDM","MV","Mont Vallon-kláfurinn"),S("run","MV","PDM","Combe du Vallon","r",3,3),S("run","PDM","MOT","Ours","b",2.5,1),S("run","MOT","MER","Truite","g",3,1),S("lift","MER","RDF","Legends-lyftan + Olympic-kláfurinn"),S("run","RDF","MER","Roc de Fer","b",4,2),S("lift","MER","TOU","Tougnète-kláfurinn"),S("run","TOU","MOT","Martre (blá) til Mottaret","b",3,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre","b",4,1)]},
+ me2:{lunchAfter:8,segs:[S("lift","VT","CHB","Plein Sud-stólalyftan + Funitel 3 Vallées"),S("run","CHB","MOT","Alouette","r",5,1),S("lift","MOT","SA","Pas du Lac-kláfurinn"),S("run","SA","MER","Mauduit","r",5.5,1),S("lift","MER","SA","Saulire Express-kláfurinn"),S("run","SA","ALT","Biche","b",4,1),S("run","ALT","MER","Blanchot","g",1.5,1),S("lift","MER","TOU","Tougnète-kláfurinn"),S("run","TOU","SM","Biolley","b",5,1),S("lift","SM","TOU","St Martin 1-lyftan + St Martin Express-stólalyftan"),S("run","TOU","LM","Gros Tougne (blá) og Violette (græn) til Les Menuires","b",4,1),S("lift","LM","CHB","Menuires-lyftan + Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre","b",4,1)]},
+ co:{lunchAfter:10,segs:[S("lift","VT","CHB","Plein Sud-stólalyftan + Funitel 3 Vallées"),S("run","CHB","MOT","Lac de la Chambre og Ours","b",6,1),S("lift","MOT","SA","Pas du Lac-kláfurinn"),S("run","SA","C18","Creux","b",6,1),S("lift","C18","SA","Vizelle-kláfurinn"),S("run","SA","C18","Combe Saulire","r",4.5,1),S("lift","C18","CHE","Chenus-kláfurinn"),S("run","CHE","C18","Lac Bleu","b",3,1),S("run","C18","MOR","Tengileið (blá) niður til Moriond","b",2.5,1),S("lift","MOR","ARI","Ariondaz-kláfurinn"),S("run","ARI","C18","Petites Bosses og Altiport","b",4,1),S("lift","C18","SA","Vizelle-kláfurinn"),S("run","SA","MOT","Marcassin og Aigle (rauðar) undir Pas du Lac til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre","b",4,1)]}
 };
 var HOMESEGS={
- chambre:[S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- masse:[S("run","PM","LM","Niður til Les Menuires","b",5,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- bruyeres:[S("lift","LM","VT","Bruyères 1 + Bruyères 2")],
- tougnete:[S("run","TOU","LM","Niður til Les Menuires","b",4,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- plandesmains:[S("run","PDM","PLA","Yfir að Côte Brune-kláfnum","b",1,1),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- village:[S("lift","CVI","C18","Grangettes-kláfurinn"),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- lepraz:[S("lift","LPR","C18","Praz-kláfurinn"),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- latania:[S("lift","LTA","CLZ","La Tania-kláfurinn + Dou des Lanches"),S("run","CLZ","C18","Col de la Loze og Lac Bleu til Courchevel 1850","b",4,1),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- vt:[S("run","PEC","VT","Niður í þorpið","b",3,1)],
+ chambre:[S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ masse:[S("run","PM","LM","Bouquetin (blá) niður til Les Menuires","b",5,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ bruyeres:[S("lift","LM","VT","Bruyères 1-kláfurinn + Bruyères 2-lyftan")],
+ tougnete:[S("run","TOU","LM","Gros Tougne (blá) og Violette (græn) til Les Menuires","b",4,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ plandesmains:[S("run","PDM","PLA","Tengileið (blá) yfir að Côte Brune-kláfnum","b",1,1),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ village:[S("lift","CVI","C18","Grangettes-kláfurinn"),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Marcassin og Aigle (rauðar) niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ lepraz:[S("lift","LPR","C18","Praz-kláfurinn"),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Marcassin og Aigle (rauðar) niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ latania:[S("lift","LTA","CLZ","La Tania-kláfurinn + Dou des Lanches-stólalyftan"),S("run","CLZ","C18","Col de la Loze og Lac Bleu (bláar) til Courchevel 1850","b",4,1),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Marcassin og Aigle (rauðar) niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ vt:[S("run","PEC","VT","Tête Ronde (blá) niður í þorpið","b",3,1)],
  orelle:[S("lift","PLB","CC","Orelle-Caron-kláfurinn"),S("run","CC","VT","Col de l'Audzin","r",5.5,1)],
- menuires:[S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- stmartin:[S("lift","SM","TOU","St Martin 1 + St Martin Express"),S("run","TOU","LM","Niður til Les Menuires","b",4,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- mottaret:[S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- montvallon:[S("run","MV","MOT","Combe du Vallon niður til Mottaret","r",5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- meribel:[S("lift","MER","TOU","Tougnète-kláfurinn"),S("run","TOU","LM","Niður til Les Menuires","b",4,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- saulire:[S("run","SA","MOT","Niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- c1850:[S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)],
- moriond:[S("lift","MOR","ARI","Ariondaz-kláfurinn"),S("run","ARI","C18","Yfir til Courchevel 1850","b",3,1),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre heim til Val Thorens","b",4,1)]
+ menuires:[S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ stmartin:[S("lift","SM","TOU","St Martin 1-lyftan + St Martin Express-stólalyftan"),S("run","TOU","LM","Gros Tougne (blá) og Violette (græn) til Les Menuires","b",4,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ mottaret:[S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ montvallon:[S("run","MV","MOT","Combe du Vallon (rauð) og Ours (blá) til Mottaret","r",5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ meribel:[S("lift","MER","TOU","Tougnète-kláfurinn"),S("run","TOU","LM","Gros Tougne (blá) og Violette (græn) til Les Menuires","b",4,1),S("lift","LM","CHB","Mont de la Chambre-stólalyftan"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ saulire:[S("run","SA","MOT","Marcassin og Aigle (rauðar) niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ c1850:[S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Marcassin og Aigle (rauðar) niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)],
+ moriond:[S("lift","MOR","ARI","Ariondaz-kláfurinn"),S("run","ARI","C18","Petites Bosses og Altiport (bláar) til Courchevel 1850","b",3,1),S("lift","C18","SA","Vizelle-kláfurinn upp á Saulire"),S("run","SA","MOT","Marcassin og Aigle (rauðar) niður Méribel-megin til Mottaret","r",5.5,1),S("lift","MOT","PLA","Plattières-kláfurinn"),S("lift","PLA","CHB","Côte Brune-kláfurinn"),S("run","CHB","VT","Pluviomètre (blá) heim til Val Thorens","b",4,1)]
 };
 function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"){km+=s.km*s.laps;vert+=Math.max(0,RN[s.f][2]-RN[s.to][2])*s.laps}else lifts++});
  segs.forEach(s=>{if(s.t==="run"&&s.laps>1)lifts+=s.laps-1});return{km,vert,lifts}}
@@ -2911,6 +2915,7 @@ function fmtKm(v){return v.toLocaleString("is-IS",{maximumFractionDigits:1,minim
 
 var KORT3D_SRC="kort-3d.jpg";
 var SKYL={s:14.9453,y:[225.5, 221.3, 219.0, 214.3, 210.1, 209.7, 209.7, 207.8, 204.1, 201.7, 199.4, 197.5, 196.1, 196.1, 196.1, 197.5, 200.8, 203.6, 206.9, 209.2, 211.1, 211.1, 211.5, 208.7, 210.6, 201.7, 194.2, 190.5, 196.6, 203.6, 214.8, 208.7, 206.9, 208.3, 212.0, 211.5, 207.3, 199.9, 195.2, 197.1, 196.1, 199.4, 200.3, 201.7, 200.8, 200.8, 208.3, 210.6, 210.1, 213.4, 216.7, 218.5, 220.9, 220.9, 221.3, 225.1, 224.6, 225.5, 224.6, 224.1, 223.7, 221.3, 208.3, 201.7, 198.0, 195.7, 188.2, 202.2, 183.0, 193.8, 170.0, 167.2, 159.7, 215.3, 175.1, 176.0, 162.5, 155.0, 155.5, 160.2, 154.6, 156.4, 182.1, 187.7, 197.5, 205.5, 210.6, 213.4, 217.1, 217.6, 220.9, 221.8, 202.2, 202.2, 202.2, 202.2, 29.0, 29.0, 29.0, 29.0, 24.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 17.7, 18.2, 338.1]};
+function shortN(n){return String(n).replace(/\s*\([^)]*\)/g,"")}
 function skyY(x){const f=Math.max(0,Math.min(SKYL.y.length-1.001,x/SKYL.s)),i=Math.floor(f),u=f-i;return SKYL.y[i]*(1-u)+SKYL.y[i+1]*u}
 /* 0–1: hversu langt bak við málaða sjóndeildarhringinn punkturinn er (Orelle-hliðin undanskilin) */
 function behindSky(x,y){const wo=1-Math.max(0,Math.min(1,(x-1380)/60));if(!wo)return 0;return Math.max(0,Math.min(1,(skyY(x)-y-4)/40))*wo}
@@ -2990,7 +2995,7 @@ function mountRoute(host,segs,opt){
    ${(()=>{const fz=fs*.8,txt=name.toUpperCase(),at=alt?alt+" m":"",tw=txt.length*fz*.54+(at?at.length*fz*.44+fz*.4:0)+fz*1.3,th=fz*1.6;return `<g transform="translate(0 ${(-fs*1.75).toFixed(1)})"><rect class="rpill${hotel?" home":""}" x="${(-tw/2).toFixed(1)}" y="${(-th/2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${(th/2).toFixed(1)}"/><text class="rlbl2" text-anchor="middle" y="${(fz*.35).toFixed(1)}" font-size="${fz.toFixed(1)}">${esc(txt)}${at?`<tspan class="ralt2" dx="${(fz*.4).toFixed(1)}" font-size="${(fz*.78).toFixed(1)}">${at}</tspan>`:""}</text></g>`})()}</g>`}).join("");
  const near=(x,y)=>[...used].some(k=>Math.hypot(RN[k][0]-x,RN[k][1]-y)<fs*5);const vis=(x,y)=>x>x0&&x<x0+w&&y>y0&&y<y0+h&&!near(x,y);
  const labSvg=segs.map((sg,i)=>{const g=geo[i].p;const at=sg.t==="run"&&sg.laps>1?.3:.5;const m=g[Math.round(at*(g.length-1))];
-  const txt=sg.n+(sg.t==="run"&&sg.laps>1?" "+sg.laps+"×":"");const fz=fs*.78,wd=txt.length*fz*.5+fz*2.1,ht=fz*1.7;
+  const txt=shortN(sg.n)+(sg.t==="run"&&sg.laps>1?" "+sg.laps+"×":"");const fz=fs*.78,wd=txt.length*fz*.5+fz*2.1,ht=fz*1.7;
   const dot=sg.t==="lift"?`<rect x="${(-wd/2+fz*.55).toFixed(1)}" y="${(-fz*.32).toFixed(1)}" width="${(fz*.64).toFixed(1)}" height="${(fz*.64).toFixed(1)}" rx="${fz*.12}" fill="#ffc531"/>`:`<circle cx="${(-wd/2+fz*.87).toFixed(1)}" cy="0" r="${(fz*.34).toFixed(1)}" fill="${RCOL[sg.c]||"#2f7de1"}" stroke="#fff" stroke-width="${(fz*.12).toFixed(1)}"/>`;
   return `<g class="rml${sg.t==="lift"?" lift":""}" data-i="${i}" transform="translate(${m[0].toFixed(1)} ${(m[1]-fs*1.1).toFixed(1)})"><rect class="rml-bg" x="${(-wd/2).toFixed(1)}" y="${(-ht/2).toFixed(1)}" width="${wd.toFixed(1)}" height="${ht.toFixed(1)}" rx="${(ht/2).toFixed(1)}"/>${dot}<text x="${(fz*.45).toFixed(1)}" y="${(fz*.34).toFixed(1)}" text-anchor="middle" font-size="${fz.toFixed(1)}">${esc(txt)}</text></g>`}).join("");
  const peakSvg=RPEAKS.filter(([x,y])=>vis(x,y)).map(([x,y,n])=>`<g transform="translate(${x} ${y})" opacity=".75"><path d="M${-fs*.4},0 L0,${-fs*.6} L${fs*.4},0Z" fill="#6f8aa6"/><text y="${-fs*.85}" text-anchor="middle" font-size="${fs*.62}" fill="#4d6680" font-family="Barlow Condensed,sans-serif" font-weight="600" letter-spacing=".06em">${esc(n.toUpperCase())}</text></g>`).join("")
@@ -3008,7 +3013,7 @@ function mountRoute(host,segs,opt){
    </svg>
    <div class="rm-3d" hidden><canvas></canvas><div class="rm-3dl"></div><div class="rm-zoom"><button type="button" data-z="in" aria-label="Þysja inn">+</button><button type="button" data-z="out" aria-label="Þysja út">−</button><button type="button" data-z="fit" aria-label="Fylgja leiðinni">◎</button></div><div class="rm-3dhint">Dragðu til að snúa · klíptu til að þysja</div></div>
    <div class="rm-mode" role="group" aria-label="Sýn"><button type="button" data-m="2d" aria-pressed="true">Kort</button><button type="button" data-m="3d" aria-pressed="false">3D</button></div><button type="button" class="rm-fsbtn" aria-label="Opna kortið á öllum skjánum"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-   <div class="rm-hud"><span class="rm-clock">09:00</span><span class="rm-now"></span></div>
+   <div class="rm-hud"><span class="rm-clock"${opt.lunchAfter==null?" hidden":""} title="Áætlaður tími dags á leiðinni">kl. 09:00</span><span class="rm-now"></span></div>
    <div class="rm-badge" hidden>Hádegismatur</div>
   </div>
   <div class="rm-legend">${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[c]} brekka</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to==="VT")?`<span><i class="lg-h"></i>Hótelið</span>`:""}</div>
@@ -3059,8 +3064,8 @@ function mountRoute(host,segs,opt){
   kmEl.textContent=fmtKm(Math.round(km*10)/10);altEl.textContent=Math.round(altAt(i,u)).toLocaleString("is-IS");
   // clock 09:00–16:15 with 1h lunch
   let minsDay=prog*(6.25*60);if(lunchFrac!=null&&prog>lunchFrac)minsDay+=60;const cm=9*60+Math.round(minsDay*(lunchFrac!=null?(6.25*60-60)/(6.25*60):1));
-  clock.textContent=String(Math.floor(cm/60)).padStart(2,"0")+":"+String(cm%60).padStart(2,"0");
-  nowEl.textContent=(segs[i].t==="lift"?"↑ ":"↓ ")+segs[i].n;
+  clock.textContent="kl. "+String(Math.floor(cm/60)).padStart(2,"0")+":"+String(cm%60).padStart(2,"0");
+  nowEl.textContent=(segs[i].t==="lift"?"↑ ":"↓ ")+shortN(segs[i].n);
   steps.forEach((li,j)=>{li.classList.toggle("on",j===i);li.classList.toggle("past",j<i)});
   rmls.forEach(el=>{const j=+el.dataset.i;el.classList.toggle("on",j===i);el.classList.toggle("past",j<i)});
   pmLine.setAttribute("x1",prog*1000);pmLine.setAttribute("x2",prog*1000);
@@ -3112,13 +3117,20 @@ function mountRoute(host,segs,opt){
 
  // 2D / 3D toggle
  const modeBtns=[...host.querySelectorAll(".rm-mode button")],svgEl=host.querySelector(".rm-svg"),wrap3=host.querySelector(".rm-3d");
- async function setMode(m){modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));
-  if(m==="3d"){if(!webglOK()){modeBtns[1].disabled=true;modeBtns[1].textContent="3D ekki í boði";setMode("2d");return}
-   wrap3.hidden=false;svgEl.style.visibility="hidden";
-   if(!v3){wrap3.classList.add("loading");try{await new Promise(r=>setTimeout(r,30));v3=create3D(svgEl.closest(".rm-stage"),segs,geo,{isPlaying:()=>playing});setProg(prog)}catch(e){console.error(e);wrap3.hidden=true;svgEl.style.visibility="";modeBtns[1].textContent="3D hlóðst ekki";modeBtns[1].disabled=true}wrap3.classList.remove("loading")}
+ const errEl=document.createElement("p");errEl.className="rm-err";errEl.hidden=true;host.querySelector(".rm-legend").after(errEl);
+ const me={host,off(){if(v3){try{v3.dispose()}catch(e){}v3=null}if(!wrap3.hidden){wrap3.hidden=true;svgEl.style.visibility="";modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m==="2d")))}}};
+ T3.live=(T3.live||[]).filter(o=>o.host.isConnected);T3.live.push(me);
+ async function setMode(m,keep){modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));
+  if(m==="3d"){if(!webglOK()){modeBtns[1].disabled=true;modeBtns[1].textContent="3D ekki í boði";setMode("2d",true);return}
+   T3.live.forEach(o=>{if(o!==me)o.off()});
+   wrap3.hidden=false;svgEl.style.visibility="hidden";errEl.hidden=true;
+   if(!v3){wrap3.classList.add("loading");try{await new Promise(r=>setTimeout(r,30));v3=create3D(svgEl.closest(".rm-stage"),segs,geo,{isPlaying:()=>playing});setProg(prog)}
+    catch(e){console.error(e);v3=null;wrap3.classList.remove("loading");wrap3.hidden=true;svgEl.style.visibility="";modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m==="2d")));
+     errEl.textContent="3D-kortið náði ekki að hlaðast ("+String((e&&e.message)||"óþekkt villa").slice(0,140)+"). Ýttu aftur á 3D til að reyna aftur.";errEl.hidden=false;return}
+    wrap3.classList.remove("loading")}
    else v3.refollow()}
   else{wrap3.hidden=true;svgEl.style.visibility=""}
-  try{localStorage.setItem("vt-mode",m)}catch(e){}}
+  if(!keep)try{localStorage.setItem("vt-mode",m)}catch(e){}}
  modeBtns.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
  // ---- Kortið á öllum skjánum (landscape; snúið ef síminn er uppréttur) ----
  {const stageEl=host.querySelector(".rm-stage"),fsBtn=host.querySelector(".rm-fsbtn"),vb0=svgEl.getAttribute("viewBox");let fs=null,ph=null,vb=null,inner=null,rot=false,fromHist=false;
@@ -3159,21 +3171,23 @@ function mountRoute(host,segs,opt){
   svgEl.addEventListener("click",()=>{if(!fs&&moved<8)open()});
  }
  if(reduce){play.textContent="▶";setProg(1);cabins(0)}else setProg(0);
- {let pref=null;try{pref=localStorage.getItem("vt-mode")}catch(e){}if((pref||(opt.default3d?"3d":"2d"))==="3d"&&webglOK())setMode("3d")}
+ {let pref=null;try{pref=localStorage.getItem("vt-mode")}catch(e){}if((pref||(opt.default3d?"3d":"2d"))==="3d"&&webglOK()){
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(host.isConnected)setMode("3d",true)}},{rootMargin:"80px"});io.observe(host)}else setMode("3d",true)}}
  requestAnimationFrame(frame);
 }
 
 function homeSteps(k){if(typeof HOMESEGS==="undefined"||!HOMESEGS||!HOMESEGS[k])return (HOME[k]&&HOME[k].steps)||[];
- const acc=n=>n.replace(/-kláfurinn/g,"-kláfinn").replace(/-stólalyftan/g,"-stólalyftuna"),col=c=>c?" ("+({b:"blá",r:"rauð",k:"svört",g:"græn"}[c])+")":"";
+ const acc=n=>n.replace(/-kláfurinn/g,"-kláfinn").replace(/-stólalyftan/g,"-stólalyftuna").replace(/-lyftan/g,"-lyftuna").replace(/ \+ /g," og svo "),col=c=>c?" ("+({b:"blá",r:"rauð",k:"svört",g:"græn"}[c])+")":"";
  return HOMESEGS[k].map(sg=>{const to=RN[sg.to][3];
   if(sg.t==="lift")return["lift",/ upp /.test(sg.n)?`Taktu ${acc(sg.n)}.`:`Taktu ${acc(sg.n)} upp${to?" að "+to:""}.`];
-  if(/^(Niður|Yfir)/.test(sg.n))return["run",`Skíðaðu ${sg.n.charAt(0).toLowerCase()+sg.n.slice(1)}${col(sg.c)}.`];
-  if(/ heim| til /.test(sg.n))return["run",`Skíðaðu ${sg.n}${col(sg.c)}.`];
-  return["run",`Skíðaðu ${sg.n}${col(sg.c)}${to?" að "+to:""}.`]})}
+  const cc=/\(/.test(sg.n)?"":col(sg.c);
+  if(/^(Niður|Yfir|Tengileið)/.test(sg.n))return["run",`Skíðaðu ${sg.n.charAt(0).toLowerCase()+sg.n.slice(1)}${cc}.`];
+  if(/ heim| til | að | í /.test(sg.n))return["run",`Skíðaðu ${sg.n}${cc}.`];
+  return["run",`Skíðaðu ${sg.n}${cc}${to?" að "+to:""}.`]})}
 
 /* ===== 3D-flug (eigin WebGL-vél, engin ytri söfn) ===== */
 var T3={grid:null};
-function webglOK(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl")||c.getContext("experimental-webgl"))}catch(e){return false}}
+function webglOK(){if(T3.ok!=null)return T3.ok;try{const c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");T3.ok=!!g;const l=g&&g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){T3.ok=false}return T3.ok}
 function terrainCtl(){
  const P=[];const add=(x,y,a)=>P.push([x,y,a]);
  Object.values(RN).forEach(([x,y,a])=>add(x,y,a));
@@ -3239,7 +3253,7 @@ function gBox(g,c,sx,sy,sz,col){const base=g.p.length/3;const F=[[[1,0,0],[0,1,0
 function gSphere(g,r,col){const base=g.p.length/3,R=14,S=10;for(let j=0;j<=S;j++){const v=j/S*Math.PI;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2;const n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];g.p.push(...V.mul(n,r));g.n.push(...n);g.c.push(...col)}}
  for(let j=0;j<S;j++)for(let i=0;i<R;i++){const a=base+j*(R+1)+i,b=a+R+1;g.i.push(a,b,a+1,a+1,b,b+1)}}
 function gRing(g,r0,r1,col){const base=g.p.length/3,R=32;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2,c=Math.cos(u),s=Math.sin(u);g.p.push(c*r0,0,s*r0,c*r1,0,s*r1);g.n.push(0,1,0,0,1,0);g.c.push(...col,...col)}for(let i=0;i<R;i++){const a=base+i*2;g.i.push(a,a+1,a+2,a+1,a+3,a+2)}}
-function kortImg(cb){const I=T3.img;if(I&&I.complete&&I.naturalWidth){cb(I);return}
+function kortImg(cb){const I=T3.img;if(I&&I.complete&&I.naturalWidth){setTimeout(()=>{try{cb(I)}catch(e){}},0);return}
  if(!I){T3.cbs=[];const im=new Image();im.decoding="async";im.onload=()=>{const c=T3.cbs||[];T3.cbs=[];c.forEach(f=>{try{f(im)}catch(e){}})};im.onerror=()=>{T3.img=null};T3.img=im;im.src=KORT3D_SRC}
  T3.cbs.push(cb)}
 function gRibbon(g,p2,wd,col,lift){const base=g.p.length/3,N=p2.length,W2=wd/2,E=wd*.22,offs=[-W2,-W2+E,W2-E,W2],white=[1,1,1];
@@ -3249,17 +3263,22 @@ function gRibbon(g,p2,wd,col,lift){const base=g.p.length/3,N=p2.length,W2=wd/2,E
 function rResample(p2,st){const out=[p2[0]];for(let k=1;k<p2.length;k++){const a=p2[k-1],b=p2[k],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));for(let j=1;j<=n;j++){const u=j/n;out.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}}return out}
 function create3D(stage,segs,geo,opts){
  const wrap=stage.querySelector(".rm-3d"),canvas=wrap.querySelector("canvas"),labelsEl=wrap.querySelector(".rm-3dl");
- const gl=canvas.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false})||canvas.getContext("experimental-webgl");if(!gl)throw new Error("webgl");
+ const gl=canvas.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false})||canvas.getContext("experimental-webgl");if(!gl)throw new Error("síminn gaf ekki WebGL-samhengi");
  const ext=gl.getExtension("OES_element_index_uint");
  const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec3 aT;uniform mat4 uVP;uniform vec3 uOff;uniform float uScale;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;
  void main(){vec3 w=aP*uScale+uOff;vW=w;vN=aN;vC=aC;vT=aT;gl_Position=uVP*vec4(w,1.0);}`;
- const fs=`precision mediump float;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;uniform vec3 uL;uniform vec3 uCam;uniform vec3 uFog;uniform vec2 uFogR;uniform float uUnlit;uniform float uAlpha;uniform sampler2D uTex;uniform float uTexOn;
+ const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;uniform vec3 uL;uniform vec3 uCam;uniform vec3 uFog;uniform vec2 uFogR;uniform float uUnlit;uniform float uAlpha;uniform sampler2D uTex;uniform float uTexOn;
  void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(uL)),0.0);float h=.5+.5*n.y;vec3 c;
   if(uTexOn>.5){vec3 t=texture2D(uTex,vT.xy).rgb;float l=dot(t,vec3(.3,.59,.11));t=mix(t,vec3(l),.22)*.9+.1;c=t*(.76+.36*d)*(.9+.1*h);}
   else{vec3 lit=vC*(vec3(.5,.56,.68)*h+vec3(.3,.34,.42)*(1.0-h)+vec3(1.0,.95,.86)*d*.78);c=mix(lit,vC,uUnlit);}
   c=mix(c,uFog,vT.z);float f=smoothstep(uFogR.x,uFogR.y,distance(vW,uCam));gl_FragColor=vec4(mix(c,uFog,f*.75),uAlpha);}`;
- function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
- const prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(prg,0,"aP");gl.linkProgram(prg);gl.useProgram(prg);
+ function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error("shader: "+gl.getShaderInfoLog(s));return s}
+ const prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(prg,0,"aP");gl.linkProgram(prg);if(!gl.getProgramParameter(prg,gl.LINK_STATUS))throw new Error("link: "+gl.getProgramInfoLog(prg));gl.useProgram(prg);
  const A={p:gl.getAttribLocation(prg,"aP"),n:gl.getAttribLocation(prg,"aN"),c:gl.getAttribLocation(prg,"aC"),t:gl.getAttribLocation(prg,"aT")};
  const U={};["uVP","uOff","uScale","uL","uCam","uFog","uFogR","uUnlit","uAlpha","uTex","uTexOn"].forEach(k=>U[k]=gl.getUniformLocation(prg,k));
  const bufs=[];
@@ -3291,7 +3310,8 @@ function create3D(stage,segs,geo,opts){
  kortImg(im=>{if(!alive)return;let src=im;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048;
   if(mx<im.naturalWidth){const c=document.createElement("canvas");c.width=Math.min(2048,mx);c.height=c.width/2;c.getContext("2d").drawImage(im,0,0,c.width,c.height);src=c}
   const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)}catch(e){return}
+  const put=x=>{try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,x);return gl.getError()!==gl.OUT_OF_MEMORY}catch(e){return false}};
+  if(!put(src)){const c=document.createElement("canvas");c.width=2048;c.height=1024;c.getContext("2d").drawImage(im,0,0,2048,1024);src=c;if(!put(src)){gl.deleteTexture(tx);return}}
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
   const pot=(src.width&(src.width-1))===0&&(src.height&(src.height-1))===0;
   if(pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
@@ -3321,7 +3341,7 @@ function create3D(stage,segs,geo,opts){
  const lab=[...labelsEl.children].map(el=>{const k=el.dataset.k;return{el,v:t3pos(RN[k][0],RN[k][1],12),pri:k==="VT"||k===first||k===lastK?1:2}});
  const CN={b:"Blá",r:"Rauð",k:"Svört",g:"Græn"};
  const segLab=segs.map((sg,i)=>{const pts=all[i],m=pts[Math.floor(pts.length/2)];const el=document.createElement("span");el.className="sl "+(sg.t==="lift"?"lift":"run c-"+(sg.c||"b"));
-  el.innerHTML=sg.t==="lift"?`<i></i>${esc(sg.n)}`:`<i></i>${esc(sg.n)}${sg.laps>1?` <em>${sg.laps}×</em>`:""}`;el.title=sg.t==="lift"?"Lyfta":(CN[sg.c]||"");labelsEl.appendChild(el);return{el,v:[m[0],m[1]+(sg.t==="lift"?8:10),m[2]],lift:sg.t==="lift"}});
+  el.innerHTML=sg.t==="lift"?`<i></i>${esc(shortN(sg.n))}`:`<i></i>${esc(shortN(sg.n))}${sg.laps>1?` <em>${sg.laps}×</em>`:""}`;el.title=sg.t==="lift"?"Lyfta":(CN[sg.c]||"");labelsEl.appendChild(el);return{el,v:[m[0],m[1]+(sg.t==="lift"?8:10),m[2]],lift:sg.t==="lift"}});
  // myndavél: alltaf horft „framan á“ kortið eins og á brekkukortinu
  const narrowV=Math.min(wrap.clientWidth||9999,window.innerWidth||9999)<560;let yaw=.3,pitch=narrowV?.8:.74,dist=narrowV?880:800,follow=true,drag=null,tgt=null,cpos=null,yt=0;
  const YAW=1.05,clampYaw=v=>Math.max(-YAW,Math.min(YAW,v)),clampD=v=>Math.max(150,Math.min(1150,v));
