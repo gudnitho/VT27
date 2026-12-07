@@ -1081,6 +1081,21 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
 .ls-modes b{font:900 21px/1 var(--poster);text-transform:uppercase;letter-spacing:.01em}
 .ls-modes small{font-size:13px;line-height:1.25;opacity:.82}
 .ls-panel .rata{margin-top:0}
+
+.id-ll{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:16px;padding:13px 15px;margin:0 0 14px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.id-ll span{flex:1;min-width:0}.id-ll b{display:block;font:800 18px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.id-ll small{color:var(--muted);font-size:13px}.id-ll em{font:800 22px/1 var(--display);font-style:normal;color:var(--accent)}
+button.id-sug{display:block;width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.lunches.box{padding:14px 16px}
+.lrows{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+.lrows li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.lrows li:first-child{border-top:0}
+.lr-tx{flex:1;min-width:0}.lr-tx b{display:block;font-weight:700;line-height:1.3}.lr-tx small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.lr-tag{display:inline-block;margin-left:6px;font:700 10px/1 var(--display);font-style:normal;letter-spacing:.08em;text-transform:uppercase;padding:3px 6px;border-radius:999px;vertical-align:2px;background:var(--accent);color:var(--accent-ink)}
+.lr-tag.m{background:var(--sun,#FFB547);color:#1a1205}
+.lr-tel{flex:0 0 auto;font:700 14px/1 var(--display);letter-spacing:.02em;white-space:nowrap;text-decoration:none;color:var(--accent-ink);background:var(--accent);padding:9px 11px;border-radius:999px}
+.lr-more{margin-top:10px;width:100%;border:0;border-radius:12px;padding:12px;background:var(--chip);color:var(--ink);font:700 14px/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.wxp-go{align-self:flex-start;margin-top:4px}
 </style>
 
 <header class="hero" id="hero">
@@ -1113,11 +1128,9 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
     <button role="tab" aria-selected="false" data-tab="hopur">Hópurinn</button>
     <button role="tab" aria-selected="false" data-tab="vedur">Veður</button>
     <button role="tab" aria-selected="false" data-tab="lyftur">Lyftur &amp; myndavélar</button>
-    <button role="tab" aria-selected="false" data-tab="apres">Après Ski</button>
-    <button role="tab" aria-selected="false" data-tab="veitingar">Veitingar</button>
+    <button role="tab" aria-selected="false" data-tab="veitingar">Matur &amp; Après</button>
     <button role="tab" aria-selected="false" data-tab="svaedid">Svæðið</button>
     
-    <button role="tab" aria-selected="false" data-tab="slopes">Slopes &amp; myndir</button>
     <button role="tab" aria-selected="false" data-tab="pakk">Pakklisti</button>
     <span class="tabs-more" role="button" tabindex="0" aria-label="Sjá fleiri flipa">Fleiri ›</span>
   </nav>
@@ -1242,10 +1255,10 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
       </ul>
     </div>
     <div class="box">
-      <h3>Komu- og brottfarardagur</h3>
+      <h3>Innritun og útskráning</h3>
       <ul>
-        <li><b>6. jan:</b> herbergin eru tilbúin frá kl. 16:00. Rútan ætti að koma um 15:45. Ef herbergin eru ekki tilbúin er hægt að geyma töskur og nota aðstöðuna á meðan. Móttakan er opin allan sólarhringinn.</li>
-        <li><b>13. jan:</b> útskráning í síðasta lagi kl. 11:00. Alps2Alps fer kl. 10:25, svo gerið upp reikninginn (drykki o.fl.) kvöldið áður eða fyrir kl. 10.</li>
+        <li><b>Innritun</b> frá kl. 16:00. Ef herbergin eru ekki tilbúin er hægt að geyma töskur og nota aðstöðuna á meðan. Móttakan er opin allan sólarhringinn.</li>
+        <li><b>Útskráning</b> í síðasta lagi kl. 11:00. Flug- og rútutímar báða ferðadagana eru í Dagskrá.</li>
         <li>Ókeypis farangursgeymsla fyrir innskráningu og eftir útskráningu.</li>
         <li>Engin bílastæði við hótelið. Næsta stæði er P2, bókað á valthoparc.fr. Það skiptir okkur ekki máli því við komum með rútu.</li>
         <li>Ókeypis skutlur ganga innan Val Thorens.</li>
@@ -1257,6 +1270,29 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
   <section id="tab-hopur" role="tabpanel" hidden>
     <h2 class="sec-title">Hópurinn</h2>
     <div class="families fam2-wrap" id="families"></div>
+    <h3 class="sec-sub">Slopes og myndir</h3>
+    <div class="box slopes-join">
+      <div style="min-width:0;flex:1 1 260px">
+        <h3>Gangið í hópinn á Slopes</h3>
+        <p style="margin:0">Allir sækja Slopes-appið, ganga í ferðina og kveikja á upptöku á morgnana. Kílómetrar, fall og stigatafla hópsins birtast sjálfkrafa í ferðinni inni í Slopes.</p>
+      </div>
+      <a class="btn" href="https://my.getslopes.com/app/trip/YW3RRzo736/join?signature=32332747781b842e5d3114618eec4bef92d9cd7f3079888b70b970cf8bec9997" target="_blank" rel="noopener">Ganga í ferðina</a>
+    </div>
+    <div class="box findme">
+      <h3>Hvar eru allir? – kveikið á „Find Me“ í Slopes</h3>
+      <ol style="margin:0;padding-left:20px">
+        <li>Allir gerast <b>vinir</b> í Slopes (Friends → Add).</li>
+        <li>Kveikið á <b>Find Me</b> áður en upptaka hefst á morgnana.</li>
+        <li>Þá sjást allir vinir sem eru að taka upp á sama svæði á kortinu í Slopes, í beinni.</li>
+      </ol>
+      <p class="note" style="margin:8px 0 0">Staðsetningin sést aðeins á meðan upptaka er í gangi og aðeins hjá vinum á sama svæði sama dag.</p>
+    </div>
+      <h3 class="sec-sub">Myndir</h3>
+    <a class="box gphotos" href="https://photos.app.goo.gl/AJzaoqYB46JiYA1M7" target="_blank" rel="noopener">
+      <span class="gp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10.5" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
+      <span class="gp-tx"><b>Albúm ferðarinnar á Google Photos</b><small>Allar myndir hópsins á einum stað. Opnaðu albúmið og bættu þínum myndum við með „+“ hnappnum.</small></span>
+      <span class="gp-go" aria-hidden="true">Opna →</span>
+    </a>
   </section>
 
   <!-- VEÐUR -->
@@ -1328,105 +1364,6 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
   </section>
 
   <!-- SLOPES -->
-  <section id="tab-apres" role="tabpanel" hidden>
-    <h2 class="sec-title">Après Ski</h2>
-    <div class="box" style="margin-bottom:14px"><h3>Dagskrá vikunnar 6.–13. janúar</h3><p style="margin:0">Barirnir birta vikudagskrána á Instagram stuttu fyrir hverja viku. Hún kemur hér þegar hún liggur fyrir í byrjun janúar.</p></div>
-    <p class="sub" style="margin-top:-6px">Hópurinn hittist um kl. 16:30. Hér eru tímar, staðsetning og hvar dagskráin er birt. Barirnir birta vikudagskrána á Instagram, oft með stuttum fyrirvara.</p>
-
-    <div class="box apres">
-      <div class="ap-h"><div><h3>La Folie Douce</h3><span class="ap-where">Í brekkunni undir Plein Sud / Pionniers, ofan við þorpið</span></div><span class="ap-tag">Fyrsta val</span></div>
-      <div class="ap-times">
-        <div><span>Lifandi tónlist</span><b>12:00–16:30</b></div>
-        <div><span>Clubbing</span><b>15:00–18:00</b></div>
-      </div>
-      <ul>
-        <li>Lifandi tónleikar á hverjum degi, með söngvurum, saxófóni, slagverki og plötusnúði: electro, soul, funk og house.</li>
-        <li>Hádegisverður á <b>La Fruitière</b> á sama stað. Bókið borð fyrir 15 með fyrirvara.</li>
-        <li><b>Heim:</b> Skíðið stutta bláa brekku niður í þorpið. Farið áður en skyggnið dvínar, og ekki fara gangandi upp í brekkuna.</li>
-      </ul>
-      <div class="lacts">
-        <a class="lbtn" href="https://www.lafoliedouce.com/fr/val-thorens-apres-ski-clubbing.html" target="_blank" rel="noopener">Dagskrá og upplýsingar</a>
-        <a class="lbtn ig" href="https://www.instagram.com/lafoliedouce.vt/" target="_blank" rel="noopener">Instagram</a>
-        <a class="lbtn" href="https://www.lafoliedouce.com/fr/val-thorens-contacts-reservation.html" target="_blank" rel="noopener">Bóka borð</a>
-        <a class="lbtn" href="tel:+33479000427">Sími</a>
-      </div>
-    </div>
-
-    <div class="box apres">
-      <div class="ap-h"><div><h3>Bar Le 360</h3><span class="ap-where">Les Chalets du Thorens, 2368 m, við Cascades og 2 Lacs</span></div></div>
-      <div class="ap-times">
-        <div><span>Après-ski</span><b>14:00–18:00</b></div>
-        <div><span>Allt tímabilið</span><b>Alla daga</b></div>
-      </div>
-      <ul>
-        <li>Plötusnúðar og stundum lifandi hljómsveitir síðdegis. Þar hafa spilað stór nöfn, til dæmis Martin Garrix og Afrojack.</li>
-        <li><b>Þangað á skíðum:</b> Cascades-stólalyftan og Dalles (blá), svo 2 Combes (græn). Eða Les 2 Lacs-kláfurinn og Traversée des 2 Lacs.</li>
-        <li><b>Heim:</b> Gönguleið liggur frá Rond-Point des Pistes, svo hægt er að ganga heim eftir að lyftur loka.</li>
-      </ul>
-      <div class="lacts">
-        <a class="lbtn" href="https://360valthorens.com/" target="_blank" rel="noopener">Vefsíða</a>
-        <a class="lbtn ig" href="https://www.instagram.com/360valthorens/" target="_blank" rel="noopener">Instagram</a>
-        <a class="lbtn" href="https://www.360valthorens.com/route" target="_blank" rel="noopener">Leiðin þangað</a>
-        <a class="lbtn" href="tel:+33479000280">Sími</a>
-      </div>
-    </div>
-
-    <div class="box apres">
-      <div class="ap-h"><div><h3>Fahrenheit Seven</h3><span class="ap-where">Hótel í þorpinu, 297 Rue de la Lombarde</span></div></div>
-      <div class="ap-times">
-        <div><span>Après á sólpallinum</span><b>15:00–19:00</b></div>
-        <div><span>Le Zinc (barinn)</span><b>Á kvöldin</b></div>
-      </div>
-      <ul>
-        <li>Après-ski á 300 m² sólpalli með plötusnúðum á viðburðadögum. Á kvöldin tekur barinn <b>Le Zinc</b> við, með lifandi tónlist þrisvar í viku.</li>
-        <li>„Seven Party“ er haldið um það bil einu sinni í mánuði, á Le Zinc eða sólpallinum.</li>
-        <li><b>Rave Experience #1</b> er 5. janúar kl. 15–19 með frítt inn, daginn áður en við komum. Næsti stóri viðburður er 2. febrúar.</li>
-        <li>Í þorpinu sjálfu, svo það er stutt heim á Marielle.</li>
-      </ul>
-      <div class="lacts">
-        <a class="lbtn" href="https://www.thesevener.com/en/val-thorens/events" target="_blank" rel="noopener">Viðburðadagatal</a>
-        <a class="lbtn ig" href="https://www.instagram.com/fahrenheitsevenvalthorens/" target="_blank" rel="noopener">Instagram</a>
-        <a class="lbtn" href="https://www.thesevener.com/en/val-thorens/le-zinc" target="_blank" rel="noopener">Le Zinc</a>
-        <a class="lbtn" href="tel:+33479000404">Sími</a>
-      </div>
-    </div>
-
-    <div class="box">
-      <h3>Gott að vita</h3>
-      <ul>
-        <li>Tímarnir eru af vefjum staðanna fyrir tímabilið og geta breyst. Athugið Instagram sama dag.</li>
-        <li>Unglingar fara aldrei einir heim úr après. Allir hittast og fara saman í kvöldmatinn kl. 20.</li>
-        <li>Folie Douce er í brekkunni: Ekki skíða niður eftir myrkur eða þegar skyggni er lélegt. Takið frekar 360, sem er í göngufæri.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="tab-slopes" role="tabpanel" hidden>
-    <h2 class="sec-title">Slopes &amp; myndir</h2>
-    <div class="box slopes-join">
-      <div style="min-width:0;flex:1 1 260px">
-        <h3>Gangið í hópinn á Slopes</h3>
-        <p style="margin:0">Allir sækja Slopes-appið, ganga í ferðina og kveikja á upptöku á morgnana. Kílómetrar, fall og stigatafla hópsins birtast sjálfkrafa í ferðinni inni í Slopes.</p>
-      </div>
-      <a class="btn" href="https://my.getslopes.com/app/trip/YW3RRzo736/join?signature=32332747781b842e5d3114618eec4bef92d9cd7f3079888b70b970cf8bec9997" target="_blank" rel="noopener">Ganga í ferðina</a>
-    </div>
-    <div class="box findme">
-      <h3>Hvar eru allir? – kveikið á „Find Me“ í Slopes</h3>
-      <ol style="margin:0;padding-left:20px">
-        <li>Allir gerast <b>vinir</b> í Slopes (Friends → Add).</li>
-        <li>Kveikið á <b>Find Me</b> áður en upptaka hefst á morgnana.</li>
-        <li>Þá sjást allir vinir sem eru að taka upp á sama svæði á kortinu í Slopes, í beinni.</li>
-      </ol>
-      <p class="note" style="margin:8px 0 0">Staðsetningin sést aðeins á meðan upptaka er í gangi og aðeins hjá vinum á sama svæði sama dag.</p>
-    </div>
-      <h3 class="sec-sub">Myndir</h3>
-    <a class="box gphotos" href="https://photos.app.goo.gl/AJzaoqYB46JiYA1M7" target="_blank" rel="noopener">
-      <span class="gp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="10.5" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span>
-      <span class="gp-tx"><b>Albúm ferðarinnar á Google Photos</b><small>Allar myndir hópsins á einum stað. Opnaðu albúmið og bættu þínum myndum við með „+“ hnappnum.</small></span>
-      <span class="gp-go" aria-hidden="true">Opna →</span>
-    </a>
-  </section>
-
   
 
   <section id="tab-svaedid" role="tabpanel" hidden>
@@ -1523,10 +1460,89 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
 
   <!-- VEITINGAR -->
   <section id="tab-veitingar" role="tabpanel" hidden>
-    <h2 class="sec-title">Veitingastaðir</h2>
+    <h2 class="sec-title">Matur &amp; Après</h2>
+    <div class="ls-modes" role="tablist" aria-label="Veitingastaðir eða après ski">
+      <button type="button" role="tab" data-p="eat" aria-selected="true"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M9 13v8M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg></span><b>Veitinga&shy;staðir</b><small>Hádegi í brekkunum</small></button>
+      <button type="button" role="tab" data-p="apres" aria-selected="false"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1 6a5 5 0 0 1-10 0z"/><path d="M12 14v7M8 21h8"/></svg></span><b>Après Ski</b><small>Folie Douce, 360, F7</small></button>
+    </div>
+    <div class="ls-panel" data-p="eat">
     <p class="note" style="margin-top:-6px">Hádegisstaðir í brekkunum, flokkaðir eftir svæðum. Bókið borð fyrir 15 manns með góðum fyrirvara, helst daginn áður. Staðir merktir <b style="color:var(--sun)">Meðmæli Mörtu</b> eru í uppáhaldi hjá Mörtu, sem fer reglulega til 3 Vallées.</p>
     <div class="eat-chips" id="eatChips"></div>
     <div id="eatList"></div>
+  
+    </div>
+    <div class="ls-panel" data-p="apres" hidden>
+
+    <div class="box" style="margin-bottom:14px"><h3>Dagskrá vikunnar 6.–13. janúar</h3><p style="margin:0">Barirnir birta vikudagskrána á Instagram stuttu fyrir hverja viku. Hún kemur hér þegar hún liggur fyrir í byrjun janúar.</p></div>
+    <p class="sub" style="margin-top:-6px">Hópurinn hittist um kl. 16:30. Hér eru tímar, staðsetning og hvar dagskráin er birt. Barirnir birta vikudagskrána á Instagram, oft með stuttum fyrirvara.</p>
+
+    <div class="box apres">
+      <div class="ap-h"><div><h3>La Folie Douce</h3><span class="ap-where">Í brekkunni undir Plein Sud / Pionniers, ofan við þorpið</span></div><span class="ap-tag">Fyrsta val</span></div>
+      <div class="ap-times">
+        <div><span>Lifandi tónlist</span><b>12:00–16:30</b></div>
+        <div><span>Clubbing</span><b>15:00–18:00</b></div>
+      </div>
+      <ul>
+        <li>Lifandi tónleikar á hverjum degi, með söngvurum, saxófóni, slagverki og plötusnúði: electro, soul, funk og house.</li>
+        <li>Hádegisverður á <b>La Fruitière</b> á sama stað. Bókið borð fyrir 15 með fyrirvara.</li>
+        <li><b>Heim:</b> Skíðið stutta bláa brekku niður í þorpið. Farið áður en skyggnið dvínar, og ekki fara gangandi upp í brekkuna.</li>
+      </ul>
+      <div class="lacts">
+        <a class="lbtn" href="https://www.lafoliedouce.com/fr/val-thorens-apres-ski-clubbing.html" target="_blank" rel="noopener">Dagskrá og upplýsingar</a>
+        <a class="lbtn ig" href="https://www.instagram.com/lafoliedouce.vt/" target="_blank" rel="noopener">Instagram</a>
+        <a class="lbtn" href="https://www.lafoliedouce.com/fr/val-thorens-contacts-reservation.html" target="_blank" rel="noopener">Bóka borð</a>
+        <a class="lbtn" href="tel:+33479000427">Sími</a>
+      </div>
+    </div>
+
+    <div class="box apres">
+      <div class="ap-h"><div><h3>Bar Le 360</h3><span class="ap-where">Les Chalets du Thorens, 2368 m, við Cascades og 2 Lacs</span></div></div>
+      <div class="ap-times">
+        <div><span>Après-ski</span><b>14:00–18:00</b></div>
+        <div><span>Allt tímabilið</span><b>Alla daga</b></div>
+      </div>
+      <ul>
+        <li>Plötusnúðar og stundum lifandi hljómsveitir síðdegis. Þar hafa spilað stór nöfn, til dæmis Martin Garrix og Afrojack.</li>
+        <li><b>Þangað á skíðum:</b> Cascades-stólalyftan og Dalles (blá), svo 2 Combes (græn). Eða Les 2 Lacs-kláfurinn og Traversée des 2 Lacs.</li>
+        <li><b>Heim:</b> Gönguleið liggur frá Rond-Point des Pistes, svo hægt er að ganga heim eftir að lyftur loka.</li>
+      </ul>
+      <div class="lacts">
+        <a class="lbtn" href="https://360valthorens.com/" target="_blank" rel="noopener">Vefsíða</a>
+        <a class="lbtn ig" href="https://www.instagram.com/360valthorens/" target="_blank" rel="noopener">Instagram</a>
+        <a class="lbtn" href="https://www.360valthorens.com/route" target="_blank" rel="noopener">Leiðin þangað</a>
+        <a class="lbtn" href="tel:+33479000280">Sími</a>
+      </div>
+    </div>
+
+    <div class="box apres">
+      <div class="ap-h"><div><h3>Fahrenheit Seven</h3><span class="ap-where">Hótel í þorpinu, 297 Rue de la Lombarde</span></div></div>
+      <div class="ap-times">
+        <div><span>Après á sólpallinum</span><b>15:00–19:00</b></div>
+        <div><span>Le Zinc (barinn)</span><b>Á kvöldin</b></div>
+      </div>
+      <ul>
+        <li>Après-ski á 300 m² sólpalli með plötusnúðum á viðburðadögum. Á kvöldin tekur barinn <b>Le Zinc</b> við, með lifandi tónlist þrisvar í viku.</li>
+        <li>„Seven Party“ er haldið um það bil einu sinni í mánuði, á Le Zinc eða sólpallinum.</li>
+        <li><b>Rave Experience #1</b> er 5. janúar kl. 15–19 með frítt inn, daginn áður en við komum. Næsti stóri viðburður er 2. febrúar.</li>
+        <li>Í þorpinu sjálfu, svo það er stutt heim á Marielle.</li>
+      </ul>
+      <div class="lacts">
+        <a class="lbtn" href="https://www.thesevener.com/en/val-thorens/events" target="_blank" rel="noopener">Viðburðadagatal</a>
+        <a class="lbtn ig" href="https://www.instagram.com/fahrenheitsevenvalthorens/" target="_blank" rel="noopener">Instagram</a>
+        <a class="lbtn" href="https://www.thesevener.com/en/val-thorens/le-zinc" target="_blank" rel="noopener">Le Zinc</a>
+        <a class="lbtn" href="tel:+33479000404">Sími</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Gott að vita</h3>
+      <ul>
+        <li>Tímarnir eru af vefjum staðanna fyrir tímabilið og geta breyst. Athugið Instagram sama dag.</li>
+        <li>Unglingar fara aldrei einir heim úr après. Allir hittast og fara saman í kvöldmatinn kl. 20.</li>
+        <li>Folie Douce er í brekkunni: Ekki skíða niður eftir myrkur eða þegar skyggni er lélegt. Takið frekar 360, sem er í göngufæri.</li>
+      </ul>
+    </div>
+    </div>
   </section>
   <!-- PAKKLISTI -->
   <section id="tab-pakk" role="tabpanel" hidden>
@@ -1615,12 +1631,11 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
   <div class="msheet-card">
     <div class="msheet-h"><b>Meira</b><button type="button" class="msheet-x" data-close aria-label="Loka">✕</button></div>
     <div class="msheet-grid">
-      <button type="button" data-go="lyftur"><span>Lyftur &amp; myndavélar</span><small>Opnar lyftur og skyggnið núna</small></button><button type="button" data-go="apres"><span>Après Ski</span><small>Folie Douce, 360, F7</small></button><button type="button" data-go="veitingar"><span>Veitingar</span><small>Hádegisstaðir eftir svæðum</small></button>
+      <button type="button" data-go="lyftur"><span>Lyftur &amp; myndavélar</span><small>Opnar lyftur og skyggnið núna</small></button><button type="button" data-go="veitingar"><span>Matur &amp; Après</span><small>Hádegisstaðir og après ski</small></button>
       <button type="button" data-go="marielle"><span>Marielle</span><small>Hótelið, 112 og spa</small></button>
-      <button type="button" data-go="hopur"><span>Hópurinn</span><small>Fjölskyldurnar þrjár</small></button>
+      <button type="button" data-go="hopur"><span>Hópurinn</span><small>Símanúmer, Slopes og myndir</small></button>
       <button type="button" data-go="svaedid"><span>Svæðið</span><small>3 Vallées í tölum og góð ráð</small></button>
       
-      <button type="button" data-go="slopes"><span>Slopes &amp; myndir</span><small>Kílómetrar og albúm</small></button>
       <button type="button" data-go="pakk"><span>Pakklisti</span><small>Hakaðu af</small></button>
     </div>
   </div>
@@ -1773,8 +1788,8 @@ setTimeout(function(){
   var h='<div class="wxp"><div class="wxp-h"><b>'+E(lbl)+"</b>"+(when?"<small>Uppfært "+E(when)+"</small>":"")+"</div>";
   if(!w){chat.innerHTML=h+'<p class="note">Engin veðurgögn enn.</p></div>';return}
   if(key==="plan"||key==="best"){var t=ans(key);if(t&&typeof t==="object")t=[t.intro,t.vt,t.me,t.co,t.outro].filter(Boolean).join("\n\n");
-   var vis="";if(key==="best"){var s=w.suggest;vis=overviewGrid(1,pickId())}else vis=stripRows(6);
-   chat.innerHTML=h+vis+'<div class="wxp-text">'+(fmtText(t)||'<p class="note">Ekkert svar tiltækt.</p>')+"</div></div>";wire();return}
+   var vis="",go="";if(key==="best"){var sg=w.suggest;vis=overviewGrid(1,pickId());if(sg&&sg.text&&new Date().toISOString().slice(0,10)>="2027-01-04"){t=sg.text;go='<button type="button" class="btn ghost wxp-go">Velja svæði fyrir daginn í Dagskrá →</button>'}}else vis=stripRows(6);
+   chat.innerHTML=h+vis+'<div class="wxp-text">'+(fmtText(t)||'<p class="note">Ekkert svar tiltækt.</p>')+"</div>"+go+"</div>";wire();var gb=chat.querySelector(".wxp-go");if(gb)gb.addEventListener("click",function(){showTab("dagskra");scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})});return}
   var tabs='<div class="wxp-tabs" role="tablist"><button type="button" role="tab" data-t="all" aria-selected="true">Yfirlit</button>'+AREAS.map(function(a){return'<button type="button" role="tab" data-t="'+a[0]+'" aria-selected="false"><i class="z-'+a[2]+'"></i>'+E(a[1])+"</button>"}).join("")+"</div>";
   chat.innerHTML=h+tabs+'<div class="wxp-body"></div></div>';
   var body=chat.querySelector(".wxp-body");
@@ -1832,6 +1847,14 @@ setTimeout(function(){var sec=document.getElementById("tab-heim");if(!sec)return
  function set(p){bs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.p===p))});ps.forEach(function(x){x.hidden=x.dataset.p!==p});try{localStorage.setItem("vt-ls",p)}catch(e){}}
  bs.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.p)})});
  var p="heim";try{p=localStorage.getItem("vt-ls")||"heim"}catch(e){}set(p==="ab"?"ab":"heim");window.leidsogn=set;
+},0);
+
+/* ===== Matur & Après: veitingastaðir og après ski ===== */
+setTimeout(function(){var sec=document.getElementById("tab-veitingar");if(!sec)return;var bs=sec.querySelectorAll(".ls-modes [data-p]"),ps=sec.querySelectorAll(".ls-panel");
+ function set(p){bs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.p===p))});ps.forEach(function(x){x.hidden=x.dataset.p!==p});try{localStorage.setItem("vt-mat",p)}catch(e){}}
+ bs.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.p)})});
+ var p="eat";try{p=localStorage.getItem("vt-mat")||"eat"}catch(e){}set(p==="apres"?"apres":"eat");window.maturSet=set;
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lr-more");if(!b)return;set("eat");showTab("veitingar");scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})});
 },0);
 
 /* ===== Frá A til B: leið á milli tveggja staða (Leiðsögn) ===== */
@@ -2116,7 +2139,7 @@ const DAYS=[
   sub:"Rútan fer 10:25. Millilending í Kaupmannahöfn.",
   items:[
    ["07:00","Morgunmatur","Fáið ykkur nesti úr morgunmatnum fyrir rútuna."],
-   ["09:45","Útritun","Töskur og skíðatöskur í anddyri. Leigubúnaði skilað kvöldið áður."],
+   ["09:45","Útritun","Töskur og skíðatöskur í anddyri. Gerið upp reikninginn (drykki o.fl.) kvöldið áður eða fyrir kl. 10. Leigubúnaði skilað kvöldið áður."],
    ["10:25","Alps2Alps rúta","Um 3 klst til Genfar — komið um 13:30."],
    ["15:25","SK2614 Genf → Kaupmannahöfn","Lent 17:30."],
    ["18:30","Kvöldmatur á Kastrup flugvelli","Nóg af tíma — 3 klst 15 mín milli fluga."],
@@ -2151,7 +2174,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 
 /* tabs */
 document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-function showTab(t){document.querySelectorAll("nav.tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===t);if(b.dataset.tab===t&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
+function showTab(t){if(t==="apres"){t="veitingar";if(window.maturSet)maturSet("apres")}else if(t==="slopes")t="hopur";document.querySelectorAll("nav.tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===t);if(b.dataset.tab===t&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
  document.querySelectorAll("section[role=tabpanel]").forEach(s=>{s.hidden=s.id!=="tab-"+t;if(!s.hidden){s.classList.remove("enter");void s.offsetWidth;s.classList.add("enter")}});store.set("vt-tab",t);if(typeof syncBnav==="function")syncBnav(t);if(t==="idag"&&typeof renderIdag==="function")renderIdag()}
 const hashTab=(location.hash||"").slice(1);
 var bootTab=["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","slopes","pakk","lyftur"].includes(hashTab)?hashTab:store.get("vt-tab","idag");if(!["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","slopes","pakk","lyftur"].includes(bootTab))bootTab=bootTab==="myndir"?"slopes":bootTab==="vefmyndavelar"?"lyftur":"idag";
@@ -2169,11 +2192,8 @@ const WDF={Mið:"Miðvikudagur",Fim:"Fimmtudagur",Fös:"Föstudagur",Lau:"Laugar
 function tl(items){return `<ol class="timeline">${items.map(([t,h,txt,p],ix)=>`<li style="--i:${ix}"><span class="t">${esc(t)||"—"}</span><div class="d"><strong>${esc(h)}</strong>${txt?`<span>${esc(txt)}</span>`:""}${p?`<div class="pistes">${p.map(([c,n])=>`<span class="p ${PC[c]}"><i></i>${esc(n)}</span>`).join("")}</div>`:""}</div></li>`).join("")}</ol>`}
 function lunchHTML(l){return l?`<div class="lunch"><div class="lunch-k">Hádegismatur</div><h3>${esc(l.name)}</h3><p class="lunch-w">${esc(l.where)}</p><p>${esc(l.tip)}</p>${l.alt?`<p class="lunch-alt"><b>Varakostur:</b> ${esc(l.alt)}</p>`:""}</div>`:""}
 function lunchesHTML(keys){if(!keys||!keys.length)return"";
- return `<section class="lunches"><div class="lunch-k">Hádegismatur · tillögur</div><div class="lgrid">${keys.map((k,i)=>{const l=LUNCH[k];if(!l)return"";
-  const telRaw=l.tel?l.tel.replace(/\s/g,""):"";const wa=l.wa&&telRaw?"https://wa.me/"+telRaw.replace("+",""):"";
-  return `<article class="lcard${i===0?" first":""}">${i===0?'<span class="lpick">Fyrsta val</span>':""}<h4>${esc(l.name)}</h4><p class="lunch-w">${esc(l.where)}</p><p class="ltip">${esc(l.tip)}</p>${l.vin?`<p class="lvin"><b>Meðmæli Mörtu</b>${esc(l.vin)}</p>`:""}
-   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Sími</a>`:""}${wa?`<a class="lbtn wa" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">Instagram</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}</div>
-   ${l.tel?`<p class="lnum"><span class="copy">${esc(l.tel)}</span>${wa?" · WhatsApp ef virkt":""}</p>`:'<p class="lnum muted">Símanúmer fannst ekki — pantið á vefsíðunni eða á staðnum.</p>'}</article>`}).join("")}</div></section>`}
+ return `<section class="lunches box"><div class="lunch-k">Hádegismatur · tillögur</div><ul class="lrows">${keys.map((k,i)=>{const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
+  return `<li><span class="lr-tx"><b>${esc(l.name)}${i===0?'<em class="lr-tag">Fyrsta val</em>':""}${l.vin?'<em class="lr-tag m">Meðmæli Mörtu</em>':""}</b><small>${esc(l.where)}</small></span>${l.tel?`<a class="lr-tel" href="tel:${esc(telRaw)}" aria-label="Hringja í ${esc(l.name)}">☎ ${esc(l.tel)}</a>`:(l.web?`<a class="lr-tel" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:"")}</li>`}).join("")}</ul><button type="button" class="lr-more">Allar upplýsingar og fleiri staðir í Matur &amp; Après →</button></section>`}
 function tipsHTML(t){return t&&t.length?`<div class="box"><h3>Gott að vita</h3><ul>${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
 function renderDay(){
  const d=DAYS.find(x=>x.id===cur);const m=meetData[d.id];const a=areaOf(d);
@@ -3555,8 +3575,8 @@ function renderIdag(){const out=document.getElementById("idagOut");if(!out)retur
  const hk=IDAG_HOME[a.id],leave=(HOME[hk]&&HOME[hk].leave)||"—";
  const long={Fim:"Fimmtudagur",Fös:"Föstudagur",Lau:"Laugardagur",Sun:"Sunnudagur",Mán:"Mánudagur",Þri:"Þriðjudagur",Mið:"Miðvikudagur"}[d.dw]||d.dw;
  const sug=(typeof wxData!=="undefined"&&wxData&&wxData.suggest&&wxData.suggest.text&&new Date().toISOString().slice(0,10)>="2027-01-04")?wxData.suggest:null;
- const Q=[["heim","Leiðin heim","Hvar sem þú ert","var(--accent)",'<path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/>'],
-  ["vedur","Veður","Spá og vefmyndavélar","var(--glacier)",'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>'],
+ const Q=[["heim","Leiðsögn","Heim eða frá A til B","var(--accent)",'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>'],
+  ["vedur","Veður","Spá og snjór","var(--glacier)",'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>'],
   ["dagskra","Dagskrá","Leiðakort og 3D","var(--sun)",'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'],
   ["marielle","Marielle","Matur, spa, skíðaleiga","#C9D6E6",'<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/>']];
  const R=[["07:00","Morgunverður á hótelinu","#C9D6E6"],["09:00","Fyrsta lyfta","var(--glacier)"],["12:30","Hádegi · "+lunch,"var(--sun)"],[leave,"Leggja af stað heim","var(--accent)"],["16:30","Après · Folie Douce eða 360","var(--accent)"],["20:00","Kvöldverður á Marielle","#C9D6E6"]];
@@ -3565,11 +3585,10 @@ function renderIdag(){const out=document.getElementById("idagOut");if(!out)retur
    <span class="id-date"><b>${d.dn}</b><span>${esc(d.dw)}</span></span></span>
    <span class="id-stats"><div><span>Fyrsta lyfta</span><b>09:00</b></div><div><span>Hádegi</span><b class="sm">${esc(lunch)}</b></div><div class="warm"><span>Heim fyrir</span><b>${esc(leave)}</b></div></span>
    <span class="id-go">Sjá dagskrá og leiðakort →</span></button>
-  ${sug?`<div class="id-sug"><div><b>Tillaga fyrir ${esc(sug.date||"")}</b>${esc(sug.text)}</div></div>`:""}
+  ${sug&&AREAS[sug.area]?`<button type="button" class="id-sug" data-go="dagskra"><div><b>Tillaga Claude fyrir daginn</b>${esc(AREAS[sug.area].chip)} · rökstuðningurinn er í Dagskrá →</div></button>`:""}
   <div class="id-quick">${Q.map(([t,h,sm,c,ic])=>`<button type="button" data-go="${t}"><i style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i><span><b>${h}</b><small>${esc(sm)}</small></span></button>`).join("")}</div>
-  ${typeof lastLiftsHTML==="function"?lastLiftsHTML(true):""}
-  <div class="box"><h3>Taktur dagsins</h3><div class="id-rhythm">${R.map(([t,x,c])=>`<div><em style="color:${c}">${esc(t)}</em><i style="background:${c}"></i><span>${esc(x)}</span></div>`).join("")}</div></div>`;
- out.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.day){cur=b.dataset.day;renderStrip();renderDay()}showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
+  ${(()=>{const f=(typeof LASTLIFTS!=="undefined"?LASTLIFTS:[]).slice().sort((x,y)=>mins(x[2])-mins(y[2]))[0];return f?`<button type="button" class="id-ll" data-go="heim" data-ls="heim"><span><b>Síðustu lyftur heim</b><small>Fyrsta lokar kl. ${esc(f[2])} (${esc(String(f[0]).split(" (")[0])}) · allar í Leiðsögn</small></span><em aria-hidden="true">→</em></button>`:""})()}`;
+ out.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.day){cur=b.dataset.day;renderStrip();renderDay()}if(b.dataset.ls&&window.leidsogn)leidsogn(b.dataset.ls);showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
 }
 function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go]").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===t||(b.dataset.go==="more"&&["apres","veitingar","marielle","hopur","svaedid","slopes","pakk","lyftur"].includes(t))?"page":"false")})}
 (function(){const sh=document.getElementById("msheet");
@@ -3644,7 +3663,7 @@ showTab(bootTab);setInterval(()=>{const s=document.getElementById("tab-idag");if
   ferdin:c=>[`repeating-linear-gradient(90deg,${c} 0 26px,transparent 26px 44px)`,"auto"],
   pakk:c=>[`repeating-linear-gradient(0deg,${c} 0 6px,transparent 6px 30px),repeating-linear-gradient(90deg,${c} 0 6px,transparent 6px 30px)`,"auto"],
   neyd:c=>[`repeating-linear-gradient(-45deg,${c} 0 22px,transparent 22px 44px)`,"auto"]};
- const ALTS={veitingar:[2500,"Veitingastaðir","peak"],svaedid:[3230,"Les 3 Vallées","three"],idag:[2300,"Val Thorens","peak"],dagskra:[3200,"Les 3 Vallées","three"],heim:[1850,"Hotel Marielle","hotel"],marielle:[2253,"Marielle","em"],hopur:[2253,"Hópurinn","family"],vedur:[2738,"Veður","weather"],vefmyndavelar:[2804,"Cime Caron","cam"],apres:[2368,"La Folie Douce","apres"],slopes:[3230,"Slopes & myndir","phone"],ferdin:[2300,"Ferðin","plane"],myndir:[2704,"Myndir","photo"],rad:[2850,"Leiðir & ráð","sign"],pakk:[2300,"Pakklisti","bag"],neyd:[2300,"Neyð","bag"]};
+ const ALTS={veitingar:[2500,"Matur & Après","peak"],svaedid:[3230,"Les 3 Vallées","three"],idag:[2300,"Val Thorens","peak"],dagskra:[3200,"Les 3 Vallées","three"],heim:[1850,"Leiðsögn","hotel"],marielle:[2253,"Marielle","em"],hopur:[2253,"Hópurinn","family"],vedur:[2738,"Veður","weather"],vefmyndavelar:[2804,"Cime Caron","cam"],apres:[2368,"La Folie Douce","apres"],slopes:[3230,"Slopes & myndir","phone"],ferdin:[2300,"Ferðin","plane"],myndir:[2704,"Myndir","photo"],rad:[2850,"Leiðir & ráð","sign"],pakk:[2300,"Pakklisti","bag"],neyd:[2300,"Neyð","bag"]};
  const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
  const wp=document.createElement("div");wp.className="lw";wp.setAttribute("aria-hidden","true");
  wp.innerHTML='<div class="lw-b lw-b2"></div><div class="lw-b lw-b1"><div class="lw-lines"></div></div><div class="lw-tx"><div><svg class="lw-ic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></svg><span class="lw-name"></span></div></div>';
