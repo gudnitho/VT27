@@ -1096,6 +1096,58 @@ button.id-sug{display:block;width:100%;border:0;text-align:left;font:inherit;col
 .lr-tel{flex:0 0 auto;font:700 14px/1 var(--display);letter-spacing:.02em;white-space:nowrap;text-decoration:none;color:var(--accent-ink);background:var(--accent);padding:9px 11px;border-radius:999px}
 .lr-more{margin-top:10px;width:100%;border:0;border-radius:12px;padding:12px;background:var(--chip);color:var(--ink);font:700 14px/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
 .wxp-go{align-self:flex-start;margin-top:4px}
+
+.hero.trip{height:clamp(250px,36vh,330px)}
+.hero.trip .hero-title{font-size:clamp(44px,12vw,86px)}
+.hero.trip .alt-scale{display:none}
+.hero.trip .cd.live b{font-size:26px}
+.id-day{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:24px;background:var(--snow);color:var(--snow-ink);margin-bottom:16px;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.id-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;background:var(--snow-ink);color:var(--snow);border-radius:14px;padding:10px 12px}
+.id-now span{font:700 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#FFB547}
+.id-now b{font:700 16px/1.2 var(--display);letter-spacing:.02em}
+.id-now em{font-style:normal;font-size:13px;opacity:.8;margin-left:auto}
+.id-change{display:flex;flex-direction:column;gap:8px;border-top:1px solid #D6E1EC;padding-top:12px}
+.id-ck{font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#3E5470}.id-ck span{text-transform:none;letter-spacing:0;font:400 12px/1 var(--body)}
+.id-change .achip{background:#fff;color:#0a1d31;box-shadow:0 1px 3px rgba(10,29,49,.15)}
+.id-change .achip[aria-checked="true"]{background:#0a1d31;color:#fff}
+.id-tip{font-style:normal;font:700 9px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;background:#ff5a36;color:#fff;padding:3px 5px;border-radius:999px;margin-left:2px}
+.id-sugl{margin:0;font-size:13px;color:#3E5470}
+.id-tlh{font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#3E5470;border-top:1px solid #D6E1EC;padding-top:12px}
+.id-tl{list-style:none;margin:-4px 0 0;padding:0;display:flex;flex-direction:column}
+.id-tl li{display:grid;grid-template-columns:50px 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid #E4EBF3}
+.id-tl li:first-child{border-top:0}
+.id-tl .t{font:800 16px/1.2 var(--display);color:#0B4A8F;font-variant-numeric:tabular-nums}
+.id-tl b{display:block;font-weight:700;line-height:1.3}.id-tl small{display:block;color:#3E5470;font-size:13px;line-height:1.35}
+.id-tl li.past{opacity:.45}
+.id-tl li.next{background:#FFF1EC;border-radius:12px;padding:8px 10px;margin:2px -10px;border-top-color:transparent}
+.id-tl li.next .t{color:#C2410C}
+.id-tl em{font-style:normal;font:700 12px/1 var(--display);color:#C2410C;white-space:nowrap}
+.id-day .id-go{border:0;background:none;padding:0;text-align:left;font:600 14px/1.3 var(--body);color:#0B4A8F;cursor:pointer}
+.id-cal{display:flex;align-items:center;gap:12px;border-radius:16px;padding:13px 15px;margin:0 0 14px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.id-cal span{flex:1;min-width:0}.id-cal b{display:block;font:800 18px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
+.id-cal small{color:var(--muted);font-size:13px}.id-cal em{font-style:normal;font:800 22px/1 var(--display);color:var(--accent)}
+#daycard .id-cal{margin-top:14px}
+.nx-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:4000;width:min(92vw,460px);display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#ff5a36;color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.nx-toast.in{animation:nxin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes nxin{from{transform:translate(-50%,-30px);opacity:0}}
+.nx-toast span{flex:1;min-width:0}.nx-toast b{display:block;font:800 16px/1.2 var(--display);letter-spacing:.02em}.nx-toast small{font-size:14px}
+.nx-toast button{border:0;background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer}
+
+.hero.trip{height:clamp(270px,38vh,340px)}
+.hero.trip .hero-title{font-size:clamp(38px,10.5vw,64px);flex-wrap:nowrap;white-space:nowrap}
+.hero.trip .hero-inner{gap:10px;padding-bottom:18px}
+.hero.trip .cd.live>div{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px;padding:10px 14px}
+.hero.trip .cd.live b{font-size:24px;white-space:nowrap}
+.hero.trip .cd.live span{font-size:12px;opacity:.9}
+.id-change .chips{gap:6px}
+.id-change .achip{font-size:13px;padding:7px 11px}
+
+.hero.trip .cd{width:100%}
+.hero .cd.live{grid-template-columns:minmax(0,1fr)!important}
+.hero.trip .cd.live>div{width:max-content;max-width:100%}
+.id-change .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 6px;scroll-snap-type:x proximity}
+.id-change .chips::-webkit-scrollbar{display:none}
+.id-change .achip{flex:0 0 auto;scroll-snap-align:center}
 </style>
 
 <header class="hero" id="hero">
@@ -2194,6 +2246,7 @@ function lunchHTML(l){return l?`<div class="lunch"><div class="lunch-k">Hádegis
 function lunchesHTML(keys){if(!keys||!keys.length)return"";
  return `<section class="lunches box"><div class="lunch-k">Hádegismatur · tillögur</div><ul class="lrows">${keys.map((k,i)=>{const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
   return `<li><span class="lr-tx"><b>${esc(l.name)}${i===0?'<em class="lr-tag">Fyrsta val</em>':""}${l.vin?'<em class="lr-tag m">Meðmæli Mörtu</em>':""}</b><small>${esc(l.where)}</small></span>${l.tel?`<a class="lr-tel" href="tel:${esc(telRaw)}" aria-label="Hringja í ${esc(l.name)}">☎ ${esc(l.tel)}</a>`:(l.web?`<a class="lr-tel" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:"")}</li>`}).join("")}</ul><button type="button" class="lr-more">Allar upplýsingar og fleiri staðir í Matur &amp; Après →</button></section>`}
+function calHTML(){return `<a class="id-cal" href="https://gudnitho.github.io/VT27/dagskra.ics" target="_blank" rel="noopener"><span><b>Dagskráin í dagatal símans</b><small>Allir liðir ferðarinnar með áminningu 15 mín áður</small></span><em aria-hidden="true">＋</em></a>`}
 function tipsHTML(t){return t&&t.length?`<div class="box"><h3>Gott að vita</h3><ul>${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
 function renderDay(){
  const d=DAYS.find(x=>x.id===cur);const m=meetData[d.id];const a=areaOf(d);
@@ -2201,7 +2254,7 @@ function renderDay(){
  const meet=`<div class="meet"><span class="lab">Morgunmatur</span><span class="val">Allir saman á Marielle — þar er planið ákveðið</span></div>`;
  if(!a){
   $("#daycard").innerHTML=`<span class="sign zone-TR">${esc(d.sign)}</span><h2>${esc(d.title)}</h2>
-   <p class="sub">${WDF[d.dw]} ${d.dn}. janúar — ${esc(d.sub)}</p>${tl(d.items)}${tipsHTML(d.tips)}`;
+   <p class="sub">${WDF[d.dw]} ${d.dn}. janúar — ${esc(d.sub)}</p>${tl(d.items)}${tipsHTML(d.tips)}${calHTML()}`;
  }else{
   $("#daycard").innerHTML=`<span class="sign zone-${a.zone}">Skíðadagur ${d.n}</span>
    <div class="picker" role="radiogroup" aria-label="Svæði dagsins">
@@ -2217,7 +2270,7 @@ function renderDay(){
    ${tl(frame(a))}
    <div class="box runs"><h3>Bestu brekkurnar</h3><ul class="runlist">${a.runs.map(([c,n,x])=>`<li><span class="p ${c}"><i></i>${esc(n)}</span><span>${esc(x)}</span></li>`).join("")}</ul></div>
    ${lunchesHTML(a.lunches)}
-   ${tipsHTML(a.tips)}`;
+   ${tipsHTML(a.tips)}${calHTML()}`;
   $("#daycard").querySelectorAll(".achip").forEach(b=>b.addEventListener("click",()=>chooseArea(d,b.dataset.a)));
   if(typeof AREA_KEYS!=="undefined"&&AREA_KEYS)renderDayStatus();
   if(typeof PLANS!=="undefined"&&PLANS&&PLANS[a.id])mountRoute($("#rmap"),PLANS[a.id].segs,{lunchAfter:PLANS[a.id].lunchAfter,default3d:true});
@@ -2225,6 +2278,7 @@ function renderDay(){
  const dc=$("#daycard");dc.classList.remove("anim");void dc.offsetWidth;dc.classList.add("anim");
 }
 async function chooseArea(d,k){
+ setTimeout(()=>{if(typeof renderIdag==="function")renderIdag()},0);
  if(canShared&&db){const next=Object.assign({},planShared,{[d.id]:k});planShared=next;renderStrip();renderDay();
    try{await db.doc("plan/days").set(next)}catch(err){shareFail(err)}}
  else{planLocal[d.id]=k;store.set("vt-area",planLocal);renderStrip();renderDay()}
@@ -2262,7 +2316,7 @@ applyShared();
  applyShared();
 
  db.collection("photos").orderBy("ts","desc").limit(200).onSnapshot(s=>{photos=s.docs.map(x=>x.data()).filter(p=>p&&(p.url||p.id));renderGallery();setSlides()},()=>{});
- db.doc("plan/days").onSnapshot(s=>{planShared=s.exists?Object.assign({},s.data()):{};renderStrip();renderDay()},()=>{});
+ db.doc("plan/days").onSnapshot(s=>{planShared=s.exists?Object.assign({},s.data()):{};renderStrip();renderDay();if(typeof renderIdag==="function")renderIdag()},()=>{});
  db.doc("weather/latest").onSnapshot(s=>{if(s.exists)renderWx(s.data())},()=>{});
  db.doc("info/bookings").onSnapshot(sn=>{renderBook(sn.exists?sn.data():null)},()=>{});
  db.collection("meet").onSnapshot(s=>{s.docs.forEach(x=>{meetData[x.id]=x.data()});renderDay()},()=>{});
@@ -2418,8 +2472,9 @@ $("#askClear").addEventListener("click",()=>{turns=[];$("#chat").innerHTML=""});
   if(now<start){let ms=start-now;const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);const sec=Math.floor((ms-m*6e4)/1e3);
    set("cdD",d);set("cdH",String(h).padStart(2,"0"));set("cdM",String(m).padStart(2,"0"));set("cdS",String(sec).padStart(2,"0"))}
   else if(now<=end){const ds=now.toISOString().slice(0,10);const day=DAYS.find(x=>x.date===ds);const skiIx=DAYS.filter(x=>x.zone==="SKI").findIndex(x=>x.date===ds);
-   cd.classList.add("live");cd.innerHTML=`<div><b>${skiIx>=0?"Dagur "+(skiIx+1)+"/6":esc(day?day.sign:"Ferðin")}</b><span>${esc(day?dayTitle(day):"Góða ferð")}</span></div>`;return}
-  else{cd.classList.add("live");cd.innerHTML=`<div><b>Takk!</b><span>Sjáumst í brekkunum aftur</span></div>`;return}
+   const dIx=DAYS.findIndex(x=>x.date===ds);const hero=document.getElementById("hero");if(hero)hero.classList.add("trip");
+   cd.classList.add("live");cd.innerHTML=`<div><b>Dagur ${dIx+1} af ${DAYS.length}</b><span>${skiIx>=0?"Skíðadagur "+(skiIx+1)+" · ":""}${esc(day?dayTitle(day):"Góða ferð")}</span></div>`;return}
+  else{const hero=document.getElementById("hero");if(hero)hero.classList.add("trip");cd.classList.add("live");cd.innerHTML=`<div><b>Takk!</b><span>Sjáumst í brekkunum aftur</span></div>`;return}
   setTimeout(tick,1000-(Date.now()%1000))}
  tick();
 })();
@@ -3569,27 +3624,60 @@ document.querySelectorAll(".mapOpen").forEach(el=>el.addEventListener("click",e=
 /* ===== Í dag + neðri valstika ===== */
 var IDAG_HOME={vt:"vt",orelle:"orelle",co:"c1850",me1:"montvallon",me2:"meribel",menuires:"menuires"};
 function nextSkiDay(){const t=typeof todayStr!=="undefined"?todayStr:new Date().toISOString().slice(0,10);const ski=DAYS.filter(d=>d.zone==="SKI");return ski.find(d=>d.date>=t)||ski[ski.length-1]}
+function parisDate(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+/* hvaða dag Í dag sýnir: daginn í dag á ferðinni (eftir kl. 17 á skíðadegi og eftir kvöldmat fyrsta kvöldið: morgundaginn), annars fyrsta skíðadaginn */
+function idagPick(){const pd=parisDate(),pm=parisNow();let ix=DAYS.findIndex(x=>x.date===pd),mode="today";
+ if(ix<0){if(pd<DAYS[0].date){ix=DAYS.findIndex(x=>x.zone==="SKI");mode="first"}else{ix=DAYS.length-1;mode="after"}}
+ else if(ix<DAYS.length-1&&((DAYS[ix].zone==="SKI"&&pm>=17*60)||(ix===0&&pm>=19*60))){ix++;mode="tomorrow"}
+ return{d:DAYS[ix],mode}}
+function idagItems(d,a){const items=(a?frame(a):d.items).map(x=>x.slice());
+ if(a)items.forEach(x=>{if(x[1]==="Hádegismatur"&&a.lunches&&LUNCH[a.lunches[0]]){const l=LUNCH[a.lunches[0]];x[2]=l.name+" · "+l.where}});return items}
 function renderIdag(){const out=document.getElementById("idagOut");if(!out)return;
- const d=nextSkiDay(),a=areaOf(d);if(!a){out.innerHTML="";return}
- const lunch=(a.lunches&&LUNCH[a.lunches[0]])?LUNCH[a.lunches[0]].name:"—";
- const hk=IDAG_HOME[a.id],leave=(HOME[hk]&&HOME[hk].leave)||"—";
- const long={Fim:"Fimmtudagur",Fös:"Föstudagur",Lau:"Laugardagur",Sun:"Sunnudagur",Mán:"Mánudagur",Þri:"Þriðjudagur",Mið:"Miðvikudagur"}[d.dw]||d.dw;
- const sug=(typeof wxData!=="undefined"&&wxData&&wxData.suggest&&wxData.suggest.text&&new Date().toISOString().slice(0,10)>="2027-01-04")?wxData.suggest:null;
- const Q=[["heim","Leiðsögn","Heim eða frá A til B","var(--accent)",'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>'],
-  ["vedur","Veður","Spá og snjór","var(--glacier)",'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>'],
-  ["dagskra","Dagskrá","Leiðakort og 3D","var(--sun)",'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'],
-  ["marielle","Marielle","Matur, spa, skíðaleiga","#C9D6E6",'<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/>']];
- const R=[["07:00","Morgunverður á hótelinu","#C9D6E6"],["09:00","Fyrsta lyfta","var(--glacier)"],["12:30","Hádegi · "+lunch,"var(--sun)"],[leave,"Leggja af stað heim","var(--accent)"],["16:30","Après · Folie Douce eða 360","var(--accent)"],["20:00","Kvöldverður á Marielle","#C9D6E6"]];
- out.innerHTML=`<button type="button" class="id-next" data-go="dagskra" data-day="${d.id}">
-   <span class="id-top"><span><span class="id-k">Næsti skíðadagur · ${esc(long)}</span><span class="id-name" style="display:block">${esc(a.chip)}</span><span class="id-sub">${esc(a.sub)}</span></span>
+ const {d,mode}=idagPick(),a=areaOf(d);
+ const long=WDF[d.dw]||d.dw;
+ const lab={today:"Í dag",tomorrow:"Á morgun",first:"Fyrsti skíðadagur",after:"Síðasti dagurinn"}[mode]+" · "+long+" "+d.dn+". jan"+(d.zone==="SKI"?" · Skíðadagur "+d.n:"");
+ const items=idagItems(d,a),now=parisNow(),live=mode==="today";
+ let nextIx=-1;if(live)nextIx=items.findIndex(x=>/^\d\d:\d\d$/.test(x[0])&&mins(x[0])>now);
+ const fm=m=>m>=60?Math.floor(m/60)+" klst "+(m%60?m%60+" mín":""):m+" mín";
+ const rows=items.map((x,i)=>{const isT=/^\d\d:\d\d$/.test(x[0]);const past=live&&isT&&(nextIx<0||i<nextIx);const nx=i===nextIx;
+  return `<li class="${past?"past":""}${nx?" next":""}"><span class="t">${esc(x[0])}</span><span class="x"><b>${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:""}</span>${nx?`<em>eftir ${fm(mins(x[0])-now)}</em>`:""}</li>`}).join("");
+ const sug=(typeof wxData!=="undefined"&&wxData&&wxData.suggest&&wxData.suggest.date===d.date&&AREAS[wxData.suggest.area]&&parisDate()>="2027-01-04")?wxData.suggest:null;
+ const isShared=!!planShared[d.id],isLocal=!isShared&&!!planLocal[d.id];
+ const hk=a?IDAG_HOME[a.id]:null,leave=(hk&&HOME[hk]&&HOME[hk].leave)||"—";
+ const lunch=(a&&a.lunches&&LUNCH[a.lunches[0]])?LUNCH[a.lunches[0]].name:"—";
+ const nxt=nextIx>=0?items[nextIx]:null;
+ out.innerHTML=`<section class="id-day">
+   <span class="id-top"><span><span class="id-k">${esc(lab)}</span><span class="id-name" style="display:block">${esc(a?a.chip:d.title)}</span><span class="id-sub">${esc(a?a.sub:d.sub)}</span></span>
    <span class="id-date"><b>${d.dn}</b><span>${esc(d.dw)}</span></span></span>
-   <span class="id-stats"><div><span>Fyrsta lyfta</span><b>09:00</b></div><div><span>Hádegi</span><b class="sm">${esc(lunch)}</b></div><div class="warm"><span>Heim fyrir</span><b>${esc(leave)}</b></div></span>
-   <span class="id-go">Sjá dagskrá og leiðakort →</span></button>
-  ${sug&&AREAS[sug.area]?`<button type="button" class="id-sug" data-go="dagskra"><div><b>Tillaga Claude fyrir daginn</b>${esc(AREAS[sug.area].chip)} · rökstuðningurinn er í Dagskrá →</div></button>`:""}
-  <div class="id-quick">${Q.map(([t,h,sm,c,ic])=>`<button type="button" data-go="${t}"><i style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i><span><b>${h}</b><small>${esc(sm)}</small></span></button>`).join("")}</div>
-  ${(()=>{const f=(typeof LASTLIFTS!=="undefined"?LASTLIFTS:[]).slice().sort((x,y)=>mins(x[2])-mins(y[2]))[0];return f?`<button type="button" class="id-ll" data-go="heim" data-ls="heim"><span><b>Síðustu lyftur heim</b><small>Fyrsta lokar kl. ${esc(f[2])} (${esc(String(f[0]).split(" (")[0])}) · allar í Leiðsögn</small></span><em aria-hidden="true">→</em></button>`:""})()}`;
+   ${nxt?`<div class="id-now"><span>Næst</span><b>kl. ${esc(nxt[0])} · ${esc(nxt[1])}</b><em>eftir ${fm(mins(nxt[0])-now)}</em></div>`:""}
+   ${a?`<span class="id-stats"><div><span>Fyrsta lyfta</span><b>09:00</b></div><div><span>Hádegi</span><b class="sm">${esc(lunch)}</b></div><div class="warm"><span>Heim fyrir</span><b>${esc(leave)}</b></div></span>
+   <div class="id-change"><div class="id-ck">Breyta plani dagsins <span>${isShared?"· valið fyrir hópinn":isLocal?"· valið í þessum síma":"· drög"}</span></div>
+    <div class="chips">${AREA_ORDER.map(k=>{const A=AREAS[k];return `<button type="button" role="radio" aria-checked="${k===a.id}" data-a="${k}" class="achip z-${A.zone}"><i></i>${esc(A.chip)}${sug&&sug.area===k?' <em class="id-tip">Tillaga</em>':""}</button>`}).join("")}</div>
+    ${sug?`<p class="id-sugl"><b>Tillaga Claude:</b> ${esc(AREAS[sug.area].chip)}. Rökstuðningurinn er í Dagskrá.</p>`:""}</div>`:""}
+   <div class="id-tlh">${a?"Dagskrá dagsins":"Ferðadagurinn"}</div>
+   <ol class="id-tl">${rows}</ol>
+   <button type="button" class="id-go" data-go="dagskra" data-day="${d.id}">${a?"Kort, leiðarlýsing og brekkur dagsins í Dagskrá →":"Allt um daginn í Dagskrá →"}</button>
+  </section>
+  <div class="id-quick">${[["heim","Leiðsögn","Heim eða frá A til B","var(--accent)",'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>'],
+  ["vedur","Veður","Spá og snjór","var(--glacier)",'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/>'],
+  ["lyftur","Lyftur","Opnar lyftur og myndavélar","var(--sun)",'<path d="M3 5l18-2M12 4v5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M6 14h12"/>'],
+  ["veitingar","Matur & Après","Hádegi og après ski","#C9D6E6",'<path d="M7 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M9 13v8M17 21V3c-2 1.5-3 4-3 7v3h3"/>']].map(([t,h,sm,c,ic])=>`<button type="button" data-go="${t}"><i style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i><span><b>${h}</b><small>${esc(sm)}</small></span></button>`).join("")}</div>
+  ${(()=>{const f=(typeof LASTLIFTS!=="undefined"?LASTLIFTS:[]).slice().sort((x,y)=>mins(x[2])-mins(y[2]))[0];return f?`<button type="button" class="id-ll" data-go="heim" data-ls="heim"><span><b>Síðustu lyftur heim</b><small>Fyrsta lokar kl. ${esc(f[2])} (${esc(String(f[0]).split(" (")[0])}) · allar í Leiðsögn</small></span><em aria-hidden="true">→</em></button>`:""})()}
+  <a class="id-cal" href="https://gudnitho.github.io/VT27/dagskra.ics" target="_blank" rel="noopener"><span><b>Dagskráin í dagatal símans</b><small>Allir liðir ferðarinnar með áminningu 15 mín áður</small></span><em aria-hidden="true">＋</em></a>`;
+ out.querySelectorAll(".id-change .achip").forEach(b=>b.addEventListener("click",()=>{chooseArea(d,b.dataset.a);renderIdag()}));
+ {const row=out.querySelector(".id-change .chips"),sel=row&&row.querySelector('[aria-checked="true"]');if(sel)row.scrollLeft=Math.max(0,sel.offsetLeft-row.clientWidth/2+sel.offsetWidth/2)}
  out.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.day){cur=b.dataset.day;renderStrip();renderDay()}if(b.dataset.ls&&window.leidsogn)leidsogn(b.dataset.ls);showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
 }
+/* ===== Borði: næsti liður dagskrár eftir 15 mín ===== */
+(function(){let el=null;const shown={};
+ function show(t,h,diff,key){if(!el){el=document.createElement("div");el.className="nx-toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el)}
+  el.innerHTML=`<span><b>Eftir ${diff} mín · kl. ${esc(t)}</b><small>${esc(h)}</small></span><button type="button" aria-label="Loka">✕</button>`;el.hidden=false;el.classList.remove("in");void el.offsetWidth;el.classList.add("in");
+  el.querySelector("button").onclick=()=>{el.hidden=true};clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true},90000);try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}}
+ function check(){if(typeof DAYS==="undefined")return;const pd=parisDate(),d=DAYS.find(x=>x.date===pd);if(!d)return;const a=areaOf(d),now=parisNow();
+  idagItems(d,a).forEach(([t,h])=>{if(!/^\d\d:\d\d$/.test(t))return;const diff=mins(t)-now,key="vt-nx-"+pd+"-"+t;if(diff<=0||diff>15||shown[key])return;shown[key]=1;
+   try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}show(t,h,diff,key)})}
+ setInterval(check,30000);setTimeout(check,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
+})();
 function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go]").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===t||(b.dataset.go==="more"&&["apres","veitingar","marielle","hopur","svaedid","slopes","pakk","lyftur"].includes(t))?"page":"false")})}
 (function(){const sh=document.getElementById("msheet");
  const open=()=>{sh.hidden=false;const f=sh.querySelector(".msheet-grid button");if(f)f.focus()},close=()=>{sh.hidden=true};
