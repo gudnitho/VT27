@@ -3635,7 +3635,8 @@ function idagPick(){const pd=parisDate(),pm=parisNow();let ix=DAYS.findIndex(x=>
  return{d:DAYS[ix],mode}}
 function idagItems(d,a){const items=(a?frame(a):d.items).map(x=>x.slice());
  if(a)items.forEach(x=>{if(x[1]==="Hádegismatur"&&a.lunches&&LUNCH[a.lunches[0]]){const l=LUNCH[a.lunches[0]];x[2]=l.name+" · "+l.where}});return items}
-function renderIdag(){const out=document.getElementById("idagOut");if(!out)return;
+function renderIdag(){try{renderIdag0()}catch(e){console.error(e);if(window.vtErr)vtErr(e);const o=document.getElementById("idagOut");if(o&&!o.innerHTML)o.innerHTML='<div class="box"><h3>Í dag</h3><p>Ekki tókst að sýna daginn. Dagskráin er í flipanum Dagskrá.</p></div>'}}
+function renderIdag0(){const out=document.getElementById("idagOut");if(!out)return;
  const {d,mode}=idagPick(),a=areaOf(d);
  const long=WDF[d.dw]||d.dw;
  const lab={today:"Í dag",tomorrow:"Á morgun",first:"Fyrsti skíðadagur",after:"Síðasti dagurinn"}[mode]+" · "+long+" "+d.dn+". jan"+(d.zone==="SKI"?" · Skíðadagur "+d.n:"");
@@ -3690,7 +3691,7 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
  sh.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",close));
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()});
 })();
-showTab(bootTab);setInterval(()=>{const s=document.getElementById("tab-idag");if(s&&!s.hidden)renderIdag()},60000);
+try{showTab(bootTab)}catch(e){console.error(e);if(window.vtErr)vtErr(e);try{showTab("dagskra")}catch(_){}}setInterval(()=>{const s=document.getElementById("tab-idag");if(s&&!s.hidden)renderIdag()},60000);
 
 /* ===== Hreyfing ===== */
 (function(){
@@ -4031,6 +4032,7 @@ var PEPP_MP3="";
 })();
 
 </script>
+<script>(function(){var t0=Date.now(),n=0;function show(m){if(n++>1)return;var d=document.createElement("div");d.setAttribute("role","alert");d.style.cssText="position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:99999;background:#b3261e;color:#fff;border-radius:14px;padding:12px 14px;font:15px/1.35 -apple-system,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;flex-wrap:wrap;gap:8px;align-items:center";d.innerHTML='<b style="flex-basis:100%">Appið lenti í villu</b><span style="flex-basis:100%;font-size:13px;opacity:.9"></span><button type="button" style="border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#b3261e;font-weight:700">Endurhlaða</button><button type="button" style="border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.2);color:#fff">Loka</button>';d.querySelector("span").textContent=m+" — sendu Guðna skjámynd.";var b=d.querySelectorAll("button");b[0].onclick=function(){location.reload()};b[1].onclick=function(){d.remove()};(document.body||document.documentElement).appendChild(d)}window.vtErr=function(e){show(String(e&&e.message||e).slice(0,160))};addEventListener("error",function(e){if(!e.message||/^Script error|ResizeObserver/i.test(e.message)||Date.now()-t0>15000)return;show(e.message.slice(0,140)+(e.lineno?" (lína "+e.lineno+")":""))})})();</script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>
