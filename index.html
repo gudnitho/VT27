@@ -10,6 +10,17 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VT27">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Skíðafjöllan">
+<meta property="og:title" content="Skíðafjöllan · Val Thorens 2027">
+<meta property="og:description" content="Appið okkar fyrir skíðaferðina 6.–13. janúar 2027: dagskrá, leiðsögn heim á Marielle, veður, lyftur og hópurinn.">
+<meta property="og:url" content="https://gudnitho.github.io/VT27/">
+<meta property="og:image" content="https://gudnitho.github.io/VT27/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VT27 app-merkið: skíðagleraugu, krosslögð skíði og VT 27">
+<meta property="og:locale" content="is_IS">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1159,6 +1170,26 @@ button.id-sug{display:block;width:100%;border:0;text-align:left;font:inherit;col
 .music .mi.logo{background:none}
 .music .mi.logo svg{display:none}
 .music .mi img{width:30px;height:30px;display:block}
+.wl{position:fixed;inset:0;z-index:90;background:rgba(3,10,20,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(env(safe-area-inset-bottom,0px) + 12px)}
+.wl[hidden]{display:none!important}
+html.wl-open{overflow:hidden}
+.wl-card{width:100%;max-width:480px;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;background:var(--surface);color:var(--ink);border-radius:24px;padding:22px 18px 16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.65);animation:wlIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes wlIn{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wl-card{animation:none}}
+.wl-ic{display:block;width:64px;height:64px;border-radius:16px;margin:0 0 12px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.wl h2{font:900 34px/.95 var(--poster);text-transform:uppercase;margin:0 0 8px;text-wrap:balance}
+.wl-sub{color:var(--muted);margin:0 0 14px;font-size:15px;line-height:1.4}
+.wl-steps{list-style:none;margin:0 0 14px;padding:0;counter-reset:wl;display:flex;flex-direction:column;gap:8px}
+.wl-steps li{counter-increment:wl;position:relative;background:var(--bg);border-radius:16px;padding:12px 14px 12px 50px;font-size:14px;line-height:1.4}
+.wl-steps li::before{content:counter(wl);position:absolute;left:13px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 15px/1 var(--display)}
+.wl-steps b{display:block;font:700 16px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:3px 0 4px}
+.wl-steps span{display:block;color:var(--muted)}
+.wl-steps span a,.wl-link{color:var(--glacier);font-weight:700}
+.wl-link{display:inline-block;margin-top:8px;text-decoration:none}
+.wl-steps .store-badges{margin-top:8px}
+#wlInstall{margin-top:10px}
+.wl-go{display:block;width:100%;padding:15px;font-size:18px;border-radius:14px;position:sticky;bottom:0;box-shadow:0 -14px 18px var(--surface)}
+.id-help{all:unset;cursor:pointer;display:block;margin:10px auto 0;font:600 13px/1.3 var(--body);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:center}
 </style>
 
 <header class="hero" id="hero">
@@ -1691,6 +1722,8 @@ button.id-sug{display:block;width:100%;border:0;text-align:left;font:inherit;col
   <button type="button" data-go="vedur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 2A3 3 0 0 0 7 18z"/></svg><span>Veður</span></button>
   <button type="button" data-go="more" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Meira</span></button>
 </nav>
+
+<div class="wl" id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wlT"><div class="wl-card"><img class="wl-ic" src="icon-192.png" alt="" width="64" height="64"><h2 id="wlT">Velkomin í Skíðafjöllan!</h2><p class="wl-sub">Appið okkar fyrir Val Thorens, 6.–13. janúar 2027. Þrjú skref og þú ert klár:</p><ol class="wl-steps"><li><b>Settu appið á heimaskjáinn</b><span id="wlHome"></span><button type="button" class="btn" id="wlInstall" hidden>Setja upp appið</button></li><li><b>Sæktu Slopes</b><span>Þar sést hvað hópurinn skíðar marga kílómetra og hvað fallið er mikið. Gangið í ferðina undir Hópnum.</span><div class="store-badges"><a href="https://apps.apple.com/app/id643351983" target="_blank" rel="noopener" aria-label="Sækja Slopes í App Store"><img class="sb-apple" src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sb-txt',textContent:'App Store'}))"></a><a href="https://play.google.com/store/apps/details?id=com.consumedbycode.slopes" target="_blank" rel="noopener" aria-label="Sækja Slopes á Google Play"><img class="sb-play" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'sb-txt',textContent:'Google Play'}))"></a></div></li><li><b>Dagskráin í dagatalið</b><span>Allir liðir ferðarinnar með áminningu 15 mín áður.</span><a class="wl-link" href="https://gudnitho.github.io/VT27/dagskra.ics" target="_blank" rel="noopener">Setja í dagatal símans →</a></li></ol><button type="button" class="btn wl-go" id="wlGo">Áfram í appið</button></div></div>
 <div class="msheet" id="msheet" hidden role="dialog" aria-modal="true" aria-label="Fleiri flipar">
   <div class="msheet-bg" data-close></div>
   <div class="msheet-card">
@@ -3678,7 +3711,8 @@ function renderIdag0(){const out=document.getElementById("idagOut");if(!out)retu
   ["lyftur","Lyftur","Opnar lyftur og myndavélar","var(--sun)",'<path d="M3 5l18-2M12 4v5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M6 14h12"/>'],
   ["veitingar","Matur & Après","Hádegi og après ski","#C9D6E6",'<path d="M7 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M9 13v8M17 21V3c-2 1.5-3 4-3 7v3h3"/>']].map(([t,h,sm,c,ic])=>`<button type="button" data-go="${t}"><i style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></i><span><b>${h}</b><small>${esc(sm)}</small></span></button>`).join("")}</div>
   ${(()=>{const f=(typeof LASTLIFTS!=="undefined"?LASTLIFTS:[]).slice().sort((x,y)=>mins(x[2])-mins(y[2]))[0];return f?`<button type="button" class="id-ll" data-go="heim" data-ls="heim"><span><b>Síðustu lyftur heim</b><small>Fyrsta lokar kl. ${esc(f[2])} (${esc(String(f[0]).split(" (")[0])}) · allar í Leiðsögn</small></span><em aria-hidden="true">→</em></button>`:""})()}
-  <a class="id-cal" href="https://gudnitho.github.io/VT27/dagskra.ics" target="_blank" rel="noopener"><span><b>Dagskráin í dagatal símans</b><small>Allir liðir ferðarinnar með áminningu 15 mín áður</small></span><em aria-hidden="true">＋</em></a>`;
+  <a class="id-cal" href="https://gudnitho.github.io/VT27/dagskra.ics" target="_blank" rel="noopener"><span><b>Dagskráin í dagatal símans</b><small>Allir liðir ferðarinnar með áminningu 15 mín áður</small></span><em aria-hidden="true">＋</em></a>
+   <button type="button" class="id-help" onclick="window.openWelcome&&openWelcome()">Leiðbeiningar: heimaskjár, Slopes og dagatal</button>`;
  out.querySelectorAll(".id-change .achip").forEach(b=>b.addEventListener("click",()=>{chooseArea(d,b.dataset.a);renderIdag()}));
  {const row=out.querySelector(".id-change .chips"),sel=row&&row.querySelector('[aria-checked="true"]');if(sel)row.scrollLeft=Math.max(0,sel.offsetLeft-row.clientWidth/2+sel.offsetWidth/2)}
  out.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.day){cur=b.dataset.day;renderStrip();renderDay()}if(b.dataset.ls&&window.leidsogn)leidsogn(b.dataset.ls);showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
@@ -3702,6 +3736,28 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)close()});
 })();
 try{showTab(bootTab)}catch(e){console.error(e);if(window.vtErr)vtErr(e);try{showTab("dagskra")}catch(_){}}setInterval(()=>{const s=document.getElementById("tab-idag");if(s&&!s.hidden)renderIdag()},60000);
+
+/* ===== Velkomuskjár ===== */
+(function(){const w=document.getElementById("welcome");if(!w)return;
+ const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+ const onGH=/github\.io$/.test(location.hostname);
+ document.getElementById("wlHome").innerHTML=!onGH?'Opnaðu <a href="https://gudnitho.github.io/VT27/" target="_blank" rel="noopener">gudnitho.github.io/VT27</a> í símanum og settu appið á heimaskjáinn þaðan.'
+  :standalone?'✓ Appið er komið á heimaskjáinn.'
+  :ios?'Í Safari: ýttu á Deila-hnappinn (ferningur með ör upp, stundum undir •••) og veldu „Bæta á heimaskjá“ (Add to Home Screen).'
+  :android?'Í Chrome: ýttu á ⋮ efst til hægri og veldu „Setja upp forrit“ eða „Bæta á heimaskjá“.'
+  :'Opnaðu appið í símanum og settu það á heimaskjáinn.';
+ let dp=null;const ib=document.getElementById("wlInstall");
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(!standalone)ib.hidden=false});
+ ib.addEventListener("click",async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;ib.hidden=true});
+ const open=()=>{w.hidden=false;document.documentElement.classList.add("wl-open");const c=w.querySelector(".wl-card");if(c)c.scrollTop=0};
+ const close=()=>{w.hidden=true;document.documentElement.classList.remove("wl-open");store.set("vt-welcome",1)};
+ document.getElementById("wlGo").addEventListener("click",close);
+ w.addEventListener("click",e=>{if(e.target===w)close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!w.hidden)close()});
+ window.openWelcome=open;
+ if(!store.get("vt-welcome",0)&&!/[?&]nowelcome/.test(location.search))setTimeout(open,900);
+})();
 
 /* ===== Hreyfing ===== */
 (function(){
