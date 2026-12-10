@@ -1138,11 +1138,6 @@ button.id-sug{display:block;width:100%;border:0;text-align:left;font:inherit;col
 .id-cal span{flex:1;min-width:0}.id-cal b{display:block;font:800 18px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px}
 .id-cal small{color:var(--muted);font-size:13px}.id-cal em{font-style:normal;font:800 22px/1 var(--display);color:var(--accent)}
 #daycard .id-cal{margin-top:14px}
-.nx-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:4000;width:min(92vw,460px);display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#ff5a36;color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
-.nx-toast.in{animation:nxin .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes nxin{from{transform:translate(-50%,-30px);opacity:0}}
-.nx-toast span{flex:1;min-width:0}.nx-toast b{display:block;font:800 16px/1.2 var(--display);letter-spacing:.02em}.nx-toast small{font-size:14px}
-.nx-toast button{border:0;background:rgba(255,255,255,.2);color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer}
 
 .hero.trip{height:clamp(270px,38vh,340px)}
 .hero.trip .hero-title{font-size:clamp(38px,10.5vw,64px);flex-wrap:nowrap;white-space:nowrap}
@@ -3719,16 +3714,6 @@ function renderIdag0(){const out=document.getElementById("idagOut");if(!out)retu
  {const row=out.querySelector(".id-change .chips"),sel=row&&row.querySelector('[aria-checked="true"]');if(sel)row.scrollLeft=Math.max(0,sel.offsetLeft-row.clientWidth/2+sel.offsetWidth/2)}
  out.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.day){cur=b.dataset.day;renderStrip();renderDay()}if(b.dataset.ls&&window.leidsogn)leidsogn(b.dataset.ls);showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
 }
-/* ===== Borði: næsti liður dagskrár eftir 15 mín ===== */
-(function(){let el=null;const shown={};
- function show(t,h,diff,key){if(!el){el=document.createElement("div");el.className="nx-toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el)}
-  el.innerHTML=`<span><b>Eftir ${diff} mín · kl. ${esc(t)}</b><small>${esc(h)}</small></span><button type="button" aria-label="Loka">✕</button>`;el.hidden=false;el.classList.remove("in");void el.offsetWidth;el.classList.add("in");
-  el.querySelector("button").onclick=()=>{el.hidden=true};clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true},90000);try{if(navigator.vibrate)navigator.vibrate(120)}catch(e){}}
- function check(){if(typeof DAYS==="undefined")return;const pd=parisDate(),d=DAYS.find(x=>x.date===pd);if(!d)return;const a=areaOf(d),now=parisNow();
-  idagItems(d,a).forEach(([t,h])=>{if(!/^\d\d:\d\d$/.test(t))return;const diff=mins(t)-now,key="vt-nx-"+pd+"-"+t;if(diff<=0||diff>15||shown[key])return;shown[key]=1;
-   try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}show(t,h,diff,key)})}
- setInterval(check,30000);setTimeout(check,4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});
-})();
 function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go]").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===t||(b.dataset.go==="more"&&["apres","veitingar","marielle","hopur","svaedid","slopes","pakk","lyftur"].includes(t))?"page":"false")})}
 (function(){const sh=document.getElementById("msheet");
  const open=()=>{sh.hidden=false;const f=sh.querySelector(".msheet-grid button");if(f)f.focus()},close=()=>{sh.hidden=true};
