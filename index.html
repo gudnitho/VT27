@@ -1187,6 +1187,26 @@ html.wl-open{overflow:hidden}
 .id-help{all:unset;cursor:pointer;display:block;margin:10px auto 0;font:600 13px/1.3 var(--body);color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-align:center}
 .sj-safe{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--green) 14%,var(--surface));font-size:14px;line-height:1.4}
 .sj-safe b{color:var(--green)}
+
+/* Okkar val: staðir sem hópurinn ætlar klárlega á */
+.lpick{background:#14935a!important;color:#fff!important}
+.lr-tag.ok{background:#14935a;color:#fff}
+.lpn{margin:0;font:700 14px/1.3 var(--display);letter-spacing:.03em;color:#14935a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lpn{color:#3fbf75}}
+:root[data-theme="dark"] .lpn{color:#3fbf75}
+.picks{border-left:5px solid #14935a}
+.picks h3{display:flex;align-items:center;gap:8px}
+.pk-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
+.pk-list li+li{border-top:1px solid var(--line)}
+.pk-list button{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer}
+.pk-list button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.pk-list .pk-tx{flex:1;min-width:0}
+.pk-list .pk-tx b{display:block;font-weight:700;line-height:1.25}
+.pk-list .pk-tx small{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.pk-list .pk-tx small i{font-style:normal;color:#14935a;font-weight:700}
+.pk-list em{font-style:normal;color:var(--muted);font-weight:700}
+.lcard.flash{animation:lcflash 1.6s ease}
+@keyframes lcflash{0%,40%{box-shadow:0 0 0 3px #14935a,var(--shadow)}100%{box-shadow:var(--shadow)}}
 </style>
 
 <header class="hero" id="hero">
@@ -1752,10 +1772,10 @@ const LUNCH={
  peclet:{name:"Les Aiguilles de Péclet",where:"Efst á Funitel Péclet, um 3000 m",tip:"Þrír sólpallar með útsýni yfir jökulinn — einn hæsti hádegisstaður svæðisins.",tel:"+33 4 79 00 03 76",web:"https://lesaiguillesdepeclet.com/fr/",ig:"https://www.instagram.com/lesaiguilles_depeclet/"},
  lacs:{name:"Chalet des 2 Lacs",where:"Við Traversée des 2 Lacs, ofan við þorpið (2 Lacs-kláfur eða Moutière)",tip:"Hlýlegt bistró með Savoie-réttum eldaðum við viðareld.",tel:"+33 4 79 00 28 54",web:"https://www.chalet2lacs.com/",ig:"https://www.instagram.com/chalet2lacs/"},
  fruitiere:{name:"La Fruitière – La Folie Douce",where:"Á Plein Sud-brautinni rétt ofan við þorpið",tip:"Hátíðlegur hádegisverður með útsýnispalli og après á Folie Douce beint á eftir. Borðapöntun nauðsynleg.",tel:"+33 4 79 00 04 27",web:"https://www.lafoliedouce.com/fr/restaurant-val-thorens.html",ig:"https://www.instagram.com/lafruitiere.vt/"},
- caron3200:{name:"Caron 3200",where:"Á toppi Cime Caron, 3200 m",tip:"Nýr veitingastaður, þakbar og vínbar á hæsta punkti svæðisins með 360° útsýni. Staðfestið vetraropnun.",tel:"+33 4 79 00 80 20",web:"https://www.caron3200.com/",ig:"https://www.instagram.com/caron3200m/"},
+ caron3200:{pick:1,pickNote:"Að minnsta kosti í drykk og útsýnið, jafnvel í mat",rec:"Ferðaskrifstofumaður sem var í Val Thorens í janúar 2026 mælir líka með staðnum.",name:"Caron 3200",where:"Á toppi Cime Caron, 3200 m",tip:"Nýr veitingastaður, þakbar og vínbar á hæsta punkti svæðisins með 360° útsýni. Staðfestið vetraropnun.",tel:"+33 4 79 00 80 20",web:"https://www.caron3200.com/",ig:"https://www.instagram.com/caron3200m/"},
  caron:{name:"Chalet de Caron",where:"Rétt neðan við þorpið, við Cairn- og Caron-kláfana",tip:"Fljótleg sjálfsafgreiðsla með stórum sólpalli — hentar 15 manna hópi.",tel:"+33 4 79 00 01 71",web:"https://www.caronrestaurant.com/",ig:"https://www.instagram.com/chaletdecaronvalthorens/",fb:"https://www.facebook.com/chaletdecaron.valthorens/"},
- pepe:{vin:"Kósý og hlýlegur staður, ekki partý. Svakalega góður matur. Getur verið erfitt að skíða þangað ef lítill snjór er.",name:"Chez Pépé Nicolas",where:"Milli Les Menuires og Val Thorens, um 2000 m – utan brautar, af La Chasse eða Montaulever",tip:"Uppgert smalaskýli frá 1870 með aðeins fimm borðum inni og palli með gæruskinnsstólum. Savoie-matur úr dalnum: fondú, raclette, croziflette, silungur og ostar úr eigin mjólkurbúi. Pantið borð — fyrir 15 með góðum fyrirvara.",tel:"+33 6 09 45 28 35",web:"https://gb.chezpepenicolas.com/booking/",webLabel:"Bóka borð",ig:"https://www.instagram.com/chezpepenicolas/"},
- roc7:{vin:"Góður matur og stemning, oft lifandi tónlist. Geggjað í góðu veðri þegar hægt er að borða úti.",name:"Roc Seven",where:"Efst á Roc 1-kláfnum, 2300 m",tip:"Hæsti ítalski veitingastaður 3 Vallées: eldbakaðar pizzur, ferskt pasta, útsýnispallur og DJ síðdegis.",tel:"+33 9 79 99 87 87",web:"https://bookings.zenchef.com/results?rid=356601",webLabel:"Bóka borð",ig:"https://www.instagram.com/rocseven_lesmenuires/",fb:"https://www.facebook.com/RocSevenLesMenuires"},
+ pepe:{pick:1,vin:"Kósý og hlýlegur staður, ekki partý. Svakalega góður matur. Getur verið erfitt að skíða þangað ef lítill snjór er.",name:"Chez Pépé Nicolas",where:"Milli Les Menuires og Val Thorens, um 2000 m – utan brautar, af La Chasse eða Montaulever",tip:"Uppgert smalaskýli frá 1870 með aðeins fimm borðum inni og palli með gæruskinnsstólum. Savoie-matur úr dalnum: fondú, raclette, croziflette, silungur og ostar úr eigin mjólkurbúi. Pantið borð — fyrir 15 með góðum fyrirvara.",tel:"+33 6 09 45 28 35",web:"https://gb.chezpepenicolas.com/booking/",webLabel:"Bóka borð",ig:"https://www.instagram.com/chezpepenicolas/"},
+ roc7:{pick:1,vin:"Góður matur og stemning, oft lifandi tónlist. Geggjað í góðu veðri þegar hægt er að borða úti.",name:"Roc Seven",where:"Efst á Roc 1-kláfnum, 2300 m",tip:"Hæsti ítalski veitingastaður 3 Vallées: eldbakaðar pizzur, ferskt pasta, útsýnispallur og DJ síðdegis.",tel:"+33 9 79 99 87 87",web:"https://bookings.zenchef.com/results?rid=356601",webLabel:"Bóka borð",ig:"https://www.instagram.com/rocseven_lesmenuires/",fb:"https://www.facebook.com/RocSevenLesMenuires"},
  le2800:{name:"Le 2800",where:"Á toppi Pointe de la Masse, 2804 m",tip:"Hæsti veitingastaður Les Menuires með útsýni allt til Mont Blanc. Steikur, pasta og pizzur.",tel:"+33 6 11 74 58 05",wa:true,web:"http://www.le2800.com",ig:"https://www.instagram.com/le2800restaurant/",fb:"https://www.facebook.com/le2800restaurant/"},
  bouche:{name:"Le Bouche à Oreille",where:"Á toppi Roc des 3 Marches, 2700 m",tip:"Bistró Meilleur-feðganna (La Bouitte) með 360° útsýni af tveggja hæða sólpalli.",tel:"+33 4 79 00 46 48",web:"https://lesmenuires.com/en/le-bouche-a-oreille",webLabel:"Upplýsingar",fb:"https://www.facebook.com/Le-Bouche-%C3%A0-Oreille-Les-3-Vall%C3%A9es-484360335009828"},
  etoile:{name:"L'Etoile",where:"Les Menuires, rétt ofan við Croisette (La Sapinière)",tip:"Fjölskylduvænn staður: fondue, tartiflette og hamborgari hússins.",tel:"+33 4 79 00 75 58",web:"http://letoilelesmenuires.fr/",ig:"https://www.instagram.com/letoilelesmenuires/",fb:"https://www.facebook.com/letoilelesmenuires/"},
@@ -1767,12 +1787,12 @@ const LUNCH={
  caphorn:{vin:"Einn þekktasti staður svæðisins. Geggjaður matur og mikil stemning, en fáránlega dýr.",name:"Le Cap Horn",where:"Við Altiport, Courchevel 1850",tip:"Elsti fjallaveitingastaður Courchevel (1954): stór sólpallur til suðurs, grill, Savoie-réttir og pizzur. Tekur vel á móti hópum en er mjög dýr — pantið borð fyrir 15. Frægur vínlisti.",tel:"+33 4 79 08 33 10",web:"https://www.maisontournier.com/fr/page/restaurant-cap-horn-courchevel-maison-tournier.9486.html",ig:"https://www.instagram.com/caphorn.courchevel/",fb:"https://fr-fr.facebook.com/caphorncourchevel/"},
  belair:{name:"Le Bel Air",where:"Efst á Ariondaz-kláfnum, Courchevel Moriond",tip:"Sólpallur til suðurs og Savoie-réttir. Pantið fyrir 15 með fyrirvara.",tel:"+33 4 79 08 00 93",web:"http://www.belair-courchevel.com",ig:"https://www.instagram.com/lebelair2000/"},
  chaletpierres:{name:"Le Chalet de Pierres",where:"Á Verdons-brautinni, Courchevel 1850",tip:"Þekktasti staður Courchevel: Savoie-réttir og sjávarfang á sólpalli sem snýr að Saulire. Dýr.",tel:"+33 4 79 08 18 61",web:"https://airelles.com/en/destination/courchevel-hotel/restaurants/chalet-de-pierres",fb:"https://www.facebook.com/chaletdepierres"},
- maya:{vin:"Á toppnum milli St Martin og Méribel.",name:"Maya Altitude",where:"Á toppi Tougnète 2, um 2300 m – St Martin Express upp frá Belleville-hliðinni",tip:"Brasserie og fusion: Savoie-réttir, kolagrill og tandoori-ofn, líka sushi. Lífleg stemning.",web:"https://www.sevenrooms.com/reservations/mayaaltitudemeribel",webLabel:"Bóka borð",ig:"https://www.instagram.com/maya_altitude/"},
+ maya:{pick:1,vin:"Á toppnum milli St Martin og Méribel.",name:"Maya Altitude",where:"Á toppi Tougnète 2, um 2300 m – St Martin Express upp frá Belleville-hliðinni",tip:"Brasserie og fusion: Savoie-réttir, kolagrill og tandoori-ofn, líka sushi. Lífleg stemning.",web:"https://www.sevenrooms.com/reservations/mayaaltitudemeribel",webLabel:"Bóka borð",ig:"https://www.instagram.com/maya_altitude/",fb:"https://www.facebook.com/MayaAltitude"},
  mottaret:{vin:"Góðar pizzur, einfalt og þægilegt, hægt að sitja inni og úti. Nokkrir staðir saman í þyrpingu svo auðvelt er að finna annan.",name:"Pizzeria du Mottaret",where:"Í miðju Mottaret, við rætur brekknanna – á leiðinni heim",tip:"Pizzur, pasta, steikur og Savoie-réttir. Hentugur staður á heimleiðinni því Plattières fer upp frá Mottaret.",tel:"+33 4 79 00 40 50",web:"https://maps.app.goo.gl/o9QE1KEdVYnkN9zx6",webLabel:"Kort"},
- beefbar:{vin:"Geggjaðar steikur. Æðislegt í góðu veðri, annars myndi ég ekki nenna þangað.",name:"Beefbar Méribel",where:"Á Le Coucou-hótelinu, Belvédère í Méribel – skíðað beint á veröndina",tip:"Steikhús á 7. hæð hótelsins með sólpalli. Dýrt. Opnar 12. desember.",tel:"+33 4 57 58 37 37",web:"https://www.sevenrooms.com/reservations/beefbarmeribel",webLabel:"Bóka borð",ig:"https://www.instagram.com/beefbar.meribel/"},
+ beefbar:{pick:1,pickNote:"Bara ef það er gott veður",vin:"Geggjaðar steikur. Æðislegt í góðu veðri, annars myndi ég ekki nenna þangað.",name:"Beefbar Méribel",where:"Á Le Coucou-hótelinu, Belvédère í Méribel – skíðað beint á veröndina",tip:"Steikhús á 7. hæð hótelsins með sólpalli. Dýrt. Opnar 12. desember.",tel:"+33 4 57 58 37 37",web:"https://www.sevenrooms.com/reservations/beefbarmeribel",webLabel:"Bóka borð",ig:"https://www.instagram.com/beefbar.meribel/"},
  monchu:{vin:"Við erum mjög hrifin af þessum. Gott fyrir krakkana líka.",name:"Le Monchu",where:"Á Rhodos-brautinni í Méribel, um 1750 m (Rhodos 2 / Saulire Express 1)",tip:"Savoie-réttir og pizzur í miðri brekku.",tel:"+33 4 79 22 46 09",web:"https://www.lemonchu-meribel.com",ig:"https://www.instagram.com/le_monchu/"},
- angelina:{vin:"Ef ég ætti að velja einn stað í Courchevel fyrir svona hóp yrði það þessi: langir og breiðir bekkir, pizza, pasta, hamborgarar og gott tiramisu. En þetta er nánast eins langt frá Val Thorens og hægt er, svo passið heimferðartímann.",name:"Cucina Angelina",where:"Á Portetta-hótelinu, Courchevel Moriond (1650)",tip:"Ítalskur fjallamatur, grill og pizzur. Langt frá Val Thorens: leggið af stað heim ekki seinna en kl. 13:30.",tel:"+33 4 79 08 01 47",web:"https://www.sevenrooms.com/explore/portetta/reservations/create/search/",webLabel:"Bóka borð"},
- creux:{vin:"Mjög hrifin af þessum stað, góður matur og skemmtileg stemning.",name:"La Cave des Creux",where:"Á Creux-brautinni ofan við Courchevel 1850, um 2110 m",tip:"Savoie-réttir úr hráefni frá bændum í nágrenninu, sólpallur með útsýni. Liggur á Creux-brautinni sem er í Courchevel-planinu.",tel:"+33 4 79 07 76 14",web:"https://www.cavedescreux-courchevel.com"},
+ angelina:{pick:1,pickNote:"Ef við borðum í Courchevel",vin:"Ef ég ætti að velja einn stað í Courchevel fyrir svona hóp yrði það þessi: langir og breiðir bekkir, pizza, pasta, hamborgarar og gott tiramisu. En þetta er nánast eins langt frá Val Thorens og hægt er, svo passið heimferðartímann.",name:"Cucina Angelina",where:"Á Portetta-hótelinu, Courchevel Moriond (1650)",tip:"Ítalskur fjallamatur, grill og pizzur. Langt frá Val Thorens: leggið af stað heim ekki seinna en kl. 13:30.",tel:"+33 4 79 08 01 47",web:"https://www.sevenrooms.com/explore/portetta/reservations/create/search/",webLabel:"Bóka borð",ig:"https://www.instagram.com/portettahotel/",igLabel:"Instagram (Portetta)"},
+ creux:{vin:"Mjög hrifin af þessum stað, góður matur og skemmtileg stemning.",name:"La Cave des Creux",where:"Á Creux-brautinni ofan við Courchevel 1850, um 2110 m",tip:"Savoie-réttir úr hráefni frá bændum í nágrenninu, sólpallur með útsýni. Liggur á Creux-brautinni sem er í Courchevel-planinu.",tel:"+33 4 79 07 76 14",web:"https://www.cavedescreux-courchevel.com",ig:"https://www.instagram.com/lacavedescreux/"},
  soucoupe:{vin:"Geggjaðar steikur. Í góðu veðri er veröndin frábær og útsýnið sturlað — stundum sjást flugvélar lenda og taka á loft á stuttri flugbrautinni við Altiport.",name:"La Soucoupe",where:"Við Col de la Loze, milli Courchevel og Méribel",tip:"Sveitalegur staður með kjöti grilluðu yfir opnum eldi.",tel:"+33 4 79 08 21 34",web:"https://www.lasoucoupecourchevel.com/",ig:"https://www.instagram.com/la_soucoupe_courchevel/",fb:"https://www.facebook.com/La-soucoupe-courchevel-104394694409291/"}
 };
 
@@ -2113,11 +2133,15 @@ setTimeout(function(){
   {id:"me",name:"Méribel",sub:"Skógurinn, Altiport og Saulire",c:"var(--green)",k:["monchu","mottaret","beefbar","plandesmains","rondpoint","blanchot","pierres"]},
   {id:"co",name:"Courchevel",sub:"1850, Moriond og Col de la Loze",c:"var(--accent)",k:["angelina","soucoupe","creux","caphorn","chaletpierres","belair"]}];
  function card(k){const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
-  return `<article class="lcard"><h4>${esc(l.name)}</h4><p class="lunch-w">${esc(l.where)}</p><p class="ltip">${esc(l.tip)}</p>${l.vin?`<p class="lvin"><b>Meðmæli Mörtu</b>${esc(l.vin)}</p>`:""}
-   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">Instagram</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}</div>
+  return `<article class="lcard${l.pick?" first":""}" id="lc-${k}">${l.pick?'<span class="lpick">Okkar val</span>':""}<h4>${esc(l.name)}</h4>${l.pickNote?`<p class="lpn">${esc(l.pickNote)}</p>`:""}<p class="lunch-w">${esc(l.where)}</p><p class="ltip">${esc(l.tip)}</p>${l.vin?`<p class="lvin"><b>Meðmæli Mörtu</b>${esc(l.vin)}</p>`:""}${l.rec?`<p class="lvin"><b>Meðmæli</b>${esc(l.rec)}</p>`:""}
+   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">${esc(l.igLabel||"Instagram")}</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}</div>
    ${l.tel?`<p class="lnum"><span class="copy">${esc(l.tel)}</span></p>`:""}</article>`}
  const list=document.getElementById("eatList"),chips=document.getElementById("eatChips");if(!list)return;
- list.innerHTML=G.map(g=>`<section class="eat-g" id="eat-${g.id}"><div class="eat-gh"><i style="background:${g.c}"></i><h3>${esc(g.name)}</h3><span>${g.k.filter(k=>LUNCH[k]).length} staðir</span></div><p class="eat-gs">${esc(g.sub)}</p><div class="lgrid">${g.k.map(card).join("")}</div></section>`).join("");
+ const PK=["roc7","pepe","caron3200","beefbar","maya","angelina"].filter(k=>LUNCH[k]),gOf=k=>(G.find(g=>g.k.includes(k))||{}).name||"";
+ const picksHTML=`<section class="box picks"><h3>Okkar val</h3><p class="note" style="margin:0">Staðirnir sem hópurinn ætlar klárlega á. Ýttu á stað til að sjá nánar.</p><ul class="pk-list">${PK.map(k=>{const l=LUNCH[k];return`<li><button type="button" data-pk="${k}"><span class="pk-tx"><b>${esc(l.name)}</b><small>${esc(gOf(k))}${l.pickNote?` · <i>${esc(l.pickNote)}</i>`:""}</small></span><em aria-hidden="true">→</em></button></li>`}).join("")}</ul></section>`;
+ const ord=ks=>ks.filter(k=>LUNCH[k]&&LUNCH[k].pick).concat(ks.filter(k=>!(LUNCH[k]&&LUNCH[k].pick)));
+ list.innerHTML=picksHTML+G.map(g=>`<section class="eat-g" id="eat-${g.id}"><div class="eat-gh"><i style="background:${g.c}"></i><h3>${esc(g.name)}</h3><span>${g.k.filter(k=>LUNCH[k]).length} staðir</span></div><p class="eat-gs">${esc(g.sub)}</p><div class="lgrid">${ord(g.k).map(card).join("")}</div></section>`).join("");
+ list.querySelectorAll("[data-pk]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById("lc-"+b.dataset.pk);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}));
  chips.innerHTML=G.map(g=>`<button type="button" data-eat="${g.id}"><i style="background:${g.c}"></i>${esc(g.name)}</button>`).join("");
  chips.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById("eat-"+b.dataset.eat);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}));
 },0);
@@ -2127,13 +2151,13 @@ const AREAS={
   sub:"Heimasvæðið: Péclet-jökullinn, Cime Caron í 3200 m og langar rauðar með stórkostlegu útsýni.",
   items:[
    ["09:00","Funitel Péclet","Christine (rauð) og Tête Ronde (blá) af Péclet-jöklinum."],
-   ["10:30","Caron + Cime Caron (3200 m)","Cairn (blá) niður að Caron-kláfnum, Caron- og Cime Caron-kláfarnir upp og svo Col de l'Audzin og Cime — tvær langar rauðar af hæsta punktinum. Cime Caron-kláfurinn gengur 9:30–16:25."],
+   ["10:30","Caron + Cime Caron (3200 m)","Cairn (blá) niður að Caron-kláfnum, Caron- og Cime Caron-kláfarnir upp og svo Col de l'Audzin og Cime — tvær langar rauðar af hæsta punktinum. Cime Caron-kláfurinn gengur 9:30–16:25. Stoppið í drykk á Caron 3200 á toppnum og njótið útsýnisins."],
    ["12:15","Cascades-stólalyftan","Upp að hádegisstaðnum."],
    ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
    ["13:45","Cascades-stólalyftan","Upp og Dalles og 2 Combes (grænar) niður í þorpið."],
    ["14:30","Grand Fond","Falaise (rauð) og Chamois (blá) frá Col de Rosaël."]],
   runs:[["r","Col de l'Audzin","Löng rauð frá Cime Caron með útsýni yfir allan Belleville-dalinn"],["r","Cime","Ný rauð frá toppi Cime Caron (3200 m)"],["r","Christine","Rauð af Péclet-jöklinum"],["b","Tête Ronde","Breið blá af Péclet"],["r","Falaise","Löng rauð frá Col de Rosaël"],["b","Chamois","Blá við Col de Rosaël"],["k","Combe de Caron","Fræga svarta brekkan — fyrir þá sterkustu"]],
-  lunches:["marine","peclet","lacs","fruitiere","pepe"],
+  lunches:["marine","caron3200","pepe","peclet","lacs","fruitiere"],
   tips:["Cime Caron er besti útsýnisstaðurinn í Val Thorens — farið snemma ef það er heiðskírt.","Í þoku sést lítið hér uppi; þá er betra að velja Méribel."]},
  orelle:{id:"orelle",zone:"VT",chip:"Val Thorens + Orelle",title:"Orelle – Lory, Coraïa og Mauriennaise",
   sub:"Fjórði dalurinn: hæsta brekka 3 Vallées frá 3230 m og langar leiðir niður í Plan Bouchet.",
@@ -2173,7 +2197,7 @@ const AREAS={
    ["15:00","Tougnète-kláfurinn","Upp á Tougnète og Martre (blá) niður til Mottaret."],
    ["15:30","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."]],
   runs:[["r","Combe du Vallon","Ein lengsta rauða brekka 3 Vallées, um 1000 m fall frá 2952 m"],["b","Lac de la Chambre","Blá frá útsýnisstaðnum Col de la Chambre"],["b","Roc de Fer","Blá frá útsýnisstaðnum Roc de Fer"],["b","Ours","Blá niður skóginn til Mottaret"]],
-  lunches:["plandesmains","monchu","pierres","mottaret","rondpoint","blanchot"],
+  lunches:["plandesmains","beefbar","monchu","pierres","mottaret","rondpoint","blanchot"],
   tips:["Skógurinn fyrir neðan Mottaret er besti staðurinn í þoku.","Heimferðin er fasti dagsins: komin í Mottaret ekki seinna en 15:30."]},
  me2:{id:"me2",zone:"ME",chip:"Méribel · Saulire",title:"Méribel – Saulire, Mauduit og St Martin",
   sub:"Alouette, útsýnið af Saulire, Mauduit niður í Méribel og hádegi á leiðinni til St Martin.",
@@ -2181,12 +2205,12 @@ const AREAS={
    ["09:00","Plein Sud-stólalyftan + Funitel 3 Vallées","Upp á Col de la Chambre og Alouette (rauð) niður til Mottaret."],
    ["09:45","Pas du Lac-kláfurinn","Upp á Saulire (2738 m) og Mauduit (rauð) niður í Méribel."],
    ["10:45","Saulire Express","Aftur upp og Biche (blá) og Blanchot niður um Altiport."],
-   ["12:00","Tougnète-kláfurinn","Biolley (blá) niður til St Martin."],
+   ["12:00","Tougnète-kláfurinn","Upp á Tougnète. Maya Altitude er við Crêtes-brautina rétt við toppinn."],
    ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
-   ["14:00","St Martin 1-lyftan + St Martin Express-stólalyftan","Upp á Tougnète og Gros Tougne (blá) og Violette (græn) niður til Les Menuires."],
+   ["14:00","Biolley niður til St Martin","Biolley (blá) niður til St Martin, svo St Martin 1-lyftan og St Martin Express-stólalyftan upp á Tougnète aftur og Gros Tougne (blá) og Violette (græn) niður til Les Menuires."],
    ["15:15","Menuires-lyftan + Mont de la Chambre-stólalyftan","Pluviomètre (blá) heim til Val Thorens."]],
   runs:[["r","Alouette","Rauð frá Col de la Chambre niður til Mottaret"],["r","Mauduit","Löng rauð frá Saulire alla leið niður í Méribel"],["b","Biche","Blá frá Saulire"],["b","Biolley","Blá niður til St Martin"]],
-  lunches:["laloy","maya","monchu","pierres","beefbar","blanchot","rondpoint"],
+  lunches:["maya","beefbar","laloy","monchu","pierres","blanchot","rondpoint"],
   tips:["Saulire er einn besti útsýnisstaður 3 Vallées — þar sést yfir alla dalina.","Farið ekki of seint frá St Martin."]},
  co:{id:"co",zone:"CO",chip:"Courchevel",title:"Courchevel – Creux, Combe Saulire og Signal",
   sub:"Best á laugardegi þegar fáir eru í brekkunum. Löng Creux-brautin, Combe Saulire og útsýnið af Signal.",
@@ -2196,13 +2220,11 @@ const AREAS={
    ["10:00","Creux","Löng blá frá Saulire niður til Courchevel 1850."],
    ["10:45","Vizelle-kláfurinn","Aftur upp og Combe Saulire (rauð) niður."],
    ["11:30","Chenus-kláfurinn","Lac Bleu (blá) niður til 1850 og blá tengileið áfram niður til Moriond."],
-   ["12:15","Ariondaz-kláfurinn","Upp frá Moriond."],
-   ["12:30","Petites Bosses og Altiport","Bláar yfir að Altiport."],
-   ["12:45","Hádegismatur á Cap Horn","Við Altiport — pantið borð fyrirfram."],
-   ["14:00","LEGGJA AF STAÐ HEIM","Vizelle-kláfurinn upp á Saulire og Marcassin og Aigle (rauðar) niður til Mottaret."],
+   ["12:00","Hádegismatur á Cucina Angelina","Á Portetta-hótelinu í Moriond. Pantið borð fyrir 15 fyrirfram."],
+   ["13:30","LEGGJA AF STAÐ HEIM","Ariondaz-kláfurinn upp frá Moriond, Petites Bosses og Altiport (bláar) yfir til 1850, svo Vizelle-kláfurinn upp á Saulire og Marcassin og Aigle (rauðar) niður til Mottaret."],
    ["15:30","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."]],
   runs:[["b","Creux","Ein lengsta brekka Courchevel, frá Saulire niður til 1850"],["r","Combe Saulire","Rauð og nýtroðin á morgnana"],["b","Lac Bleu","Blá frá Chenus"],["b","Altiport","Blá yfir til 1850"]],
-  lunches:["caphorn","creux","soucoupe","angelina","belair","pierres","chaletpierres"],
+  lunches:["angelina","caphorn","creux","soucoupe","belair","pierres","chaletpierres"],
   tips:["Krefst þess að Saulire sé opin — ef vindur eða þoka, veljið annað svæði.","Lokatími tengilyftna er fasti dagsins — athugið hann um morguninn."]}
 };
 const AREA_ORDER=["vt","orelle","menuires","me1","me2","co"];
@@ -2289,7 +2311,7 @@ function tl(items){return `<ol class="timeline">${items.map(([t,h,txt,p],ix)=>`<
 function lunchHTML(l){return l?`<div class="lunch"><div class="lunch-k">Hádegismatur</div><h3>${esc(l.name)}</h3><p class="lunch-w">${esc(l.where)}</p><p>${esc(l.tip)}</p>${l.alt?`<p class="lunch-alt"><b>Varakostur:</b> ${esc(l.alt)}</p>`:""}</div>`:""}
 function lunchesHTML(keys){if(!keys||!keys.length)return"";
  return `<section class="lunches box"><div class="lunch-k">Hádegismatur · tillögur</div><ul class="lrows">${keys.map((k,i)=>{const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
-  return `<li><span class="lr-tx"><b>${esc(l.name)}${i===0?'<em class="lr-tag">Fyrsta val</em>':""}${l.vin?'<em class="lr-tag m">Meðmæli Mörtu</em>':""}</b><small>${esc(l.where)}</small></span>${l.tel?`<a class="lr-tel" href="tel:${esc(telRaw)}" aria-label="Hringja í ${esc(l.name)}">☎ ${esc(l.tel)}</a>`:(l.web?`<a class="lr-tel" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:"")}</li>`}).join("")}</ul><button type="button" class="lr-more">Allar upplýsingar og fleiri staðir í Matur &amp; Après →</button></section>`}
+  return `<li><span class="lr-tx"><b>${esc(l.name)}${l.pick?'<em class="lr-tag ok">Okkar val</em>':(i===0?'<em class="lr-tag">Fyrsta val</em>':"")}${l.vin?'<em class="lr-tag m">Meðmæli Mörtu</em>':""}</b><small>${l.pickNote?esc(l.pickNote)+" · ":""}${esc(l.where)}</small></span>${l.tel?`<a class="lr-tel" href="tel:${esc(telRaw)}" aria-label="Hringja í ${esc(l.name)}">☎ ${esc(l.tel)}</a>`:(l.web?`<a class="lr-tel" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:"")}</li>`}).join("")}</ul><button type="button" class="lr-more">Allar upplýsingar og fleiri staðir í Matur &amp; Après →</button></section>`}
 function calHTML(){return ""}
 function tipsHTML(t){return t&&t.length?`<div class="box"><h3>Gott að vita</h3><ul>${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
 function renderDay(){
@@ -2948,21 +2970,21 @@ var GZ={
   S:"Les Menuires,Croisette,Reberty,Le Bettex,Preyerand,Mont de la Chambre",V:"Roc Seven,Roc 7,L'Etoile,Etoile"},
  bruyeres:{L:"Bruyères 1,Bruyères 2,Bruyères",B:"",S:"",V:""},
  masse:{L:"Pointe de la Masse,Masse,La Masse",B:"Fred Covili,Lac Noir,Bouquetin,Crêtes,Liberty Ride,Longet,Rochers,Bd de la Tête,Dame Blanche,Mur Rouge,Masse",S:"Pointe de la Masse,La Masse",V:"Le 2800,2800"},
- tougnete:{L:"Roc de Tougne",B:"Bartavelle,Julie,Teppes,Dahu",S:"Tougnète,Tougnete,Mont de la Challe",V:""},
+ tougnete:{L:"Roc de Tougne",B:"Bartavelle,Julie,Teppes,Dahu",S:"Tougnète,Tougnete,Mont de la Challe",V:"Maya Altitude,Maya"},
  stmartin:{L:"St Martin 1,Saint Martin 1,St Martin Express,Saint Martin Express",B:"Biolley,Loy,Planes,Jérusalem,Verdet,Village,Marières,Pramint,Pelozet,Fémaz,Cherferie,Liberty Ride",S:"Saint-Martin-de-Belleville,St Martin,Saint Martin",V:"La Loy"},
  plandesmains:{L:"Plan des Mains,Bouquetin,Côte Brune,Châtelet,Chatelet",B:"Ibex,Venturon,Alouette,Lac de la Chambre,Rossignol,Sittelle,Mouflon,Boardercross,Turn & Run,Snowpark,Campagnol,Open Park",S:"Plan des Mains,Snowpark Méribel",V:"Le Plan des Mains"},
  montvallon:{L:"Mont Vallon",B:"Combe du Vallon",S:"Mont Vallon",V:""},
  mottaret:{L:"Plattières,Plattieres,Pas du Lac,Pas du Lac 1,Pas du Lac 2,Combes 1,Combes 2,Combes,Mures Rouges,Chalets",B:"Ours,Yeti Park,Perdrix,Fouine,Martre,Combe Laitelet,Aigle,Chardonneret,Niverolle,Grande Rosière,Sanglier,Marcassin,Biche,Couloir Tournier,Tournier",S:"Méribel-Mottaret,Mottaret",V:""},
  meribel:{L:"Saulire Express,Saulire Express 1,Saulire Express 2,Rhodos,Côtes,Adret,Altiport,Inuits,Dent de Burgin,Loze,Morel,Golf,Tougnète 1,Tougnète 2,Tougnete 1,Tougnete 2,Legends,Stade,Arpasson,Caves,Cherferie,Olympic,Olympe,Olympe 2",
   B:"Mauduit,Truite,Morel,Golf,Hulotte,Lapin,Forêt,Doron,Rhodos,Blanchot,Renardeau,Marmotte,Chamois,Renard,Geai,Tétras,Pic Bleu,Bd de la Loze,Slalom,Piste des Animaux,Piste des Inuits,Lièvre,Bosses,Eterlou,Escargot,Grive,Bumpy Run,Speedy Run,Funny Run,Choucas,Gypaète,Roc de Fer,Face,Gélinotte,Daguet,Raffort,Villages,Combe Tougnète,Écureuil,Faon,Blaireau,Buse,Coqs,Pouillard,Stade",
-  S:"Méribel,Meribel,Méribel Centre,Chaudanne,Le Rond Point,Rond Point,Altiport Méribel,Méribel Village,Le Raffort,Chandon,Roc de Fer,Cherferie",V:"Le Blanchot,Rond Point,La Folie Douce Méribel"},
+  S:"Méribel,Meribel,Méribel Centre,Chaudanne,Le Rond Point,Rond Point,Altiport Méribel,Méribel Village,Le Raffort,Chandon,Roc de Fer,Cherferie",V:"Le Blanchot,Rond Point,La Folie Douce Méribel,Beefbar,Beef Bar,Le Coucou"},
  saulire:{L:"",B:"Freeride Lab,Roches Grises",S:"Saulire,La Saulire,Sommet Saulire,Creux Noirs",V:"Pierres Plates,Les Pierres Plates"},
  c1850:{L:"Vizelle,Saulire,Chenus,Verdons,Jardin,Alpin,Etoiles,Étoiles,Bellecôte,Cospillot,Ferme,Altiport,Pralong,Biollay,Suisses,Marmottes,Aiguille du Fruit,Chanrossa,Sources,Rocher de l'Ombre,Loze,Plantrey,Epicéa,Epicea",
   B:"Combe Saulire,Combe de la Saulire,Creux,Lac Creux,Cave des Creux,Altipôle,Mur,Altiport,Park City,Suisses,Marquetty,Praméruel,Plan du Vah,Lac Bleu,Anémones,Coqs,Loze Est,Loze,Jantzen,Petit Dou,Dou du Midi,Jean Blanc,Arolles,Renards,Family Park,Téléphone,Pylônes,Bosses,Saulire,Grand Couloir,Jean Pachod,Chanrossa,Marmottes,Biollay,Pralong,Bellecôte,Sources,Col de la Loze",
   S:"Courchevel,Courchevel 1850,1850,Biollay,Chenus,Col de la Loze,Altiport Courchevel,Croisette Courchevel",V:"Cap Horn,Le Cap Horn,Chalet de Pierres,Le Chalet de Pierres,La Soucoupe,Soucoupe"},
  moriond:{L:"Ariondaz,Chapelets,Signal,Rochers,Roc Mugnier,Pyramides,Petite Bosse,Granges,Belvédère,Mickey,Petit Moriond,Grandes Combes,Roc Merlet",
   B:"Boix Vives,Bel Air,Praline,Pralinette,Grange,Marquis,Cèpes,Indiens,Gentianes,Grandes Bosses,Gdes Bosses,Petites Bosses,Easy Way,Lac Ariondaz,Montagnes Russes,Plan Mugnier,Roc Mugnier,Pyramides,Signal,Carabosse,Natural Canyon,Western Ski Park,Belvédère,Roc Merlet,Chapelets",
-  S:"Courchevel Moriond,Moriond,Courchevel 1650,1650,Signal",V:"Le Bel Air,Bel Air"},
+  S:"Courchevel Moriond,Moriond,Courchevel 1650,1650,Signal",V:"Le Bel Air,Bel Air,Cucina Angelina,Angelina,Portetta"},
  village:{L:"Grangettes,Tovets,Roys",B:"Tovets,Déviation,Dou du Midi",S:"Courchevel Village,Courchevel 1550,1550",V:""},
  lepraz:{L:"Praz,Forêt",B:"L'Eclipse,Eclipse,Amoureux,Brigues,St Bon,Murettes",S:"Courchevel Le Praz,Le Praz,1300,Olympic Ski Jumping Stadium",V:""},
  latania:{L:"La Tania,Dou des Lanches,Bouc Blanc,Stade,Gros Murger",B:"Bouc Blanc,Lanches,Dou des Lanches,Folyères,Moretta,Plan Fontaine,Stade",S:"Courchevel La Tania,La Tania,1400",V:""}
