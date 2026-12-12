@@ -3843,7 +3843,8 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
   ul=document.createElement("div");ul.className="qm";ul.setAttribute("role","menu");ul.setAttribute("aria-label","Hoppa beint á síðu");
   ul.innerHTML=ORDER.map((t,i)=>'<button type="button" role="menuitem" class="qm-item'+(t===curTab?" cur":"")+'" data-t="'+t+'" style="--i:'+i+';--qc:'+QC[t]+'"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t]+'</svg></i>'+label(t).replace(/&/g,"&amp;")+'</button>').join("");
   ul.addEventListener("click",e=>{const it=e.target.closest(".qm-item");if(it)go(it.dataset.t)});
-  document.body.append(bg,ul)}
+  document.body.append(bg,ul);
+  [...ul.children].sort((x,y)=>y.offsetWidth-x.offsetWidth).forEach((el,i)=>{el.style.setProperty("--i",i);ul.appendChild(el)})}
  function hide(){if(!open)return;open=false;mb.classList.remove("qm-on");hot=null;const a=bg,b=ul;bg=ul=null;
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;a.classList.add("out");b.classList.add("out");setTimeout(()=>{a.remove();b.remove()},reduce?0:190)}
  function go(t){hide();showTab(t);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}
