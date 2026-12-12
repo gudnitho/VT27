@@ -1188,7 +1188,8 @@ html.wl-open{overflow:hidden}
 .sj-safe{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--green) 14%,var(--surface));font-size:14px;line-height:1.4}
 .sj-safe b{color:var(--green)}
 
-/* Okkar val: staðir sem hópurinn ætlar klárlega á */
+/* Á óskalista: staðir ofarlega á listanum */
+.lcard.first h4{padding-right:104px}
 .lpick{background:#14935a!important;color:#fff!important}
 .lr-tag.ok{background:#14935a;color:#fff}
 .lpn{margin:0;font:700 14px/1.3 var(--display);letter-spacing:.03em;color:#14935a}
@@ -2133,12 +2134,12 @@ setTimeout(function(){
   {id:"me",name:"Méribel",sub:"Skógurinn, Altiport, Saulire og Tougnète",c:"var(--green)",k:["monchu","mottaret","beefbar","maya","plandesmains","rondpoint","blanchot","pierres"]},
   {id:"co",name:"Courchevel",sub:"1850, Moriond og Col de la Loze",c:"var(--accent)",k:["angelina","soucoupe","creux","caphorn","chaletpierres","belair"]}];
  function card(k){const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
-  return `<article class="lcard${l.pick?" first":""}" id="lc-${k}">${l.pick?'<span class="lpick">Okkar val</span>':""}<h4>${esc(l.name)}</h4>${l.pickNote?`<p class="lpn">${esc(l.pickNote)}</p>`:""}<p class="lunch-w">${esc(l.where)}</p><p class="ltip">${esc(l.tip)}</p>${l.vin?`<p class="lvin"><b>Meðmæli Mörtu</b>${esc(l.vin)}</p>`:""}${l.rec?`<p class="lvin"><b>Meðmæli</b>${esc(l.rec)}</p>`:""}
+  return `<article class="lcard${l.pick?" first":""}" id="lc-${k}">${l.pick?'<span class="lpick">Á óskalista</span>':""}<h4>${esc(l.name)}</h4>${l.pickNote?`<p class="lpn">${esc(l.pickNote)}</p>`:""}<p class="lunch-w">${esc(l.where)}</p><p class="ltip">${esc(l.tip)}</p>${l.vin?`<p class="lvin"><b>Meðmæli Mörtu</b>${esc(l.vin)}</p>`:""}${l.rec?`<p class="lvin"><b>Meðmæli</b>${esc(l.rec)}</p>`:""}
    <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">${esc(l.igLabel||"Instagram")}</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}</div>
    ${l.tel?`<p class="lnum"><span class="copy">${esc(l.tel)}</span></p>`:""}</article>`}
  const list=document.getElementById("eatList"),chips=document.getElementById("eatChips");if(!list)return;
  const PK=["roc7","pepe","caron3200","beefbar","maya","angelina"].filter(k=>LUNCH[k]),gOf=k=>(G.find(g=>g.k.includes(k))||{}).name||"";
- const picksHTML=`<section class="box picks"><h3>Okkar val</h3><p class="note" style="margin:0">Staðirnir sem hópurinn ætlar klárlega á. Ýttu á stað til að sjá nánar.</p><ul class="pk-list">${PK.map(k=>{const l=LUNCH[k];return`<li><button type="button" data-pk="${k}"><span class="pk-tx"><b>${esc(l.name)}</b><small>${esc(l.area||gOf(k))}${l.pickNote?` · <i>${esc(l.pickNote)}</i>`:""}</small></span><em aria-hidden="true">→</em></button></li>`}).join("")}</ul></section>`;
+ const picksHTML=`<section class="box picks"><h3>Á óskalistanum</h3><p class="note" style="margin:0">Staðir sem eru ofarlega á listanum fyrir ferðina. Ekkert er ákveðið enn. Ýttu á stað til að sjá nánar.</p><ul class="pk-list">${PK.map(k=>{const l=LUNCH[k];return`<li><button type="button" data-pk="${k}"><span class="pk-tx"><b>${esc(l.name)}</b><small>${esc(l.area||gOf(k))}${l.pickNote?` · <i>${esc(l.pickNote)}</i>`:""}</small></span><em aria-hidden="true">→</em></button></li>`}).join("")}</ul></section>`;
  const ord=ks=>ks.filter(k=>LUNCH[k]&&LUNCH[k].pick).concat(ks.filter(k=>!(LUNCH[k]&&LUNCH[k].pick)));
  list.innerHTML=picksHTML+G.map(g=>`<section class="eat-g" id="eat-${g.id}"><div class="eat-gh"><i style="background:${g.c}"></i><h3>${esc(g.name)}</h3><span>${g.k.filter(k=>LUNCH[k]).length} staðir</span></div><p class="eat-gs">${esc(g.sub)}</p><div class="lgrid">${ord(g.k).map(card).join("")}</div></section>`).join("");
  list.querySelectorAll("[data-pk]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById("lc-"+b.dataset.pk);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}));
@@ -2311,7 +2312,7 @@ function tl(items){return `<ol class="timeline">${items.map(([t,h,txt,p],ix)=>`<
 function lunchHTML(l){return l?`<div class="lunch"><div class="lunch-k">Hádegismatur</div><h3>${esc(l.name)}</h3><p class="lunch-w">${esc(l.where)}</p><p>${esc(l.tip)}</p>${l.alt?`<p class="lunch-alt"><b>Varakostur:</b> ${esc(l.alt)}</p>`:""}</div>`:""}
 function lunchesHTML(keys){if(!keys||!keys.length)return"";
  return `<section class="lunches box"><div class="lunch-k">Hádegismatur · tillögur</div><ul class="lrows">${keys.map((k,i)=>{const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
-  return `<li><span class="lr-tx"><b>${esc(l.name)}${l.pick?'<em class="lr-tag ok">Okkar val</em>':(i===0?'<em class="lr-tag">Fyrsta val</em>':"")}${l.vin?'<em class="lr-tag m">Meðmæli Mörtu</em>':""}</b><small>${l.pickNote?esc(l.pickNote)+" · ":""}${esc(l.where)}</small></span>${l.tel?`<a class="lr-tel" href="tel:${esc(telRaw)}" aria-label="Hringja í ${esc(l.name)}">☎ ${esc(l.tel)}</a>`:(l.web?`<a class="lr-tel" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:"")}</li>`}).join("")}</ul><button type="button" class="lr-more">Allar upplýsingar og fleiri staðir í Matur &amp; Après →</button></section>`}
+  return `<li><span class="lr-tx"><b>${esc(l.name)}${l.pick?'<em class="lr-tag ok">Á óskalista</em>':(i===0?'<em class="lr-tag">Fyrsta val</em>':"")}${l.vin?'<em class="lr-tag m">Meðmæli Mörtu</em>':""}</b><small>${l.pickNote?esc(l.pickNote)+" · ":""}${esc(l.where)}</small></span>${l.tel?`<a class="lr-tel" href="tel:${esc(telRaw)}" aria-label="Hringja í ${esc(l.name)}">☎ ${esc(l.tel)}</a>`:(l.web?`<a class="lr-tel" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:"")}</li>`}).join("")}</ul><button type="button" class="lr-more">Allar upplýsingar og fleiri staðir í Matur &amp; Après →</button></section>`}
 function calHTML(){return ""}
 function tipsHTML(t){return t&&t.length?`<div class="box"><h3>Gott að vita</h3><ul>${t.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
 function renderDay(){
