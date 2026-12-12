@@ -1275,9 +1275,8 @@ html.wl-open{overflow:hidden}
 /* ===== Smáatriði 2 (des. 2026) ===== */
 /* 1 pakklisti */
 .check li{position:relative;border-radius:10px}
-.check li.just.on{animation:pkrow .9s ease-out}
-.check li.just.on input{animation:ckpop .42s cubic-bezier(.3,1.7,.5,1)}
-@keyframes ckpop{0%{transform:scale(.5)}60%{transform:scale(1.3)}100%{transform:none}}
+.check li.just input{animation:ckpop .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes ckpop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:none}}
 @keyframes pkrow{0%{background:rgba(74,222,128,.24)}100%{background:transparent}}
 #packlist .box.done h3::after{content:"Klárt!";margin-left:10px;display:inline-block;vertical-align:5px;font:800 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#4ADE80;color:#062A12}
 #packlist .box.justdone{animation:pkdone 1.1s ease-out}
@@ -1331,7 +1330,7 @@ html.wl-open{overflow:hidden}
 @keyframes splrise{from{transform:scaleY(.3);opacity:0}}
 @keyframes spldraw{to{stroke-dashoffset:0}}
 @keyframes spltx{from{opacity:0;transform:translateY(16px)}}
-@media (prefers-reduced-motion:reduce){.check li.just.on,.check li.just.on input,#packlist .box.justdone,#packlist .box.justdone h3::after,#tab-pakk.pk-all .progress div,.dday,.id-rail b::after,.pk-snow,#liftBoard .sc.ok b,.offb{animation:none}}
+@media (prefers-reduced-motion:reduce){.check li.just input,#packlist .box.justdone,#packlist .box.justdone h3::after,#tab-pakk.pk-all .progress div,.dday,.id-rail b::after,.pk-snow,#liftBoard .sc.ok b,.offb{animation:none}}
 </style>
 
 <header class="hero" id="hero">
@@ -2407,7 +2406,7 @@ const PACK={
  "Skíðaföt & búnaður":["Skíðajakki","Skíðabuxur","Millilag að ofan (flís/ull)","Grunnlag að ofan (ull)","Grunnlag að neðan (ull)","Skíðasokkar (3–4 pör)","Hanskar / vettlingar + auka par","Húfa / buff / kragi","Skíðahjálmur","Skíðagleraugu","Skíðaskór (ef eigin)","Skíði/bretti & stafir (ef eigin)","Gul eða appelsínugul linsa í skíðagleraugun (fyrir flatt ljós)"],
  "Föt":["Betri föt fyrir kvöldmatinn","Kósýföt / heimaföt","Sokkar","Nærföt","Inniskór","Náttföt","Sundföt (spa á Marielle)","Úlpa / kápa / jakki","Húfa","Vetrarskór með gripi","Sólgleraugu"],
  "Snyrtitaskan":["Sólarvörn SPF 50","Varasalvi með sólarvörn","Tannbursti & tannkrem","Hárbursti","Kæli- & hitakrem","Sjampó & hárnæring","Verkjalyf & önnur lyf","Plástrar","Hælsærisplástrar","Krem & húðvörur","Ilmvatn / rakspíri","Svitalyktareyðir","Bómull & eyrnapinnar","Steinefnatöflur / sölt (t.d. Nuun)","Hálsbrjóstsykur"],
- "Allt hitt":["Sími","Hleðslutæki","Hleðslubanki","Heyrnartól","Greiðslukort","Reiðufé (evrur)","Vegabréf","Evrópska sjúkratryggingakortið","Ferðatrygging sem nær yfir skíði","Handspritt","Lítill bakpoki fyrir daginn","Vatnsbrúsi","Orkustangir / snakk í vasann","Handahitarar","Fjöltengi fyrir herbergið","GoPro / Insta360"],
+ "Allt hitt":["Sími","Hleðslutæki","Hleðslubanki","Heyrnartól","Greiðslukort","Reiðufé (evrur)","Vegabréf","Evrópska sjúkratryggingakortið","Ferðatrygging sem nær yfir skíði","Handspritt","Lítill bakpoki fyrir daginn","Vatnsbrúsi","Orkustangir / snakk í vasann","Handahitarar","Fjöltengi fyrir herbergið","GoPro / Insta360","Nuddbyssa"],
  "Bókunarstaðfestingar":["Flug (Icelandair + SAS)","Skíða- og brettatöskur bókaðar","Alps2Alps rúta","Hotel Marielle","Skíðaleiga","Lyftupassar"]
 };
 
@@ -3941,24 +3940,24 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);
  const _sb=window.syncBnav;if(typeof _sb==="function")window.syncBnav=function(t){_sb(t);bar.style.setProperty("--spc",PC[t]||"var(--accent)");setTimeout(upd,50)};
  upd()})();
-/* ===== 1 Pakklisti: hak-hreyfing og fögnuður ===== */
+/* ===== 1 Pakklisti: hakið uppfærist á staðnum (ekkert endurteiknað) og fögnuður ===== */
 (function(){const list=document.getElementById("packlist");if(!list||typeof renderPack!=="function")return;
  const reduce=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
- let last=null;list.addEventListener("change",e=>{const i=e.target;if(i&&i.dataset&&i.dataset.k)last={k:i.dataset.k,on:i.checked}},true);
- const doneCats=()=>[...list.querySelectorAll(".box")].map(b=>{const ins=b.querySelectorAll("input");return ins.length>0&&[...ins].every(x=>x.checked)});
  function burst(el,n){if(!el||!window.mvPuff||reduce())return;const r=el.getBoundingClientRect();for(let k=0;k<3;k++)setTimeout(()=>mvPuff(r.left+r.width*(.15+.3*k),r.top+r.height/2,Math.round(n/3),70),k*90)}
  function bigBurst(){if(!window.mvPuff||reduce())return;for(let k=0;k<12;k++)setTimeout(()=>mvPuff(innerWidth*(.1+Math.random()*.8),innerHeight*(.2+Math.random()*.45),14,120),k*110)}
- let before=doneCats();const _rp=renderPack;
- renderPack=function(){_rp();const after=doneCats(),boxes=list.querySelectorAll(".box");
-  boxes.forEach((b,i)=>b.classList.toggle("done",!!after[i]));
-  const all=after.length>0&&after.every(Boolean),sec=document.getElementById("tab-pakk");if(sec)sec.classList.toggle("pk-all",all);
-  if(all){const c=document.getElementById("pcount");if(c)c.textContent="Allt komið í tösku. Góða ferð!"}
-  if(last){const inp=list.querySelector('input[data-k="'+last.k+'"]'),li=inp&&inp.closest("li");if(li){li.classList.add("just");li.classList.toggle("on",last.on)}
-   if(last.on){const ci=+last.k.split("-")[0];if(after[ci]&&!before[ci]){boxes[ci].classList.add("justdone");burst(boxes[ci].querySelector("h3"),24)}
-    if(all&&!before.every(Boolean))bigBurst()}
-   last=null}
-  before=after};
- renderPack()})();
+ const catDone=b=>{const ins=b.querySelectorAll("input");return ins.length>0&&[...ins].every(x=>x.checked)};
+ function sync(){const ins=list.querySelectorAll("input"),n=ins.length,d=[...ins].filter(x=>x.checked).length,all=n>0&&d===n;
+  const bar=document.getElementById("pbar"),cnt=document.getElementById("pcount");if(bar)bar.style.width=(n?d/n*100:0)+"%";
+  if(cnt)cnt.textContent=all?"Allt komið í tösku. Góða ferð!":d+" af "+n+" komið í tösku";
+  list.querySelectorAll(".box").forEach(b=>b.classList.toggle("done",catDone(b)));const sec=document.getElementById("tab-pakk");if(sec)sec.classList.toggle("pk-all",all);return all}
+ list.addEventListener("change",e=>{const i=e.target;if(!i||!i.dataset||!i.dataset.k)return;e.stopPropagation();
+  const box=i.closest(".box"),wasDone=!!(box&&box.classList.contains("done")),sec=document.getElementById("tab-pakk"),wasAll=!!(sec&&sec.classList.contains("pk-all"));
+  packed[i.dataset.k]=i.checked;store.set("vt-pack2",packed);
+  const li=i.closest("li");if(li&&i.checked&&!reduce()){li.classList.remove("just");void li.offsetWidth;li.classList.add("just")}
+  const all=sync();
+  if(i.checked&&box&&box.classList.contains("done")&&!wasDone){box.classList.remove("justdone");void box.offsetWidth;box.classList.add("justdone");burst(box.querySelector("h3"),18)}
+  if(all&&!wasAll)bigBurst()},true);
+ const _rp=renderPack;renderPack=function(){_rp();sync()};sync()})();
 /* ===== 2 Brottfarardagurinn: „Í dag!“ og snjóhríð einu sinni ===== */
 (function(){const force=/[?&]dday\b/.test(location.search),pd=typeof parisDate==="function"?parisDate():"";if(pd!=="2027-01-06"&&!force)return;
  const cd=document.getElementById("countdown");if(cd&&(force||new Date()<new Date("2027-01-06T07:20:00Z"))){const b=document.createElement("div");b.className="dday";b.innerHTML="<b>Í dag!</b><span>Flug FI564 frá Keflavík kl. 07:20</span>";cd.before(b)}
