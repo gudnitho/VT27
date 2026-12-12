@@ -1252,12 +1252,14 @@ html.wl-open{overflow:hidden}
 .bnav button.qm-on{color:var(--ink)}
 .qm-bg{position:fixed;inset:0;z-index:58;background:rgba(3,10,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:qmfade .2s ease both}
 .qm{position:fixed;z-index:65;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 90px);display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
-.qm-item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;height:54px;padding:0 20px 0 8px;border-radius:999px;cursor:pointer;background:var(--surface2,#163A66);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 30px -14px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.1);font:800 17px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;transform-origin:100% 100%;animation:qmin .42s cubic-bezier(.3,1.45,.5,1) both;animation-delay:calc(var(--i) * 32ms);transition:background .15s,color .15s,transform .15s}
+.qm-item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;height:54px;padding:0 20px 0 8px;border-radius:999px;cursor:pointer;background:var(--surface2,#163A66);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 30px -14px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.1);font:800 17px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;transform-origin:85% 50%;animation:qmin .42s cubic-bezier(.3,1.45,.5,1) backwards;animation-delay:calc(var(--i) * 32ms);transition:background .18s,color .18s,transform .28s cubic-bezier(.3,1.7,.45,1),box-shadow .28s,opacity .2s}
 .qm-item i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--qc) 20%,transparent);color:var(--qc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--qc) 35%,transparent)}
 .qm-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .qm-item.cur::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--qc);margin-left:2px}
-.qm-item.hot,.qm-item:focus-visible{background:var(--accent);color:var(--accent-ink);transform:scale(1.05) translateX(-4px);outline:none}
-.qm-item.hot i,.qm-item:focus-visible i{background:rgba(8,20,38,.16);color:var(--accent-ink);box-shadow:none}
+.qm-item.hot,.qm-item:focus-visible{background:var(--qc);color:#081426;transform:translateX(-14px) scale(1.16);outline:none;z-index:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--qc) 35%,transparent),0 0 26px 4px color-mix(in srgb,var(--qc) 60%,transparent),0 0 60px 10px color-mix(in srgb,var(--qc) 28%,transparent),0 18px 34px -12px rgba(0,0,0,.8)}
+.qm-item.hot i,.qm-item:focus-visible i{background:rgba(8,20,38,.14);color:#081426;box-shadow:none;animation:qmico .4s cubic-bezier(.3,1.7,.45,1)}
+.qm.has-hot .qm-item:not(.hot){opacity:.55;transform:scale(.95)}
+@keyframes qmico{0%{transform:scale(.7) rotate(-12deg)}100%{transform:none}}
 .qm.out .qm-item{animation:qmout .18s ease-in both;animation-delay:0s}
 .qm-bg.out{animation:qmfade .18s ease-in reverse both}
 @keyframes qmin{from{opacity:0;transform:translate(10px,16px) scale(.6)}to{opacity:1;transform:none}}
@@ -1269,7 +1271,7 @@ html.wl-open{overflow:hidden}
 .msheet-tip svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sprog{position:fixed;z-index:11;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--spc,var(--accent)));opacity:0;transition:opacity .3s;pointer-events:none}
 .sprog.on{opacity:.9}
-@media (prefers-reduced-motion:reduce){.qm-item,.qm.out .qm-item,.qm-bg,.qm-bg.out{animation:none}.bnav button[data-go="more"] svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.qm-item,.qm.out .qm-item,.qm-bg,.qm-bg.out,.qm-item.hot i{animation:none}.bnav button[data-go="more"] svg{transition:none}}
 </style>
 
 <header class="hero" id="hero">
@@ -3845,7 +3847,7 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
  function hide(){if(!open)return;open=false;mb.classList.remove("qm-on");hot=null;const a=bg,b=ul;bg=ul=null;
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;a.classList.add("out");b.classList.add("out");setTimeout(()=>{a.remove();b.remove()},reduce?0:190)}
  function go(t){hide();showTab(t);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}
- function setHot(el){if(el===hot)return;if(hot)hot.classList.remove("hot");hot=el;if(hot){hot.classList.add("hot");buzz(6)}}
+ function setHot(el){if(el===hot)return;if(hot)hot.classList.remove("hot");hot=el;if(ul)ul.classList.toggle("has-hot",!!hot);if(hot){hot.classList.add("hot");buzz(6)}}
  mb.addEventListener("pointerdown",e=>{if(e.button>0)return;try{mb.setPointerCapture(e.pointerId)}catch(_){}start={x:e.clientX,y:e.clientY};clearTimeout(pressT);pressT=setTimeout(()=>{pressT=null;suppress=true;show()},380)});
  mb.addEventListener("pointermove",e=>{if(pressT&&start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>12){clearTimeout(pressT);pressT=null}
   if(open&&ul){const el=document.elementFromPoint(e.clientX,e.clientY);setHot(el&&el.closest?el.closest(".qm-item"):null)}});
