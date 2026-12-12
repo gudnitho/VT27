@@ -1237,6 +1237,39 @@ html.wl-open{overflow:hidden}
  .bnav.has-pill button[aria-current="page"]{background:transparent}
 }
 @media (prefers-reduced-motion:reduce){.peak.pk-in .pk-r,.peak.pk-in .pk-alt{animation:none}.bnav .bn-pill{transition:none}.btn:active,.lbtn:active,.achip:active,.days button:active,.pk-list button:active,.id-quick button:active,.rata-swap:active{transform:none}}
+
+/* ===== Smáatriði des. 2026: flýtival, himinn eftir tíma dags, strjúka til að loka, framvindulína ===== */
+:root{--sky:linear-gradient(transparent,transparent);--stars:.55}
+:root.sky-dawn{--sky:linear-gradient(180deg,rgba(255,176,120,.16),transparent 72%);--stars:.22}
+:root.sky-day{--sky:linear-gradient(180deg,rgba(125,211,252,.20),transparent 78%);--stars:0}
+:root.sky-dusk{--sky:linear-gradient(180deg,rgba(255,112,150,.18),rgba(255,176,90,.07) 55%,transparent);--stars:.18}
+.peak::before{background:var(--sky),radial-gradient(90% 120% at 78% 100%,color-mix(in srgb,var(--pc) 26%,transparent),transparent 62%),linear-gradient(180deg,transparent,color-mix(in srgb,var(--pc) 7%,transparent))!important}
+.peak::after{opacity:var(--stars)!important;transition:opacity 1.2s}
+.bnav button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.bnav button[data-go="more"]{touch-action:none}
+.bnav button[data-go="more"] svg{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.bnav button.qm-on svg{transform:rotate(90deg) scale(1.15)}
+.bnav button.qm-on{color:var(--ink)}
+.qm-bg{position:fixed;inset:0;z-index:58;background:rgba(3,10,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:qmfade .2s ease both}
+.qm{position:fixed;z-index:65;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 90px);display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;margin:0;padding:0;list-style:none}
+.qm-item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;height:54px;padding:0 20px 0 8px;border-radius:999px;cursor:pointer;background:var(--surface2,#163A66);color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 14px 30px -14px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.1);font:800 17px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;transform-origin:100% 100%;animation:qmin .42s cubic-bezier(.3,1.45,.5,1) both;animation-delay:calc(var(--i) * 32ms);transition:background .15s,color .15s,transform .15s}
+.qm-item i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--qc) 20%,transparent);color:var(--qc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--qc) 35%,transparent)}
+.qm-item svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qm-item.cur::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--qc);margin-left:2px}
+.qm-item.hot,.qm-item:focus-visible{background:var(--accent);color:var(--accent-ink);transform:scale(1.05) translateX(-4px);outline:none}
+.qm-item.hot i,.qm-item:focus-visible i{background:rgba(8,20,38,.16);color:var(--accent-ink);box-shadow:none}
+.qm.out .qm-item{animation:qmout .18s ease-in both;animation-delay:0s}
+.qm-bg.out{animation:qmfade .18s ease-in reverse both}
+@keyframes qmin{from{opacity:0;transform:translate(10px,16px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes qmout{to{opacity:0;transform:translateY(10px) scale(.85)}}
+@keyframes qmfade{from{opacity:0}to{opacity:1}}
+.msheet-grab{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:-6px auto 12px}
+.msheet-card{touch-action:pan-x}
+.msheet-tip{margin:14px 2px 0;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.msheet-tip svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sprog{position:fixed;z-index:11;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--spc,var(--accent)));opacity:0;transition:opacity .3s;pointer-events:none}
+.sprog.on{opacity:.9}
+@media (prefers-reduced-motion:reduce){.qm-item,.qm.out .qm-item,.qm-bg,.qm-bg.out{animation:none}.bnav button[data-go="more"] svg{transition:none}}
 </style>
 
 <header class="hero" id="hero">
@@ -1784,6 +1817,7 @@ html.wl-open{overflow:hidden}
       
       <button type="button" data-go="pakk"><span>Pakklisti</span><small>Hakaðu af</small></button>
     </div>
+    <p class="msheet-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.5 1.5 0 0 1 2.3-2L9 16"/></svg>Haltu fingri á „Meira“ til að hoppa beint á síðu.</p>
   </div>
 </div>
 
@@ -3794,6 +3828,56 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
  const _sb=window.syncBnav;if(typeof _sb==="function")window.syncBnav=function(t){_sb(t);move();pkIn(t)};
  addEventListener("resize",move);setTimeout(move,0);setTimeout(move,800);
 })();
+/* ===== Flýtival: haltu „Meira“ inni og veldu síðu beint ===== */
+(function(){const nav=document.querySelector(".bnav"),mb=nav&&nav.querySelector('[data-go="more"]');if(!mb)return;
+ const IC={veitingar:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11"/><path d="M17 21V3c-2 1.5-3 4-3 7v3h3"/>',hopur:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14.5 20a4.5 4.5 0 0 1 6.5-3.8"/>',lyftur:'<path d="M3 5l18-3"/><path d="M12 3.5V8"/><rect x="6" y="8" width="12" height="11" rx="3"/><path d="M6 13h12"/>',marielle:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',svaedid:'<path d="M2 20l7-12 4 6 3-4 6 10z"/>',pakk:'<rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5h6v2M9 13l2 2 4-4"/>'};
+ const QC={veitingar:"#FFB547",hopur:"#FF6B3D",lyftur:"#7DD3FC",marielle:"#BFE3FF",svaedid:"#A3E635",pakk:"#5EEAD4"};
+ const ORDER=["veitingar","hopur","lyftur","marielle","svaedid","pakk"];
+ const label=t=>{const b=document.querySelector('.msheet [data-go="'+t+'"] span');return b?b.textContent:t};
+ let bg=null,ul=null,open=false,pressT=null,start=null,suppress=false,hot=null,curTab="idag";
+ const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+ function show(){if(open)return;open=true;buzz(12);mb.classList.add("qm-on");
+  bg=document.createElement("div");bg.className="qm-bg";bg.addEventListener("click",()=>hide());
+  ul=document.createElement("div");ul.className="qm";ul.setAttribute("role","menu");ul.setAttribute("aria-label","Hoppa beint á síðu");
+  ul.innerHTML=ORDER.map((t,i)=>'<button type="button" role="menuitem" class="qm-item'+(t===curTab?" cur":"")+'" data-t="'+t+'" style="--i:'+i+';--qc:'+QC[t]+'"><i><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t]+'</svg></i>'+label(t).replace(/&/g,"&amp;")+'</button>').join("");
+  ul.addEventListener("click",e=>{const it=e.target.closest(".qm-item");if(it)go(it.dataset.t)});
+  document.body.append(bg,ul)}
+ function hide(){if(!open)return;open=false;mb.classList.remove("qm-on");hot=null;const a=bg,b=ul;bg=ul=null;
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;a.classList.add("out");b.classList.add("out");setTimeout(()=>{a.remove();b.remove()},reduce?0:190)}
+ function go(t){hide();showTab(t);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}
+ function setHot(el){if(el===hot)return;if(hot)hot.classList.remove("hot");hot=el;if(hot){hot.classList.add("hot");buzz(6)}}
+ mb.addEventListener("pointerdown",e=>{if(e.button>0)return;try{mb.setPointerCapture(e.pointerId)}catch(_){}start={x:e.clientX,y:e.clientY};clearTimeout(pressT);pressT=setTimeout(()=>{pressT=null;suppress=true;show()},380)});
+ mb.addEventListener("pointermove",e=>{if(pressT&&start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>12){clearTimeout(pressT);pressT=null}
+  if(open&&ul){const el=document.elementFromPoint(e.clientX,e.clientY);setHot(el&&el.closest?el.closest(".qm-item"):null)}});
+ const end=e=>{clearTimeout(pressT);pressT=null;if(open&&hot){const t=hot.dataset.t;setTimeout(()=>go(t),60)}start=null;if(suppress)setTimeout(()=>{suppress=false},400)};
+ mb.addEventListener("pointerup",end);mb.addEventListener("pointercancel",()=>{clearTimeout(pressT);pressT=null});
+ mb.addEventListener("contextmenu",e=>{e.preventDefault();if(!open){suppress=true;show()}});
+ document.addEventListener("click",e=>{if(suppress&&e.target.closest&&e.target.closest('.bnav [data-go="more"]')){e.stopPropagation();e.preventDefault();suppress=false}},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)hide()});
+ const _sb=window.syncBnav;if(typeof _sb==="function")window.syncBnav=function(t){curTab=t;_sb(t)};
+})();
+/* ===== Strjúka niður til að loka Meira-blaðinu ===== */
+(function(){const sh=document.getElementById("msheet");if(!sh)return;const card=sh.querySelector(".msheet-card");if(!card)return;
+ card.insertAdjacentHTML("afterbegin",'<span class="msheet-grab" aria-hidden="true"></span>');
+ let y0=null,dy=0,t0=0,id=null;
+ card.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;y0=e.clientY;dy=0;t0=performance.now();id=e.pointerId;card.style.transition="none"});
+ addEventListener("pointermove",e=>{if(y0==null||e.pointerId!==id)return;dy=Math.max(0,e.clientY-y0);card.style.transform="translateY("+dy+"px)"},{passive:true});
+ const up=e=>{if(y0==null||e.pointerId!==id)return;const v=dy/Math.max(1,performance.now()-t0);y0=null;card.style.transition="transform .28s cubic-bezier(.2,.8,.2,1)";
+  if(dy>80||v>.6){card.style.transform="translateY(110%)";setTimeout(()=>{const c=sh.querySelector("[data-close]");if(c)c.click();card.style.transition="none";card.style.transform=""},240)}else card.style.transform=""};
+ addEventListener("pointerup",up);addEventListener("pointercancel",up);
+})();
+/* ===== Himinninn í fyrirsögnunum fylgir tíma dags í Val Thorens ===== */
+(function(){function sky(){const m=typeof parisNow==="function"?parisNow():new Date().getHours()*60,h=m/60,r=document.documentElement;
+  const k=h>=6&&h<9?"dawn":h>=9&&h<16?"day":h>=16&&h<20.5?"dusk":"night";["dawn","day","dusk","night"].forEach(x=>r.classList.toggle("sky-"+x,x===k))}
+ sky();setInterval(sky,5*60000)})();
+/* ===== Framvindulína efst þegar skrunað er niður langa síðu ===== */
+(function(){const PC={idag:"#FF6B3D",dagskra:"#7DD3FC",heim:"#FF6B3D",marielle:"#FFB547",hopur:"#FFB547",vedur:"#BFE3FF",lyftur:"#7DD3FC",svaedid:"#7DD3FC",veitingar:"#FFB547",pakk:"#5EEAD4"};
+ const bar=document.createElement("div");bar.className="sprog";bar.setAttribute("aria-hidden","true");document.body.appendChild(bar);
+ let raf=0;function upd(){raf=0;const w=document.querySelector(".wrap");if(!w)return;const top=w.offsetTop,max=document.documentElement.scrollHeight-innerHeight-top;const y=scrollY-top;
+  const p=max>200?Math.min(1,Math.max(0,y/max)):0;bar.style.transform="scaleX("+p.toFixed(4)+")";bar.classList.toggle("on",y>60&&max>200)}
+ addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);
+ const _sb=window.syncBnav;if(typeof _sb==="function")window.syncBnav=function(t){_sb(t);bar.style.setProperty("--spc",PC[t]||"var(--accent)");setTimeout(upd,50)};
+ upd()})();
 try{showTab(bootTab)}catch(e){console.error(e);if(window.vtErr)vtErr(e);try{showTab("dagskra")}catch(_){}}setInterval(()=>{const s=document.getElementById("tab-idag");if(s&&!s.hidden)renderIdag()},60000);
 
 /* ===== Velkomuskjár ===== */
