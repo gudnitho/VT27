@@ -2169,10 +2169,10 @@ setTimeout(function(){
    else out.push("• "+lab+": "+NM(f.icon).toLowerCase()+". Planið gengur upp.")});
   return out.length?out.join("\n"):"Engir skíðadagar innan spárinnar."}
  var KEYS={"Veðrið í dag":"today","Veðrið á morgun":"tomorrow","Næstu 3 dagar":"next3","Þarf að breyta planinu?":"plan","Besta svæðið á morgun":"best"};
- var A={"Veðrið í dag":today,"Veðrið á morgun":function(){var f=(R("vt")||{}).forecast;return day(1,"Á morgun ("+(f&&f[1]?f[1].day:"")+")")},"Næstu 3 dagar":next3,"Þarf að breyta planinu?":plan,"Besta svæðið á morgun":bestTomorrow};
+ window.wxCalc={plan:plan,best:bestTomorrow};var A={"Veðrið í dag":today,"Veðrið á morgun":function(){var f=(R("vt")||{}).forecast;return day(1,"Á morgun ("+(f&&f[1]?f[1].day:"")+")")},"Næstu 3 dagar":next3,"Þarf að breyta planinu?":plan,"Besta svæðið á morgun":bestTomorrow};
  box.querySelectorAll(".qbtns button").forEach(function(b){var c=b.cloneNode(true);b.replaceWith(c);
   c.addEventListener("click",function(){var lbl=c.textContent.trim(),fn=A[lbl];if(!fn||!chat)return;var q=document.createElement("div");q.className="q";q.textContent=lbl;
-   var a=document.createElement("div");a.className="a";var key=KEYS[lbl],ca=window.wxAnswers&&key&&window.wxAnswers[key];
+   var a=document.createElement("div");a.className="a";var key=KEYS[lbl],ca=window.wxAnswers&&key&&window.wxFresh&&window.wxFresh()&&window.wxAnswers[key];
    if(ca){a.textContent=ca;var m=document.createElement("small");m.style.cssText="display:block;margin-top:8px;opacity:.7";m.textContent="Claude · "+(window.wxAnswersAt?fmt(new Date(window.wxAnswersAt).getTime()):"");a.appendChild(m)}else a.textContent=fn();
    chat.innerHTML="";chat.appendChild(q);chat.appendChild(a)})});
 },50);
@@ -2189,7 +2189,8 @@ setTimeout(function(){
  function NM(k){return (typeof ICONNAME!=="undefined"&&ICONNAME[k])||""}
  function ICO(k,cls){try{return k&&typeof iconSVG==="function"?'<span class="wi'+(cls?" "+cls:"")+'">'+iconSVG(k)+'</span>':'<span class="wi'+(cls?" "+cls:"")+'"></span>'}catch(e){return'<span class="wi"></span>'}}
  function lvIcon(l,pm){var k=pm?(l.icon_pm||l.icon_am):(l.icon_am||l.icon_pm);try{return typeof wxIcon==="function"?wxIcon(k,l.sky,l.fresh_cm):k}catch(e){return k}}
- function ans(key){var a=window.wxAnswers;return a&&a[key]!=null?a[key]:null}
+ window.wxFresh=function(){var at=window.wxAnswersAt;if(!at)return false;try{var f=function(d){return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(d)};return f(new Date(at))===f(new Date())}catch(e){return (Date.now()-new Date(at).getTime())/36e5<14}};
+ function ans(key){var a=window.wxAnswers;if(!window.wxFresh())return null;return a&&a[key]!=null?a[key]:null}
  /* texti: auðir línubil = málsgreinar, "• " = punktar */
  function fmtText(s){if(!s)return"";var out="";String(s).split(/\n\s*\n/).forEach(function(b){var L=b.split("\n").map(function(x){return x.trim()}).filter(Boolean);if(!L.length)return;
    var bul=L.filter(function(x){return/^[•\-]\s/.test(x)}),pl=L.filter(function(x){return!/^[•\-]\s/.test(x)});
@@ -2230,10 +2231,10 @@ setTimeout(function(){
   else vis='<div class="wxp-grid">'+[1,2,3].map(function(i){return dayCard(F[i],F[i]?F[i].day:"–")}).join("")+"</div>";
   return vis+chips(r,typeof r.snow_next_cm==="number"?"<span>❄ "+r.snow_next_cm+" cm næstu daga</span>":"")+'<div class="wxp-text">'+fmtText(cap(areaText(key,id,name)))+"</div>"}
  function render(lbl){var key=KEY[lbl];if(!key)return;var w=W();
-  var at=window.wxAnswersAt||(w&&w.updated),when="";try{when=at?fmt(new Date(at).getTime()):""}catch(e){}
+  var at=(window.wxFresh()?window.wxAnswersAt:null)||(w&&w.updated),when="";try{when=at?fmt(new Date(at).getTime()):""}catch(e){}
   var h='<div class="wxp"><div class="wxp-h"><b>'+E(lbl)+"</b>"+(when?"<small>Uppfært "+E(when)+"</small>":"")+"</div>";
   if(!w){chat.innerHTML=h+'<p class="note">Engin veðurgögn enn.</p></div>';return}
-  if(key==="plan"||key==="best"){var t=ans(key);if(t&&typeof t==="object")t=[t.intro,t.vt,t.me,t.co,t.outro].filter(Boolean).join("\n\n");
+  if(key==="plan"||key==="best"){var t=ans(key);if(t&&typeof t==="object")t=[t.intro,t.vt,t.me,t.co,t.outro].filter(Boolean).join("\n\n");if(!t&&window.wxCalc&&window.wxCalc[key]){try{t=window.wxCalc[key]()}catch(e){}}
    var vis="",go="";if(key==="best"){var sg=w.suggest;vis=overviewGrid(1,pickId());if(sg&&sg.text&&new Date().toISOString().slice(0,10)>="2027-01-04"){t=sg.text;go='<button type="button" class="btn ghost wxp-go">Velja svæði fyrir daginn í Dagskrá →</button>'}}else vis=stripRows(6);
    chat.innerHTML=h+vis+'<div class="wxp-text">'+(fmtText(t)||'<p class="note">Ekkert svar tiltækt.</p>')+"</div>"+go+"</div>";wire();var gb=chat.querySelector(".wxp-go");if(gb)gb.addEventListener("click",function(){showTab("dagskra");scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})});return}
   var tabs='<div class="wxp-tabs" role="tablist"><button type="button" role="tab" data-t="all" aria-selected="true">Yfirlit</button>'+AREAS.map(function(a){return'<button type="button" role="tab" data-t="'+a[0]+'" aria-selected="false"><i class="z-'+a[2]+'"></i>'+E(a[1])+"</button>"}).join("")+"</div>";
@@ -3942,12 +3943,12 @@ function renderDayStatus(){
   ${closed.length?`<div class="dstat-alert">Lokað: ${esc(closed.join(", "))} — íhugið annað svæði eða breytta leið.</div>`:`<div class="dstat-okline">Allar lykillyftur og brekkur dagsins opnar</div>`}
   <div class="dstat-row"><span class="dstat-k">Lyftur</span>${keys.lifts.map(k=>stateChip(LIFTN[k],L[k])).join("")}</div>
   <div class="dstat-row"><span class="dstat-k">Brekkur</span>${keys.runs.map(k=>stateChip(RUNN[k],R[k])).join("")}</div>
-  <p class="note" style="margin:4px 0 0">Staða frá 3 Vallées ${st.updated?"· "+fmt(new Date(st.updated).getTime()):""}</p></div>`;
+  ${st.updated&&(Date.now()-new Date(st.updated).getTime())/36e5>20?`<p class="note" style="margin:6px 0 0;color:#B45309">⚠ Þessi staða er orðin gömul og gæti hafa breyst. Athugið Les 3 Vallées-appið.</p>`:""}<p class="note" style="margin:4px 0 0">Staða frá 3 Vallées ${st.updated?"· "+fmt(new Date(st.updated).getTime()):""}</p></div>`;
 }
 function renderSuggest(){
  const box=document.getElementById("suggest");if(!box)return;const sg=wxData&&wxData.suggest;
  if(!sg||!sg.area||!AREAS[sg.area]){box.hidden=true;return}
- const d=DAYS.find(x=>x.date===sg.date);const tripEnd="2027-01-13";if(!d||sg.date>tripEnd||new Date().toISOString().slice(0,10)<"2027-01-04"){box.hidden=true;return}
+ const d=DAYS.find(x=>x.date===sg.date);const tripEnd="2027-01-13";if(!d||sg.date>tripEnd||sg.date<new Date().toISOString().slice(0,10)||new Date().toISOString().slice(0,10)<"2027-01-04"){box.hidden=true;return}
  const A=AREAS[sg.area];const chosen=d.zone==="SKI"?areaOf(d):null;const same=chosen&&chosen.id===sg.area;
  box.hidden=false;box.innerHTML=`<div class="sg-k">Tillaga Claude · ${WDF[d.dw]} ${d.dn}. jan</div>
   <div class="sg-main"><span class="achip z-${A.zone}" aria-hidden="true"><i></i>${esc(A.chip)}</span><p>${esc(sg.text||"")}</p></div>
@@ -3957,7 +3958,7 @@ function renderSuggest(){
 function renderLiftBoard(){
  const box=document.getElementById("liftBoard");if(!box)return;const st=wxData&&wxData.status;
  if(!st||!st.lifts){box.innerHTML=`<p class="note" style="margin:0">Staða lyftna og brekkna birtist hér þegar svæðin opna og sjálfvirka uppfærslan hefst 30. desember.</p>`;return}
- box.innerHTML=AREA_ORDER.map(k=>{const A=AREAS[k],K=AREA_KEYS[k];return `<div class="lb-area" data-k="${k}"><div class="lb-h"><i class="lb-dot z-${A.zone}"></i>${esc(A.chip)}</div><div>${K.lifts.map(x=>stateChip(LIFTN[x],(st.lifts||{})[x])).join("")}</div></div>`}).join("")+(st.updated?`<p class="note" style="margin:8px 0 0">Uppfært ${fmt(new Date(st.updated).getTime())}</p>`:"");
+ box.innerHTML=AREA_ORDER.map(k=>{const A=AREAS[k],K=AREA_KEYS[k];return `<div class="lb-area" data-k="${k}"><div class="lb-h"><i class="lb-dot z-${A.zone}"></i>${esc(A.chip)}</div><div>${K.lifts.map(x=>stateChip(LIFTN[x],(st.lifts||{})[x])).join("")}</div></div>`}).join("")+(st.updated?`<p class="note" style="margin:8px 0 0">Uppfært ${fmt(new Date(st.updated).getTime())}</p>${st.updated&&(Date.now()-new Date(st.updated).getTime())/36e5>20?`<p class="note" style="margin:6px 0 0;color:#B45309">⚠ Þessi staða er orðin gömul og gæti hafa breyst. Athugið Les 3 Vallées-appið.</p>`:""}`:"");
 }
 
 renderDay();renderHome();renderSuggest();renderLiftBoard();
