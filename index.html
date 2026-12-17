@@ -2325,7 +2325,7 @@ setTimeout(function(){var sec=document.getElementById("tab-veitingar");if(!sec)r
 setTimeout(function(){
  if(typeof RN==="undefined"||!RN||typeof S!=="function")return;
  RCOL.u=RCOL.u||"#8a9bb0";
- var EXTRA=[S("lift","C18","CLZ","Loze-stólalyftan upp á Col de la Loze"),S("run","CLZ","LTA","Folyères (blá) niður til La Tania","b",4,1),S("run","C18","CVI","Tovets (blá) niður til Courchevel Village","b",2.5,1),S("run","C18","LPR","Déviation 1550, Amoureux og Brigues (rauðar) til Le Praz","r",4,1)];
+ var EXTRA=[S("lift","C18","CLZ","Loze-stólalyftan upp á Col de la Loze"),S("run","CLZ","LTA","Folyères (blá) niður til La Tania","b",4,1),S("run","C18","CVI","Tovets (blá) niður til Courchevel Village","b",2.5,1),S("run","C18","LPR","Déviation 1550, Amoureux og Brigues (rauðar) til Le Praz","r",4,1),S("lift","VT","PST","Plein Sud-stólalyftan"),S("run","PST","FDV","Plein Sud (blá) stuttan spöl niður","b",0.5,1),S("run","PST","PEP","Pluviomètre (blá) og svo La Chasse (rauð)","r",5,1),S("run","CAS","B360","Dalles (blá) og svo 2 Combes (græn)","b",2,1),S("lift","VT","L2","2 Lacs-kláfurinn eða Moutière-stólalyftan")];
  var GROUPS=[["Val Thorens og Orelle",["VT","PEC","CC","CTH","BOU","ROS","PLB"]],["Les Menuires og St Martin",["LM","PM","CHB","TOU","SM"]],["Méribel",["MOT","MV","PDM","RDF","MER","ALT","SA"]],["Courchevel",["C18","CHE","ARI","MOR","CLZ","CVI","LPR","LTA"]]];
  var edges=null;
  function build(){if(edges)return edges;edges={};var seen={};
@@ -2344,15 +2344,15 @@ setTimeout(function(){
  var AP={ap_folie:{name:"La Folie Douce",where:"Í brekkunni undir Plein Sud / Pionniers, ofan við þorpið",tab:"apres",id:"ap-folie"},
   ap_360:{name:"Bar Le 360",where:"Les Chalets du Thorens, 2368 m, við Cascades og 2 Lacs",tab:"apres",id:"ap-360"},
   ap_f7:{name:"Fahrenheit Seven",where:"Hótel í þorpinu, 297 Rue de la Lombarde",tab:"apres",id:"ap-f7"}};
- var DN={marine:{n:"CAS"},peclet:{n:"PEC"},lacs:{n:"VT",go:"Taktu 2 Lacs-kláfinn eða Moutière-stólalyftuna upp úr þorpinu."},
-  fruitiere:{n:"VT",go:"Taktu Plein Sud- eða Pionniers-stólalyftuna upp og skíðaðu bláu Plein Sud-brautina niður að staðnum."},
+ var DN={marine:{n:"CAS"},peclet:{n:"PEC"},lacs:{n:"L2"},
+  fruitiere:{n:"FDV",go:"La Fruitière er á La Folie Douce, við bláu Plein Sud-brautina rétt neðan við topp Plein Sud-stólalyftunnar. Pionniers-stólalyftan fer líka þangað upp."},
   caron3200:{n:"CC"},caron:{n:"CARb"},
-  pepe:{n:"CHB",go:"Skíðaðu Pluviomètre (blá). Neðst í henni tekur La Chasse við og liggur að staðnum. Ef La Chasse er lokuð gengur skutla frá Caron-kláfnum (við stóru brúna með fánunum, bílastæði P4) kl. 11:45–14:30."},
+  pepe:{n:"PEP",go:"La Chasse tekur við neðst í Pluviomètre og liggur að staðnum. Ef La Chasse er lokuð gengur skutla frá Caron-kláfnum (við stóru brúna með fánunum, bílastæði P4) kl. 11:45–14:30."},
   roc7:{n:"LM",go:"Taktu Roc 1-kláfinn upp úr Les Menuires."},le2800:{n:"PM"},bouche:{n:"R3M"},etoile:{n:"LM"},laloy:{n:"SM"},
   plandesmains:{n:"PDM"},pierres:{n:"SA"},rondpoint:{n:"MER"},blanchot:{n:"ALT"},maya:{n:"TOU"},mottaret:{n:"MOT"},beefbar:{n:"MER"},monchu:{n:"MER"},
   caphorn:{n:"C18"},belair:{n:"ARI"},chaletpierres:{n:"C18"},angelina:{n:"MOR"},creux:{n:"SA",go:"Skíðaðu Creux (blá) niður frá Saulire."},soucoupe:{n:"CLZ"},
-  ap_folie:{n:"VT",go:"Taktu Plein Sud- eða Pionniers-stólalyftuna upp og skíðaðu bláu Plein Sud-brautina niður að staðnum."},
-  ap_360:{n:"CAS",go:"Skíðaðu Dalles (blá) og svo 2 Combes (græn) að staðnum. Einnig má taka 2 Lacs-kláfinn og Traversée des 2 Lacs."},
+  ap_folie:{n:"FDV",go:"La Folie Douce er við bláu Plein Sud-brautina rétt neðan við topp Plein Sud-stólalyftunnar. Pionniers-stólalyftan fer líka þangað upp."},
+  ap_360:{n:"B360",go:"Einnig má taka 2 Lacs-kláfinn og Traversée des 2 Lacs þangað."},
   ap_f7:{n:"VT"}};
  function dest(k){var d=DN[k];if(!d||!RN[d.n])return null;var L=(typeof LUNCH!=="undefined"&&LUNCH[k])||AP[k];if(!L)return null;
   return{k:k,n:d.n,go:d.go||"",name:L.name,where:L.where,tab:AP[k]?"apres":"eat",id:AP[k]?AP[k].id:"lc-"+k}}
@@ -2371,7 +2371,7 @@ setTimeout(function(){
  function render(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),o=document.getElementById("rataOut");if(!f||!t||!o)return;
   var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked,D=null;if(b&&b.charAt(0)==="@"){D=dest(b.slice(1));b=D?D.n:"VT"}var hd=D?destHead(D,a):"",tl=D?destTail(D):"";
   try{localStorage.setItem("vt-rata",JSON.stringify([a,b,easy]))}catch(e){}
-  if(a===b){o.innerHTML=D?hd+'<p class="note" style="margin:12px 0 0">'+(a==="VT"?"Staðurinn er í eða rétt við Val Thorens-þorpið.":"Þú ert þegar á þessum stað.")+'</p>'+tl:'<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>';return}
+  if(a===b){o.innerHTML=D?hd+'<p class="note" style="margin:12px 0 0">'+(a==="VT"?"Staðurinn er í Val Thorens-þorpinu, í göngufæri frá hótelinu.":"Þú ert þegar á þessum stað.")+'</p>'+tl:'<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>';return}
   var p=find(a,b,easy);if(!p){o.innerHTML=hd+'<p class="note" style="margin:12px 0 0">Engin leið fannst á milli þessara staða í gögnum appsins.</p>';return}
   var lifts=p.filter(function(g){return g.t==="lift"}).length,km=p.reduce(function(s,g){return s+(g.t==="run"?g.km||0:0)},0),mins=Math.round(p.reduce(function(s,g){return s+cost(g,false)},0)/5)*5;
   var hard=p.filter(function(g){return g.c==="r"||g.c==="k"}),unk=p.some(function(g){return g.c==="u"});
@@ -3441,6 +3441,8 @@ var RN={
  CTH:[1469,251,3002,"Col de Thorens",1],R3M:[1040,440,2704,"3 Marches",1],RDF:[1017,708,2294,"Roc de Fer",1],
  LTA:[430,833,1400,"Courchevel-La Tania",1],LPR:[264,826,1300,"Courchevel-Le Praz",1],CVI:[150,734,1550,"Courchevel-Village",1],CLZ:[512,594,2304,"Col de la Loze",1]
 };
+/* staðir við Val Thorens fyrir „Leiðin þangað“ (6. sæti = hæð ekki sýnd) */
+RN.PST=[1155,379,2584,"Toppur Plein Sud",1];RN.FDV=[1182,395,2450,"La Folie Douce",1,1];RN.B360=[1300,420,2368,"Bar Le 360",1];RN.L2=[1377,414,2400,"Chalet des 2 Lacs",1,1];RN.PEP=[1341,540,2000,"Chez Pépé Nicolas",1,1];
 var RPEAKS=[[321,289,"Roc Merlet"],[510,246,"Aiguille du Fruit"],[616,342,"Creux Noirs"],[1040,231,"Mont du Borgne"],[1112,181,"Dôme de Polset"],[1179,160,"Aig. de Péclet"],[1390,207,"Pointe de Thorens"],[1469,251,"Col de Thorens"]];
 var RTOWNS=[[150,734,"Courchevel Village"],[264,826,"Le Praz"],[430,833,"La Tania"],[740,885,"Les Allues"],[1380,719,"Le Bettex"]];
 var RCOL={b:"#2f7de1",r:"#e0393e",k:"#1b1f24",g:"#2aa45c"};
@@ -3559,7 +3561,7 @@ function mountRoute(host,segs,opt){
  });
  const nodeSvg=[...used].map(k=>{const [x,y,alt,name,major]=RN[k];if(!name||k==="CARb")return"";const hotel=k==="VT";
   return `<g class="rnode" transform="translate(${x} ${y})">${hotel?`<circle r="${fs*.95}" fill="#ff5a36" stroke="#fff" stroke-width="${fs*.22}"/><path d="M${-fs*.42},${fs*.18} L0,${-fs*.42} L${fs*.42},${fs*.18} Z" fill="#fff"/>`:`<circle r="${fs*.42}" fill="#fff" stroke="#12263a" stroke-width="${fs*.16}"/>`}
-   ${(()=>{const fz=fs*.8,txt=name.toUpperCase(),at=alt?alt+" m":"",tw=txt.length*fz*.54+(at?at.length*fz*.44+fz*.4:0)+fz*1.3,th=fz*1.6;return `<g transform="translate(0 ${(-fs*1.75).toFixed(1)})"><rect class="rpill${hotel?" home":""}" x="${(-tw/2).toFixed(1)}" y="${(-th/2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${(th/2).toFixed(1)}"/><text class="rlbl2" text-anchor="middle" y="${(fz*.35).toFixed(1)}" font-size="${fz.toFixed(1)}">${esc(txt)}${at?`<tspan class="ralt2" dx="${(fz*.4).toFixed(1)}" font-size="${(fz*.78).toFixed(1)}">${at}</tspan>`:""}</text></g>`})()}</g>`}).join("");
+   ${(()=>{const fz=fs*.8,txt=name.toUpperCase(),at=alt&&!RN[k][5]?alt+" m":"",tw=txt.length*fz*.54+(at?at.length*fz*.44+fz*.4:0)+fz*1.3,th=fz*1.6;return `<g transform="translate(0 ${(-fs*1.75).toFixed(1)})"><rect class="rpill${hotel?" home":""}" x="${(-tw/2).toFixed(1)}" y="${(-th/2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${(th/2).toFixed(1)}"/><text class="rlbl2" text-anchor="middle" y="${(fz*.35).toFixed(1)}" font-size="${fz.toFixed(1)}">${esc(txt)}${at?`<tspan class="ralt2" dx="${(fz*.4).toFixed(1)}" font-size="${(fz*.78).toFixed(1)}">${at}</tspan>`:""}</text></g>`})()}</g>`}).join("");
  const near=(x,y)=>[...used].some(k=>Math.hypot(RN[k][0]-x,RN[k][1]-y)<fs*5);const vis=(x,y)=>x>x0&&x<x0+w&&y>y0&&y<y0+h&&!near(x,y);
  const labSvg=segs.map((sg,i)=>{const g=geo[i].p;const at=sg.t==="run"&&sg.laps>1?.3:.5;const m=g[Math.round(at*(g.length-1))];
   const txt=shortN(sg.n)+(sg.t==="run"&&sg.laps>1?" "+sg.laps+"×":"");const fz=fs*.78,wd=txt.length*fz*.5+fz*2.1,ht=fz*1.7;
@@ -3596,7 +3598,7 @@ function mountRoute(host,segs,opt){
     <p class="rm-vnote" hidden></p>
    </div>
   <svg class="rm-prof" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")} · upp ${Math.max(0,RN[s.to][2]-RN[s.f][2])} m`:`${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km`}</small></span>${opt.lunchAfter===i?'<span class="rs-lunch">Hádegi</span>':""}</li>`).join("")}</ol>
+  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")}${RN[s.to][5]?"":` · upp ${Math.max(0,RN[s.to][2]-RN[s.f][2])} m`}`:`${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km`}</small></span>${opt.lunchAfter===i?'<span class="rs-lunch">Hádegi</span>':""}</li>`).join("")}</ol>
  </div>`;
  // profile
  const prof=host.querySelector(".rm-prof");const cum=[0];wts.forEach(v=>cum.push(cum[cum.length-1]+v));
@@ -3904,7 +3906,7 @@ varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;uniform vec3 uL;
  const CB=gNew();gBox(CB,[0,0,0],4.6,4,4.6,hex3(0xffc531));const mCab=upload(CB);const CB2=gNew();gBox(CB2,[0,0,0],4.6,4,4.6,hex3(0xff5a36));const mCab2=upload(CB2);
  // merkingar (raðað eftir mikilvægi, þær sem skarast faldar)
  const used=[...new Set(segs.flatMap(s=>[s.f,s.to]))].filter(k=>RN[k][3]&&k!=="CARb");
- labelsEl.innerHTML=used.map(k=>`<span data-k="${k}"${k==="VT"?' class="home"':""}>${esc(RN[k][3])}<small>${RN[k][2]} m</small></span>`).join("");
+ labelsEl.innerHTML=used.map(k=>`<span data-k="${k}"${k==="VT"?' class="home"':""}>${esc(RN[k][3])}${RN[k][5]?"":`<small>${RN[k][2]} m</small>`}</span>`).join("");
  const first=segs[0].f,lastK=segs[segs.length-1].to;
  const lab=[...labelsEl.children].map(el=>{const k=el.dataset.k;return{el,v:t3pos(RN[k][0],RN[k][1],12),pri:k==="VT"||k===first||k===lastK?1:2}});
  const CN={b:"Blá",r:"Rauð",k:"Svört",g:"Græn"};
