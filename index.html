@@ -2325,7 +2325,7 @@ setTimeout(function(){var sec=document.getElementById("tab-veitingar");if(!sec)r
 setTimeout(function(){
  if(typeof RN==="undefined"||!RN||typeof S!=="function")return;
  RCOL.u=RCOL.u||"#8a9bb0";
- var EXTRA=[S("lift","C18","CLZ","Loze-stólalyftan upp á Col de la Loze"),S("run","CLZ","LTA","Folyères (blá) niður til La Tania","b",4,1),S("run","C18","CVI","Tovets (blá) niður til Courchevel Village","b",2.5,1),S("run","C18","LPR","Déviation 1550, Amoureux og Brigues (rauðar) til Le Praz","r",4,1),S("lift","VT","PST","Plein Sud-stólalyftan"),S("run","PST","FDV","Plein Sud (blá) stuttan spöl niður","b",0.5,1),S("run","PST","PEP","Pluviomètre (blá) og svo La Chasse (rauð)","r",5,1),S("run","CAS","B360","Dalles (blá) og svo 2 Combes (græn)","b",2,1),S("lift","VT","L2","2 Lacs-kláfurinn eða Moutière-stólalyftan")];
+ var EXTRA=[S("lift","C18","CLZ","Loze-stólalyftan upp á Col de la Loze"),S("run","CLZ","LTA","Folyères (blá) niður til La Tania","b",4,1),S("run","C18","CVI","Tovets (blá) niður til Courchevel Village","b",2.5,1),S("run","C18","LPR","Déviation 1550, Amoureux og Brigues (rauðar) til Le Praz","r",4,1),S("lift","VT","PST","Plein Sud-stólalyftan"),S("run","PST","FDV","Plein Sud (blá) stuttan spöl niður","b",0.5,1),S("run","PST","PEP","Pluviomètre (blá) og svo La Chasse (rauð)","r",5,1),S("run","CAS","B360","Dalles (blá) og svo 2 Combes (græn)","b",2,1),S("lift","VT","L2","2 Lacs-kláfurinn eða Moutière-stólalyftan"),S("lift","LM","R1","Roc 1-kláfurinn"),S("run","R3M","LOY","Grand Lac, Pelozet og Jérusalem, svo Verdet og Biolley (bláar)","b",5,1),S("run","SA","CRX","Creux (blá)","b",4.5,1),S("lift","C18","CAP","Altiport-lyftan"),S("run","ALT","RPT","Forêt (græn)","g",1,1)];
  var GROUPS=[["Val Thorens og Orelle",["VT","PEC","CC","CTH","BOU","ROS","PLB"]],["Les Menuires og St Martin",["LM","PM","CHB","TOU","SM"]],["Méribel",["MOT","MV","PDM","RDF","MER","ALT","SA"]],["Courchevel",["C18","CHE","ARI","MOR","CLZ","CVI","LPR","LTA"]]];
  var edges=null;
  function build(){if(edges)return edges;edges={};var seen={};
@@ -2348,9 +2348,9 @@ setTimeout(function(){
   fruitiere:{n:"FDV",go:"La Fruitière er á La Folie Douce, við bláu Plein Sud-brautina rétt neðan við topp Plein Sud-stólalyftunnar. Pionniers-stólalyftan fer líka þangað upp."},
   caron3200:{n:"CC"},caron:{n:"CARb"},
   pepe:{n:"PEP",go:"La Chasse tekur við neðst í Pluviomètre og liggur að staðnum. Ef La Chasse er lokuð gengur skutla frá Caron-kláfnum (við stóru brúna með fánunum, bílastæði P4) kl. 11:45–14:30."},
-  roc7:{n:"LM",go:"Taktu Roc 1-kláfinn upp úr Les Menuires."},le2800:{n:"PM"},bouche:{n:"R3M"},etoile:{n:"LM"},laloy:{n:"SM"},
-  plandesmains:{n:"PDM"},pierres:{n:"SA"},rondpoint:{n:"MER"},blanchot:{n:"ALT"},maya:{n:"TOU"},mottaret:{n:"MOT"},beefbar:{n:"MER"},monchu:{n:"MER"},
-  caphorn:{n:"C18"},belair:{n:"ARI"},chaletpierres:{n:"C18"},angelina:{n:"MOR"},creux:{n:"SA",go:"Skíðaðu Creux (blá) niður frá Saulire."},soucoupe:{n:"CLZ"},
+  roc7:{n:"R1"},le2800:{n:"PM"},bouche:{n:"R3M"},etoile:{n:"LM"},laloy:{n:"LOY"},
+  plandesmains:{n:"PDM"},pierres:{n:"SA"},rondpoint:{n:"RPT"},blanchot:{n:"ALT"},maya:{n:"TOU"},mottaret:{n:"MOT"},beefbar:{n:"MER"},monchu:{n:"MER"},
+  caphorn:{n:"CAP"},belair:{n:"ARI"},chaletpierres:{n:"C18"},angelina:{n:"MOR"},creux:{n:"CRX"},soucoupe:{n:"CLZ"},
   ap_folie:{n:"FDV",go:"La Folie Douce er við bláu Plein Sud-brautina rétt neðan við topp Plein Sud-stólalyftunnar. Pionniers-stólalyftan fer líka þangað upp."},
   ap_360:{n:"B360",go:"Einnig má taka 2 Lacs-kláfinn og Traversée des 2 Lacs þangað."},
   ap_f7:{n:"VT"}};
@@ -2375,7 +2375,7 @@ setTimeout(function(){
   var p=find(a,b,easy);if(!p){o.innerHTML=hd+'<p class="note" style="margin:12px 0 0">Engin leið fannst á milli þessara staða í gögnum appsins.</p>';return}
   var lifts=p.filter(function(g){return g.t==="lift"}).length,km=p.reduce(function(s,g){return s+(g.t==="run"?g.km||0:0)},0),mins=Math.round(p.reduce(function(s,g){return s+cost(g,false)},0)/5)*5;
   var hard=p.filter(function(g){return g.c==="r"||g.c==="k"}),unk=p.some(function(g){return g.c==="u"});
-  o.innerHTML=hd+'<p class="rata-time">Áætlaður tími: <b>~'+(mins>=60?Math.floor(mins/60)+" klst "+(mins%60?mins%60+" mín":""):mins+" mín")+'</b> · '+lifts+(lifts===1?' lyfta':' lyftur')+'</p>'+
+  o.innerHTML=hd+'<p class="rata-time">Áætlaður tími: <b>~'+(mins>=60?Math.floor(mins/60)+" klst"+(mins%60?" "+mins%60+" mín":""):mins+" mín")+'</b> · '+lifts+(lifts===1?' lyfta':' lyftur')+'</p>'+
    (hard.length?'<div class="rata-warn">Á leiðinni '+(hard.some(function(g){return g.c==="k"})?"er svört brekka":"eru rauðar brekkur")+'. '+(easy?"Engin auðveldari leið fannst.":"Hakaðu við „Forðast rauðar og svartar“ til að leita að auðveldari leið.")+'</div>':"")+
    '<div class="rmap" id="rataMap"></div>'+tl+
    '<p class="note" style="margin:10px 0 0">Tíminn er gróf áætlun án biðraða og hádegishlés. Athugið að lyfturnar séu opnar í flipanum Lyftur &amp; myndavélar'+(unk?", og litur brekkunnar niður til lægri þorpa Courchevel er ekki skráður í appinu":"")+'.</p>';
@@ -3443,6 +3443,7 @@ var RN={
 };
 /* staðir við Val Thorens fyrir „Leiðin þangað“ (6. sæti = hæð ekki sýnd) */
 RN.PST=[1155,379,2584,"Toppur Plein Sud",1];RN.FDV=[1182,395,2450,"La Folie Douce",1,1];RN.B360=[1300,420,2368,"Bar Le 360",1];RN.L2=[1377,414,2400,"Chalet des 2 Lacs",1,1];RN.PEP=[1341,540,2000,"Chez Pépé Nicolas",1,1];
+RN.R1=[1163,543,2300,"Roc Seven",1];RN.LOY=[1236,747,1700,"La Loy",1,1];RN.CRX=[223,501,2110,"La Cave des Creux",1];RN.CAP=[293,528,2000,"Le Cap Horn",1,1];RN.RPT=[731,715,1700,"Le Rond Point",1,1];
 var RPEAKS=[[321,289,"Roc Merlet"],[510,246,"Aiguille du Fruit"],[616,342,"Creux Noirs"],[1040,231,"Mont du Borgne"],[1112,181,"Dôme de Polset"],[1179,160,"Aig. de Péclet"],[1390,207,"Pointe de Thorens"],[1469,251,"Col de Thorens"]];
 var RTOWNS=[[150,734,"Courchevel Village"],[264,826,"Le Praz"],[430,833,"La Tania"],[740,885,"Les Allues"],[1380,719,"Le Bettex"]];
 var RCOL={b:"#2f7de1",r:"#e0393e",k:"#1b1f24",g:"#2aa45c"};
