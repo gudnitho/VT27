@@ -1526,6 +1526,20 @@ html.wl-open{overflow:hidden}
 .lr-teaser i{font-style:normal;font:800 28px/1 var(--display);color:#C4B5FD}
 .lr-teaser:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lr-track{transition:none;scroll-behavior:auto}}
+
+/* Leiðin þangað (veitingastaðir og après) */
+.lbtn.lgo{gap:6px;background:color-mix(in srgb,var(--accent) 16%,var(--chip));color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 65%,transparent);border:0;cursor:pointer}
+.lbtn.lgo svg{width:16px;height:16px;flex:none;color:var(--accent)}
+.rata-dest{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;padding:11px 12px 11px 14px;border-radius:14px;background:color-mix(in srgb,var(--accent) 13%,var(--surface));border-left:4px solid var(--accent)}
+.rata-dest small{display:block;font:700 11px/1.2 var(--display);letter-spacing:.09em;text-transform:uppercase;opacity:.72;margin-bottom:3px}
+.rata-dest b{display:block;font:800 19px/1.12 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.rata-back{flex:none;font:700 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--chip);border:0;border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.rata-from{font-size:13px;opacity:.75;margin:8px 2px 0}
+.rata-last{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--chip);border-left:4px solid var(--accent)}
+.rata-last>b{display:block;font:800 13px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.rata-last p{margin:0 0 6px;font-size:15px;line-height:1.45}
+.rata-last p:last-child{margin-bottom:0}
+.rata-last .rl-w{opacity:.8;font-size:14px}
 </style>
 
 <header class="hero" id="hero">
@@ -1918,7 +1932,7 @@ html.wl-open{overflow:hidden}
     <div class="box" style="margin-bottom:14px"><h3>Dagskrá vikunnar 6.–13. janúar</h3><p style="margin:0">Barirnir birta vikudagskrána á Instagram stuttu fyrir hverja viku. Hún kemur hér þegar hún liggur fyrir í byrjun janúar.</p></div>
     <p class="sub" style="margin-top:-6px">Hópurinn hittist um kl. 16:30. Hér eru tímar, staðsetning og hvar dagskráin er birt. Barirnir birta vikudagskrána á Instagram, oft með stuttum fyrirvara.</p>
 
-    <div class="box apres">
+    <div class="box apres" id="ap-folie">
       <div class="ap-h"><div><h3>La Folie Douce</h3><span class="ap-where">Í brekkunni undir Plein Sud / Pionniers, ofan við þorpið</span></div><span class="ap-tag">Fyrsta val</span></div>
       <div class="ap-times">
         <div><span>Lifandi tónlist</span><b>12:00–16:30</b></div>
@@ -1934,10 +1948,11 @@ html.wl-open{overflow:hidden}
         <a class="lbtn ig" href="https://www.instagram.com/lafoliedouce.vt/" target="_blank" rel="noopener">Instagram</a>
         <a class="lbtn" href="https://www.lafoliedouce.com/fr/val-thorens-contacts-reservation.html" target="_blank" rel="noopener">Bóka borð</a>
         <a class="lbtn" href="tel:+33479000427">Sími</a>
+      <button type="button" class="lbtn lgo" data-route="ap_folie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><path d="M18 2.5l2.5 1.5L18 5.5"/></svg>Leiðin þangað</button>
       </div>
     </div>
 
-    <div class="box apres">
+    <div class="box apres" id="ap-360">
       <div class="ap-h"><div><h3>Bar Le 360</h3><span class="ap-where">Les Chalets du Thorens, 2368 m, við Cascades og 2 Lacs</span></div></div>
       <div class="ap-times">
         <div><span>Après-ski</span><b>14:00–18:00</b></div>
@@ -1951,12 +1966,13 @@ html.wl-open{overflow:hidden}
       <div class="lacts">
         <a class="lbtn" href="https://360valthorens.com/" target="_blank" rel="noopener">Vefsíða</a>
         <a class="lbtn ig" href="https://www.instagram.com/360valthorens/" target="_blank" rel="noopener">Instagram</a>
-        <a class="lbtn" href="https://www.360valthorens.com/route" target="_blank" rel="noopener">Leiðin þangað</a>
+        <a class="lbtn" href="https://www.360valthorens.com/route" target="_blank" rel="noopener">Leiðarlýsing 360</a>
         <a class="lbtn" href="tel:+33479000280">Sími</a>
+      <button type="button" class="lbtn lgo" data-route="ap_360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><path d="M18 2.5l2.5 1.5L18 5.5"/></svg>Leiðin þangað</button>
       </div>
     </div>
 
-    <div class="box apres">
+    <div class="box apres" id="ap-f7">
       <div class="ap-h"><div><h3>Fahrenheit Seven</h3><span class="ap-where">Hótel í þorpinu, 297 Rue de la Lombarde</span></div></div>
       <div class="ap-times">
         <div><span>Après á sólpallinum</span><b>15:00–19:00</b></div>
@@ -1973,6 +1989,7 @@ html.wl-open{overflow:hidden}
         <a class="lbtn ig" href="https://www.instagram.com/fahrenheitsevenvalthorens/" target="_blank" rel="noopener">Instagram</a>
         <a class="lbtn" href="https://www.thesevener.com/en/val-thorens/le-zinc" target="_blank" rel="noopener">Le Zinc</a>
         <a class="lbtn" href="tel:+33479000404">Sími</a>
+      <button type="button" class="lbtn lgo" data-route="ap_f7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><path d="M18 2.5l2.5 1.5L18 5.5"/></svg>Leiðin þangað</button>
       </div>
     </div>
 
@@ -2323,6 +2340,26 @@ setTimeout(function(){
    (E[u]||[]).forEach(function(g){var d=dist[u]+cost(g,easy);if(dist[g.to]==null||d<dist[g.to]){dist[g.to]=d;prev[g.to]=g;Q.push(g.to)}})}
   if(dist[b]==null)return null;var path=[],x=b;while(x!==a){var g=prev[x];path.unshift(g);x=g.f}return path}
  function nm(k){return RN[k]?RN[k][3]:k}
+ /* áfangastaðir: veitingastaðir (LUNCH) og après-staðir; n = næsti staður í leiðsögninni, go = síðasti spölurinn */
+ var AP={ap_folie:{name:"La Folie Douce",where:"Í brekkunni undir Plein Sud / Pionniers, ofan við þorpið",tab:"apres",id:"ap-folie"},
+  ap_360:{name:"Bar Le 360",where:"Les Chalets du Thorens, 2368 m, við Cascades og 2 Lacs",tab:"apres",id:"ap-360"},
+  ap_f7:{name:"Fahrenheit Seven",where:"Hótel í þorpinu, 297 Rue de la Lombarde",tab:"apres",id:"ap-f7"}};
+ var DN={marine:{n:"CAS"},peclet:{n:"PEC"},lacs:{n:"VT",go:"Taktu 2 Lacs-kláfinn eða Moutière-stólalyftuna upp úr þorpinu."},
+  fruitiere:{n:"VT",go:"Taktu Plein Sud- eða Pionniers-stólalyftuna upp og skíðaðu bláu Plein Sud-brautina niður að staðnum."},
+  caron3200:{n:"CC"},caron:{n:"CARb"},
+  pepe:{n:"CHB",go:"Skíðaðu Pluviomètre (blá). Neðst í henni tekur La Chasse við og liggur að staðnum. Ef La Chasse er lokuð gengur skutla frá Caron-kláfnum (við stóru brúna með fánunum, bílastæði P4) kl. 11:45–14:30."},
+  roc7:{n:"LM",go:"Taktu Roc 1-kláfinn upp úr Les Menuires."},le2800:{n:"PM"},bouche:{n:"R3M"},etoile:{n:"LM"},laloy:{n:"SM"},
+  plandesmains:{n:"PDM"},pierres:{n:"SA"},rondpoint:{n:"MER"},blanchot:{n:"ALT"},maya:{n:"TOU"},mottaret:{n:"MOT"},beefbar:{n:"MER"},monchu:{n:"MER"},
+  caphorn:{n:"C18"},belair:{n:"ARI"},chaletpierres:{n:"C18"},angelina:{n:"MOR"},creux:{n:"SA",go:"Skíðaðu Creux (blá) niður frá Saulire."},soucoupe:{n:"CLZ"},
+  ap_folie:{n:"VT",go:"Taktu Plein Sud- eða Pionniers-stólalyftuna upp og skíðaðu bláu Plein Sud-brautina niður að staðnum."},
+  ap_360:{n:"CAS",go:"Skíðaðu Dalles (blá) og svo 2 Combes (græn) að staðnum. Einnig má taka 2 Lacs-kláfinn og Traversée des 2 Lacs."},
+  ap_f7:{n:"VT"}};
+ function dest(k){var d=DN[k];if(!d||!RN[d.n])return null;var L=(typeof LUNCH!=="undefined"&&LUNCH[k])||AP[k];if(!L)return null;
+  return{k:k,n:d.n,go:d.go||"",name:L.name,where:L.where,tab:AP[k]?"apres":"eat",id:AP[k]?AP[k].id:"lc-"+k}}
+ function esc2(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function destHead(D,a){return'<div class="rata-dest"><div><small>Leiðin að</small><b>'+esc2(D.name)+'</b></div><button type="button" class="rata-back" data-back="'+D.k+'">‹ Til baka</button></div>'+
+  '<p class="rata-from">Frá '+esc2(nm(a))+(a==="VT"?" (hótelinu)":"")+'. Breyttu „Frá“ hér að ofan ef þú ert annars staðar.</p>'}
+ function destTail(D){return'<div class="rata-last"><b>Síðasti spölurinn</b>'+(D.go?'<p>'+esc2(D.go)+'</p>':'')+'<p class="rl-w">'+esc2(D.name)+': '+esc2(D.where)+'</p></div>'}
  function steps(segs){var acc=function(n){return n.replace(/-kláfurinn/g,"-kláfinn").replace(/-stólalyftan/g,"-stólalyftuna").replace(/-lyftan/g,"-lyftuna").replace(/ \+ /g," og svo ")},col=function(c){var w={b:"blá",r:"rauð",k:"svört",g:"græn"}[c];return w?" ("+w+")":""};
   return segs.map(function(g){var to=nm(g.to);
    if(g.t==="lift")return["lift",/ upp /.test(g.n)?"Taktu "+acc(g.n)+".":"Taktu "+acc(g.n)+" upp að "+to+"."];
@@ -2332,15 +2369,15 @@ setTimeout(function(){
    return["run","Skíðaðu "+g.n+cc+" að "+to+"."]})}
  var IC={lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5l18-2M12 4v5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M6 14h12"/></svg>',run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20L20 8M8 20l10-7"/><circle cx="15" cy="5" r="2"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg>'};
  function render(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),o=document.getElementById("rataOut");if(!f||!t||!o)return;
-  var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked;
+  var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked,D=null;if(b&&b.charAt(0)==="@"){D=dest(b.slice(1));b=D?D.n:"VT"}var hd=D?destHead(D,a):"",tl=D?destTail(D):"";
   try{localStorage.setItem("vt-rata",JSON.stringify([a,b,easy]))}catch(e){}
-  if(a===b){o.innerHTML='<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>';return}
-  var p=find(a,b,easy);if(!p){o.innerHTML='<p class="note" style="margin:12px 0 0">Engin leið fannst á milli þessara staða í gögnum appsins.</p>';return}
+  if(a===b){o.innerHTML=D?hd+'<p class="note" style="margin:12px 0 0">'+(a==="VT"?"Staðurinn er í eða rétt við Val Thorens-þorpið.":"Þú ert þegar á þessum stað.")+'</p>'+tl:'<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>';return}
+  var p=find(a,b,easy);if(!p){o.innerHTML=hd+'<p class="note" style="margin:12px 0 0">Engin leið fannst á milli þessara staða í gögnum appsins.</p>';return}
   var lifts=p.filter(function(g){return g.t==="lift"}).length,km=p.reduce(function(s,g){return s+(g.t==="run"?g.km||0:0)},0),mins=Math.round(p.reduce(function(s,g){return s+cost(g,false)},0)/5)*5;
   var hard=p.filter(function(g){return g.c==="r"||g.c==="k"}),unk=p.some(function(g){return g.c==="u"});
-  o.innerHTML='<p class="rata-time">Áætlaður tími: <b>~'+(mins>=60?Math.floor(mins/60)+" klst "+(mins%60?mins%60+" mín":""):mins+" mín")+'</b> · '+lifts+(lifts===1?' lyfta':' lyftur')+'</p>'+
+  o.innerHTML=hd+'<p class="rata-time">Áætlaður tími: <b>~'+(mins>=60?Math.floor(mins/60)+" klst "+(mins%60?mins%60+" mín":""):mins+" mín")+'</b> · '+lifts+(lifts===1?' lyfta':' lyftur')+'</p>'+
    (hard.length?'<div class="rata-warn">Á leiðinni '+(hard.some(function(g){return g.c==="k"})?"er svört brekka":"eru rauðar brekkur")+'. '+(easy?"Engin auðveldari leið fannst.":"Hakaðu við „Forðast rauðar og svartar“ til að leita að auðveldari leið.")+'</div>':"")+
-   '<div class="rmap" id="rataMap"></div>'+
+   '<div class="rmap" id="rataMap"></div>'+tl+
    '<p class="note" style="margin:10px 0 0">Tíminn er gróf áætlun án biðraða og hádegishlés. Athugið að lyfturnar séu opnar í flipanum Lyftur &amp; myndavélar'+(unk?", og litur brekkunnar niður til lægri þorpa Courchevel er ekki skráður í appinu":"")+'.</p>';
   try{mountRoute(document.getElementById("rataMap"),p,{aspect:1.3,duration:Math.max(4000,p.length*1200)})}catch(e){}}
  function init(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo");if(!f||!t)return;
@@ -2348,9 +2385,18 @@ setTimeout(function(){
   f.innerHTML=opts;t.innerHTML=opts;var sv=["VT","SA",false];try{var x=JSON.parse(localStorage.getItem("vt-rata"));if(x&&RN[x[0]]&&RN[x[1]])sv=x}catch(e){}
   f.value=sv[0];t.value=sv[1];document.getElementById("rataEasy").checked=!!sv[2];
   f.onchange=t.onchange=document.getElementById("rataEasy").onchange=render;
-  document.getElementById("rataSwap").onclick=function(){var v=f.value;f.value=t.value;t.value=v;render()};
+  document.getElementById("rataSwap").onclick=function(){var v=f.value,w=t.value;if(w&&w.charAt(0)==="@"){var D=dest(w.slice(1));w=D&&f.querySelector('option[value="'+D.n+'"]')?D.n:"VT"}f.value=w;t.value=v;render()};
   render()}
  init();
+ window.rataTo=function(k){var D=dest(k),f=document.getElementById("rataFrom"),t=document.getElementById("rataTo");if(!D||!f||!t)return false;
+  var g=document.getElementById("rataDestGrp");if(!g){g=document.createElement("optgroup");g.id="rataDestGrp";g.label="Áfangastaður";t.insertBefore(g,t.firstChild)}
+  g.innerHTML='<option value="@'+k+'">'+esc2(D.name)+'</option>';f.value="VT";t.value="@"+k;render();return true};
+ function goRoute(k){if(!dest(k))return;showTab("heim");if(window.leidsogn)leidsogn("ab");window.rataTo(k);
+  setTimeout(function(){var r=document.getElementById("rata");if(r)scrollTo({top:r.getBoundingClientRect().top+scrollY-12,behavior:"smooth"})},380)}
+ function goBack(k){var D=dest(k);if(!D)return;showTab("veitingar");if(window.maturSet)maturSet(D.tab);
+  setTimeout(function(){var e=document.getElementById(D.id);if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-70,behavior:"smooth"})},380)}
+ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-route],[data-back]");if(!b)return;
+  if(b.dataset.route){e.preventDefault();goRoute(b.dataset.route)}else if(b.dataset.back){e.preventDefault();goBack(b.dataset.back)}});
 },200);
 
 /* ===== Kortið í fullum gæðum með zoom ===== */
@@ -2473,7 +2519,7 @@ setTimeout(function(){
   {id:"co",name:"Courchevel",sub:"1850, Moriond og Col de la Loze",c:"var(--accent)",k:["angelina","soucoupe","creux","caphorn","chaletpierres","belair"]}];
  function card(k){const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
   return `<article class="lcard${l.pick?" first":""}" id="lc-${k}">${l.pick?'<span class="lpick">Sterkur valkostur</span>':""}<h4>${esc(l.name)}</h4>${l.pickNote?`<p class="lpn">${esc(l.pickNote)}</p>`:""}<p class="lunch-w">${esc(l.where)}</p><p class="ltip">${esc(l.tip)}</p>${l.vin?`<p class="lvin"><b>Meðmæli Mörtu</b>${esc(l.vin)}</p>`:""}${l.rec?`<p class="lvin"><b>Meðmæli</b>${esc(l.rec)}</p>`:""}
-   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">${esc(l.igLabel||"Instagram")}</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}</div>
+   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">${esc(l.igLabel||"Instagram")}</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}<button type="button" class="lbtn lgo" data-route="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><path d="M18 2.5l2.5 1.5L18 5.5"/></svg>Leiðin þangað</button></div>
    ${l.tel?`<p class="lnum"><span class="copy">${esc(l.tel)}</span></p>`:""}</article>`}
  const list=document.getElementById("eatList"),chips=document.getElementById("eatChips");if(!list)return;
  const PK=["roc7","pepe","caron3200","beefbar","maya","angelina"].filter(k=>LUNCH[k]),gOf=k=>(G.find(g=>g.k.includes(k))||{}).name||"";
