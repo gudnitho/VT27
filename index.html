@@ -1540,6 +1540,26 @@ html.wl-open{overflow:hidden}
 .rata-last p{margin:0 0 6px;font-size:15px;line-height:1.45}
 .rata-last p:last-child{margin-bottom:0}
 .rata-last .rl-w{opacity:.8;font-size:14px}
+
+/* GPS: Hvar er ég? */
+.gps-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 12px;padding:12px 14px;border:0;border-radius:14px;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--accent) 16%,var(--chip));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent);min-height:56px}
+.gps-btn svg{width:26px;height:26px;flex:none;color:var(--accent)}
+.gps-btn b{display:block;font:800 17px/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.gps-btn small{display:block;font-size:13px;opacity:.78;margin-top:2px}
+.gps-btn[disabled]{opacity:.6;cursor:progress}
+.gps-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.gps-card{margin:0 0 12px;padding:10px;border-radius:14px;background:var(--chip);border-left:4px solid var(--accent)}
+.gps-map{position:relative;border-radius:10px;overflow:hidden;line-height:0;background:#e8eef5}
+.gps-map svg{width:100%;height:auto;display:block}
+.gps-halo{fill:color-mix(in srgb,var(--accent) 30%,transparent);stroke:var(--accent);stroke-width:1.5;stroke-opacity:.6}
+.gps-dot{fill:var(--accent);stroke:#fff;stroke-width:2.5}
+@media (prefers-reduced-motion:no-preference){.gps-halo{animation:gpsPulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes gpsPulse{0%,100%{transform:scale(.8);opacity:.9}50%{transform:scale(1.15);opacity:.45}}
+.gps-txt{padding:10px 4px 2px;font-size:15px;line-height:1.45}
+.gps-txt p{margin:0 0 6px}
+.gps-txt p:last-child{margin-bottom:0}
+.gps-txt .note{font-size:13px;opacity:.75}
+.gps-demo{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 </style>
 
 <header class="hero" id="hero">
@@ -2357,8 +2377,8 @@ setTimeout(function(){
  function dest(k){var d=DN[k];if(!d||!RN[d.n])return null;var L=(typeof LUNCH!=="undefined"&&LUNCH[k])||AP[k];if(!L)return null;
   return{k:k,n:d.n,go:d.go||"",name:L.name,where:L.where,tab:AP[k]?"apres":"eat",id:AP[k]?AP[k].id:"lc-"+k}}
  function esc2(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
- function destHead(D,a){return'<div class="rata-dest"><div><small>Leiðin að</small><b>'+esc2(D.name)+'</b></div><button type="button" class="rata-back" data-back="'+D.k+'">‹ Til baka</button></div>'+
-  '<p class="rata-from">Frá '+esc2(nm(a))+(a==="VT"?" (hótelinu)":"")+'. Breyttu „Frá“ hér að ofan ef þú ert annars staðar.</p>'}
+ function destHead(D,a,g){return'<div class="rata-dest"><div><small>Leiðin að</small><b>'+esc2(D.name)+'</b></div><button type="button" class="rata-back" data-back="'+D.k+'">‹ Til baka</button></div>'+
+  '<p class="rata-from">'+(g?'📍 Frá staðsetningunni þinni, nálægt '+esc2(nm(a))+'.':'Frá '+esc2(nm(a))+(a==="VT"?" (hótelinu)":"")+'. Breyttu „Frá“ hér að ofan ef þú ert annars staðar, eða veldu „📍 Ég er hér“.')+'</p>'}
  function destTail(D){return'<div class="rata-last"><b>Síðasti spölurinn</b>'+(D.go?'<p>'+esc2(D.go)+'</p>':'')+'<p class="rl-w">'+esc2(D.name)+': '+esc2(D.where)+'</p></div>'}
  function steps(segs){var acc=function(n){return n.replace(/-kláfurinn/g,"-kláfinn").replace(/-stólalyftan/g,"-stólalyftuna").replace(/-lyftan/g,"-lyftuna").replace(/ \+ /g," og svo ")},col=function(c){var w={b:"blá",r:"rauð",k:"svört",g:"græn"}[c];return w?" ("+w+")":""};
   return segs.map(function(g){var to=nm(g.to);
@@ -2369,9 +2389,9 @@ setTimeout(function(){
    return["run","Skíðaðu "+g.n+cc+" að "+to+"."]})}
  var IC={lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5l18-2M12 4v5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M6 14h12"/></svg>',run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20L20 8M8 20l10-7"/><circle cx="15" cy="5" r="2"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg>'};
  function render(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),o=document.getElementById("rataOut");if(!f||!t||!o)return;
-  var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked,D=null;if(b&&b.charAt(0)==="@"){D=dest(b.slice(1));b=D?D.n:"VT"}var hd=D?destHead(D,a):"",tl=D?destTail(D):"";
+  var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked,D=null,gpsFrom=a==="@gps";if(gpsFrom){if(!window.GPSNODE){o.innerHTML='<p class="note" style="margin:12px 0 0">Leita að staðsetningunni þinni…</p>';return}a=window.GPSNODE}if(b&&b.charAt(0)==="@"){D=dest(b.slice(1));b=D?D.n:"VT"}var hd=D?destHead(D,a,gpsFrom):(gpsFrom?'<p class="rata-from">📍 Frá staðsetningunni þinni, nálægt '+esc2(nm(a))+'.</p>':""),tl=D?destTail(D):"";
   try{localStorage.setItem("vt-rata",JSON.stringify([a,b,easy]))}catch(e){}
-  if(a===b){o.innerHTML=D?hd+'<p class="note" style="margin:12px 0 0">'+(a==="VT"?"Staðurinn er í Val Thorens-þorpinu, í göngufæri frá hótelinu.":"Þú ert þegar á þessum stað.")+'</p>'+tl:'<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>';return}
+  if(a===b){o.innerHTML=D?hd+'<p class="note" style="margin:12px 0 0">'+(a==="VT"?"Staðurinn er í Val Thorens-þorpinu, í göngufæri frá hótelinu.":"Þú ert þegar á þessum stað.")+'</p>'+tl:(gpsFrom?hd+'<p class="note" style="margin:12px 0 0">Þú ert þegar hér. Veldu annan stað í „Til“.</p>':'<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>');return}
   var p=find(a,b,easy);if(!p){o.innerHTML=hd+'<p class="note" style="margin:12px 0 0">Engin leið fannst á milli þessara staða í gögnum appsins.</p>';return}
   var lifts=p.filter(function(g){return g.t==="lift"}).length,km=p.reduce(function(s,g){return s+(g.t==="run"?g.km||0:0)},0),mins=Math.round(p.reduce(function(s,g){return s+cost(g,false)},0)/5)*5;
   var hard=p.filter(function(g){return g.c==="r"||g.c==="k"}),unk=p.some(function(g){return g.c==="u"});
@@ -2385,7 +2405,7 @@ setTimeout(function(){
   f.innerHTML=opts;t.innerHTML=opts;var sv=["VT","SA",false];try{var x=JSON.parse(localStorage.getItem("vt-rata"));if(x&&RN[x[0]]&&RN[x[1]])sv=x}catch(e){}
   f.value=sv[0];t.value=sv[1];document.getElementById("rataEasy").checked=!!sv[2];
   f.onchange=t.onchange=document.getElementById("rataEasy").onchange=render;
-  document.getElementById("rataSwap").onclick=function(){var v=f.value,w=t.value;if(w&&w.charAt(0)==="@"){var D=dest(w.slice(1));w=D&&f.querySelector('option[value="'+D.n+'"]')?D.n:"VT"}f.value=w;t.value=v;render()};
+  document.getElementById("rataSwap").onclick=function(){var v=f.value,w=t.value;if(v==="@gps"){v=window.GPSNODE||"VT";if(!t.querySelector('option[value="'+v+'"]'))v="VT"}if(w&&w.charAt(0)==="@"){var D=dest(w.slice(1));w=D&&f.querySelector('option[value="'+D.n+'"]')?D.n:"VT"}f.value=w;t.value=v;render()};
   render()}
  init();
  window.rataTo=function(k){var D=dest(k),f=document.getElementById("rataFrom"),t=document.getElementById("rataTo");if(!D||!f||!t)return false;
@@ -2398,6 +2418,78 @@ setTimeout(function(){
  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-route],[data-back]");if(!b)return;
   if(b.dataset.route){e.preventDefault();goRoute(b.dataset.route)}else if(b.dataset.back){e.preventDefault();goBack(b.dataset.back)}});
 },200);
+
+/* ===== GPS: Hvar er ég? og Leiðin heim héðan (staðsetning lyftna úr OpenStreetMap/OpenSkiMap) ===== */
+setTimeout(function(){
+ var GN={"VT":[45.2953,6.579],"PEC":[45.29165,6.61438],"CC":[45.26387,6.56029],"CARb":[45.29428,6.56455],"CAS":[45.29113,6.59455],"BOU":[45.25559,6.59993],"PLB":[45.24616,6.56989],"ROS":[45.266,6.57535],"CHB":[45.3124,6.5818],"PDM":[45.3413,6.59],"MV":[45.3286,6.6096],"MOT":[45.3716,6.5803],"PLA":[45.34355,6.57748],"SA":[45.383,6.6105],"C18":[45.4148,6.6334],"MOR":[45.4171,6.6522],"ARI":[45.39576,6.65738],"CHE":[45.40634,6.61408],"MER":[45.3914,6.5675],"ALT":[45.4047,6.5785],"TOU":[45.3643,6.5576],"SM":[45.3767,6.5046],"LM":[45.3225,6.539],"PM":[45.29679,6.50954],"CTH":[45.26592,6.59528],"R3M":[45.33747,6.57111],"RDF":[45.39267,6.53611],"LTA":[45.4316,6.5977],"LPR":[45.4316,6.6192],"CVI":[45.422,6.642],"CLZ":[45.4076,6.6025],"PST":[45.30559,6.58872],"FDV":[45.30493,6.58805]},GL=[[45.30509,6.58625,"3 Vallées-stólalyftan"],[45.3123,6.58695,"3 Vallées-stólalyftan"],[45.39672,6.57117,"Adret"],[45.38898,6.59316,"Adret"],[45.37261,6.581,"Aigle"],[45.37328,6.58635,"Aigle"],[45.39209,6.64223,"Aiguille du Fruit"],[45.38417,6.63051,"Aiguille du Fruit"],[45.40483,6.57893,"Altiport"],[45.39435,6.58842,"Altiport"],[45.40386,6.63716,"Altiport"],[45.39789,6.63284,"Altiport"],[45.41712,6.65227,"Ariondaz"],[45.39576,6.65738,"Ariondaz"],[45.38193,6.56324,"Arpasson"],[45.38034,6.5548,"Arpasson"],[45.32649,6.55283,"Becca"],[45.33125,6.57108,"Becca"],[45.41357,6.63377,"Bellecôte"],[45.40341,6.63179,"Bellecôte"],[45.4167,6.65385,"Belvédère"],[45.40786,6.65639,"Belvédère"],[45.33939,6.52591,"Bettex"],[45.32883,6.54195,"Bettex"],[45.40642,6.62955,"Biollay"],[45.39215,6.62347,"Biollay"],[45.29507,6.56146,"Boismint"],[45.28131,6.5513,"Boismint"],[45.42256,6.60375,"Bouc Blanc"],[45.40838,6.61376,"Bouc Blanc"],[45.25058,6.58698,"Bouchet"],[45.25559,6.59993,"Bouchet"],[45.34296,6.58022,"Bouquetin"],[45.33884,6.5731,"Bouquetin"],[45.31225,6.54254,"Bruyères 1"],[45.31276,6.55837,"Bruyères 1"],[45.31276,6.55837,"Bruyères 2"],[45.31832,6.57856,"Bruyères 2"],[45.29428,6.56455,"Cairn"],[45.29864,6.57776,"Cairn"],[45.29428,6.56455,"Caron"],[45.28077,6.56263,"Caron"],[45.29512,6.57749,"Cascades"],[45.29113,6.59455,"Cascades"],[45.38395,6.55306,"Caves"],[45.37956,6.55391,"Caves"],[45.37411,6.58013,"Chalets"],[45.37392,6.57314,"Chalets"],[45.37858,6.63347,"Chanrossa"],[45.37152,6.64501,"Chanrossa"],[45.40016,6.66673,"Chapelets"],[45.38602,6.66171,"Chapelets"],[45.41456,6.63215,"Chenus"],[45.40634,6.61408,"Chenus"],[45.38408,6.55385,"Cherferie"],[45.3741,6.55085,"Cherferie"],[45.28057,6.56261,"Cime Caron"],[45.26387,6.56029,"Cime Caron"],[45.37242,6.58013,"Combes"],[45.36548,6.56781,"Combes"],[45.4117,6.64006,"Cospillot"],[45.40458,6.63679,"Cospillot"],[45.33611,6.5818,"Côte Brune"],[45.31929,6.57995,"Côte Brune"],[45.39881,6.58862,"Dent de Burgin"],[45.38892,6.59854,"Dent de Burgin"],[45.29637,6.57134,"2 Lacs"],[45.28199,6.574,"2 Lacs"],[45.31937,6.53513,"Doron"],[45.31933,6.55018,"Doron"],[45.41593,6.6071,"Dou des Lanches"],[45.40771,6.60288,"Dou des Lanches"],[45.42021,6.63162,"Epicea"],[45.4173,6.62464,"Epicea"],[45.2759,6.59886,"Face Nord"],[45.26614,6.59583,"Face Nord"],[45.40383,6.63727,"Ferme"],[45.40026,6.63481,"Ferme"],[45.43097,6.61979,"Forêt"],[45.41801,6.6108,"Forêt"],[45.30503,6.58599,"Funitel 3 Vallées"],[45.31237,6.58179,"Funitel 3 Vallées"],[45.29547,6.57589,"Péclet"],[45.29165,6.61438,"Péclet"],[45.41538,6.56543,"Golf"],[45.40508,6.57796,"Golf"],[45.28097,6.56817,"Grand Fond"],[45.26628,6.58042,"Grand Fond"],[45.41485,6.64653,"Grandes Combes"],[45.41794,6.63763,"Grandes Combes"],[45.35391,6.55389,"Granges"],[45.3384,6.57255,"Granges"],[45.40717,6.66068,"Granges"],[45.39913,6.65588,"Granges"],[45.42166,6.64265,"Grangettes"],[45.41523,6.63335,"Grangettes"],[45.40474,6.57847,"Inuits"],[45.40107,6.58249,"Inuits"],[45.4316,6.59771,"La Tania"],[45.41721,6.6093,"La Tania"],[45.29426,6.58229,"Lac Blanc"],[45.29662,6.60655,"Lac Blanc"],[45.39095,6.56729,"Legends"],[45.38044,6.55432,"Legends"],[45.40256,6.58724,"Loze"],[45.40754,6.60205,"Loze"],[45.41401,6.63175,"Loze A"],[45.41051,6.61624,"Loze A"],[45.41409,6.63172,"Loze B"],[45.41062,6.61621,"Loze B"],[45.37883,6.63267,"Marmottes"],[45.38205,6.61572,"Marmottes"],[45.31015,6.51833,"Masse"],[45.30399,6.52017,"Masse"],[45.32351,6.53868,"Menuires"],[45.32011,6.55159,"Menuires"],[45.34126,6.59019,"Mont Vallon"],[45.3286,6.6096,"Mont Vallon"],[45.31994,6.55008,"Mont de la Chambre"],[45.31904,6.57841,"Mont de la Chambre"],[45.2877,6.58332,"Moraine"],[45.27282,6.60617,"Moraine"],[45.40258,6.56994,"Morel"],[45.40246,6.57758,"Morel"],[45.295,6.56232,"Moutière"],[45.28253,6.57286,"Moutière"],[45.34964,6.59226,"Mures Rouges"],[45.34222,6.59071,"Mures Rouges"],[45.42836,6.55757,"Olympe 2"],[45.40807,6.56088,"Olympe 2"],[45.40807,6.56088,"Olympe 3"],[45.39448,6.56559,"Olympe 3"],[45.39068,6.55261,"Olympic"],[45.39267,6.53611,"Olympic"],[45.37213,6.5801,"Pas du Lac 1"],[45.37991,6.59706,"Pas du Lac 1"],[45.37991,6.59706,"Pas du Lac 2"],[45.38122,6.60949,"Pas du Lac 2"],[45.40077,6.65336,"Petite Bosse"],[45.39831,6.64943,"Petite Bosse"],[45.24606,6.57075,"Peyron"],[45.2513,6.58782,"Peyron"],[45.29528,6.58206,"Pionniers"],[45.305,6.58684,"Pionniers"],[45.30293,6.5442,"Plan de l'Eau"],[45.28654,6.54956,"Plan de l'Eau"],[45.34103,6.58899,"Plan des Mains"],[45.34211,6.57936,"Plan des Mains"],[45.42034,6.63254,"Plantrey"],[45.41111,6.61613,"Plantrey"],[45.28032,6.57277,"Plateau 1"],[45.27641,6.57973,"Plateau 1"],[45.28028,6.57272,"Plateau 2"],[45.27637,6.57966,"Plateau 2"],[45.37108,6.58066,"Plattières"],[45.34355,6.57748,"Plattières"],[45.29519,6.57198,"Plein Sud"],[45.30559,6.58872,"Plein Sud"],[45.31841,6.53537,"Pointe de la Masse"],[45.29679,6.50954,"Pointe de la Masse"],[45.28663,6.58339,"Portette"],[45.27191,6.59127,"Portette"],[45.40465,6.6362,"Pralong"],[45.39201,6.62428,"Pralong"],[45.43165,6.61924,"Praz"],[45.4164,6.6348,"Praz"],[45.38651,6.65321,"Pyramides 1"],[45.37296,6.65287,"Pyramides 1"],[45.38651,6.65313,"Pyramides 2"],[45.37297,6.65272,"Pyramides 2"],[45.31849,6.53566,"Reberty"],[45.31365,6.54392,"Reberty"],[45.39206,6.5682,"Rhodos 1"],[45.39394,6.57562,"Rhodos 1"],[45.39394,6.57562,"Rhodos 2"],[45.39641,6.5856,"Rhodos 2"],[45.32248,6.53894,"Roc 1"],[45.33043,6.55475,"Roc 1"],[45.33418,6.5554,"Roc 2"],[45.33747,6.57111,"Roc 2"],[45.3723,6.65127,"Roc Merlet"],[45.37115,6.64516,"Roc Merlet"],[45.39226,6.6435,"Roc Mugnier"],[45.38564,6.65424,"Roc Mugnier"],[45.36386,6.56805,"Roc de Tougne"],[45.35392,6.56721,"Roc de Tougne"],[45.40437,6.6263,"Rocher de l'Ombre"],[45.39564,6.61649,"Rocher de l'Ombre"],[45.24668,6.57021,"Rosaël"],[45.266,6.57535,"Rosaël"],[45.37671,6.50456,"St Martin 1"],[45.3732,6.52861,"St Martin 1"],[45.37257,6.52889,"St Martin Express"],[45.36465,6.5572,"St Martin Express"],[45.39643,6.61949,"Saulire"],[45.38343,6.6105,"Saulire"],[45.39143,6.56711,"Saulire Express 1"],[45.38928,6.58805,"Saulire Express 1"],[45.38928,6.58805,"Saulire Express 2"],[45.38335,6.61013,"Saulire Express 2"],[45.40017,6.65374,"Signal"],[45.3854,6.66013,"Signal"],[45.40433,6.62635,"Sources"],[45.39568,6.61662,"Sources"],[45.39129,6.56685,"Stade"],[45.39052,6.55976,"Stade"],[45.32345,6.54178,"Stade"],[45.32579,6.5527,"Stade"],[45.42198,6.60396,"Stade Tania"],[45.41643,6.60735,"Stade Tania"],[45.39045,6.63004,"Suisses"],[45.38228,6.61559,"Suisses"],[45.31312,6.54428,"Sunny Express"],[45.32427,6.56496,"Sunny Express"],[45.35424,6.55382,"Teppes"],[45.3537,6.56642,"Teppes"],[45.27225,6.59181,"Thorens"],[45.26592,6.59528,"Thorens"],[45.3257,6.53069,"Tortollet"],[45.32609,6.54022,"Tortollet"],[45.39088,6.56802,"Tougnète 1"],[45.37715,6.56348,"Tougnète 1"],[45.37671,6.5631,"Tougnète 2"],[45.36402,6.55802,"Tougnète 2"],[45.42352,6.64012,"Tovets"],[45.41679,6.63466,"Tovets"],[45.20768,6.54615,"Orelle-kláfurinn"],[45.24616,6.56989,"Orelle-kláfurinn"],[45.24622,6.56959,"Orelle-Caron"],[45.26311,6.55984,"Orelle-Caron"],[45.41479,6.63308,"Verdons"],[45.39621,6.62032,"Verdons"],[45.39579,6.62021,"Vizelle"],[45.38248,6.61514,"Vizelle"],[45.41124,6.63417,"Étoiles"],[45.40679,6.63147,"Étoiles"]];
+ var N2H={CHB:"chambre",PM:"masse",TOU:"tougnete",PDM:"plandesmains",CVI:"village",LPR:"lepraz",LTA:"latania",PEC:"vt",PLB:"orelle",LM:"menuires",SM:"stmartin",MOT:"mottaret",MV:"montvallon",MER:"meribel",SA:"saulire",C18:"c1850",MOR:"moriond"};
+ var HOMEZ={VT:1,CARb:1,PST:1,FDV:1};
+ function km(a,b){var dy=(a[0]-b[0])*111.2,dx=(a[1]-b[1])*78.6;return Math.sqrt(dx*dx+dy*dy)}
+ function xy(p){return[(p[1]-6.58)*78.6,(p[0]-45.30)*111.2]}
+ function bary(P,A,B,C){var d=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);if(Math.abs(d)<1e-9)return null;
+  var l1=((B[1]-C[1])*(P[0]-C[0])+(C[0]-B[0])*(P[1]-C[1]))/d,l2=((C[1]-A[1])*(P[0]-C[0])+(A[0]-C[0])*(P[1]-C[1]))/d;return[l1,l2,1-l1-l2]}
+ function ctrl(){return Object.keys(GN).filter(function(k){return RN[k]})}
+ function toArt(p){var ks=ctrl().sort(function(a,b){return km(p,GN[a])-km(p,GN[b])}).slice(0,8),P=xy(p),best=null;
+  for(var i=0;i<ks.length;i++)for(var j=i+1;j<ks.length;j++)for(var k=j+1;k<ks.length;k++){
+   var w=bary(P,xy(GN[ks[i]]),xy(GN[ks[j]]),xy(GN[ks[k]]));if(!w||Math.min(w[0],w[1],w[2])<-0.02)continue;
+   var per=km(GN[ks[i]],GN[ks[j]])+km(GN[ks[j]],GN[ks[k]])+km(GN[ks[i]],GN[ks[k]]);if(!best||per<best[0])best=[per,[ks[i],ks[j],ks[k]],w]}
+  if(best){var t=best[1],w=best[2];return[w[0]*RN[t[0]][0]+w[1]*RN[t[1]][0]+w[2]*RN[t[2]][0],w[0]*RN[t[0]][1]+w[1]*RN[t[1]][1]+w[2]*RN[t[2]][1]]}
+  var s=0,x=0,y=0;ks.slice(0,3).forEach(function(q){var w=1/Math.pow(Math.max(km(p,GN[q]),.05),2);s+=w;x+=w*RN[q][0];y+=w*RN[q][1]});return[x/s,y/s]}
+ function nearestLift(p){var b=null;GL.forEach(function(q){var d=km(p,q);if(!b||d<b.d)b={n:q[2],d:d}});return b}
+ function nearestNode(p,route){var b=null;ctrl().forEach(function(k){if(route&&(k==="PST"||k==="FDV"))return;var d=km(p,GN[k]);if(!b||d<b.d)b={k:k,d:d}});return b}
+ function dist(d){return d<1?Math.max(10,Math.round(d*100)*10)+" m":d<20?(Math.round(d*10)/10).toString().replace(".",",")+" km":String(Math.round(d)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" km"}
+ function e(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function locate(){return new Promise(function(res,rej){
+  var q=/[?&]gps=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);if(q){res({lat:+q[1],lon:+q[2],acc:10,test:1});return}
+  if(!navigator.geolocation){rej("nogeo");return}
+  navigator.geolocation.getCurrentPosition(function(r){res({lat:r.coords.latitude,lon:r.coords.longitude,acc:Math.round(r.coords.accuracy||0)})},
+   function(er){rej(er&&er.code===1?"denied":er&&er.code===3?"timeout":"unavail")},{enableHighAccuracy:true,timeout:20000,maximumAge:20000})})}
+ function errText(c){return c==="denied"?"Appið fékk ekki leyfi til að sjá staðsetninguna. Leyfðu staðsetningu fyrir vafrann í stillingum símans (Safari eða Chrome) og reyndu aftur, eða veldu svæði hér fyrir neðan."
+  :c==="timeout"?"Það tók of langan tíma að finna staðsetninguna. Reyndu aftur, helst utandyra, eða veldu svæði hér fyrir neðan."
+  :"Ekki tókst að finna staðsetninguna hér. Opnaðu appið á gudnitho.github.io/VT27 í símanum, eða veldu svæði hér fyrir neðan."}
+ function mapSvg(a){var im=document.querySelector("#svMap img"),src=im&&im.getAttribute("src")||"kort-3vallees.jpg",k=1400/1913,cx=a[0]*k,cy=a[1]*k,w=320,h=190,
+   x0=Math.max(0,Math.min(1400-w,cx-w/2)),y0=Math.max(0,Math.min(734-h,cy-h/2));
+  return'<div class="gps-map"><svg viewBox="'+x0.toFixed(1)+' '+y0.toFixed(1)+' '+w+' '+h+'" role="img" aria-label="Staðsetningin þín á kortinu (u.þ.b.)"><image href="'+e(src)+'" x="0" y="0" width="1400" height="734" preserveAspectRatio="none"/><circle class="gps-halo" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="17"/><circle class="gps-dot" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5.5"/></svg></div>'}
+ var DEMO=[["Saulire",45.3829,6.6098],["Mottaret",45.3722,6.5812],["Les Menuires",45.3229,6.5398],["Courchevel 1850",45.4144,6.6329],["Cime Caron",45.2642,6.5604]];
+ function demoBtns(){return'<div class="gps-demo">'+DEMO.map(function(d,i){return'<button type="button" class="lbtn" data-gpsdemo="'+i+'">'+e(d[0])+'</button>'}).join("")+'</div>'}
+ function here(p,box){
+  var dv=km([p.lat,p.lon],GN.VT);
+  if(dv>30){box.innerHTML='<div class="gps-card"><div class="gps-txt"><p><b>Þú ert ekki í 3 Vallées núna</b>, um '+e(dist(dv))+' frá Val Thorens.</p><p>Þegar þú ert á svæðinu sýnir þetta hvar þú ert og leiðina heim. Sjáðu sýnidæmi:</p>'+demoBtns()+'</div></div>';return}
+  var P=[p.lat,p.lon],a=toArt(P),lift=nearestLift(P),nd=nearestNode(P,true),key=N2H[nd.k],tag=p.demo?' <span class="note">(sýnidæmi)</span>':"";
+  var t='<p><b>Þú ert hér</b>'+tag+'. Næsta lyftustöð er <b>'+e(lift.n)+'</b>, um '+e(dist(lift.d))+' frá þér.</p>';
+  var act="";
+  if((HOMEZ[nd.k]||nd.k==="VT")&&dv<1.6){t+='<p>Þú ert í eða rétt við Val Thorens. Hótelið er í göngu- eða skíðafæri.</p>'}
+  else if(key&&HOME[key]){t+='<p>Leiðin heim frá <b>'+e(HOME[key].name)+'</b> er hér fyrir neðan, með brottfarartíma.</p>';pickHome(key)}
+  else{t+='<p>Næsti staður í leiðsögninni er <b>'+e(RN[nd.k][3])+'</b>.</p>';act='<div class="lacts" style="margin-top:8px"><button type="button" class="lbtn lgo" data-gpshome="'+nd.k+'">Leiðin heim héðan</button></div>'}
+  t+='<p class="note">Punkturinn er staðsettur u.þ.b., því kortið er teiknað en ekki mælt'+(p.acc&&!p.test?'. GPS-nákvæmni ±'+p.acc+' m':"")+'.</p>';
+  box.innerHTML='<div class="gps-card">'+mapSvg(a)+'<div class="gps-txt">'+t+act+'</div></div>'}
+ function ensureOpt(){var f=document.getElementById("rataFrom");if(!f)return null;var o=f.querySelector('option[value="@gps"]');
+  if(!o){var g=document.createElement("optgroup");g.label="Staðsetning";g.id="rataGpsGrp";o=document.createElement("option");o.value="@gps";g.appendChild(o);f.insertBefore(g,f.firstChild)}
+  o.textContent="📍 Ég er hér";return f}
+ var GPST=0;
+ function fromHere(n,toHome){window.GPSNODE=n;GPST=Date.now();var f=ensureOpt(),t=document.getElementById("rataTo");if(!f||!t)return;
+  showTab("heim");if(window.leidsogn)leidsogn("ab");f.value="@gps";if(toHome)t.value="VT";f.dispatchEvent(new Event("change"));
+  setTimeout(function(){var r=document.getElementById("rata");if(r)scrollTo({top:r.getBoundingClientRect().top+scrollY-12,behavior:"smooth"})},380)}
+ window.gpsFromHere=fromHere;
+ // hnappurinn í Heim á Marielle
+ var form=document.getElementById("whereForm"),lab=form&&form.querySelector('label[for="whereText"]'),box=null;
+ if(form&&lab&&!document.getElementById("gpsBtn")){
+  var nt=lab.nextElementSibling;if(nt&&nt.classList.contains("note"))nt.textContent="Eða sláðu inn nafn lyftunnar, brekkunnar eða skiltisins sem þú sérð.";
+  lab.insertAdjacentHTML("afterend",'<button type="button" class="gps-btn" id="gpsBtn">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>'+'<span><b>Hvar er ég?</b><small>Finna leiðina heim héðan með staðsetningu símans</small></span></button><div id="gpsOut" aria-live="polite"></div>');
+  var btn=document.getElementById("gpsBtn");box=document.getElementById("gpsOut");
+  btn.addEventListener("click",function(){btn.disabled=true;box.innerHTML='<div class="gps-card"><div class="gps-txt"><p>Leita að staðsetningunni þinni…</p></div></div>';
+   locate().then(function(p){btn.disabled=false;here(p,box)},function(c){btn.disabled=false;box.innerHTML='<div class="gps-card"><div class="gps-txt"><p>'+e(errText(c))+'</p></div></div>'})});
+  box.addEventListener("click",function(ev){var d=ev.target.closest&&ev.target.closest("[data-gpsdemo],[data-gpshome]");if(!d)return;ev.preventDefault();
+   if(d.dataset.gpsdemo!=null){var q=DEMO[+d.dataset.gpsdemo];here({lat:q[1],lon:q[2],demo:1},box)}else fromHere(d.dataset.gpshome,true)});
+ }
+ // Frá A til B: „Staðsetningin mín“
+ var f=ensureOpt();
+ if(f)f.addEventListener("change",function(){if(f.value!=="@gps")return;if(window.GPSNODE&&Date.now()-GPST<60000)return;
+  window.GPSNODE=null;ensureOpt();var o=document.getElementById("rataOut");
+  locate().then(function(p){var P=[p.lat,p.lon];if(km(P,GN.VT)>30){if(o)o.innerHTML='<p class="note" style="margin:12px 0 0">Þú ert ekki í 3 Vallées núna. Veldu stað í „Frá“.</p>';f.value="VT";return}
+   window.GPSNODE=nearestNode(P,true).k;GPST=Date.now();ensureOpt();f.dispatchEvent(new Event("change"))},
+   function(c){if(o)o.innerHTML='<p class="note" style="margin:12px 0 0">'+e(errText(c))+'</p>';f.value="VT"})});
+},400);
 
 /* ===== Kortið í fullum gæðum með zoom ===== */
 setTimeout(function(){
