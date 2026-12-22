@@ -163,6 +163,8 @@ tr.me td{font-weight:700}
 .lvl .depth{font:800 34px/1.1 var(--display);font-variant-numeric:tabular-nums}
 .lvl .depth small{font-size:16px;color:var(--muted);font-weight:600}
 .lvl .meta{font-size:14px;color:var(--muted)}
+.lvl .lsnow{font:700 15px/1.25 var(--display);letter-spacing:.02em;color:var(--glacier);margin:4px 0 2px}
+.wxl .meta .lsnow{color:var(--glacier);font-weight:700}
 .fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px}
 .fc div{text-align:center;background:var(--bg);border-radius:8px;padding:6px 4px;min-width:0}
 .fc .fd{font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -2134,6 +2136,18 @@ html.wl-open{overflow:hidden}
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Næsta mynd">›</button>
 </div>
 
+<script>
+/* Síðasta mælda snjókoma: tala svæðisins með dagsetningu. Ef svæðið gefur upp nýja tölu gildir hún, án dagsetningar. */
+window.lastSnowTxt=function(l,r){
+ var M=["jan.","feb.","mars","apríl","maí","júní","júlí","ág.","sept.","okt.","nóv.","des."];
+ function p(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||"");return m?[+m[3],+m[2]-1]:null}
+ var rep=l&&l.live?l.rep_cm:l&&l.fresh_cm,n=l&&l.last_cm,D=p(l&&l.last_date);
+ if(typeof rep==="number"&&rep>0&&rep!==n)return "Síðasta snjókoma: "+Math.round(rep)+" cm";
+ if(typeof n==="number"&&n>0)return "Síðasta snjókoma: "+Math.round(n)+" cm"+(D?" ("+D[0]+". "+M[D[1]]+")":"");
+ var a=r&&r.last_snow;if(!a||!(a.cm>0))return "";
+ var f=p(a.from),t=p(a.to),w=t?(f&&(f[0]!==t[0]||f[1]!==t[1])?f[0]+"."+(f[1]!==t[1]?" "+M[f[1]]+" ":"")+"–":"")+t[0]+". "+M[t[1]]:"";
+ return "Síðasta snjókoma á svæðinu: "+Math.round(a.cm)+" cm"+(w?" ("+w+")":"")};
+</script>
 <script type="application/json" id="wxEmbed">{"updated":"2026-11-21T05:58:00Z","season":"Val Thorens og Orelle opna í dag, lau. 21. nóv. – 17 af 29 lyftum á áætlun. Méribel, Les Menuires og tengingar 3 Vallées opna 5. des.; Courchevel 1850 opnar 4. des.","note":"Opnunardagur í Val Thorens: él í morgunsárið en sól síðdegis eftir 35–45 cm nýsnævi. Meiri snjókoma spáð sunnudag og mánudag (um 40 cm á toppi); töluverð snjóflóðahætta (3/5) utan brauta.","resorts":[{"id":"vt","name":"Val Thorens","snow_next_cm":41,"snow_days":2,"avalanche":3,"freezing_m":1700,"levels":[{"name":"Þorp 2300 m","depth_cm":40,"fresh_cm":35,"temp_am":-5,"temp_pm":-2,"icon_am":"snjokoma","icon_pm":"sol","wind":"11 km/klst NV","sky":"Lítils háttar él fyrir hádegi, sól síðdegis"},{"name":"Cime Caron 3200 m","depth_cm":90,"fresh_cm":45,"temp_am":-5,"temp_pm":-1,"icon_am":"snjokoma","icon_pm":"sol","wind":"24 km/klst NV","sky":"Lítils háttar él fyrir hádegi, sól síðdegis"}],"forecast":[{"day":"Lau","icon":"lettskyjad","snow_cm":12,"t_min":-7,"t_max":-3},{"day":"Sun","icon":"snjokoma","snow_cm":24,"t_min":-8,"t_max":-5},{"day":"Mán","icon":"snjokoma","snow_cm":16,"t_min":-11,"t_max":-8},{"day":"Þri","icon":"lettskyjad","snow_cm":0,"t_min":-5,"t_max":-5}]},{"id":"me","name":"Méribel","snow_next_cm":46,"snow_days":3,"avalanche":null,"freezing_m":1750,"levels":[{"name":"Méribel 1450 m","depth_cm":null,"fresh_cm":null,"temp_am":0,"temp_pm":5,"icon_am":"snjokoma","icon_pm":"sol","wind":"7 km/klst","sky":"Lítils háttar snjókoma fyrir hádegi, sól síðdegis"},{"name":"Mont Vallon 2952 m","depth_cm":90,"fresh_cm":50,"temp_am":-7,"temp_pm":-4,"icon_am":"snjokoma","icon_pm":"sol","wind":"19 km/klst NV","sky":"Lítils háttar él fyrir hádegi, sól síðdegis"}],"forecast":[{"day":"Lau","icon":"lettskyjad","snow_cm":16,"t_min":-6,"t_max":-2},{"day":"Sun","icon":"snjokoma","snow_cm":20,"t_min":-7,"t_max":-3},{"day":"Mán","icon":"snjokoma","snow_cm":22,"t_min":-9,"t_max":-7},{"day":"Þri","icon":"skyjad","snow_cm":0,"t_min":-4,"t_max":-4},{"day":"Mið","icon":"snjokoma","snow_cm":1,"t_min":-8,"t_max":-7}]},{"id":"co","name":"Courchevel","snow_next_cm":42,"snow_days":2,"avalanche":3,"freezing_m":1600,"levels":[{"name":"Courchevel 1850","depth_cm":15,"fresh_cm":15,"temp_am":-3,"temp_pm":2,"icon_am":"snjokoma","icon_pm":"sol","wind":"11 km/klst V","sky":"Lítils háttar snjókoma fyrir hádegi, sól síðdegis"},{"name":"Saulire 2700 m","depth_cm":80,"fresh_cm":40,"temp_am":-6,"temp_pm":-4,"icon_am":"snjokoma","icon_pm":"sol","wind":"19 km/klst NV","sky":"Lítils háttar él fyrir hádegi, sól síðdegis"}],"forecast":[{"day":"Lau","icon":"lettskyjad","snow_cm":12,"t_min":-5,"t_max":-2},{"day":"Sun","icon":"snjokoma","snow_cm":22,"t_min":-6,"t_max":-2},{"day":"Mán","icon":"snjokoma","snow_cm":20,"t_min":-8,"t_max":-7},{"day":"Þri","icon":"lettskyjad","snow_cm":0,"t_min":-3,"t_max":-2}]}],"status":{"updated":"2026-11-21T05:58:00Z","lifts":{"peclet":null,"caron":"closed","cime_caron":"closed","cascades":null,"grand_fond":null,"portette":null,"thorens":null,"peyron":"closed","bouchet":"closed","rosael":null,"orelle_caron":null,"plein_sud":"closed","f3v":"closed","pointe_masse":"closed","roc1":"closed","roc2":"closed","st_martin_1":"closed","st_martin_express":"closed","menuires":"closed","mont_chambre":"closed","mont_vallon":"closed","legends":"closed","olympic":"closed","tougnete":"closed","plattieres":"closed","cote_brune":"closed","pas_du_lac":"closed","saulire_express":"closed","vizelle":null,"chenus":null,"ariondaz":null},"runs":{"christine":"closed","tete_ronde":"closed","col_audzin":"closed","cime":"closed","falaise":"closed","lory":"closed","coraia":"closed","mauriennaise":null,"fred_covili":"closed","lac_noir":"closed","bouquetin":"closed","jerusalem":"closed","pluviometre":"closed","combe_vallon":"closed","roc_de_fer":"closed","alouette":"closed","mauduit":"closed","biolley":"closed","creux":null,"combe_saulire":null}},"suggest":null,"sources":[{"title":"3 Vallées veður – Val Thorens","url":"https://www.les3vallees.com/en/live/weather/val-thorens"},{"title":"3 Vallées veður – Méribel","url":"https://www.les3vallees.com/en/live/weather/meribel"},{"title":"3 Vallées veður – Courchevel","url":"https://www.les3vallees.com/en/live/weather/courchevel"},{"title":"Snow-Forecast Val Thorens","url":"https://snow-forecast.com/resorts/Val-Thorens/6day/top"},{"title":"Snow-Forecast Méribel","url":"https://snow-forecast.com/resorts/Meribel/6day/top"},{"title":"Snow-Forecast Courchevel","url":"https://snow-forecast.com/resorts/Courchevel/6day/top"},{"title":"3 Vallées lyftur – Val Thorens","url":"https://www.les3vallees.com/en/live/lifts-and-trails-opening/val-thorens"},{"title":"3 Vallées lyftur – Orelle","url":"https://www.les3vallees.com/en/live/lifts-and-trails-opening/orelle"},{"title":"3 Vallées lyftur – Les Menuires","url":"https://www.les3vallees.com/en/live/lifts-and-trails-opening/les-menuires"},{"title":"3 Vallées lyftur – Méribel","url":"https://www.les3vallees.com/en/live/lifts-and-trails-opening/meribel"},{"title":"3 Vallées lyftur – Courchevel","url":"https://www.les3vallees.com/en/live/lifts-and-trails-opening/courchevel"}]}</script>
 <script>
 const LUNCH={
@@ -2187,7 +2201,7 @@ setTimeout(function(){
  function dayLine(r,i){var f=(r.forecast||[])[i];if(!f)return null;
   return "• "+r.name+": "+NM(f.icon).toLowerCase()+", "+dg(f.t_min)+" til "+dg(f.t_max)+(f.snow_cm?", nýr snjór "+cmv(f.snow_cm):"")+(f.wind?", vindur allt að "+Math.round(f.wind)+" km/klst":"")}
  function today(){var out=[];["vt","me","co"].forEach(function(id){var r=R(id);if(!r)return;
-   out.push(r.name+":");(r.levels||[]).forEach(function(l){out.push("• "+l.name+": "+dg(l.temp_am)+" í morgun, "+dg(l.temp_pm)+" síðdegis, "+NM(l.icon_pm||l.icon_am).toLowerCase()+". Nýr snjór 24 klst: "+cmv(l.fresh_cm)+(l.wind?". Vindur "+l.wind:"")+".")})});
+   out.push(r.name+":");(r.levels||[]).forEach(function(l){out.push("• "+l.name+": "+dg(l.temp_am)+" í morgun, "+dg(l.temp_pm)+" síðdegis, "+NM(l.icon_pm||l.icon_am).toLowerCase()+(l.live?". Nýr snjór 24 klst: "+cmv(l.fresh_cm):"")+(lastSnowTxt(l,r)?". "+lastSnowTxt(l,r):"")+(l.wind?". Vindur "+l.wind:"")+".")})});
   var vt=R("vt");if(vt&&typeof vt.avalanche==="number")out.push("Snjóflóðahætta utan brauta: "+vt.avalanche+" af 5.");
   return out.join("\n")}
  function day(i,label){var out=[label+":"];["vt","me","co"].forEach(function(id){var r=R(id);var l=r&&dayLine(r,i);if(l)out.push(l)});return out.length>1?out.join("\n"):"Spáin nær ekki svo langt."}
@@ -2258,7 +2272,7 @@ setTimeout(function(){
    '<span class="s'+(f.snow_cm?" snow":"")+'">❄ '+(f.snow_cm||0)+" cm</span>"+(f.wind!=null?'<span class="s">💨 '+Math.round(f.wind)+" km/klst</span>":"")+"</button>"}
  function levelCards(r){return'<div class="wxl">'+(r.levels||[]).map(function(l){
    return'<div><span class="ln">'+E(l.name)+'</span><div class="ap"><div>'+ICO(lvIcon(l,0))+'<b>'+dg(l.temp_am)+'</b><small>Morgun</small></div><div>'+ICO(lvIcon(l,1))+'<b>'+dg(l.temp_pm)+'</b><small>Síðdegis</small></div></div>'+
-   '<div class="meta">'+(l.sky?"<span>"+E(l.sky)+"</span>":"")+(l.wind?"<span>💨 "+E(l.wind)+"</span>":"")+(l.depth_cm!=null?"<span>Snjódýpt <b>"+l.depth_cm+" cm</b></span>":"")+(l.fresh_cm?"<span>Nýsnævi "+l.fresh_cm+" cm</span>":"")+"</div></div>"}).join("")+"</div>"}
+   '<div class="meta">'+(l.sky?"<span>"+E(l.sky)+"</span>":"")+(l.wind?"<span>💨 "+E(l.wind)+"</span>":"")+(l.depth_cm!=null?"<span>Snjódýpt <b>"+l.depth_cm+" cm</b></span>":"")+(lastSnowTxt(l,r)?"<span class=\"lsnow\">❄ "+E(lastSnowTxt(l,r))+"</span>":"")+"</div></div>"}).join("")+"</div>"}
  function overviewGrid(i,pk){return'<div class="wxp-grid">'+AREAS.map(function(a){var r=R(a[0]),f=r&&(r.forecast||[])[i];
    if(i===0&&r&&r.levels&&r.levels[1]){var l=r.levels[1],k=lvIcon(l,1);f={icon:k,t_max:Math.max(l.temp_am==null?-99:l.temp_am,l.temp_pm==null?-99:l.temp_pm),t_min:Math.min(l.temp_am==null?99:l.temp_am,l.temp_pm==null?99:l.temp_pm),snow_cm:l.fresh_cm||0,wind:parseInt(l.wind)||null};if(f.t_max===-99)f.t_max=null;if(f.t_min===99)f.t_min=null}
    return dayCard(f,a[1],a[0],pk&&pk===a[0])}).join("")+"</div>"+(i===0?'<p class="wxp-cap">Tölurnar sýna efsta mælistaðinn á hverju svæði. Ýttu á svæði til að sjá meira.</p>':'<p class="wxp-cap">Ýttu á svæði til að sjá meira.</p>')}
@@ -2949,7 +2963,7 @@ function renderWx(w){
      </div>
      <div class="cond">${esc(ICONNAME[ip]||ICONNAME[ia]||l.sky||"")}</div>
      <div class="depth">${typeof l.depth_cm==="number"?Math.round(l.depth_cm):"–"} <small>cm snjódýpt</small></div>
-     <div class="meta">Nýsnjór 24 klst: ${cm(l.fresh_cm)} · Vindur ${esc(l.wind||"–")}</div></div>`}).join("")}</div>
+     ${(t=>t?`<div class="lsnow">❄ ${esc(t)}</div>`:"")(lastSnowTxt(l,r))}<div class="meta">${l.live?`Nýsnjór 24 klst (spálíkan): ${cm(l.fresh_cm)} · `:""}Vindur ${esc(l.wind||"–")}</div></div>`}).join("")}</div>
    ${fc.length?`<div class="fc">${fc.map(f=>{const sv=typeof f.snow_cm==="number"?f.snow_cm:0;const ic=wxIcon(f.icon,f.sky,sv);return `<div><div class="fd">${esc(f.day)}</div><span class="wi sm">${iconSVG(ic)}</span><div class="ft"><b>${deg(f.t_max)}</b> ${deg(f.t_min)}</div><div class="fs${sv?" has":""}">${sv?"❄ "+Math.round(sv)+" cm":"–"}</div></div>`}).join("")}</div>`:""}
    <div class="row" style="gap:14px;flex-wrap:wrap">
     <span class="risk"><b class="r${rk}">${rk||"–"}</b>Snjóflóðahætta (1–5)</span>
@@ -3353,7 +3367,7 @@ try{const emb=JSON.parse($("#wxEmbed").textContent);renderWx(emb)}catch(e){}
     var nl=JSON.parse(JSON.stringify(l));
     nl.temp_am=rd(h.temperature_2m[iam]);nl.temp_pm=rd(h.temperature_2m[ipm]);
     nl.icon_am=ic(h.weather_code[iam]);nl.icon_pm=ic(h.weather_code[ipm]);nl.sky="";
-    nl.fresh_cm=Math.round(f);
+    nl.live=1;nl.rep_cm=l.fresh_cm;nl.fresh_cm=Math.round(f);
     var ws=h.wind_speed_10m[i],wd=h.wind_direction_10m[i];nl.wind=typeof ws==="number"?Math.round(ws)+" km/klst"+(typeof wd==="number"?" "+DIRS[Math.round(wd/45)%8]:""):(l.wind||"");
     if(!fresh)nl.depth_cm=l.depth_cm;
     return nl});
