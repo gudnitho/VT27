@@ -3439,7 +3439,7 @@ function renderHome(){
  </div>`;
  if(typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[homeSel])mountRoute($("#homeMap"),HOMESEGS[homeSel],{aspect:1.3,duration:7000});
 }
-renderHome();
+/* fyrsta teikning er neðar, eftir að leiðargögnin (HOMESEGS, LH, RN) eru komin */
 setInterval(()=>{if(!$("#tab-heim").hidden&&homeSel)renderHome()},60000);
 
 /* ===== Staðanafnaskrá – öll lyftu-, brekku- og staðanöfn af 3 Vallées-kortinu, flokkuð eftir því hvaðan leiðin heim byrjar ===== */
@@ -4189,7 +4189,7 @@ function mountRoute(host,segs,opt){
  requestAnimationFrame(frame);
 }
 
-function homeSteps(k){return(HOMESEGS[k]||[]).map(sg=>stepIs(sg).concat(LH[sg.g]?LH[sg.g][1]:""))}
+function homeSteps(k){return((typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[k])||[]).map(sg=>stepIs(sg).concat(LH[sg.g]?LH[sg.g][1]:""))}
 
 /* ===== 3D-flug (eigin WebGL-vél, engin ytri söfn) ===== */
 var T3={grid:null};
@@ -4455,7 +4455,8 @@ function renderLiftBoard(){
  box.innerHTML=AREA_ORDER.map(k=>{const A=AREAS[k],K=AREA_KEYS[k];return `<div class="lb-area" data-k="${k}"><div class="lb-h"><i class="lb-dot z-${A.zone}"></i>${esc(A.chip)}</div><div>${K.lifts.map(x=>stateChip(LIFTN[x],(st.lifts||{})[x])).join("")}</div></div>`}).join("")+SCKEY+(st.updated?`<p class="note" style="margin:8px 0 0">Staðan ${fmt(new Date(st.updated).getTime())} · <a href="https://www.les3vallees.com/en/live/lifts-and-trails-opening" target="_blank" rel="noopener">sjá í beinni</a></p>${st.updated&&(Date.now()-new Date(st.updated).getTime())/36e5>20?`<p class="note" style="margin:6px 0 0;color:#B45309">⚠ Þessi staða er orðin gömul og gæti hafa breyst. Athugið Les 3 Vallées-appið.</p>`:""}`:"");
 }
 
-renderDay();renderHome();renderSuggest();renderLiftBoard();
+/* villa í einum hluta má ekki stöðva allt appið */
+[renderDay,renderHome,renderSuggest,renderLiftBoard].forEach(f=>{try{f()}catch(e){console.error(e);if(window.vtErr)vtErr(e)}});
 
 /* Niðurhal á heimleiðarkorti (downloads-capability) */
 (function(){const btn=document.getElementById("dlMap"),msg=document.getElementById("dlMapMsg");if(!btn)return;
@@ -4545,7 +4546,7 @@ function renderIdag0(){const out=document.getElementById("idagOut");if(!out)retu
   return `<li class="${past?"past":""}${nx?" next":""}"><span class="t">${esc(x[0])}</span><span class="x"><b>${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:""}</span>${nx?`<em>eftir ${fm(at(x)-now)}</em>`:""}</li>`}).join("");
  const sug=(typeof wxData!=="undefined"&&wxData&&wxData.suggest&&wxData.suggest.date===d.date&&AREAS[wxData.suggest.area]&&parisDate()>="2027-01-04")?wxData.suggest:null;
  const isShared=!!planShared[d.id],isLocal=!isShared&&!!planLocal[d.id];
- const hk=a&&!free?IDAG_HOME[a.id]:null,leave=(hk&&HOME[hk]&&HOME[hk].leave)||"—";
+ const hk=a&&!free&&typeof IDAG_HOME!=="undefined"&&IDAG_HOME?IDAG_HOME[a.id]:null,leave=(hk&&HOME[hk]&&HOME[hk].leave)||"—";
  const lunch=free?"—":(a&&a.lunches&&LUNCH[a.lunches[0]])?LUNCH[a.lunches[0]].name:"—";
  const nxt=nextIx>=0?items[nextIx]:null;
  out.innerHTML=`<section class="id-day">
