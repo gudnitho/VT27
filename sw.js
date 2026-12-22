@@ -1,11 +1,11 @@
 /* Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
    en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
-var C="vt27-v62";
+var C="vt27-v63";
 /* Kort og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
-   Hækka númerið hér ef kortunum sjálfum er skipt út. */
+   Þegar korti er skipt út fær það nýtt skráarheiti í MAPS og gamla skráin hreinsast út. */
 var K="vt27-kort-1";
 var CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./wx.json"];
-var MAPS=["./kort-heim.jpg","./kort-3d.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg","./kort-heim-hd.jpg","./kort-3vallees-hd.jpg"];
+var MAPS=["./kort-heim-2.jpg","./kort-3d-2.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg","./kort-heim-hd-2.jpg","./kort-3vallees-hd.jpg"];
 function isMap(u){return u.origin===location.origin&&/\/kort-[^\/]+\.jpg$/.test(u.pathname)}
 function isFont(u){return /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)}
 self.addEventListener("install",function(e){self.skipWaiting();
@@ -14,7 +14,9 @@ self.addEventListener("install",function(e){self.skipWaiting();
    return k.match(u).then(function(m){if(m)return;
     /* eldri útgáfur geymdu kortin með appinu: færa þau yfir í stað þess að sækja aftur */
     return caches.match(u).then(function(o){return o?k.put(u,o):k.add(u)})}).catch(function(){})}))})}))});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==K}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==K}).map(function(k){return caches.delete(k)}))}).then(function(){
+ var keep=MAPS.map(function(m){return new URL(m,location.href).pathname});
+ return caches.open(K).then(function(k){return k.keys().then(function(rs){return Promise.all(rs.filter(function(r){var u=new URL(r.url);return isMap(u)&&keep.indexOf(u.pathname)<0}).map(function(r){return k.delete(r)}))})})}).then(function(){return self.clients.claim()}))});
 function good(r){return r&&(r.ok||r.type==="opaque")}
 self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url),font=isFont(u),map=isMap(u);
  if(u.origin!==location.origin&&!font)return;
