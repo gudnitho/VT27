@@ -5031,7 +5031,7 @@ try{showTab(bootTab)}catch(e){console.error(e);if(window.vtErr)vtErr(e);try{show
  const TXS={svaedid:"600 KM · 169 LYFTUR · 3.230 M",ferdin:"KEF → GVA · FI564 · 07:20",pakk:"FARANGUR · SKÍÐATASKA · HJÁLMUR",slopes:"FIND ME · KM · MYNDIR"};
  let altPrev=2300;
  function info(t){const A=ALTS[t]||[2300,"Val Thorens","peak"],c=(WC[t]||WC.idag);return{name:TXN[t]||A[1],sub:TXS[t]||(A[1]+" · "+fmtAlt(A[0])+" m").toUpperCase(),place:A[1],alt:A[0],ic:IC[A[2]]||IC.peak,c1:c[0],c2:c[1],c3:c[2]}}
- function land(t){_show(t);const sec=document.getElementById("tab-"+t);riseTitle(sec);setTimeout(()=>arm(sec),30)}
+ function land(t){if(t!==last)return; /* annar flipi var valinn á meðan */_show(t);const sec=document.getElementById("tab-"+t);riseTitle(sec);setTimeout(()=>arm(sec),30)}
  async function txGlass(t,d){const x=tap.x+"px",y=tap.y+"px";
   tx.innerHTML=`<div class="tg" style="--x:${x};--y:${y};--tc:${d.c2}"></div><div class="tg-tx"><div><div class="tg-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${d.ic}</svg></div><b></b></div></div>`;
   tx.querySelector(".tg-tx b").textContent=d.name;
@@ -5147,8 +5147,8 @@ try{showTab(bootTab)}catch(e){console.error(e);if(window.vtErr)vtErr(e);try{show
   last=t;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){land(t);return}
   busyW=true;const d=info(t);let m;do{m=TXALL[Math.random()*TXALL.length|0]}while(m===txLast&&TXALL.length>1);txLast=m;if(m!=="alt")altPrev=d.alt;
-  const wd=setTimeout(()=>{tx.innerHTML="";busyW=false;const sec=document.getElementById("tab-"+t);if(sec&&sec.hidden)_show(t)},2600);
-  TXF[m](t,d).catch(()=>{try{_show(t)}catch(e){}}).finally(()=>{clearTimeout(wd);tx.innerHTML="";busyW=false;const sec=document.getElementById("tab-"+t);if(sec&&sec.hidden)_show(t)})};
+  const wd=setTimeout(()=>{tx.innerHTML="";busyW=false;const sec=document.getElementById("tab-"+last);if(sec&&sec.hidden)_show(last)},2600);
+  TXF[m](t,d).catch(()=>{try{_show(last)}catch(e){}}).finally(()=>{clearTimeout(wd);tx.innerHTML="";busyW=false;const sec=document.getElementById("tab-"+last);if(sec&&sec.hidden)_show(last)})};
  // tengja flipa-hnappa sem nota gömlu tilvísunina
  last=(document.querySelector("section[role=tabpanel]:not([hidden])")||{id:"tab-"}).id.slice(4);
  arm(document.querySelector("section[role=tabpanel]:not([hidden])"));
