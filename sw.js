@@ -1,9 +1,34 @@
-/* Vistar appið svo það opnist líka án netsambands. Nær alltaf í nýjustu útgáfu þegar net er til staðar. */
-var C="vt27-v58";
-self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all([c.addAll(["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./kort-heim.jpg","./kort-3d.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg"]),c.addAll(["./kort-heim-hd.jpg","./kort-3vallees-hd.jpg"]).catch(function(){})])}))});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
-self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url);
- if(u.origin!==location.origin&&!/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))return;
- /* wx.json?t=… o.fl. vistað án fyrirspurnarstrengs svo nýjasta útgáfan finnist líka án nets */
- var key=(u.origin===location.origin&&u.search&&r.mode!=="navigate")?u.origin+u.pathname:r;
- e.respondWith(fetch(r).then(function(res){if(res&&(res.ok||res.type==="opaque")){var cp=res.clone();caches.open(C).then(function(c){c.put(key,cp)});return res}if(r.mode==="navigate")return caches.match("./index.html").then(function(m){return m||res});return res}).catch(function(){return caches.match(key,{ignoreSearch:r.mode==="navigate"}).then(function(m){return m||(r.mode==="navigate"?caches.match("./index.html"):Response.error())})}))});
+/* Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
+   en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
+var C="vt27-v59";
+/* Kort og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
+   Hækka númerið hér ef kortunum sjálfum er skipt út. */
+var K="vt27-kort-1";
+var CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./wx.json"];
+var MAPS=["./kort-heim.jpg","./kort-3d.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg","./kort-heim-hd.jpg","./kort-3vallees-hd.jpg"];
+function isMap(u){return u.origin===location.origin&&/\/kort-[^\/]+\.jpg$/.test(u.pathname)}
+function isFont(u){return /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)}
+self.addEventListener("install",function(e){self.skipWaiting();
+ e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE.map(function(u){return new Request(u,{cache:"reload"})}))}).then(function(){
+  return caches.open(K).then(function(k){return Promise.all(MAPS.map(function(u){
+   return k.match(u).then(function(m){if(m)return;
+    /* eldri útgáfur geymdu kortin með appinu: færa þau yfir í stað þess að sækja aftur */
+    return caches.match(u).then(function(o){return o?k.put(u,o):k.add(u)})}).catch(function(){})}))})}))});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==K}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
+function good(r){return r&&(r.ok||r.type==="opaque")}
+self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")return;var u=new URL(r.url),font=isFont(u),map=isMap(u);
+ if(u.origin!==location.origin&&!font)return;
+ /* kort og letur: beint úr geymslu; letrið er endurnýjað í bakgrunni */
+ if(map||font){e.respondWith(caches.open(K).then(function(k){return k.match(r,{ignoreSearch:map}).then(function(m){
+   var n=(m&&map)?null:fetch(r).then(function(res){if(good(res))return k.put(r,res.clone()).then(function(){return res});return res});
+   if(m){if(n)n.catch(function(){});return m}
+   return n.catch(function(){return caches.match(r,{ignoreSearch:true}).then(function(o){return o||Response.error()})})})}));return}
+ /* annað: net fyrst, en geymda útgáfan ef netið svarar ekki í tæka tíð. wx.json?t=… vistað án fyrirspurnarstrengs */
+ var nav=r.mode==="navigate",key=(u.search&&!nav)?u.origin+u.pathname:r;
+ function stored(){return caches.match(key,{ignoreSearch:nav}).then(function(m){return m||(nav?caches.match("./index.html"):undefined)})}
+ var net=fetch(r).then(function(res){if(good(res)){var cp=res.clone();return caches.open(C).then(function(c){return c.put(key,cp)}).catch(function(){}).then(function(){return res})}return res});
+ e.waitUntil(net.catch(function(){}));
+ e.respondWith(new Promise(function(ok){var done=false;function give(x){if(!done){done=true;ok(x)}}
+  var t=setTimeout(function(){stored().then(function(m){if(m)give(m)})},nav?3500:5000);
+  net.then(function(res){clearTimeout(t);if(done)return;if(good(res)||!nav)return give(res);stored().then(function(m){give(m||res)})},
+   function(){clearTimeout(t);if(done)return;stored().then(function(m){give(m||Response.error())})})}))});
