@@ -967,6 +967,15 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
 .mz-load,.mz-tip{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 20px);background:rgba(8,20,38,.86);color:#fff;font:500 13px/1 Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
 .mz-tip{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);opacity:.9}
 .mz-load[hidden]{display:none}
+.mz-tip{white-space:normal;text-align:center;line-height:1.35;width:max-content;max-width:min(92%,460px);box-sizing:border-box}
+.mz-in{position:absolute;inset:0;display:flex;flex-direction:column}
+.mz.rot .mz-in{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
+.mz.rot.ccw .mz-in{transform:translate(-50%,-50%) rotate(-90deg)}
+.mz-b svg{display:block;margin:auto}
+.mz.low .mz-bar{left:max(12px,env(safe-area-inset-left,0px));transform:none;bottom:max(10px,env(safe-area-inset-bottom,0px));padding:5px;gap:5px}
+.mz.low .mz-b{width:42px;height:42px}
+.mz.low .mz-tip{bottom:max(18px,env(safe-area-inset-bottom,0px))}
+.mz.low .mz-x{right:max(12px,env(safe-area-inset-right,0px));top:12px}
 
 .svm svg{display:block;width:100%;height:auto}
 .svm .hl{transition:opacity .35s}
@@ -2571,14 +2580,45 @@ setTimeout(function(){
  var mapEl=document.getElementById("svMap");if(!mapEl)return;
  var HD="kort-3vallees-hd.jpg",W=5600,H=2937,MAXS=1.4,CUR=HD;
  var ov=document.createElement("div");ov.className="mz";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Brekkukort Les 3 Vallées");
- ov.innerHTML='<div class="mz-stage"><img class="mz-img" alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn" draggable="false" width="'+W+'" height="'+H+'" style="width:'+W+'px;height:'+H+'px"></div>'+
+ ov.innerHTML='<div class="mz-in"><div class="mz-stage"><img class="mz-img" alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn" draggable="false" width="'+W+'" height="'+H+'" style="width:'+W+'px;height:'+H+'px"></div>'+
   '<button class="mz-x" type="button" aria-label="Loka korti">✕</button>'+
-  '<div class="mz-bar"><button class="mz-b" type="button" data-z="out" aria-label="Minnka">−</button><button class="mz-b" type="button" data-z="fit" aria-label="Sýna allt kortið" style="font-size:18px">⤢</button><button class="mz-b" type="button" data-z="in" aria-label="Stækka">+</button></div>'+
-  '<div class="mz-load">Hleð kortinu í fullum gæðum…</div><div class="mz-tip">Klíptu eða tvísmelltu til að þysja · dragðu til að færa</div>';
+  '<div class="mz-bar"><button class="mz-b" type="button" data-z="out" aria-label="Minnka">−</button><button class="mz-b" type="button" data-z="fit" aria-label="Sýna allt kortið" style="font-size:18px">⤢</button><button class="mz-b" type="button" data-z="in" aria-label="Stækka">+</button><button class="mz-b" type="button" data-z="full" aria-label="Allur skjárinn á hlið" title="Allur skjárinn"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="11" width="19" height="10" rx="2.2"/><path d="M5 7.5A7.5 7.5 0 0 1 17.5 5M18 1.8V5.4h-3.6"/></svg></button></div>'+
+  '<div class="mz-load">Hleð kortinu í fullum gæðum…</div><div class="mz-tip"></div></div>';
  document.body.appendChild(ov);
  var stage=ov.querySelector(".mz-stage"),img=ov.querySelector(".mz-img"),load=ov.querySelector(".mz-load"),tip=ov.querySelector(".mz-tip");var mk=document.createElement("div");mk.className="mz-mk";mk.hidden=true;mk.setAttribute("aria-hidden","true");mk.innerHTML="<i></i><b></b>";stage.appendChild(mk);var mkx=0,mky=0,fly=0,ret=null;function stopFly(){cancelAnimationFrame(fly);clearTimeout(fly)}stage.addEventListener("pointerdown",stopFly,true);stage.addEventListener("wheel",stopFly,{capture:true,passive:true});ov.querySelector(".mz-bar").addEventListener("click",stopFly,true);
  var s=1,x=0,y=0,min=1,P={},pinch=null,lastTap=0,moved=0,hdLoaded=false,prevOverflow="";
- function R(){return stage.getBoundingClientRect()}
+ /* R = stærð sviðsins, V = staður fingurs á sviðinu (líka þegar kortinu er snúið á hlið) */
+ var inn=ov.querySelector(".mz-in"),rot=0,lock=false,myFs=false,popd=false,lw=0,lh=0,touch=matchMedia("(pointer:coarse)").matches;
+ function R(){return{left:0,top:0,width:stage.clientWidth,height:stage.clientHeight}}
+ function V(ev){var r=stage.getBoundingClientRect();return rot>0?{x:ev.clientY-r.top,y:r.right-ev.clientX}:rot<0?{x:r.bottom-ev.clientY,y:ev.clientX-r.left}:{x:ev.clientX-r.left,y:ev.clientY-r.top}}
+ function box(){ov.classList.toggle("rot",!!rot);ov.classList.toggle("ccw",rot<0);inn.style.width=rot?innerHeight+"px":"";inn.style.height=rot?innerWidth+"px":"";var r=R();ov.classList.toggle("low",r.height<520&&r.width>r.height);lw=r.width;lh=r.height}
+ /* fyllir skjáinn á hlið í síma, annars sést allt kortið */
+ function fill(){var r=R(),v=Math.max(r.width/W,r.height/H);fit();if(ov.classList.contains("low")&&v/min<1.25){s=v;x=(r.width-W*s)/2;y=(r.height-H*s)/2;apply()}}
+ function relay(){if(ov.hidden)return;if(rot&&innerWidth>innerHeight)rot=0;var z=s>min*1.3&&lw>0,cx=(lw/2-x)/s,cy=(lh/2-y)/s;box();if(!z){fill();return}var r=R();min=Math.min(r.width/W,r.height/H);s=Math.max(min,s);x=r.width/2-cx*s;y=r.height/2-cy*s;apply()}
+ function setRot(v){rot=v;tip.style.opacity="0";relay()}
+ function ori(k){try{return screen.orientation.lock(k)}catch(e){return Promise.reject(e)}}
+ function tips(){tip.textContent=touch?(innerHeight>innerWidth?"Snúðu símanum á hlið til að fylla skjáinn":"Klíptu eða tvísmelltu til að þysja · dragðu til að færa"):"Skrunaðu eða tvísmelltu til að þysja · dragðu til að færa";tip.style.opacity=".9";clearTimeout(tips.t);tips.t=setTimeout(function(){tip.style.opacity="0"},4200)}
+ /* ef skjárinn snýst ekki sjálfur (appið læst upprétt): hallinn á símanum snýr kortinu. auto=2: valið með hnappi */
+ var auto=0,tw=0,tv=0;function tilt(ev){if(ev.beta==null||ev.gamma==null||ov.hidden)return;var b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,gx=Math.cos(b)*Math.sin(g),gy=Math.sin(b),v=Math.abs(gx)>.8&&Math.abs(gy)<.45?(gx<0?1:-1):Math.abs(gy)>.7&&Math.abs(gx)<.4?0:null;
+  if(v===null||innerWidth>innerHeight){clearTimeout(tw);tw=0;return}
+  if(auto===2){if((v!==0)===(rot!==0))auto=rot?1:0;if(auto===2)return}
+  if(v===rot){clearTimeout(tw);tw=0;return}if(tw&&tv===v)return;clearTimeout(tw);tv=v;tw=setTimeout(function(){tw=0;if(!ov.hidden&&innerHeight>innerWidth){auto=v?1:0;setRot(v)}},650)}
+ /* opnað í síma: allur skjárinn strax og kortið má snúast með símanum, þótt appið sjálft sé læst upprétt */
+ function enter(){rot=0;auto=0;lock=false;box();if(touch)addEventListener("deviceorientation",tilt);
+  try{if(!(history.state&&history.state.rmfs)){history.pushState({mz:1},"")}}catch(e){}
+  if(touch&&ov.requestFullscreen&&!document.fullscreenElement)ov.requestFullscreen({navigationUI:"hide"}).then(function(){myFs=true;ori("any").catch(function(){})}).catch(function(){})}
+ function leave(pop){rot=0;removeEventListener("deviceorientation",tilt);clearTimeout(tw);tw=0;ov.classList.remove("rot","ccw","low");inn.style.width=inn.style.height="";
+  if(myFs){myFs=false;try{if(document.fullscreenElement)document.exitFullscreen().catch(function(){})}catch(e){}}try{screen.orientation.unlock()}catch(e){}lock=false;
+  if(!pop&&history.state&&history.state.mz){popd=true;history.back()}}
+ function full(){
+  if(innerWidth>innerHeight){if(lock){lock=false;ori("any").catch(function(){});return}
+   if(document.fullscreenElement){myFs=false;document.exitFullscreen().catch(function(){})}else if(ov.requestFullscreen)ov.requestFullscreen({navigationUI:"hide"}).then(function(){setTimeout(function(){myFs=true},0)}).catch(function(){});return}
+  if(rot){auto=2;setRot(0);return}
+  var turn=function(){if(!ov.hidden&&innerHeight>innerWidth){auto=2;setRot(1)}};
+  if(!touch||!(ov.requestFullscreen||document.fullscreenElement)){turn();return}
+  (document.fullscreenElement?Promise.resolve():ov.requestFullscreen({navigationUI:"hide"}).then(function(){myFs=true})).then(function(){return ori("landscape")}).then(function(){lock=true;setTimeout(function(){if(innerHeight>innerWidth){lock=false;turn()}},600)}).catch(turn)}
+ addEventListener("popstate",function(){if(popd){popd=false;return}if(!ov.hidden)close(true)});
+ document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&myFs&&!ov.hidden){myFs=false;close()}});
  function clamp(){var r=R(),w=W*s,h=H*s;
   x=w<=r.width?(r.width-w)/2:Math.min(0,Math.max(r.width-w,x));
   y=h<=r.height?(r.height-h)/2:Math.min(0,Math.max(r.height-h,y))}
@@ -2586,17 +2626,17 @@ setTimeout(function(){
  function zoomTo(ns,cx,cy){ns=Math.max(min,Math.min(MAXS,ns));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply()}
  function fit(){var r=R();min=Math.min(r.width/W,r.height/H);s=min;x=0;y=0;apply()}
  function dims(w,h){W=w;H=h;img.setAttribute("width",w);img.setAttribute("height",h);img.style.width=w+"px";img.style.height=h+"px"}
- window.mzOpen=function(src,w,h,alt){stopFly();mk.hidden=true;ret=null;dims(w,h);MAXS=2.5;CUR=src;img.alt=alt||"";img.src=src;load.hidden=true;ov.setAttribute("aria-label",alt||"Kort");
-  ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";fit();tip.style.opacity=".9";setTimeout(function(){tip.style.opacity="0"},3200);ov.querySelector(".mz-x").focus()};
+ window.mzOpen=function(src,w,h,alt,z0){stopFly();mk.hidden=true;ret=null;dims(w,h);MAXS=2.5;CUR=src;img.alt=alt||"";img.src=src;load.hidden=!!img.complete;img.onload=function(){load.hidden=true};ov.setAttribute("aria-label",alt||"Kort");
+  ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";enter();fill();if(z0&&innerHeight>innerWidth)zoomTo(min*z0,R().width/2,R().height/2);tips();ov.querySelector(".mz-x").focus()};
  function open(){stopFly();mk.hidden=true;mk.classList.remove("on");ret=null;
   dims(5600,2937);MAXS=1.4;CUR=HD;img.alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn";ov.setAttribute("aria-label","Brekkukort Les 3 Vallées");
   var low=mapEl.querySelector("img");
   if(hdLoaded)img.src=HD;else if(low)img.src=low.src;
   ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
-  fit();tip.style.opacity=".9";setTimeout(function(){tip.style.opacity="0"},3200);
+  enter();fill();tips();
   if(!hdLoaded){load.hidden=false;var hi=new Image();hi.onload=function(){if(CUR===HD)img.src=HD;hdLoaded=true;load.hidden=true};hi.onerror=function(){load.hidden=true};hi.src=HD}
   ov.querySelector(".mz-x").focus()}
- function close(){stopFly();ov.hidden=true;document.body.style.overflow=prevOverflow;P={};pinch=null;if(ret){try{ret.focus({preventScroll:true})}catch(_){}ret=null}}
+ function close(pop){if(ov.hidden)return;stopFly();ov.hidden=true;leave(pop===true);document.body.style.overflow=prevOverflow;P={};pinch=null;if(ret){try{ret.focus({preventScroll:true})}catch(_){}ret=null}}
  window.mzFocus=function(cx,cy,vw,mx,my,back){open();ret=back||null;var r=R(),ts=Math.max(min,Math.min(MAXS,Math.max(r.width/(vw*W),vw<.99?r.height/H:0)));
   if(mx!=null){var hx=Math.max(0,(r.width/2-56)/(W*ts)),hy=Math.max(0,(r.height/2-120)/(H*ts));cx=Math.min(Math.max(cx,mx-hx),mx+hx);cy=Math.min(Math.max(cy,my-hy),my+hy);mkx=mx;mky=my;mk.hidden=false;mk.classList.remove("on")}
   var land=function(){if(!mk.hidden){apply();void mk.offsetWidth;mk.classList.add("on")}};
@@ -2610,24 +2650,24 @@ setTimeout(function(){
  var hm=document.getElementById("heroMap");if(hm)hm.addEventListener("click",function(ev){if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();open();ret=hm});
  mapEl.setAttribute("role","button");mapEl.setAttribute("tabindex","0");mapEl.setAttribute("aria-label","Opna brekkukortið í fullum gæðum");
  mapEl.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}});
- ov.querySelector(".mz-x").addEventListener("click",close);
+ ov.querySelector(".mz-x").addEventListener("click",function(){close()});
  document.addEventListener("keydown",function(ev){if(!ov.hidden&&ev.key==="Escape")close()});
  ov.querySelector(".mz-bar").addEventListener("click",function(ev){var b=ev.target.closest("[data-z]");if(!b)return;var r=R(),z=b.getAttribute("data-z");
-  if(z==="fit")fit();else zoomTo(s*(z==="in"?1.8:1/1.8),r.width/2,r.height/2)});
- stage.addEventListener("wheel",function(ev){ev.preventDefault();var r=R();zoomTo(s*Math.exp(-ev.deltaY*0.0018),ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+  if(z==="full")full();else if(z==="fit")fit();else zoomTo(s*(z==="in"?1.8:1/1.8),r.width/2,r.height/2)});
+ stage.addEventListener("wheel",function(ev){ev.preventDefault();var q=V(ev);zoomTo(s*Math.exp(-ev.deltaY*0.0018),q.x,q.y)},{passive:false});
  function mid(){var k=Object.keys(P),a=P[k[0]],b=P[k[1]];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}}
- stage.addEventListener("pointerdown",function(ev){try{stage.setPointerCapture(ev.pointerId)}catch(_){}P[ev.pointerId]={x:ev.clientX,y:ev.clientY};moved=0;
+ stage.addEventListener("pointerdown",function(ev){try{stage.setPointerCapture(ev.pointerId)}catch(_){}P[ev.pointerId]=V(ev);moved=0;
   if(Object.keys(P).length===2){var m=mid();pinch={d:m.d,s:s,x:m.x,y:m.y}}});
- stage.addEventListener("pointermove",function(ev){var p=P[ev.pointerId];if(!p)return;var dx=ev.clientX-p.x,dy=ev.clientY-p.y;p.x=ev.clientX;p.y=ev.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+ stage.addEventListener("pointermove",function(ev){var p=P[ev.pointerId];if(!p)return;var q=V(ev),dx=q.x-p.x,dy=q.y-p.y;p.x=q.x;p.y=q.y;moved+=Math.abs(dx)+Math.abs(dy);
   var n=Object.keys(P).length;
-  if(n>=2&&pinch){var m=mid(),r=R();x+=m.x-pinch.x;y+=m.y-pinch.y;pinch.x=m.x;pinch.y=m.y;zoomTo(pinch.s*m.d/pinch.d,m.x-r.left,m.y-r.top)}
+  if(n>=2&&pinch){var m=mid();x+=m.x-pinch.x;y+=m.y-pinch.y;pinch.x=m.x;pinch.y=m.y;zoomTo(pinch.s*m.d/pinch.d,m.x,m.y)}
   else if(n===1){x+=dx;y+=dy;apply()}});
  function up(ev){if(!P[ev.pointerId])return;delete P[ev.pointerId];
   if(Object.keys(P).length<2)pinch=null;
   if(Object.keys(P).length===0&&moved<10){var t=Date.now(),r=R();
-   if(t-lastTap<320){lastTap=0;if(s>min*1.6)fit();else zoomTo(Math.max(s*3,min*3),ev.clientX-r.left,ev.clientY-r.top)}else lastTap=t}}
+   if(t-lastTap<320){lastTap=0;if(s>min*1.6)fit();else zoomTo(Math.max(s*3,min*3),V(ev).x,V(ev).y)}else lastTap=t}}
  stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
- window.addEventListener("resize",function(){if(ov.hidden)return;var r=R(),om=min;min=Math.min(r.width/W,r.height/H);if(s<=om*1.01)s=min;apply()});
+ window.addEventListener("resize",relay);
 },0);
 /* ===== Svæðið: hnappar, opinbera kortið og tölur hvers svæðis ===== */
 setTimeout(function(){
@@ -4594,7 +4634,7 @@ var openMapBox=(function(){const HD="kort-heim-hd-2.jpg";let box,stage,img,hint,
   img.src=HD}
  function hideHint(){if(hint&&!hint.hidden){hint.hidden=true}}
  function close(){box.hidden=true;document.documentElement.style.overflow=""}
- return function(){if(!box)build();else if(W){fit()}box.hidden=false;document.documentElement.style.overflow="hidden";if(hint)hint.hidden=false;setTimeout(hideHint,4500)}})();
+ return function(){if(window.mzOpen){window.mzOpen(HD,5600,2937,"Kort með leiðinni heim",2.4);return}if(!box)build();else if(W){fit()}box.hidden=false;document.documentElement.style.overflow="hidden";if(hint)hint.hidden=false;setTimeout(hideHint,4500)}})();
 document.querySelectorAll(".mapOpen").forEach(el=>el.addEventListener("click",e=>{e.preventDefault();openMapBox()}));
 
 /* Flipastika: sýna að fleiri flipar séu til hliðar + músarhjól skrunar lárétt */
