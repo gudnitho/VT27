@@ -926,6 +926,16 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
 .music{top:calc(env(safe-area-inset-top,0px) + 14px)!important;bottom:auto!important}
 @media (max-width:440px){.music{padding:6px!important;gap:0!important}.music .ms,.music .ml,.music .eq{display:none!important}}
 .hero .hero-eyebrow{align-self:flex-start;max-width:100%;background:rgba(8,20,38,.72);border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 18px -8px rgba(0,10,30,.6);padding:8px 14px 8px 11px;border-radius:999px;font-size:12px;letter-spacing:.14em;color:#fff;opacity:1;text-shadow:none;flex-wrap:wrap;row-gap:2px}
+/* skíðakortið: tákn í neðra hægra horni forsíðunnar, beint fyrir neðan Spotify-hnappinn */
+.hmap{position:absolute;z-index:5;right:max(14px,env(safe-area-inset-right,0px));bottom:36px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(10,20,35,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.hmap::after{content:"";position:absolute;inset:-6px}
+.hmap .hi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0d2a4a}
+.hmap:hover{background:rgba(10,20,35,.8)}
+.hmap:active{transform:scale(.95)}
+.hmap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:499px){.hero .cd{margin-right:50px;gap:7px}.hero.trip .cd{width:calc(100% - 50px)!important}}
+@media (min-width:792px){.hmap{right:calc(394px - 50vw)}}
+.hero.trip .hmap{bottom:20px}
 .webcams{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 72px)}
 .eat-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
 .eat-chips button{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;background:var(--chip);color:var(--ink);border-radius:999px;padding:9px 13px;font:700 15px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
@@ -1633,6 +1643,7 @@ html.wl-open{overflow:hidden}
   <div class="hero-inner">
     <div class="hero-eyebrow"><span class="dot"></span>Les 3 Vallées · 6.–13. janúar 2027</div>
     <h1 class="hero-title"><span class="l1">Val</span> <span class="l2">Thorens</span><span class="yr">2027</span></h1>
+    <a class="hmap" id="heroMap" href="kort-3vallees-hd.jpg" target="_blank" rel="noopener" aria-label="Opna skíðakortið af Les 3 Vallées í fullri upplausn" title="Skíðakort"><span class="hi" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6.2v13.6L9 17.6l6 2.4 5.5-2.2V4.2L15 6.4 9 4z"/><path d="M9 4v13.6M15 6.4V20"/></svg></span></a>
     <div class="cd" id="countdown" aria-live="off">
       <div><b id="cdD">–</b><span>dagar</span></div>
       <div><b id="cdH">–</b><span>klst</span></div>
@@ -2595,6 +2606,8 @@ setTimeout(function(){
     s=sc;x=r.width/2-(c0x+(c1x-c0x)*e)*sc;y=r.height/2-(c0y+(c1y-c0y)*e)*sc;apply();if(u<1)fly=requestAnimationFrame(step);else land()}
    fly=requestAnimationFrame(step)},380)};
  mapEl.addEventListener("click",open);
+ /* hnappurinn á forsíðunni opnar sama kort; án skoðarans opnast myndin sjálf */
+ var hm=document.getElementById("heroMap");if(hm)hm.addEventListener("click",function(ev){if(ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();open();ret=hm});
  mapEl.setAttribute("role","button");mapEl.setAttribute("tabindex","0");mapEl.setAttribute("aria-label","Opna brekkukortið í fullum gæðum");
  mapEl.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open()}});
  ov.querySelector(".mz-x").addEventListener("click",close);

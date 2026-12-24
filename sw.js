@@ -1,6 +1,6 @@
 /* Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
    en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
-var C="vt27-v69";
+var C="vt27-v70";
 /* Kort og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
    Þegar korti er skipt út fær það nýtt skráarheiti í MAPS og gamla skráin hreinsast út. */
 var K="vt27-kort-1";
