@@ -1,17 +1,15 @@
 /* Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
    en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
-var C="vt27-v72";
+var C="vt27-v73";
 /* Kort og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
    Þegar korti er skipt út fær það nýtt skráarheiti í MAPS og gamla skráin hreinsast út. */
 var K="vt27-kort-1";
 var CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./wx.json"];
 var MAPS=["./kort-heim-2.jpg","./kort-3d-2.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg","./kort-heim-hd-2.jpg","./kort-3vallees-hd.jpg",
  /* fjallakortin: vél, gögn, hæðir, fjarlæg fjöll og snjómynd */
- "./kort-vel-4.js","./kort-gogn-4.js","./kort-haed-1.png","./kort-fjaer-1.png","./kort-snjor-1.webp",
- /* þýðingar: nýtt númer í hverri útgáfu */
- "./mal-en-72.js"];
-/* aðeins sótt þegar þau eru notuð (ensk útgáfa), en ekki hreinsuð út */
-var SEINNA=["./kort-heim-en-1.jpg","./kort-heim-hd-en-1.jpg"];
+ "./kort-vel-4.js","./kort-gogn-4.js","./kort-haed-1.png","./kort-fjaer-1.png","./kort-snjor-1.webp"];
+/* önnur mál: sótt þegar þau eru valin og geymd eftir það. Þýðingin fær nýtt númer í hverri útgáfu */
+var SEINNA=["./mal-en-73.js","./kort-heim-en-1.jpg","./kort-heim-hd-en-1.jpg","./mal-fr-73.js","./kort-heim-fr-1.jpg","./kort-heim-hd-fr-1.jpg","./mal-de-73.js","./kort-heim-de-1.jpg","./kort-heim-hd-de-1.jpg"];
 function isMap(u){return u.origin===location.origin&&/\/(kort|mal)-[^\/]+\.(jpg|png|webp|js)$/.test(u.pathname)}
 function isFont(u){return /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)}
 self.addEventListener("install",function(e){self.skipWaiting();

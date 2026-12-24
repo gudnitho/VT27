@@ -927,17 +927,18 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
 @media (max-width:440px){.music{padding:6px!important;gap:0!important}.music .ms,.music .ml,.music .eq{display:none!important}}
 .hero .hero-eyebrow{align-self:flex-start;max-width:100%;background:rgba(8,20,38,.72);border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 18px -8px rgba(0,10,30,.6);padding:8px 14px 8px 11px;border-radius:999px;font-size:12px;letter-spacing:.14em;color:#fff;opacity:1;text-shadow:none;flex-wrap:wrap;row-gap:2px}
 /* tungumál: í „Meira“. Í tölvu er ekkert „Meira“, þar er valið neðst á síðunni */
-.lang-o{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:var(--chip);color:var(--ink);font:600 16px/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang-o{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:0;border-radius:11px;background:var(--chip);color:var(--ink);font:600 15px/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lang-o:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.lang-o[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
-.lang-o[aria-pressed="true"]::after{content:"✓";color:var(--accent);font-weight:800}
-.msheet-l,.lang-foot{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.lang-o[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);font-weight:800}
+.msheet-l,.lang-foot{display:flex;align-items:center;gap:6px;color:var(--ink)}
 .msheet-l{margin-top:12px}
-.msheet-l svg,.lang-foot svg{flex:none;opacity:.7}
-.msheet-l .lang-o{flex:1}
+.msheet-l svg{display:none}
+.lang-foot svg{flex:none;opacity:.7}
+.msheet-l .lang-o{flex:1 1 0;min-width:0}
+@media (max-width:359px){.msheet-l .lang-o{font-size:13px;font-weight:600}}
 @media (max-width:699px) and (max-height:680px){.msheet-tip{display:none}.msheet .msheet-card{max-height:calc(100dvh - 16px);overflow-y:auto}}
 .lang-foot{justify-content:center;margin:34px 0 26px}
-.lang-foot .lang-o{min-width:130px}
+.lang-foot .lang-o{min-width:104px}
 @media (max-width:699px){.lang-foot{display:none}}
 /* skíðakortið: tákn í neðra hægra horni forsíðunnar, beint fyrir neðan Spotify-hnappinn */
 .hmap{position:absolute;z-index:5;right:max(14px,env(safe-area-inset-right,0px));bottom:36px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(10,20,35,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -1657,7 +1658,7 @@ html.wl-open{overflow:hidden}
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var SKRA={en:"mal-en-72.js"},m="is",d=document,x=false;
+(function(){var V="73",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -2144,7 +2145,7 @@ html.wl-open{overflow:hidden}
     <div id="packlist"></div>
     <button class="btn ghost" id="resetPack" type="button">Hreinsa hök</button>
   </section>
-  <div class="lang-foot" role="group" aria-label="Tungumál"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><button type="button" class="lang-o" data-mal="is" lang="is">Íslenska</button><button type="button" class="lang-o" data-mal="en" lang="en">English</button></div>
+  <div class="lang-foot" role="group" aria-label="Tungumál"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><button type="button" class="lang-o" data-mal="is" lang="is">Íslenska</button><button type="button" class="lang-o" data-mal="en" lang="en">English</button><button type="button" class="lang-o" data-mal="fr" lang="fr">Français</button><button type="button" class="lang-o" data-mal="de" lang="de">Deutsch</button></div>
 
   
 </div>
@@ -2233,7 +2234,7 @@ html.wl-open{overflow:hidden}
       
       <button type="button" data-go="pakk"><span>Pakklisti</span><small>Hakaðu af</small></button>
     </div>
-    <div class="msheet-l" role="group" aria-label="Tungumál"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><button type="button" class="lang-o" data-mal="is" lang="is">Íslenska</button><button type="button" class="lang-o" data-mal="en" lang="en">English</button></div>
+    <div class="msheet-l" role="group" aria-label="Tungumál"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><button type="button" class="lang-o" data-mal="is" lang="is">Íslenska</button><button type="button" class="lang-o" data-mal="en" lang="en">English</button><button type="button" class="lang-o" data-mal="fr" lang="fr">Français</button><button type="button" class="lang-o" data-mal="de" lang="de">Deutsch</button></div>
     <p class="msheet-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.5 1.5 0 0 1 2.3-2L9 16"/></svg>Haltu fingri á „Meira“ til að hoppa beint á síðu.</p>
   </div>
 </div>
