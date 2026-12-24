@@ -4150,7 +4150,7 @@ function mountRoute(host,segs,opt){
   if(last==null)last=ts;const dt=ts-last;last=ts;cabins(ts);
   if(playing&&!scrub&&(rmEl.classList.contains("rm-var")||v3&&v3.own())){
    if(lunchHold>0){lunchHold-=dt;if(lunchHold<=0)badge.hidden=true}
-   else if(!speakHold){let np=prog+dt*SPD/DUR;if(mode==="ski"){const a=v3?v3.adv(Math.min(100,dt)/1000*SKI[SPD]):null;np=!a?prog:a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0);adv=!!a}if(lunchFrac!=null&&prog<lunchFrac&&np>=lunchFrac){setProg(lunchFrac);lunchHold=1400;badge.hidden=false;if(guideOn)speak(VL().lunch)}else setProg(np);adv=false}
+   else if(!speakHold){let np=prog+dt*SPD/DUR;if(mode!=="kort"&&!rmEl.classList.contains("rm-var")){const a=v3?v3.adv(Math.min(100,dt)/1000*(mode==="ski"?SKI[SPD]:SPD)):null;np=!a?prog:a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0);adv=!!a}if(lunchFrac!=null&&prog<lunchFrac&&np>=lunchFrac){setProg(lunchFrac);lunchHold=1400;badge.hidden=false;if(guideOn)speak(VL().lunch)}else setProg(np);adv=false}
    if(prog>=1){playing=false;if(v3)v3.done();play.textContent="↻";play.setAttribute("aria-label","Spila aftur");if(guideOn)speak(segs[segs.length-1].to==="VT"?VL().home:VL().end)}
   }
   requestAnimationFrame(frame)}
@@ -4191,7 +4191,7 @@ function mountRoute(host,segs,opt){
  const modeBtns=[...host.querySelectorAll(".rm-mode button")],svgEl=host.querySelector(".rm-svg"),wrap3=host.querySelector(".rm-3d"),rmEl=host.querySelector(".rm"),stageEl0=host.querySelector(".rm-stage"),hint=host.querySelector(".rm-3dhint");
  {const ob=host.querySelector(".rm-orelle");if(ob)ob.addEventListener("click",()=>{if(window.mzOpen)window.mzOpen(ORELLE_SRC,980,1002,"Brekkukort Orelle")})}
  const errEl=document.createElement("p");errEl.className="rm-err";errEl.hidden=true;host.querySelector(".rm-legend").after(errEl);
- const HINT={"3d":"Dragðu til að snúa · klíptu til að þysja",ski:"Ýttu á myndina til að stöðva eða spila",kort:""};let hintT=0,tries=0;
+ const HINT={"3d":"Dragðu til að snúa · ◎ sýnir alla leiðina",ski:"Ýttu á myndina til að stöðva eða spila",kort:""};let hintT=0,tries=0;
  function showSvg(on,msg){rmEl.classList.toggle("rm-var",on);svgEl.style.visibility=on?"":"hidden";if(!stageEl0.closest(".rm-fs"))svgEl.setAttribute("viewBox",on?vbK:vbT);if(on){wrap3.hidden=true;const im=svgEl.querySelector("image[data-src]");if(im){im.setAttribute("href",im.dataset.src);im.removeAttribute("data-src")}}errEl.textContent=msg||"";errEl.hidden=!msg}
  function mark(m){modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===(m===undefined?mode:m))));stageEl0.classList.toggle("ski",mode==="ski");rmEl.classList.toggle("rm-skim",mode==="ski")}
  function pause(){playing=false;play.textContent="▶";play.setAttribute("aria-label","Spila")}
@@ -4216,15 +4216,15 @@ function mountRoute(host,segs,opt){
  host.querySelectorAll(".rm-zoom button").forEach(b=>b.addEventListener("click",()=>{if(!v3)return;const z=b.dataset.z;if(z==="fit")v3.fit();else v3.zoom(z==="in"?.72:1/.72)}));
  // ---- Spilarasláin: tímalína, ±10 s, næsti liður og hraði ----
  const rb=q=>host.querySelector(q)||stageEl0.querySelector(q),trk=rb(".rb-trk"),rT=rb(".rb-t"),rT2=rb(".rb-t2"),rBg_=rb(".rb-bg"),rFg=rb(".rb-fg"),rDot=rb(".rb-dot"),rTip=rb(".rb-tip"),rPl=rb(".rb-play"),rSp=rb(".rb-spd");
- const vid=()=>mode==="ski"&&v3&&v3.own()&&v3.T()>0,mm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+ const vid=()=>mode!=="kort"&&v3&&v3.own()&&v3.T()>0&&!rmEl.classList.contains("rm-var"),mm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
  /* lengd og staða í sekúndum á 1× */
- const len=()=>vid()?v3.T()/SKI[1]:DUR/1000,at=()=>vid()?v3.time()/SKI[1]:prog*DUR/1000;
- function barSeg(){const L=len(),P=vid()?v3.parts().map(q=>[q.t0/SKI[1]/L,q.t1/SKI[1]/L,q.ai,q.walk]):segs.map((s,i)=>[cum[i]/W,cum[i+1]/W,i,0]);
+ const len=()=>vid()?v3.T()/v3.rate():DUR/1000,at=()=>vid()?v3.time()/v3.rate():prog*DUR/1000;
+ function barSeg(){const L=len(),P=vid()?v3.parts().map(q=>[q.t0/v3.rate()/L,q.t1/v3.rate()/L,q.ai,q.walk]):segs.map((s,i)=>[cum[i]/W,cum[i+1]/W,i,0]);
   const g=P.map(([a,b,i,w])=>{const k=w?"#8fa3b8":segs[i].t==="lift"?"#dfe7ef":RCOL[segs[i].c]||"#2f7de1";return k+" "+(a*100).toFixed(2)+"% "+(b*100).toFixed(2)+"%"}).join(",");
   rBg_.style.background=rFg.style.background="linear-gradient(90deg,"+g+")";bar()}
  function bar(){if(mode!=="ski"&&!stageEl0.closest(".rm-fs"))return;const L=len(),s=at(),f=Math.max(0,Math.min(1,s/L));rT.textContent=mm(s);rT2.textContent=mm(L);rFg.style.clipPath="inset(-2px "+(100-f*100).toFixed(2)+"% -2px 0)";rDot.style.left=(f*100).toFixed(2)+"%";rPl.textContent=scrub&&again?"❚❚":play.textContent;rSp.textContent="Hraði "+(SPD===.5?"½":SPD)+"×";trk.setAttribute("aria-valuenow",Math.round(f*100));trk.setAttribute("aria-valuetext",mm(s)+", "+segs[curI].n)}
- function jump(s){s=Math.max(0,Math.min(len(),s));lunchHold=0;badge.hidden=true;speakHold=false;
-  if(vid()){const a=v3.jump(s*SKI[1]);adv=true;setProg(a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0));adv=false}
+ function jump(s,smooth){s=Math.max(0,Math.min(len(),s));lunchHold=0;badge.hidden=true;speakHold=false;
+  if(vid()){const a=v3.jump(s*v3.rate(),smooth);adv=true;setProg(a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0));adv=false}
   else{setProg(s/len());if(v3)v3.seekTo()}
   if(prog>=1&&!scrub)pause();else if(!playing&&play.textContent==="↻")play.textContent="▶";bar()}
  const frac=e=>{const r=trk.getBoundingClientRect();return Math.max(0,Math.min(1,trk.closest(".rm-fs.rot")?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width))};
@@ -4234,8 +4234,8 @@ function mountRoute(host,segs,opt){
  const drop=()=>{if(!scrub)return;scrub=false;rTip.hidden=true;if(guideOn)sayStep(curSeg);if(again&&prog<.999)go();again=false;bar()};trk.addEventListener("pointerup",drop);trk.addEventListener("pointercancel",drop);
  trk.addEventListener("keydown",e=>{const k={ArrowLeft:-10,ArrowRight:10,PageDown:-60,PageUp:60}[e.key];if(k){e.preventDefault();jump(at()+k)}else if(e.key===" "||e.key==="Enter"){e.preventDefault();play.click()}});
  rPl.addEventListener("click",()=>{play.click();bar()});
- stageEl0.querySelectorAll(".rb-row [data-j]").forEach(b=>b.addEventListener("click",()=>jump(at()+10*b.dataset.j)));
- stageEl0.querySelector(".rb-row [data-n]").addEventListener("click",()=>{const i=Math.min(segs.length-1,curI+1);if(i===curI)return jump(len());if(vid()){const q=v3.parts().find(q=>q.ai===i);jump(q.t0/SKI[1]+.02)}else jump((cum[i]/W+1e-6)*len())});
+ stageEl0.querySelectorAll(".rb-row [data-j]").forEach(b=>b.addEventListener("click",()=>jump(at()+10*b.dataset.j,true)));
+ stageEl0.querySelector(".rb-row [data-n]").addEventListener("click",()=>{const i=Math.min(segs.length-1,curI+1);if(i===curI)return jump(len());if(vid()){const q=v3.parts().find(q=>q.ai===i);jump(q.t0/v3.rate()+.02,true)}else jump((cum[i]/W+1e-6)*len())});
  rSp.addEventListener("click",()=>{const o=[1,2,3,.5];setSpd(o[(o.indexOf(SPD)+1)%4]);bar()});
  // ---- Kortið á öllum skjánum (landscape; snúið ef síminn er uppréttur) ----
  {const stageEl=host.querySelector(".rm-stage"),fsBtn=host.querySelector(".rm-fsbtn"),vb0=svgEl.getAttribute("viewBox");let fs=null,ph=null,vb=null,inner=null,rot=false,fromHist=false;
@@ -4288,7 +4288,7 @@ function homeSteps(k){return((typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[
    Landslag: IGN (RGE ALTI, LiDAR HD, BD TOPO). Brekkur: © OpenStreetMap contributors.
    Vélin, gögnin og myndirnar (kort-*-1.*) eru sótt þegar fyrsta kortið birtist á skjánum. */
 var Synir=(function(){"use strict";
-const SRC={vel:"kort-vel-1.js",gogn:"kort-gogn-1.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",snjor:"kort-snjor-1.webp"};
+const SRC={vel:"kort-vel-2.js",gogn:"kort-gogn-1.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",snjor:"kort-snjor-1.webp"};
 let P=null,F=null,own=null,cv=null,ov=null,c=null,CSS=[],ql=1,raf=0,okGL=null;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,$n=v=>v.toFixed(0).replace(/(\d)(\d{3})$/,"$1.$2");
 function ok(){if(okGL!=null)return okGL;try{const q=document.createElement("canvas"),g=q.getContext("webgl2");okGL=!!g;const l=g&&g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){okGL=false}return okGL}
@@ -4309,22 +4309,37 @@ function build(segs){const K=self.KORT,out=[],nm=n=>String(n).replace(/\s*\([^)]
   else{const a=pv?pv.g:"",b=nx?nx.g:"",V=K.var,k=s.g;out.push({name:nm(s.n),c:{g:0,b:1,r:2,k:3}[s.c]||0,laps:s.laps,p:dec(V[k+"@"+a+">"+b]||V[k+"@"+a+">"]||V[k+"@>"+b]||raw),ai:i})}});return out}
 /* --- ein sýn á hvern spilara; aðeins ein þeirra á vélina í einu --- */
 function view(stage,box,segs,hk){
- let R=null,mode="3d",t=0,TL=null,TT=0,st="all",vis=true,dirty=true,wait=0,seg=0,top=52,bot=48,dead=false;
- const orb={x:0,y:0,z:2400,d:9000,yaw:0,pit:.5},map={x:0,y:0,h:9000};let A=null;
+ let R=null,mode="3d",t=0,TL=null,TT=0,st="follow",vis=true,dirty=true,top=52,bot=48,dead=false;
+ const orb={x:0,y:0,z:2400,d:9000,yaw:0,pit:.5};let A=null;
  const poster=document.createElement("canvas");poster.className="rm-poster";box.insertBefore(poster,box.firstChild);
  const me={own:()=>own===me,get mode(){return mode},get route(){return R}};
  function fitP(P,m){let a=1e9,b=-1e9,d=1e9,e=-1e9,z=0;for(const p of P){a=Math.min(a,p[0]);b=Math.max(b,p[0]);d=Math.min(d,p[1]);e=Math.max(e,p[1]);z+=p[2]/P.length}
   const W=F.W||1,H=F.H||1,v=clamp((H-top-bot)/H,.35,1),off=(bot-top)/2/H,w=b-a,h=e-d,asp=W/(H*v),o={x:(a+b)/2,y:(d+e)/2,z};o.h=Math.max(h*1.22,w*1.3/asp,m||900)/v;o.d=(Math.max(w*1.02/Math.min(asp,1.4),h*.95)+(m?m*.9:1200))/Math.pow(v,.8);o.offh=off;return o}
- function goal(){if(st==="all"||!A)return A=A||fitP([].concat(...F.route.S.map(q=>q.p3)));
-  if(st==="seg"){const q=F.route.S.find(q=>q.ai===seg&&!q.walk);if(q)return fitP(q.p3,900)}
-  if(A.d<4800)return A;const w=F.where(t).p;return{x:w[0]*.86+A.x*.14,y:w[1]*.86+A.y*.14,z:w[2],h:clamp(A.h*.42,2600,7000),d:clamp(A.d*.42,2800,7500),offh:A.offh}}
- function ease(dt,snap){if(st==="free")return;const g=goal(),k=snap?1:1-Math.exp(-dt*(st==="follow"?1.7:3.2)),L=(a,b)=>a+(b-a)*k;const y0=map.y,h0=map.h;
-  map.h=Math.exp(L(Math.log(map.h),Math.log(g.h)));map.x=L(map.x,g.x);map.y=L(map.y,g.y+g.offh*map.h);orb.d=Math.exp(L(Math.log(orb.d),Math.log(g.d)));orb.x=L(orb.x,g.x);orb.y=L(orb.y,g.y+g.offh*orb.d*.95);orb.z=L(orb.z,g.z);orb.yaw=L(orb.yaw,0);orb.pit=L(orb.pit,.5);
-  /* staðan okkar sleppur aldrei út af skjánum þótt hratt sé farið yfir */
-  if(st==="follow"&&A&&A.d>=4800){const w=F.where(t).p,q=F.W/F.H,hx=map.h*q*.27,hy=map.h*.2,cy=map.y-g.offh*map.h,dx=orb.d*q*.19,dy=orb.d*.17,oy=orb.y-g.offh*orb.d*.95;map.x=clamp(map.x,w[0]-hx,w[0]+hx);map.y+=clamp(cy,w[1]-hy,w[1]+hy)-cy;orb.x=clamp(orb.x,w[0]-dx,w[0]+dx);orb.y+=clamp(oy,w[1]-dy,w[1]+dy)-oy}
-  if(Math.abs(map.y-y0)>map.h*2e-4||Math.abs(map.h/h0-1)>2e-4||snap)dirty=true}
+ /* --- eltimyndavél: fyrir aftan staðinn okkar, horfir í ferðastefnuna. Öll leiðin er reiknuð og jöfnuð fyrirfram svo myndin sé stöðug --- */
+ let C3=null;
+ function blur(a,r){r=Math.max(1,Math.round(r));for(let k=0;k<3;k++){const n=a.length,p=new Float64Array(n+1),o=new Float64Array(n);for(let i=0;i<n;i++)p[i+1]=p[i]+a[i];for(let i=0;i<n;i++){const w=Math.min(r,i,n-1-i);o[i]=(p[i+w+1]-p[i-w])/(2*w+1)}a=o}return a}
+ function chase(){const S=F.route.S,DT=.1,tl=[];let a=1.4; /* stutt bið við upphafspunktinn */ for(const q of S){const d=q.walk?Math.max(.8,q.len/110):q.lift?clamp(q.len/250,3.5,10):Math.max(2.2,q.len/125);tl.push({ai:q.ai,walk:!!q.walk,t0:a,t1:a+=d})}
+  const home=!!F.route.fin,T=a+(home?6:2),n=Math.ceil(T/DT)+2,X=new Float64Array(n),Y=new Float64Array(n),Z=new Float64Array(n),U=new Float64Array(n),V=new Float64Array(n),D=new Float64Array(n),B=new Float64Array(n);let k=0;
+  for(let m=0;m<n;m++){const t=Math.min(T,m*DT);while(k<S.length-1&&t>tl[k].t1)k++;const q=S[k],e=t>a,p=F.at3(q,clamp((t-tl[k].t0)/(tl[k].t1-tl[k].t0),0,1)*q.len);X[m]=p[0];Y[m]=p[1];Z[m]=p[2];D[m]=e&&home?300:q.lift?1300:q.walk?850:1000;B[m]=e&&home?.2:q.lift?.36:.39}
+  for(let m=0;m<n;m++){const i=Math.max(0,m-6),j=Math.min(n-1,m+52),dx=X[j]-X[i],dy=Y[j]-Y[i],l=Math.hypot(dx,dy);U[m]=l>1?dx/l:0;V[m]=l>1?dy/l:0}
+  /* stefna: jöfnuð sem vigur, svo snúningshraði takmarkaður fram og aftur í tíma */
+  const u=blur(U,12),v=blur(V,12),A=new Float64Array(n);let last=null;for(let m=0;m<n;m++){const t=m*DT;let h=Math.hypot(u[m],v[m])>.12?Math.atan2(v[m],u[m]):last;if(home&&t>a-1.5)h=1.22;if(h==null)h=Math.atan2(V[0],U[0]);if(last!=null){while(h-last>Math.PI)h-=2*Math.PI;while(h-last<-Math.PI)h+=2*Math.PI}A[m]=last=h}
+  const f=Float64Array.from(A),g=Float64Array.from(A),lim=.052;for(let i=1;i<n;i++)f[i]=f[i-1]+clamp(A[i]-f[i-1],-lim,lim);for(let i=n-2;i>=0;i--)g[i]=g[i+1]+clamp(A[i]-g[i+1],-lim,lim);
+  const H=blur(f.map((q,i)=>(q+g[i])/2),7),x=blur(X,3),y=blur(Y,3),z=blur(Z,4),d=blur(D,14),P=new Float64Array(n);
+  /* halli: nógu hátt til að fjallið fyrir aftan skyggi aldrei á */
+  for(let m=0;m<n;m++){const cx=Math.cos(H[m]),cy=Math.sin(H[m]);let need=B[m];for(const s of[.06,.12,.2,.3,.42,.56,.72,.88,1,1.1]){const L=d[m]*s,h=F.ht(x[m]-cx*L,y[m]-cy*L)+(s<.15?8:s<.5?25:60);need=Math.max(need,Math.atan2(h-z[m],L)+.04)}P[m]=Math.min(1.2,need)}
+  const Q=new Float64Array(n);for(let m=0;m<n;m++){let b=0;for(let i=Math.max(0,m-9);i<=Math.min(n-1,m+9);i++)b=Math.max(b,P[i]);Q[m]=b}
+  return{tl,T,n,DT,x,y,z,H,d,P:blur(Q,7)}}
+ const off={yaw:0,pit:0,z:1};let from=null,fk=0;
+ function goal(){if(st==="all"){A=A||fitP([].concat(...F.route.S.map(q=>q.p3)));return{x:A.x,y:A.y+A.offh*A.d*.95,z:A.z,d:A.d,yaw:0,pit:.5}}
+  const r=C3,q=clamp(tC()/r.DT,0,r.n-1.001),i=q|0,f=q-i,g=k=>k[i]*(1-f)+k[i+1]*f,h=g(r.H),D=g(r.d)*(F.W<F.H*1.15?1.12:1),cx=Math.cos(h),cy=Math.sin(h),d=clamp(D*off.z,260,9000),l=d*.17;
+  return{x:g(r.x)+cx*l,y:g(r.y)+cy*l,z:g(r.z),d,yaw:Math.atan2(-cx,-cy)+off.yaw,pit:clamp(g(r.P)+off.pit,.06,1.5)}}
+ function ease(dt,snap){if(st==="free")return;const g=goal();if(snap)from=null;
+  if(from){fk=Math.min(1,fk+dt/1.3);const w=fk*fk*(3-2*fk),L=(a,b)=>a+(b-a)*w;let y0=from.yaw;while(y0-g.yaw>Math.PI)y0-=2*Math.PI;while(y0-g.yaw<-Math.PI)y0+=2*Math.PI;orb.x=L(from.x,g.x);orb.y=L(from.y,g.y);orb.z=L(from.z,g.z);orb.d=Math.exp(L(Math.log(from.d),Math.log(g.d)));orb.yaw=L(y0,g.yaw);orb.pit=L(from.pit,g.pit);dirty=true;if(fk>=1)from=null}
+  else Object.assign(orb,g)}
+ const glide=()=>{from={...orb};fk=0;dirty=true};
  function cam(){if(mode==="ski"){const k=F.skier(t);me.sk=k;return{e:k.e,f:k.f,roll:0,fov:F.W<F.H?1.22:.98,near:.6,pov:true,nd:k.nd}}
-  const cp=Math.cos(orb.pit),f=[-Math.sin(orb.yaw)*cp,-Math.cos(orb.yaw)*cp,-Math.sin(orb.pit)],e=[orb.x-f[0]*orb.d,orb.y-f[1]*orb.d,orb.z-f[2]*orb.d];e[2]=Math.max(e[2],F.ht(e[0],e[1])+60);return{e,f,fov:.72,near:30,dist:orb.d}}
+  const cp=Math.cos(orb.pit),f=[-Math.sin(orb.yaw)*cp,-Math.cos(orb.yaw)*cp,-Math.sin(orb.pit)],e=[orb.x-f[0]*orb.d,orb.y-f[1]*orb.d,orb.z-f[2]*orb.d];e[2]=Math.max(e[2],F.ht(e[0],e[1])+60);const w=F.where(t);return{e,f,fov:.72,near:12,dist:orb.d,cur:F.route.S.indexOf(w.q),fr:w.s/w.q.len}}
  /* --- merkimiðar --- */
  const used=[];function free(x,y,w,h){for(const u of used)if(x<u[0]+u[2]&&x+w>u[0]&&y<u[1]+u[3]&&y+h>u[1])return false;return x>3&&y>3&&x+w<F.W-3&&y+h<F.H-3}
  function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
@@ -4336,19 +4351,18 @@ function view(stage,box,segs,hk){
    if(o.dot){c.fillStyle=o.dot;c.beginPath();if(o.tri){c.moveTo(q[0],q[1]-5);c.lineTo(q[0]+5,q[1]+4);c.lineTo(q[0]-5,q[1]+4);c.closePath()}else c.arc(q[0],q[1],3.4,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.2;c.stroke()}return true}return false}
  function marker(){const w=F.where(t),q=F.proj([w.p[0],w.p[1],w.p[2]+(w.q.lift?0:3)]);if(!q)return;c.beginPath();c.arc(q[0],q[1],15,0,7);c.fillStyle="rgba(255,90,54,.28)";c.fill();c.beginPath();c.arc(q[0],q[1],8.5,0,7);c.fillStyle="#ff5a36";c.fill();c.lineWidth=3;c.strokeStyle="#fff";c.stroke();used.push([q[0]-14,q[1]-14,28,28])}
  function overlay(){c.setTransform(F.DPR,0,0,F.DPR,0,0);c.clearRect(0,0,F.W,F.H);used.length=0;if(mode==="ski")return hud();const RT=F.route,k3=mode!=="kort",sm=F.W<420,z=sm?.9:1;
-  used.push([0,0,F.W,top],[0,F.H-bot,F.W,bot]);if(bot>60)used.push([0,F.H-146,128,50]);if(!k3)used.push([F.W-52,top,52,50]);
+  used.push([0,0,F.W,top],[0,F.H-bot,F.W,bot]);if(bot>60)used.push([0,F.H-146,128,50]);
   const cur=F.where(t).q,seen=new Set,nmL=(q,on)=>{for(const f of[.5,.35,.65,.22,.8]){const p=F.at3(q,q.len*f);if(lab([p[0],p[1],p[2]+(q.lift?0:4)],q.name+(q.laps>1?" "+q.laps+"×":""),{sz:(on?14.5:13)*z,w:700,col:"#fff",pill:on?"#ff5a36":q.lift?"#26303f":CSS[q.c],ring:q.lift&&!on?"#ffcd28":"#fff",nohide:on||q.lift}))return true}return false};
   /* hvar við erum, svo hótelið, svo aðrir liðir leiðarinnar */
   if(!cur.walk&&!/tengileið/.test(cur.name)){marker();nmL(cur,true);seen.add(cur.name)}else marker();
   if(F.hotel)lab(F.hotel,"Hótel Marielle",{sz:13*z,w:750,col:"#fff",pill:"#b3286a",ring:"#fff",nohide:true,dot:"#b3286a"});
-  for(const q of RT.S){if(q.walk||/tengileið/.test(q.name)||seen.has(q.name))continue;if(nmL(q,false))seen.add(q.name)}
-  for(const v of PV)lab([v[1],v[2],F.ht(v[1],v[2])+8],v[0],{sz:15*z,w:750,col:"#0b1c2e",halo:"rgba(255,255,255,.92)",dot:"#0b1c2e"});
-  const sc=k3?orb.d:map.h;for(const l of[4,3,2,1]){if(sc>16000&&l<3||sc>9500&&l<2)continue;for(const p of F.K.peaks)if(PK[p[0]]===l)lab([p[1],p[2],Math.max(F.ht(p[1],p[2]),p[3]-12)+6],p[0]+"  "+$n(p[3])+" m",{sz:12.5*z,w:600,col:"#22364c",halo:"rgba(255,255,255,.85)",dot:"#4b617a",tri:true})}
+  const chs=st==="follow";let cnt=0;for(const q of chs?RT.S.slice(RT.S.indexOf(cur)+1):RT.S){if(q.walk||/tengileið/.test(q.name)||seen.has(q.name))continue;if(nmL(q,false))seen.add(q.name);if(chs&&++cnt>=2)break}
+  for(const v of PV)if(orb.d>1200||v[0]!=="Val Thorens")lab([v[1],v[2],F.ht(v[1],v[2])+8],v[0],{sz:15*z,w:750,col:"#0b1c2e",halo:"rgba(255,255,255,.92)",dot:"#0b1c2e"});
+  const sc=orb.d;for(const l of[4,3,2,1]){if(sc>16000&&l<3||sc>9500&&l<2)continue;for(const p of F.K.peaks)if(PK[p[0]]===l)lab([p[1],p[2],Math.max(F.ht(p[1],p[2]),p[3]-12)+6],p[0]+"  "+$n(p[3])+" m",{sz:12.5*z,w:600,col:"#22364c",halo:"rgba(255,255,255,.85)",dot:"#4b617a",tri:true})}
   if(k3)for(const p of FAR)lab([p[1],p[2],p[3]],p[0]+"  "+$n(p[3])+" m",{sz:12.5*z,w:600,col:"#22364c",halo:"rgba(255,255,255,.8)",dot:"#4b617a",tri:true});
   /* aðrar brekkur og lyftur þegar þysjað er inn */
-  if(!k3&&map.h<5200||k3&&orb.d<4200){for(const l of F.LIFT){if(!l.name||l.ty===3||l.len<500||seen.has(l.name))continue;lab(l.p[l.p.length>>1],l.name,{sz:11.5*z,w:600,col:"#26303f",halo:"rgba(255,255,255,.88)",nohide:true})}
-   for(const r of F.RUN)if(r.name&&r.len>450&&!seen.has(r.name)){const p=r.p[r.p.length>>1];if(lab([p[0],p[1],F.ht(p[0],p[1])+3],r.name,{sz:11.5*z,w:650,col:CSS[r.c],halo:"rgba(255,255,255,.92)"}))seen.add(r.name)}}
-  if(!k3){const x=F.W-28,y=top+26;c.fillStyle="rgba(255,255,255,.88)";c.beginPath();c.arc(x,y,18,0,7);c.fill();c.fillStyle="#d93030";c.beginPath();c.moveTo(x,y+13);c.lineTo(x-5,y);c.lineTo(x+5,y);c.fill();c.fillStyle="#8aa0b6";c.beginPath();c.moveTo(x,y-13);c.lineTo(x-5,y);c.lineTo(x+5,y);c.fill();font(9.5,800);c.fillStyle="#0b1c2e";c.fillText("N",x+6,y+14)}}
+  if(!chs&&orb.d<4200){for(const l of F.LIFT){if(!l.name||l.ty===3||l.len<500||seen.has(l.name))continue;lab(l.p[l.p.length>>1],l.name,{sz:11.5*z,w:600,col:"#26303f",halo:"rgba(255,255,255,.88)",nohide:true})}
+   for(const r of F.RUN)if(r.name&&r.len>450&&!seen.has(r.name)){const p=r.p[r.p.length>>1];if(lab([p[0],p[1],F.ht(p[0],p[1])+3],r.name,{sz:11.5*z,w:650,col:CSS[r.c],halo:"rgba(255,255,255,.92)"}))seen.add(r.name)}}}
  function next(i){for(let j=i+1;j<F.route.S.length;j++)if(!F.route.S[j].walk&&!/tengileið/.test(F.route.S[j].name))return F.route.S[j];return null}
  function hud(){const k=me.sk,q=k.q,W=F.W,yT=52,big=W>=420,s1=big?17:15.5,s2=big?13:12.5;
   const n=next(k.i),nm=k.fin?"Hótel Marielle":q.walk?(n&&!n.lift?"Að brekkunni":"Að lyftunni"):q.name,left=q.len-k.s,km=left>950?(left/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(left/10)*10)+" m";font(s1,750);const tw=c.measureText(nm).width,p2=(q.walk?"":(q.lift?"Lyfta":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",p3=k.fin?"Komin heim":p2;font(s2,600);
@@ -4359,20 +4373,26 @@ function view(stage,box,segs,hk){
  function draw(){if(!F||own!==me||!F.route)return;F.draw(cam(),performance.now()/1000);overlay()}
  function size(){if(own!==me)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<20||h<20)return;const fs=!!stage.closest(".rm-fs");top=fs?54:w<560?84:52;bot=fs?84:48;if(w!==F.W||h!==F.H||F.DPR!==ql){const ch=Math.abs(w-F.W)>2||Math.abs(h-F.H)>2;F.resize(w,h,ql);A=null;if(ch&&st!=="free")ease(0,true);dirty=true}}
  /* --- tími: vélin geymir sekúndur, appið lið og hlutfall --- */
- function tOf(i,u){const q=TL.find(q=>q.ai===i&&!q.walk),f=TL.find(q=>q.ai===i);if(!q)return 0;return u<.001&&f?f.t0:q.t0+u*(q.t1-q.t0)}
- me.set=(i,u)=>{seg=i;if(TL)t=tOf(i,u);dirty=true};
- const pos=()=>{const q=TL.find(q=>t<=q.t1)||TL[TL.length-1];seg=q.ai;return{i:q.ai,u:q.walk?0:clamp((t-q.t0)/(q.t1-q.t0),0,1)*(t<TT-1e-6?.9999:1),end:t>=TT-1e-6}};
- me.adv=dt=>{if(!TL||own!==me)return null;t=Math.min(TT,t+dt);dirty=true;return pos()};
- me.jump=x=>{if(!TL)return null;t=clamp(x,0,TT);dirty=true;return pos()};me.time=()=>t;me.parts=()=>TL;
+ /* t er alltaf tími vélarinnar (skíðamaðurinn); í 3D er sama leið spiluð á eigin tímalínu, C3 */
+ const P3=()=>mode==="ski"?TL:C3.tl,TN=()=>mode==="ski"?TT:C3.T;let t3=0;const tC=()=>t3;
+ function tIn(L,i,u){const q=L.find(q=>q.ai===i&&!q.walk),f=L.find(q=>q.ai===i);if(!q)return 0;return u<.001&&f?(i?f.t0:0):q.t0+u*(q.t1-q.t0)}
+ const last=()=>TL[TL.length-1].t1,to3=x=>{const j=TL.findIndex(q=>x<=q.t1);if(j<0)return Math.min(C3.T,C3.tl[C3.tl.length-1].t1+(x-last()));const q=TL[j],c=C3.tl[j];return c.t0+(x-q.t0)/(q.t1-q.t0||1)*(c.t1-c.t0)},toS=x=>{const j=C3.tl.findIndex(q=>x<=q.t1);if(j<0)return Math.min(TT,last()+.01);const q=C3.tl[j],c=TL[j];return c.t0+(x-q.t0)/(q.t1-q.t0||1)*(c.t1-c.t0)};
+ const pos=()=>{const L=P3(),x=mode==="ski"?t:t3,N=TN(),q=L.find(q=>x<=q.t1)||L[L.length-1];return{i:q.ai,u:q.walk?0:clamp((x-q.t0)/(q.t1-q.t0),0,1)*(x<N-1e-6?.9999:1),end:x>=N-1e-6}};
+ const move=x=>{if(mode==="ski"){t=clamp(x,0,TT);t3=to3(t)}else{t3=clamp(x,0,C3.T);t=clamp(toS(t3),0,TT)}dirty=true};
+ me.set=(i,u)=>{if(TL)move(tIn(P3(),i,u))};
+ me.adv=dt=>{if(!TL||own!==me)return null;move((mode==="ski"?t:t3)+dt);return pos()};
+ me.jump=(x,g)=>{if(!TL)return null;if(g&&mode!=="ski"&&st==="follow")glide();else from=null;move(x);return pos()};me.time=()=>mode==="ski"?t:t3;me.parts=()=>P3();
  me.snap=()=>{if(own!==me||!F)return;try{draw();poster.width=cv.width;poster.height=cv.height;const x=poster.getContext("2d");x.drawImage(cv,0,0);x.drawImage(ov,0,0)}catch(e){}};
  me.park=()=>{if(own!==me)return;me.snap();own=null;cv.remove();ov.remove();hk.parked&&hk.parked()};
  me.attach=async(m)=>{await load();if(dead)return;R=R||build(segs);if(own!==me){if(own)own.park();own=me;box.insertBefore(cv,poster.nextSibling);cv.after(ov);F.setRoute(R);const S=F.route.S;for(let j=S.length-1;j>=0;j--)if(S[j].ai===undefined)S[j].ai=j+1<S.length?S[j+1].ai:segs.length-1;
-    const keep=TL?t:null;TL=S.map(q=>({ai:q.ai,walk:!!q.walk,t0:q.t0,t1:q.t1}));TT=F.route.T;if(keep==null&&hk.at){const a=hk.at();t=tOf(a[0],a[1])}size();A=null;if(st!=="free")ease(0,true)}me.mode=m;dirty=true;loop()};
+    const keep=TL?t:null;TL=S.map(q=>({ai:q.ai,walk:!!q.walk,t0:q.t0,t1:q.t1}));TT=F.route.T;C3=C3||chase();if(keep==null&&hk.at){const a=hk.at();me.set(a[0],a[1])}size();A=null;if(st!=="free")ease(0,true)}me.mode=m;dirty=true;loop()};
  Object.defineProperty(me,"mode",{get:()=>mode,set:v=>{if(v!==mode){mode=v;dirty=true}},configurable:true});
- me.play=()=>{if(st==="all"||st==="seg"){wait=st==="all"?1.1:.2;me.pend=true}};me.focus=()=>{if(st!=="free"||mode==="ski"){st="seg";me.pend=false}dirty=true};me.done=()=>{if(st!=="free")st="all";me.pend=false;dirty=true};me.seekTo=()=>{if(st!=="free")st="follow";me.pend=false;dirty=true};
- me.fit=()=>{me.pend=false;st=st==="all"?"follow":"all";dirty=true};me.zoom=k=>{if(st!=="free")st="free";if(mode==="kort")map.h=clamp(map.h*k,900,30000);else orb.d=clamp(orb.d*k,700,32000);dirty=true};
- me.T=()=>TT;me.lost=()=>{TL=null;hk.lost&&hk.lost()};me.refollow=()=>{size();dirty=true};me.dispose=()=>{dead=true;if(own===me){own=null;cv.remove();ov.remove()}ro&&ro.disconnect();io&&io.disconnect()};
- me.tick=dt=>{if(!vis||document.hidden||mode==="kort")return;const pl=hk.isPlaying();if(pl&&me.pend){wait-=dt;if(wait<=0){me.pend=false;st="follow"}}if(mode!=="ski")ease(dt);if(dirty||pl&&mode!=="ski"){dirty=false;draw()}if(pl&&dt>0){me.ac=(me.ac||0)+dt;if((me.an=(me.an||0)+1)>=30){const m=me.ac/me.an;me.ac=me.an=0;if(m>.036&&ql>.8){ql=Math.max(.8,ql*.86);size()}}}};
+ me.play=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1;glide()}};me.focus=()=>{if(st!=="follow"){st="follow";off.yaw=off.pit=0;off.z=1}glide()};me.done=()=>{};me.seekTo=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1}from=null;dirty=true};
+ /* ◎: fyrst aftur í rétta stöðu fyrir aftan, svo öll leiðin, svo aftur að elta */
+ me.fit=()=>{glide();if(st==="follow"&&(Math.abs(off.yaw)+Math.abs(off.pit)>.12||Math.abs(off.z-1)>.15)){off.yaw=off.pit=0;off.z=1}else if(st==="follow")st="all";else{st="follow";off.yaw=off.pit=0;off.z=1}};
+ me.zoom=k=>{if(st==="follow"){off.z=clamp(off.z*k,.3,7);dirty=true;return}st="free";orb.d=clamp(orb.d*k,700,32000);dirty=true};me.view=()=>st;me._cam=()=>{ease(0,true);return cam()};me._m=()=>F.where(t).p;
+ me.T=()=>C3?TN():0;me.rate=()=>mode==="ski"?3:1;me.lost=()=>{TL=null;hk.lost&&hk.lost()};me.refollow=()=>{size();dirty=true};me.dispose=()=>{dead=true;if(own===me){own=null;cv.remove();ov.remove()}ro&&ro.disconnect();io&&io.disconnect()};
+ me.tick=dt=>{if(!vis||document.hidden||mode==="kort")return;const pl=hk.isPlaying();if(mode!=="ski")ease(dt);if(dirty||pl&&mode!=="ski"){dirty=false;draw()}if(pl&&dt>0){me.ac=(me.ac||0)+dt;if((me.an=(me.an||0)+1)>=30){const m=me.ac/me.an;me.ac=me.an=0;if(m>.036&&ql>.8){ql=Math.max(.8,ql*.86);size()}}}};
  me.dirty=()=>{dirty=true};
  const ro="ResizeObserver"in window?new ResizeObserver(()=>size()):null;if(ro)ro.observe(stage);
  const io="IntersectionObserver"in window?new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!vis&&own!==me)hk.seen&&hk.seen();vis=v;dirty=true}):null;if(io)io.observe(stage);
@@ -4380,9 +4400,8 @@ function view(stage,box,segs,hk){
  const pt=new Map;let g0=null,mv=0,t0=0;const rot=()=>!!stage.closest(".rm-fs.rot"),sta=()=>{const a=[...pt.values()];return a.length>1?{x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2,d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1,r:Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]),n:2}:{x:a[0][0],y:a[0][1],d:0,r:0,n:1}};
  box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;if(own!==me){hk.seen&&hk.seen();return}try{box.setPointerCapture(e.pointerId)}catch(_){}if(!pt.size){mv=0;t0=e.timeStamp}pt.set(e.pointerId,[e.clientX,e.clientY]);g0=sta()});
  const up=e=>{if(!pt.delete(e.pointerId))return;if(!pt.size&&e.type==="pointerup"&&mv<8&&e.timeStamp-t0<450)hk.tap&&hk.tap();g0=pt.size?sta():null};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
- box.addEventListener("pointermove",e=>{if(!pt.has(e.pointerId)||!g0||own!==me)return;pt.set(e.pointerId,[e.clientX,e.clientY]);const n=sta();let dx=n.x-g0.x,dy=n.y-g0.y;if(rot())[dx,dy]=[dy,-dx];mv+=Math.abs(dx)+Math.abs(dy)+(n.n>1?9:0);if(mode==="ski"){g0=n;return}if(mv>6)st="free";
-  if(mode==="kort"){const k=map.h/F.H;map.x+=dx*k;map.y-=dy*k;if(n.n>1&&g0.n>1)map.h=clamp(map.h*g0.d/n.d,900,30000)}
-  else if(n.n>1){const k=orb.d*.0011,a=Math.cos(orb.yaw),b=Math.sin(orb.yaw);orb.x+=(dx*a-dy*b)*k;orb.y+=(-dx*b-dy*a)*k;if(g0.n>1){orb.d=clamp(orb.d*g0.d/n.d,700,32000);let r=n.r-g0.r;while(r>Math.PI)r-=2*Math.PI;while(r<-Math.PI)r+=2*Math.PI;orb.yaw-=r}}
+ box.addEventListener("pointermove",e=>{if(!pt.has(e.pointerId)||!g0||own!==me)return;pt.set(e.pointerId,[e.clientX,e.clientY]);const n=sta();let dx=n.x-g0.x,dy=n.y-g0.y;if(rot())[dx,dy]=[dy,-dx];mv+=Math.abs(dx)+Math.abs(dy)+(n.n>1?9:0);if(mode==="ski"){g0=n;return}if(st==="follow"){if(mv>6){if(n.n>1&&g0.n>1){off.z=clamp(off.z*g0.d/n.d,.3,7);let r=n.r-g0.r;while(r>Math.PI)r-=2*Math.PI;while(r<-Math.PI)r+=2*Math.PI;off.yaw-=r}else if(n.n<2){off.yaw+=dx*.0055;off.pit=clamp(off.pit+dy*.004,-1,1.2)}dirty=true}g0=n;return}if(mv>6)st="free";
+  if(n.n>1){const k=orb.d*.0011,a=Math.cos(orb.yaw),b=Math.sin(orb.yaw);orb.x+=(dx*a-dy*b)*k;orb.y+=(-dx*b-dy*a)*k;if(g0.n>1){orb.d=clamp(orb.d*g0.d/n.d,700,32000);let r=n.r-g0.r;while(r>Math.PI)r-=2*Math.PI;while(r<-Math.PI)r+=2*Math.PI;orb.yaw-=r}}
   else{orb.yaw+=dx*.0055;orb.pit=clamp(orb.pit+dy*.004,.08,1.5)}g0=n;dirty=true});
  box.addEventListener("wheel",e=>{if(own!==me||mode==="ski")return;if(!e.ctrlKey&&!stage.closest(".rm-fs")&&st!=="free")return;e.preventDefault();me.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?16:1),-160,160)*.0022))},{passive:false});
  return me}
