@@ -1,12 +1,14 @@
 /* Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
    en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
-var C="vt27-v65";
+var C="vt27-v66";
 /* Kort og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
    Þegar korti er skipt út fær það nýtt skráarheiti í MAPS og gamla skráin hreinsast út. */
 var K="vt27-kort-1";
 var CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./wx.json"];
-var MAPS=["./kort-heim-2.jpg","./kort-3d-2.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg","./kort-heim-hd-2.jpg","./kort-3vallees-hd.jpg"];
-function isMap(u){return u.origin===location.origin&&/\/kort-[^\/]+\.jpg$/.test(u.pathname)}
+var MAPS=["./kort-heim-2.jpg","./kort-3d-2.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg","./kort-heim-hd-2.jpg","./kort-3vallees-hd.jpg",
+ /* fjallakortin: vél, gögn, hæðir, fjarlæg fjöll og snjómynd */
+ "./kort-vel-1.js","./kort-gogn-1.js","./kort-haed-1.png","./kort-fjaer-1.png","./kort-snjor-1.webp"];
+function isMap(u){return u.origin===location.origin&&/\/kort-[^\/]+\.(jpg|png|webp|js)$/.test(u.pathname)}
 function isFont(u){return /^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)}
 self.addEventListener("install",function(e){self.skipWaiting();
  e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE.map(function(u){return new Request(u,{cache:"reload"})}))}).then(function(){

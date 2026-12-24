@@ -561,7 +561,7 @@ ol.timeline li{grid-template-columns:70px 1fr;position:relative}
 .rm-3d{position:absolute;inset:0;background:linear-gradient(180deg,#7fb6ea 0%,#cfe3f5 55%,#e8f2fb 100%);overflow:hidden;touch-action:none}
 .rm-3d canvas{display:block;width:100%;height:100%;cursor:grab}
 .rm-3d canvas:active{cursor:grabbing}
-.rm-3d.loading::after{content:"Hleð 3D…";position:absolute;inset:0;display:grid;place-items:center;font:800 18px/1 var(--poster);color:#0d2236;letter-spacing:.06em;text-transform:uppercase}
+.rm-3d.loading::after{content:"Sæki fjöllin…";position:absolute;inset:0;display:grid;place-items:center;font:800 18px/1 var(--poster);color:#0d2236;letter-spacing:.06em;text-transform:uppercase}
 .rm-3dl{position:absolute;inset:0;pointer-events:none}
 .rm-3dl span{position:absolute;left:0;top:0;white-space:nowrap;font:800 12px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#0d2236;background:rgba(255,255,255,.85);border-radius:6px;padding:3px 6px;box-shadow:0 2px 6px rgba(13,34,54,.18);text-align:center}
 .rm-3dl small{display:block;font-weight:600;font-size:10px;color:#4a6580}
@@ -1085,8 +1085,60 @@ html.rm-fs-on,html.rm-fs-on body{overflow:hidden}
 .rm-fs .rm-fsbtn,.rm-fs .rm-3dhint{display:none}
 .rm-fs .rm-hud{left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px))}
 .rm-fs .rm-mode{right:max(10px,env(safe-area-inset-right,0px));top:max(10px,env(safe-area-inset-top,0px))}
-.rm-fs-bar{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:5}
-.rm-fs-bar button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(13,34,54,.85);color:#fff;font:800 18px/1 var(--display);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+/* Kort · 3D · Skíðamaður */
+.rm-3d{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rm-fs .rm-3d{touch-action:none}
+.rm-3d canvas{position:absolute;left:0;top:0;width:auto;height:auto}
+.rm-3d canvas.rm-poster{width:100%;height:100%}
+.rm-3d canvas.rm-ov{pointer-events:none}
+.rm-3d.loading .rm-zoom{display:none}
+.rm-3dhint[hidden]{display:none}
+.rm-3dhint{right:50px;bottom:12px;z-index:2;animation:rmhint 5s ease .2s both}
+.rm-stage.ski .rm-zoom,.rm-stage.ski .rm-hud{display:none}
+.rm-var .rm-cred{display:none}
+.rm:not(.rm-var) .lg-old{display:none}
+.rm:not(.rm-var) .rm-legend .lg-l{background:#ffcd28;box-shadow:0 0 0 2px #101826,0 0 0 3px rgba(255,255,255,.55)}
+.rm:not(.rm-var) .rm-legend .lg-h{background:#b3286a}
+.rm-stage.nar .rm-mode{left:8px;right:8px;top:8px}
+.rm-stage.nar .rm-mode button{flex:1;padding:8px 4px}
+.rm-stage.nar .rm-hud{left:8px;top:50px;max-width:calc(100% - 70px)}
+.rm-cred{flex-basis:100%;opacity:.65;font-size:11px}
+/* spilaraslá: alltaf í Skíðamanni, og í öllum sýnum á öllum skjánum */
+.rm-bar{display:none;position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 10px 8px;background:linear-gradient(180deg,rgba(7,18,30,0),rgba(7,18,30,.72) 45%,rgba(7,18,30,.88));color:#fff;user-select:none;-webkit-user-select:none;pointer-events:none}
+.rm-bar>*{pointer-events:auto}
+.rm-stage.ski .rm-bar,.rm-fs .rm-bar{display:block}
+.rm-skim .rm-ctrl,.rm-skim .rm-ok,.rm-skim .rm-spd{display:none}
+.rb-top{display:flex;align-items:center;gap:9px}
+.rb-t{font:700 13px/1 var(--display);letter-spacing:.03em;min-width:34px;font-variant-numeric:tabular-nums}
+.rb-t2{opacity:.75;text-align:right}
+.rb-trk{position:relative;flex:1;height:34px;touch-action:none;cursor:pointer;outline-offset:2px}
+.rb-trk i{position:absolute;display:block}
+.rb-bg,.rb-fg{left:0;right:0;top:14px;height:6px;border-radius:3px}
+.rb-bg{opacity:.5}
+.rb-fg{box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+.rb-dot{left:0;top:7px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#ff5a36;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.5)}
+.rb-tip{position:absolute;bottom:36px;transform:translateX(-50%);white-space:nowrap;font:700 13px/1 system-ui,sans-serif;background:#ff5a36;color:#fff;border-radius:8px;padding:7px 10px}
+.rb-tip[hidden]{display:none}
+.rb-row{display:flex;gap:6px;align-items:center;margin-top:2px}
+.rb-row button{height:38px;min-width:38px;padding:0 9px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font:700 13px/1 var(--display);letter-spacing:.03em;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.rb-row .rb-play{background:#ff5a36;font-size:15px;min-width:44px}
+.rb-row .rb-spd{margin-left:auto;background:#fff;color:#0d2236;min-width:76px}
+.rm-stage.ski .rb-row{padding-right:42px}
+.rm-stage.nar .rb-row{gap:5px}.rm-stage.nar .rb-row button{padding:0 6px;font-size:12.5px;letter-spacing:0;flex:none}.rm-stage.nar .rb-row .rb-play{min-width:40px}.rm-stage.nar .rb-row .rb-spd{min-width:66px}
+.rm-fs .rm-stage .rb-row{padding-right:0}
+.rm-stage.ski .rm-3dhint{bottom:104px;right:10px}
+.rm-stage.ski .rm-fsbtn{z-index:5;bottom:10px;background:rgba(255,255,255,.16)}
+/* allur skjárinn: takkarnir efst, spilarasláin neðst */
+.rm-fs .rm-bar{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+.rm-fs .rm-zoom{left:max(10px,env(safe-area-inset-left,0px));bottom:108px}
+.rm-fs .rm-stage .rm-mode{left:auto;right:calc(max(10px,env(safe-area-inset-right,0px)) + 92px);top:max(8px,env(safe-area-inset-top,0px))}
+.rm-fs .rm-stage .rm-mode button{flex:none;padding:10px 12px}
+.rm-fs .rm-stage .rm-hud{left:max(10px,env(safe-area-inset-left,0px));top:max(8px,env(safe-area-inset-top,0px));max-width:calc(100% - 370px)}
+.rm-fs.norot .rm-stage .rm-mode button{padding:10px 8px}
+@media (orientation:portrait){.rm-fs.norot .rm-stage .rm-mode{left:8px;right:100px}.rm-fs.norot .rm-stage .rm-mode button{flex:1;padding:10px 4px}.rm-fs.norot .rm-stage .rm-hud{top:54px;max-width:calc(100% - 20px)}}
+.rm-fs-bar{position:absolute;right:max(10px,env(safe-area-inset-right,0px));top:max(8px,env(safe-area-inset-top,0px));display:flex;gap:6px;z-index:5}
+.rm-fs-bar .rm-fs-play{display:none!important}
+.rm-fs-bar button{width:40px;height:38px;border:0;border-radius:12px;background:rgba(13,34,54,.85);color:#fff;font:800 18px/1 var(--display);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
 .rm-fs-bar .rm-fs-x{background:#ff5a36}
 .rm-fs:not(.rot):not(.norot) .rm-fs-rot{display:none}
 @media (orientation:landscape){.rm-fs-rot{display:none!important}}
@@ -3440,7 +3492,7 @@ function renderHome(){
  if(typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[homeSel])mountRoute($("#homeMap"),HOMESEGS[homeSel],{aspect:1.3,duration:7000});
 }
 /* fyrsta teikning er neðar, eftir að leiðargögnin (HOMESEGS, LH, RN) eru komin */
-setInterval(()=>{if(!$("#tab-heim").hidden&&homeSel)renderHome()},60000);
+setInterval(()=>{if($("#tab-heim").hidden||!homeSel||!HOME[homeSel])return;const e=$("#homeRoute .leave"),q=leaveStatus(HOME[homeSel].leave);if(e){e.className="leave "+q.cls;e.textContent=q.txt}},60000);
 
 /* ===== Staðanafnaskrá – öll lyftu-, brekku- og staðanöfn af 3 Vallées-kortinu, flokkuð eftir því hvaðan leiðin heim byrjar ===== */
 var GZ={
@@ -3535,22 +3587,22 @@ $("#whereForm").addEventListener("submit",e=>{e.preventDefault();askHome($("#whe
    RN: [x,y,hæð,nafn,merkt á korti,hæð er áætluð]  ·  hnit í 1913×1003 */
 var RN={
  VT:[1288.6,439.3,2300,"Val Thorens",1],PEC:[1185.4,272.6,3000,"Péclet",1],CAS:[1255.8,360.1,2567,"Cascades",1],B360:[1338.4,402.4,2368,"Bar Le 360",1],
- PORb:[1348,401.7,2400,"Portette-stöðin",0,1],THb:[1420.4,325.2,2790,"Funitel Thorens-stöðin",0],CTH:[1444.3,267.5,3002,"Col de Thorens",1],FON:[1447.8,367.9,2580,"Fond-brautin",0,1],
- L2:[1435.8,403.4,2470,"Toppur 2 Lacs",0,1],GFb:[1482.9,414,2462,"Grand Fond-stöðin",0],ROS:[1536.6,304.7,3000,"Col de Rosaël",1],CARb:[1364.7,478.9,2105,"Caron-stöðin",1],
+ PORb:[1348,401.7,2355,"Portette-stöðin",0],THb:[1420.4,325.2,2790,"Funitel Thorens-stöðin",0],CTH:[1444.3,267.5,3002,"Col de Thorens",1],FON:[1447.8,367.9,2580,"Fond-brautin",0,1],
+ L2:[1435.8,403.4,2513,"Toppur 2 Lacs",0],GFb:[1482.9,414,2462,"Grand Fond-stöðin",0],ROS:[1536.6,304.7,3000,"Col de Rosaël",1],CARb:[1364.7,478.9,2105,"Caron-stöðin",1],
  CCB:[1522.2,440.7,2325,"Cime Caron-stöðin",0],CC:[1834.5,315,3200,"Cime Caron",1],PST:[1151.9,381.6,2584,"Toppur Plein Sud",0],FDV:[1156.4,389.4,2560,"La Folie Douce",1,1],
- F3V:[1147.1,397,2520,"Funitel 3 Vallées-stöðin",0,1],CHB:[1056.9,353.6,2850,"Col de la Chambre",1],PEP:[1336.4,533.9,2000,"Chez Pépé Nicolas",1,1],PLB:[1726.8,211.1,2350,"Plan Bouchet · Orelle",1],
+ F3V:[1147.1,397,2539,"Funitel 3 Vallées-stöðin",0],CHB:[1056.9,353.6,2850,"Col de la Chambre",1],PEP:[1336.4,533.9,2000,"Chez Pépé Nicolas",1,1],PLB:[1726.8,211.1,2350,"Plan Bouchet · Orelle",1],
  PEYt:[1824.5,126.7,2786,"Toppur Peyron",0],BOB:[1830.7,130.8,2759,"Bouchet-stöðin",0],BOU:[1850.5,57,3230,"Sommet des 3 Vallées",1],PDM:[851.3,487.5,2100,"Plan des Mains",1],
- PCt:[935.3,481.7,2330,"Toppur Plan des Mains-lyftunnar",0,1],CBb:[936.4,467.7,2317,"Côte Brune-stöðin",0],MV:[860.5,287.6,2952,"Mont Vallon",1],MRb:[816.5,541.8,1950,"Mûres Rouges-stöðin",0,1],
- MOT:[824,638.1,1750,"Mottaret",1],PLA:[952.1,482,2340,"Toppur Plattières",0,1],R3M:[1011.9,451.6,2704,"3 Marches",1],MER:[790.5,741.3,1450,"Méribel",1],
- LEG:[976,676.7,2019,"Toppur Legends",0],OLb:[907.7,740.3,1880,"Olympic-stöðin",0,1],RDF:[1024.8,700.6,2294,"Roc de Fer",1],TGm:[934.6,661.7,1930,"Toppur Tougnète 1",0,1],
- TOU:[1040.2,583.5,2437,"Tougnète",1],MTJ:[986.6,594.7,2330,"Martre-brautin",0,1],SA:[594.4,431.1,2738,"Saulire",1],SXm:[682.2,619,2050,"Saulire Express (miðstöð)",0,1],
- RHt:[661,664.4,1850,"Toppur Rhodos",0,1],MCH:[690.1,666.8,1750,"Le Monchu",1,1],ALT:[660.3,723.5,1700,"Altiport",1],RPT:[719.4,709.2,1600,"Le Rond Point",1,1],
- LM:[1339.1,653.2,1850,"Les Menuires",1],MAb:[1392.4,640.9,1732,"Masse-stöðin",0],PM:[1788.3,402.1,2804,"Pointe de la Masse",1],MDb:[1258.5,556.1,2170,"Mont de la Chambre-stöðin",0,1],
- BRb:[1362.3,577.3,1950,"Les Bruyères",1,1],R1:[1173.8,556.1,2300,"Roc Seven",1],R2b:[1173.8,582.8,2240,"Roc 2-stöðin",0,1],SMx:[1164.2,700.3,1960,"St Martin Express-stöðin",0,1],
+ PCt:[935.3,481.7,2404,"Toppur Plan des Mains-lyftunnar",0],CBb:[936.4,467.7,2317,"Côte Brune-stöðin",0],MV:[860.5,287.6,2952,"Mont Vallon",1],MRb:[816.5,541.8,1904,"Mûres Rouges-stöðin",0],
+ MOT:[824,638.1,1750,"Mottaret",1],PLA:[952.1,482,2419,"Toppur Plattières",0],R3M:[1011.9,451.6,2704,"3 Marches",1],MER:[790.5,741.3,1450,"Méribel",1],
+ LEG:[976,676.7,2019,"Toppur Legends",0],OLb:[907.7,740.3,1794,"Olympic-stöðin",0],RDF:[1024.8,700.6,2294,"Roc de Fer",1],TGm:[934.6,661.7,1916,"Toppur Tougnète 1",0],
+ TOU:[1040.2,583.5,2437,"Tougnète",1],MTJ:[986.6,594.7,2330,"Martre-brautin",0,1],SA:[594.4,431.1,2738,"Saulire",1],SXm:[682.2,619,2070,"Saulire Express (miðstöð)",0],
+ RHt:[661,664.4,1906,"Toppur Rhodos",0],MCH:[690.1,666.8,1750,"Le Monchu",1,1],ALT:[660.3,723.5,1700,"Altiport",1],RPT:[719.4,709.2,1600,"Le Rond Point",1,1],
+ LM:[1339.1,653.2,1850,"Les Menuires",1],MAb:[1392.4,640.9,1732,"Masse-stöðin",0],PM:[1788.3,402.1,2804,"Pointe de la Masse",1],MDb:[1258.5,556.1,2058,"Mont de la Chambre-stöðin",0],
+ BRb:[1362.3,577.3,1950,"Les Bruyères",1,1],R1:[1173.8,556.1,2300,"Roc Seven",1],R2b:[1173.8,582.8,2293,"Roc 2-stöðin",0],SMx:[1164.2,700.3,1797,"St Martin Express-stöðin",0],
  LOY:[1231.5,745.1,1700,"La Loy",1,1],SM:[1322.7,781.3,1450,"St Martin",1],C18:[261.3,649.7,1850,"Courchevel 1850",1],VIZ:[433.2,543.2,2077,"Vizelle-stöðin",0],
- CHE:[442.7,599.2,2240,"Chenus",1],LOZ:[419.5,631.3,2110,"La Soucoupe",1,1],DDb:[481.3,694.2,1870,"Dou des Lanches-stöðin",0,1],LTm:[462.5,695.5,1890,"Toppur La Tania-kláfsins",0,1],
- CLZ:[527.8,598.8,2304,"Col de la Loze",1],AFb:[223.1,495.7,1850,"Aiguille du Fruit-stöðin",0,1],AFt:[416.1,445.5,2230,"Toppur Aiguille du Fruit",0,1],MMb:[415.7,431.8,2230,"Marmottes-stöðin",0,1],
- MMt:[544.5,417.4,2740,"Toppur Marmottes",0,1],RMt:[181.4,423.9,2230,"Toppur Roc Mugnier",0,1],ARI:[133.9,478.9,2000,"Ariondaz",1],MOR:[111.7,646.7,1650,"Moriond",1],
+ CHE:[442.7,599.2,2240,"Chenus",1],LOZ:[419.5,631.3,2110,"La Soucoupe",1,1],DDb:[481.3,694.2,1865,"Dou des Lanches-stöðin",0],LTm:[462.5,695.5,1883,"Toppur La Tania-kláfsins",0],
+ CLZ:[527.8,598.8,2304,"Col de la Loze",1],AFb:[223.1,495.7,1828,"Aiguille du Fruit-stöðin",0],AFt:[416.1,445.5,2238,"Toppur Aiguille du Fruit",0],MMb:[415.7,431.8,2108,"Marmottes-stöðin",0],
+ MMt:[544.5,417.4,2658,"Toppur Marmottes",0],RMt:[181.4,423.9,2187,"Toppur Roc Mugnier",0],ARI:[133.9,478.9,2000,"Ariondaz",1],MOR:[111.7,646.7,1650,"Moriond",1],
  CRX:[358.7,488.5,2110,"La Cave des Creux",1],CAP:[300.6,536.3,2000,"Le Cap Horn",1,1],LTA:[482.7,820.6,1400,"Courchevel-La Tania",1],LPR:[331.4,808.6,1300,"Courchevel-Le Praz",1],
  CVI:[165,700.3,1550,"Courchevel-Village",1]
 };
@@ -3646,7 +3698,7 @@ var TR={
  peyblue:"5359,383 5342,396 5305,405 5325,429 5326,436 5323,445 5315,457 5286,485 5273,507 5235,561 5202,582 5157,600 5139,604 5118,612 5076,619",
  maurienne:"4819,239 4814,242 4813,260 4851,281 4868,300 4868,312 4859,333 4854,339 4845,344 4819,350 4791,361 4784,366 4785,372 4921,502 4940,515 4986,535 5018,554 5031,564 5039,574 5051,594 5053,602 5051,609",
  lacchambre:"3094,1035 3041,1034 3015,1021 2996,1022 2991,1033 2989,1049 2984,1056 2947,1077 2928,1082 2914,1089 2766,1185 2760,1199 2766,1215 2765,1223 2733,1264 2726,1275 2723,1291 2714,1310 2701,1333 2695,1340 2678,1347 2637,1354 2621,1360 2599,1375 2539,1426 2500,1429 2492,1427",
- lacchambre2:"3094,1035 3041,1034 3016,1021 2997,1021 2994,1024 2991,1032 2989,1049 2983,1056 2947,1077 2928,1082 2914,1089 2766,1185 2760,1200 2766,1215 2765,1222 2735,1260 2726,1275 2723,1291 2716,1306 2724,1323 2724,1336 2702,1380 2712,1381 2734,1370 2741,1369",
+ lacchambre2:"3094,1035 3030,1072 3037,1090 3053,1112 3082,1137 3088,1148 3077,1165 3057,1172 3022,1172 3003,1183 2996,1197 2997,1210 2988,1228 2965,1238 2923,1252 2885,1268 2848,1287 2817,1285 2800,1292 2792,1308 2785,1333 2779,1342 2770,1358 2753,1370 2741,1369",
  pdmcb:"2738,1410 2728,1404 2724,1397 2727,1390 2740,1375 2741,1369",
  placb:"2787,1411 2768,1407 2759,1414 2752,1415 2728,1404 2724,1399 2725,1394 2739,1376 2741,1369",
  plapc:"2787,1411 2768,1407 2759,1414 2752,1415 2728,1404",
@@ -3695,7 +3747,6 @@ var TR={
  creux1:"1740,1258 1744,1256 1777,1254 1783,1249 1779,1244 1758,1240 1750,1236 1728,1234 1680,1220 1651,1219 1617,1212 1595,1202 1575,1187 1558,1178 1513,1176 1432,1186 1386,1198 1351,1212 1311,1234 1283,1242 1229,1253 1220,1257 1217,1264",
  creux2:"1217,1264 1210,1263 1089,1302 1029,1318 948,1344 936,1346 927,1351 818,1388 685,1445 667,1450 655,1450",
  creux:"1740,1258 1744,1256 1777,1254 1783,1249 1779,1244 1758,1240 1750,1236 1728,1234 1680,1220 1651,1219 1617,1212 1595,1202 1575,1187 1558,1178 1513,1176 1432,1186 1386,1198 1351,1212 1311,1234 1283,1242 1229,1253 1220,1257 1217,1264 1210,1263 1089,1302 1029,1318 948,1344 936,1346 927,1351 818,1388 685,1445 667,1450 655,1450",
- mmbaft:"1217,1264 1219,1270 1217,1282 1220,1299 1218,1304",
  aftmmb:"1218,1304 1220,1299 1217,1282 1219,1270 1217,1264",
  altiport1:"1218,1304 1216,1310 1211,1315 1190,1324 1085,1357 1077,1366 1073,1375 1072,1428 1063,1430",
  altiport2:"1063,1430 1072,1432 1074,1439 1072,1443 1040,1455 1000,1479 938,1528 929,1539 922,1554 917,1559 884,1567 880,1570",
@@ -3719,7 +3770,7 @@ var TR={
 };
 var TRK=2.9273;
 function trPts(id){return(TR[id]||"").split(" ").filter(Boolean).map(q=>{const a=q.split(",");return[a[0]/TRK,a[1]/TRK]})}
-/* lyftur: [1,frá,til,nafn] · brekkur: [0,frá,til,nafn,litur,km (áætlað)] */
+/* lyftur: [1,frá,til,nafn] · brekkur: [0,frá,til,nafn,litur,km (mælt eftir brekkulínunni í landslaginu)] */
 var SG={
  peclet:[1,"VT","PEC","Funitel Péclet"],
  cascades:[1,"VT","CAS","Cascades-stólalyftan"],
@@ -3771,109 +3822,108 @@ var SG={
  rosael:[1,"PLB","ROS","Rosaël-stólalyftan"],
  peyron:[1,"PLB","PEYt","Peyron-stólalyftan"],
  bouchet:[1,"BOB","BOU","Bouchet-stólalyftan"],
- christine:[0,"PEC","VT","Christine","r",4.6],
- teteronde:[0,"PEC","VT","Tête Ronde","b",4.4],
+ christine:[0,"PEC","VT","Christine","r",4.4],
+ teteronde:[0,"PEC","VT","Tête Ronde","b",4],
  cairnrun:[0,"VT","CARb","Cairn","b",1.3],
- audzin:[0,"CC","CCB","Col de l'Audzin","r",4.0],
+ audzin:[0,"CC","CCB","Col de l'Audzin","r",3.7],
  gentiane:[0,"CCB","CARb","Gentiane","b",1.8],
- cimea:[0,"CC","FON","Cime","r",2.4],
- fond:[0,"FON","VT","Fond","b",2.8],
- combes2:[0,"CAS","VT","2 Combes","g",2.5],
- dalles:[0,"CAS","VT","Dalles","b",2.3],
- combes2p:[0,"CAS","PORb","2 Combes","g",1.4],
- combes2q:[0,"CAS","B360","2 Combes","g",1.5],
- b360vt:[0,"B360","VT","Combe de Thorens","g",1.6],
- travers:[0,"L2","B360","Traversée des 2 Lacs","g",1.1],
- lagopede1:[0,"L2","GFb","Lagopède","b",0.5],
- lagopede2:[0,"GFb","CCB","Lagopède","b",0.7],
- falaise:[0,"ROS","GFb","Falaise","r",3.3],
- chamois:[0,"ROS","VT","Chamois og Fond (bláar)","b",5.8],
- chocard:[0,"CTH","VT","Chocard og Fond (bláar)","b",5.3],
- plsud:[0,"PST","VT","Plein Sud","b",1.6],
+ cimea:[0,"CC","FON","Cime","r",3],
+ fond:[0,"FON","VT","Fond","b",2.5],
+ combes2:[0,"CAS","VT","2 Combes","g",2.9],
+ dalles:[0,"CAS","VT","Dalles","b",1.8],
+ combes2p:[0,"CAS","PORb","2 Combes","g",1.8],
+ combes2q:[0,"CAS","B360","2 Combes","g",1.9],
+ b360vt:[0,"B360","VT","Combe de Thorens","g",1],
+ travers:[0,"L2","B360","Traversée des 2 Lacs","g",1.5],
+ lagopede1:[0,"L2","GFb","Lagopède","b",0.6],
+ lagopede2:[0,"GFb","CCB","Lagopède","b",0.6],
+ falaise:[0,"ROS","GFb","Falaise","r",2.5],
+ chamois:[0,"ROS","VT","Chamois og Fond (bláar)","b",4.3],
+ chocard:[0,"CTH","VT","Chocard og Fond (bláar)","b",4.3],
+ plsud:[0,"PST","VT","Plein Sud","b",1.9],
  pstf3v:[0,"PST","F3V","Stutt tengileið","b",0.3],
- pstfdv:[0,"PST","FDV","Plein Sud","b",0.2],
- fdvvt:[0,"FDV","VT","Plein Sud","b",1.5],
- fdvf3v:[0,"FDV","F3V","Stutt tengileið","b",0.2],
- pluvio:[0,"CHB","VT","Pluviomètre","b",2.8],
- pepe:[0,"CHB","PEP","Pluviomètre og Boulevard des Échauds (bláar), svo La Chasse (rauð)","r",3.3],
- pepmab:[0,"PEP","MAb","La Chasse (rauð) og Boulevard Cumin (blá)","r",2.9],
- cumin:[0,"CARb","MAb","Boulevard Cumin","b",4.5],
- lory:[0,"CTH","PLB","Lory","b",5.6],
+ pstfdv:[0,"PST","FDV","Plein Sud","b",0.1],
+ fdvvt:[0,"FDV","VT","Plein Sud","b",1.6],
+ fdvf3v:[0,"FDV","F3V","Stutt tengileið","b",0.1],
+ pluvio:[0,"CHB","VT","Pluviomètre","b",3.5],
+ pepe:[0,"CHB","PEP","Pluviomètre og Boulevard des Échauds (bláar), svo La Chasse (rauð)","r",5.4],
+ pepmab:[0,"PEP","MAb","La Chasse (rauð) og Boulevard Cumin (blá)","r",2.8],
+ cumin:[0,"CARb","MAb","Boulevard Cumin","b",3.9],
+ lory:[0,"CTH","PLB","Lory","b",4.5],
  peylink:[0,"PEYt","BOB","Stutt tengileið","g",0.2],
- coraia:[0,"BOU","BOB","Coraïa","r",2.2],
- peyblue:[0,"BOB","PLB","Peyron","b",2.0],
- maurienne:[0,"ROS","PLB","Mauriennaise","r",3.0],
- lacchambre:[0,"CHB","PDM","Lac de la Chambre","b",3.8],
- lacchambre2:[0,"CHB","CBb","Lac de la Chambre","b",3.6],
- pdmcb:[0,"PCt","CBb","Stutt tengileið","b",0.7],
- placb:[0,"PLA","CBb","Stutt tengileið","b",0.9],
+ coraia:[0,"BOU","BOB","Coraïa","r",1.7],
+ peyblue:[0,"BOB","PLB","Peyron","b",2.1],
+ maurienne:[0,"ROS","PLB","Mauriennaise","r",2.5],
+ lacchambre:[0,"CHB","PDM","Lac de la Chambre","b",4.5],
+ lacchambre2:[0,"CHB","CBb","Venturon","r",2.5],
+ pdmcb:[0,"PCt","CBb","Stutt tengileið","b",0.9],
+ placb:[0,"PLA","CBb","Stutt tengileið","b",1],
  plapc:[0,"PLA","PCt","Stutt tengileið","b",0.3],
- combevallon:[0,"MV","MRb","Combe du Vallon","r",3.9],
- ours:[0,"PDM","MOT","Ours","b",4.4],
- ours2:[0,"MRb","MOT","Ours","b",3.1],
- sittelle:[0,"PCt","MOT","Sittelle og Martre (bláar)","b",4.4],
- dahu:[0,"TOU","MTJ","Dahu","r",0.9],
- martre:[0,"MTJ","MOT","Martre","b",2.9],
- truite:[0,"MOT","MER","Truite","g",3.2],
- rdf1:[0,"RDF","MER","Roc de Fer","b",4.2],
- rdf2:[0,"RDF","OLb","Roc de Fer og Gélinotte (bláar)","b",2.1],
- legoly:[0,"LEG","OLb","Gélinotte","b",1.3],
+ combevallon:[0,"MV","MRb","Combe du Vallon","r",3.6],
+ ours:[0,"PDM","MOT","Ours","b",3.9],
+ ours2:[0,"MRb","MOT","Ours","b",2.7],
+ sittelle:[0,"PCt","MOT","Sittelle og Martre (bláar)","b",3.8],
+ dahu:[0,"TOU","MTJ","Dahu","r",1],
+ martre:[0,"MTJ","MOT","Martre","b",2.7],
+ truite:[0,"MOT","MER","Truite","g",2.5],
+ rdf1:[0,"RDF","MER","Roc de Fer","b",3.8],
+ rdf2:[0,"RDF","OLb","Roc de Fer og Gélinotte (bláar)","b",2.6],
+ legoly:[0,"LEG","OLb","Gélinotte","b",1.4],
  grive:[0,"LEG","TGm","Grive","b",0.9],
  perdrix:[0,"TGm","MOT","Perdrix","g",1.7],
- lievre:[0,"TGm","MER","Lièvre","b",2.4],
+ lievre:[0,"TGm","MER","Lièvre","b",2.1],
  grostougne:[0,"TOU","LM","Gros Tougne (blá) og Violette (græn)","b",5.6],
- crjer:[0,"TOU","SM","Crêtes, Jérusalem og Biolley (bláar)","b",5.1],
- tousmx:[0,"TOU","SMx","Gros Tougne og Pelozet (bláar)","b",2.8],
- grandlac1:[0,"R3M","SMx","Grand Lac og Pelozet (bláar)","b",5.9],
- biolley:[0,"SMx","SM","Biolley","b",2.5],
- biolley1:[0,"SMx","LOY","Biolley","b",1.3],
- loy2:[0,"LOY","SM","Loy","b",1.2],
- alouette:[0,"R3M","CBb","Alouette","r",1.5],
- m3viol:[0,"R3M","LM","3 Marches (blá) og Violette (græn)","b",4.3],
- violette:[0,"R1","LM","Violette","g",3.5],
- r1r2:[0,"R1","R2b","Violette","g",0.5],
- mdlcrun:[0,"CHB","MDb","Mont de la Chambre","b",3.4],
- montagnette:[0,"MDb","LM","Montagnette","g",2.5],
- lmmab:[0,"LM","MAb","Stutt tengileið","g",0.9],
- covili:[0,"PM","MAb","Fred Covili (rauð) og Les Enverses (blá)","r",4.1],
- lacnoir:[0,"PM","MAb","Lac Noir (svört) og Les Enverses (blá)","k",3.9],
- bouquetinr:[0,"PM","MAb","Bouquetin, Vallons og Les Enverses (bláar)","b",5.4],
- marcassin:[0,"SA","MOT","Marcassin og Aigle (rauðar)","r",3.8],
- biche:[0,"SA","SXm","Biche","b",3.4],
+ crjer:[0,"TOU","SM","Crêtes, Jérusalem og Biolley (bláar)","b",5.9],
+ tousmx:[0,"TOU","SMx","Gros Tougne og Pelozet (bláar)","b",4.6],
+ grandlac1:[0,"R3M","SMx","Grand Lac og Pelozet (bláar)","b",5.8],
+ biolley:[0,"SMx","SM","Biolley","b",2.7],
+ biolley1:[0,"SMx","LOY","Biolley","b",1.1],
+ loy2:[0,"LOY","SM","Loy","b",1.5],
+ alouette:[0,"R3M","CBb","Alouette","r",1.8],
+ m3viol:[0,"R3M","LM","3 Marches (blá) og Violette (græn)","b",5.6],
+ violette:[0,"R1","LM","Violette","g",4],
+ r1r2:[0,"R1","R2b","Violette","g",0.4],
+ mdlcrun:[0,"CHB","MDb","Mont de la Chambre","b",4.4],
+ montagnette:[0,"MDb","LM","Montagnette","g",1.4],
+ lmmab:[0,"LM","MAb","Stutt tengileið","g",1.1],
+ covili:[0,"PM","MAb","Fred Covili (rauð) og Les Enverses (blá)","r",5],
+ lacnoir:[0,"PM","MAb","Lac Noir (svört) og Les Enverses (blá)","k",5.5],
+ bouquetinr:[0,"PM","MAb","Bouquetin, Vallons og Les Enverses (bláar)","b",5.7],
+ marcassin:[0,"SA","MOT","Marcassin og Aigle (rauðar)","r",3.9],
+ biche:[0,"SA","SXm","Biche","b",2.7],
  blanchot:[0,"SXm","ALT","Blanchot","g",2.8],
- marm1:[0,"SXm","MCH","Marmotte","b",1.5],
+ marm1:[0,"SXm","MCH","Marmotte","b",1],
  marm2:[0,"MCH","RPT","Marmotte","b",0.7],
- doronrun:[0,"RPT","MER","Doron","b",0.7],
+ doronrun:[0,"RPT","MER","Doron","b",1.5],
  foret:[0,"ALT","RPT","Forêt","g",1.3],
- mauduit:[0,"SA","MER","Mauduit","r",5.0],
- rhalt:[0,"RHt","ALT","Blanchot","g",1.8],
- rhrpt:[0,"RHt","RPT","Rhodos","g",1.9],
- combesaul:[0,"SA","VIZ","Combe Saulire","r",2.5],
- verdonsrun:[0,"VIZ","C18","Verdons","g",2.7],
- creux1:[0,"SA","MMb","Creux","b",2.5],
- creux2:[0,"MMb","AFb","Creux","b",1.9],
- creux:[0,"SA","AFb","Creux","b",4.4],
- mmbaft:[0,"MMb","AFt","Stutt tengileið","b",0.7],
- aftmmb:[0,"AFt","MMb","Stutt tengileið","b",0.7],
+ mauduit:[0,"SA","MER","Mauduit","r",4.6],
+ rhalt:[0,"RHt","ALT","Blanchot","g",1.6],
+ rhrpt:[0,"RHt","RPT","Rhodos","g",1.3],
+ combesaul:[0,"SA","VIZ","Combe Saulire","r",2.4],
+ verdonsrun:[0,"VIZ","C18","Verdons","g",2.5],
+ creux1:[0,"SA","MMb","Creux","b",2.8],
+ creux2:[0,"MMb","AFb","Creux","b",1.8],
+ creux:[0,"SA","AFb","Creux","b",4.6],
+ aftmmb:[0,"AFt","MMb","Stutt tengileið","b",0.6],
  altiport1:[0,"AFt","CRX","Altiport","b",0.7],
- altiport2:[0,"CRX","CAP","Altiport","b",1.0],
- altiport3:[0,"CRX","C18","Altiport (blá) og Bellecôte (græn)","b",3.8],
- capc18:[0,"CAP","C18","Altiport og Bellecôte (grænar)","g",3.6],
- ariondazr:[0,"RMt","ARI","Ariondaz","b",1.3],
- marquis:[0,"ARI","MOR","Marquis","b",2.9],
- ptbosses:[0,"ARI","AFb","Petites Bosses (græn) og blá tengileið","b",1.4],
- ridge:[0,"MMt","SA","Eftir hryggnum","b",0.5],
- lacbleu:[0,"CHE","C18","Anémones (blá) og Lac Bleu (græn)","b",2.1],
- lozeest:[0,"CHE","LOZ","Loze Est","g",1.0],
- lozlb:[0,"LOZ","C18","Lac Bleu","g",2.1],
- arolles:[0,"LOZ","DDb","Arolles","b",1.7],
- ltlink:[0,"LTm","DDb","Stutt tengileið","b",0.3],
- folyeres:[0,"DDb","LTA","Folyères","b",2.7],
- colloze:[0,"CLZ","CHE","Col de la Loze","b",1.1],
- bdlozem:[0,"CLZ","RPT","Boulevard de la Loze og Marmotte (bláar)","b",3.5],
- bdlozeb:[0,"CLZ","ALT","Boulevard de la Loze (blá) og Blanchot (græn)","b",3.2],
- tovets:[0,"C18","CVI","Tovets","r",1.2],
- brigues:[0,"C18","LPR","Brigues","r",2.9]
+ altiport2:[0,"CRX","CAP","Altiport","b",0.9],
+ altiport3:[0,"CRX","C18","Altiport (blá) og Bellecôte (græn)","b",3],
+ capc18:[0,"CAP","C18","Altiport og Bellecôte (grænar)","g",2.1],
+ ariondazr:[0,"RMt","ARI","Ariondaz","b",1.2],
+ marquis:[0,"ARI","MOR","Marquis","b",2.8],
+ ptbosses:[0,"ARI","AFb","Petites Bosses (græn) og blá tengileið","b",1.8],
+ ridge:[0,"MMt","SA","Eftir hryggnum","b",0.8],
+ lacbleu:[0,"CHE","C18","Anémones (blá) og Lac Bleu (græn)","b",2.7],
+ lozeest:[0,"CHE","LOZ","Loze Est","g",0.7],
+ lozlb:[0,"LOZ","C18","Lac Bleu","g",3.3],
+ arolles:[0,"LOZ","DDb","Arolles","b",1.9],
+ ltlink:[0,"LTm","DDb","Stutt tengileið","b",0.2],
+ folyeres:[0,"DDb","LTA","Folyères","b",2.5],
+ colloze:[0,"CLZ","CHE","Col de la Loze","b",1],
+ bdlozem:[0,"CLZ","RPT","Boulevard de la Loze og Marmotte (bláar)","b",3.9],
+ bdlozeb:[0,"CLZ","ALT","Boulevard de la Loze (blá) og Blanchot (græn)","b",4.4],
+ tovets:[0,"C18","CVI","Tovets","r",1],
+ brigues:[0,"C18","LPR","Brigues","r",2.7]
 };
 /* opnunar- og lokunartími hverrar lyftu samkvæmt stöðusíðu 3 Vallées 21.–22. desember 2026 */
 var LH={"peclet":["9:15","16:15"],"cascades":["9:00","16:30"],"pleinsud":["9:00","16:45"],"f3v":["9:15","16:30"],"lacs":["9:00","16:30"],"moutiere":["9:05","16:20"],"cairn":["9:15","16:35"],"caron":["9:15","15:50"],"cime":["9:30","15:45"],"grandfond":["9:30","16:00"],"portette":["9:15","16:20"],"thorens":["9:30","16:10"],"cotebrune":["9:25","16:15"],"pdmains":["9:20","16:25"],"mvallon":["9:30","16:05"],"mrouges":["9:30","16:20"],"plattieres":["9:00","16:20"],"bouquetin":["9:15","16:30"],"pasdulac":["9:15","16:20"],"saulirex":["9:05","16:20"],"saulirex2":["9:05","16:25"],"tougnete1":["9:00","16:30"],"tougnete2":["9:05","16:35"],"legends":["9:00","16:25"],"olympic":["9:05","16:15"],"rhodos":["9:00","16:50"],"stmartin1":["9:00","16:30"],"smexpress":["9:10","16:30"],"roc1":["9:00","16:30"],"roc2":["9:15","16:25"],"menuires":["9:00","16:40"],"doron":["9:00","16:40"],"mdlc":["9:10","16:25"],"bruyeres":["9:10","16:20"],"masse":["9:05","16:05"],"verdons":["9:00","16:25"],"vizelle":["9:15","16:20"],"chenus":["9:00","16:25"],"rocmugnier":["9:10","16:35"],"aigfruit":["9:05","16:35"],"marmottes":["9:30","16:25"],"ariondaz":["9:00","16:25"],"latania":["9:00","16:40"],"doudl":["9:10","16:30"],"orcaron":["9:30","15:45"],"rosael":["9:20","16:10"],"peyron":["9:20","16:10"],"bouchet":["9:30","16:10"]};
@@ -3911,9 +3961,13 @@ var HOMESEGS={
  c1850:X("verdons vizelle marcassin plattieres placb cotebrune pluvio"),
  moriond:X("ariondaz ptbosses aigfruit aftmmb marmottes ridge marcassin plattieres placb cotebrune pluvio")
 };
+/* mældur hæðarferill hvers liðar (IGN): 2 stafir á punkt, (h−1200)/2 í 36-kerfi */
+var SEGZ={"peclet":"ego6","cascades":"eniz","pleinsud":"e1j8","f3v":"ilma","lacs":"dri9","moutiere":"c7i6","cairn":"cjf4","caron":"cjfi","cime":"firh","grandfond":"hioz","portette":"g2m3","thorens":"m3p4","cotebrune":"fbms","pdmains":"cpgq","mvallon":"cqnv","mrouges":"9scv","plattieres":"6rgy","bouquetin":"gnkt","pasdulac":"6qkl","saulirex":"39kv","saulirex2":"c3kv","tougnete1":"3b9v","tougnete2":"9ygr","legends":"39ba","olympic":"89f6","rhodos":"3c9t","stmartin1":"338b","smexpress":"8agp","roc1":"8kfh","roc2":"f7kt","menuires":"8jc8","doron":"7abx","mdlc":"bxmp","bruyeres":"8omr","masse":"7dm1","verdons":"7qc5","vizelle":"c7k8","chenus":"7sef","rocmugnier":"8qdq","aigfruit":"8qef","marmottes":"cmk9","ariondaz":"5bbr","latania":"209i","doudl":"99fb","praz":"0u7e","grangettes":"3x7n","orcaron":"fxre","rosael":"g0oq","peyron":"fym2","bouchet":"lms2","christine":"o7nkmpl4jti6h0g9ftf7er","teteronde":"o7nnmzlqkpjgighjg9f4er","cairnrun":"eremegebe4dydrdhczcoci","audzin":"reqfpfotn8lxkjj4htgofi","gentiane":"fifcf2exene4dod7cvcgc7","cimea":"q4q0pmownvmolzlfl2knk4","fond":"k1j4i1h2glg2fsfofbezer","combes2":"izigi1hjh5gkg4fufgeyer","dalles":"izimi4hphcgsfxfif2eyer","combes2p":"iziridi5hrhih9gzgmg7g2","combes2q":"izirici3hqhhh7gwghg4fz","b360vt":"fwfsfqfpfmfhfcf5eyewer","travers":"i0hnhjhfh9h4gwgqgfg2fz","lagopede1":"i6i6i3hvhrhqhphnhlhjhi","lagopede2":"hihfh9h3gwgoggg6fyfofi","falaise":"oro8n1mcl3k6j5iqi6hphi","chamois":"oqnrmylbk6iuh1g6fqf6er","chocard":"p4n5m1lekbivh2g7fqf6er","plsud":"j8itihhph2gmfyfnfhezer","pstf3v":"j8j8j6j2ixiuisiqioinil","pstfdv":"j8j8j8j7j6j5j3j1ixiyix","fdvvt":"ipi8hjh1gog3fnfjfbexer","fdvf3v":"iririqipioioioinimimil","pluvio":"maltkxjiirhtgnfqfff1er","pepe":"malgjgi9gafmeve6dbbra4","pepmab":"a49q9b938n8h89847u7k7a","cumin":"cjbqama79g948j8b817n7a","lory":"p4olnsmfl7k2j0ijhyh0g0","peylink":"m2m0lzlzlylvltlqlolmlk","coraia":"s2rmqrq3pjounxngmmm4lk","peyblue":"lkl2kdjnizihi1hkgwg4fy","maurienne":"oqnvmrlrl7kgiphgh6gfg0","lacchambre":"malrkgj4hqghfwewe1czcp","lacchambre2":"mpmal1jyiuhpgxggg5fqfb","pdmcb":"gqgoggg6fzfvfrfnfhfcfb","placb":"gygvgpgkg7fzfufpfjfdfb","plapc":"gygzgygwgugtgrgpgogpgp","combevallon":"nvmikyj8hqfyefd3bgag9s","ours":"cvc6b69x9h8x8e857u7j6r","ours2":"9u9l988s8h8a827v7q7b6r","sittelle":"gqfvecd5cabkb2a1937p6r","dahu":"grgjfzfieveddwdodkdgde","martre":"ddd2cscjbrao9w9a897c6r","truite":"6r6n655s5b4t4i463w3h3a","rdf1":"f6eqdhcdb9a78m775q4839","rdf2":"f6eweddfcwbyb6ah9p8u89","legoly":"bab1asalaea69t9d8w8h89","grive":"b8b6b2ayasaoakada59y9y","perdrix":"9v958w8o8g8a87827n786q","lievre":"9v9g8v817a6j5u524h3w3a","grostougne":"grfpese5dgcobwb4ae9i8j","crjer":"gpflexdhbwah8x78634r33","tousmx":"grfxf2eidgcjbvb8af998a","grandlac1":"ktjdhkg1f5dlcibpaz9i8a","biolley":"8b817q7a6t6e5y5b4k3n33","biolley1":"8b89847w7u7n7f7a746v6r","loy2":"5z5n5c4y4l4f4f483r3d33","alouette":"ktkijrj7iqhwhbgefzfifb","m3viol":"ktjlhng1emd7c4b3ad9i8j","violette":"fhf6ebd7cdbjayai9y948j","r1r2":"fhfhfhfhfgfefdfbf9f7f7","mdlcrun":"mplvkkj9i3ghfmeddlcwbx","montagnette":"bxbpbgb4apac9z9m958s8j","lmmab":"8j8j8d86807u7n7j7g7d7a","covili":"m1kpijguf4ddc3b19v8z7e","lacnoir":"m1kkjcingsejcnbd9z937e","bouquetinr":"m1kujcidgjf6ebdeb6947a","marcassin":"kljahqg4e4csc2b09v7y6q","biche":"kljiiihzh2fzf1ebdgcmc3","blanchot":"c3bjayah9z9n938i837l77","marm1":"c3bwbrbjb9axaja69r968p","marm2":"8p8c807s7l7f77736y6r6m","doronrun":"6j635g524t4m443o3h3f3c","foret":"77777775726w6r6o6j6f6j","mauduit":"klj1hxfve7cmbb9d775g3b","rhalt":"9t9n9i938p8h887x7n7c77","rhrpt":"9t9n958p8c857y7k776x6m","combesaul":"klk8j1hygyg0eye8d9cfc7","verdonsrun":"c5bsayab9w9j99918p887s","creux1":"kljwj9i3gsfnf4e6djd0cm","creux2":"cmcdbyblatac9w9h938s8q","creux":"kljnhnfoekdfcmbtad9d8q","aftmmb":"efede8e3dtdlddd6cwcpcm","altiport1":"efede5dudmdhded9d0cpck","altiport2":"cgcbc9c5c0bubrbpbjb7aw","altiport3":"cgc3bqb9ala29k978n837q","capc18":"avajab9x9m9e928p8b7x7q","ariondazr":"dqdkdcd2cscncfc7bxbrbr","marquis":"brb6af9l9b8v8c7g6k5x5b","ptbosses":"brblbeb5ayaua99x9g8v8q","ridge":"k9k7k4k0k4kakbkfkkkmkq","lacbleu":"efdsd7cxc8b6af9x998g7s","lozeest":"efefeeebe9e6e2dydtdqdo","lozlb":"dpd9csc0b8ai9l988y8f7s","arolles":"dod2cpc2blb4apac9v9i99","ltlink":"9h9h9g9e9c9b9a99999999","folyeres":"998e7n6w685e4m3o2o2822","colloze":"fbfaf4exepejegedebeaef","bdlozem":"fbepecdrddctc9b39c7k6m","bdlozeb":"fbene6djd3cgb09j8k7u77","tovets":"7d79726r6d5v5b4w4j463x","brigues":"7d726p5o4g392e150v0t0u"};
+function segZ(g){const q=SEGZ[g];return q?q.match(/../g).map(x=>parseInt(x,36)*2+1200):null}
+function segAlt(s,u){const z=segZ(s.g)||[RN[s.f][2],RN[s.to][2]],f=Math.max(0,Math.min(1,u))*(z.length-1),i=Math.min(z.length-2,Math.floor(f));return z[i]+(z[i+1]-z[i])*(f-i)}
 /* hver liður er ein lyfta */
 function liftN(){return 1}
-function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"){km+=s.km*s.laps;vert+=Math.max(0,RN[s.f][2]-RN[s.to][2])*s.laps;if(s.laps>1)lifts+=(s.laps-1)*(LAPS[s.g]?LAPS[s.g][0]:1)}else lifts++});return{km,vert,lifts}}
+function planStats(segs){let km=0,vert=0,lifts=0;segs.forEach(s=>{if(s.t==="run"){km+=s.km*s.laps;vert+=Math.max(0,segAlt(s,0)-segAlt(s,1))*s.laps;if(s.laps>1)lifts+=(s.laps-1)*(LAPS[s.g]?LAPS[s.g][0]:1)}else lifts++});return{km,vert,lifts}}
 function fmtKm(v){const p=(Math.round(v*10)/10).toString().split(".");return isNum(+p[0])+(p[1]?","+p[1]:"")}
 /* einn liður sem setning: „Taktu X upp á Y.“ / „Skíðaðu Z (blá) að W.“ */
 function stepIs(sg,plural){const T=plural?"Takið ":"Taktu ",K=plural?"Skíðið ":"Skíðaðu ";
@@ -3924,6 +3978,7 @@ function stepIs(sg,plural){const T=plural?"Takið ":"Taktu ",K=plural?"Skíðið
 
 var ORELLE2_SRC="kort-orelle-inset.jpg";
 var ORELLE_SRC="kort-orelle.jpg";
+/* einfalda varakortið: opinbera kortið undir leiðinni, aðeins sótt ef nýju kortin komast ekki í gang */
 var KORT3D_SRC="kort-3d-2.jpg";
 var SKYL={s:14.9453,y:[225.5, 221.3, 219, 214.3, 210.1, 209.7, 209.7, 207.8, 204.1, 201.7, 199.4, 197.5, 196.1, 196.1, 196.1, 197.5, 200.8, 203.6, 206.9, 209.2, 211.1, 211.1, 211.5, 208.7, 210.6, 201.7, 194.2, 190.5, 196.6, 203.6, 214.8, 208.7, 206.9, 208.3, 212, 211.5, 207.3, 199.9, 195.2, 197.1, 196.1, 199.4, 200.3, 201.7, 200.8, 200.8, 208.3, 210.6, 210.1, 213.4, 216.7, 218.5, 220.9, 220.9, 221.3, 225.1, 224.6, 225.5, 224.6, 224.1, 223.7, 221.3, 208.3, 201.7, 198, 195.7, 188.2, 202.2, 183, 193.8, 170, 167.2, 159.7, 215.3, 175.1, 176, 162.5, 155, 155.5, 160.2, 154.6, 156.4, 182.1, 187.7, 197.5, 205.5, 210.6, 213.4, 217.1, 217.6, 220.9, 221.8, 218, 212, 214, 230.9, 248, 264.2, 276.7, 283.3, 289.7, 294, 297.3, 300.3, 302.3, 304.3, 306.2, 309.1, 312.4, 315.8, 318.2, 320.5, 322.8, 323, 322.4, 319.9, 317.5, 315.5, 313.5, 311.7, 310.2, 308.7, 307.2, 308.8, 315.9, 323.5, 330.5, 336.8]};
 function shortN(n){return String(n).replace(/\s*\([^)]*\)/g,"")}
@@ -3988,6 +4043,8 @@ function mountRoute(host,segs,opt){
  const narrow=Math.min(host.clientWidth||9999,window.innerWidth||9999)<560;const AR=narrow?1.05:(opt.aspect||1.45);let w=x1-x0,h=y1-y0;if(w/h<AR){const nw=h*AR;x0-=(nw-w)/2;w=nw}else{const nh=w/AR;y0-=(nh-h)/2;h=nh}
  if(w<620){const k=620/w;const cx=x0+w/2,cy=y0+h/2;w*=k;h*=k;x0=cx-w/2;y0=cy-h/2}
  const fs=w/(narrow?34:48);
+ /* einfalda kortið heldur sínum hlutföllum; 3D og myndbandið fá hærri flöt í síma */
+ const vbK=[x0,y0,w,h].map(v=>v.toFixed(0)).join(" "),hT=narrow?w/.86:h,vbT=[x0,y0+(h-hT)/2,w,hT].map(v=>v.toFixed(0)).join(" ");
  // stats
  const st=planStats(segs);
  // svg
@@ -4015,26 +4072,27 @@ function mountRoute(host,segs,opt){
  const peakSvg=RPEAKS.filter(([x,y])=>vis(x,y)).map(([x,y,n])=>`<g transform="translate(${x} ${y})" opacity=".75"><path d="M${-fs*.4},0 L0,${-fs*.6} L${fs*.4},0Z" fill="#6f8aa6"/><text y="${-fs*.85}" text-anchor="middle" font-size="${fs*.62}" fill="#4d6680" font-family="Barlow Condensed,sans-serif" font-weight="600" letter-spacing=".06em">${esc(n.toUpperCase())}</text></g>`).join("")
   +RTOWNS.filter(([x,y])=>vis(x,y)).map(([x,y,n])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs*.62}" fill="#55708a" font-family="Barlow Condensed,sans-serif" font-weight="600" letter-spacing=".05em">${esc(n.toUpperCase())}</text>`).join("");
  host.innerHTML=`<div class="rm">
-  <div class="rm-stats"><div><b>${fmtKm(st.km)}</b><span>km á skíðum (áætl.)</span></div><div><b>${isNum(Math.round(st.vert/50)*50)}</b><span>m fall (áætl.)</span></div><div><b>${st.lifts}</b><span>lyftuferðir</span></div></div>
-  <div class="rm-stage">
+  <div class="rm-stats"><div><b>${fmtKm(st.km)}</b><span>km af brekkum</span></div><div><b>${isNum(Math.round(st.vert/50)*50)}</b><span>m fall</span></div><div><b>${st.lifts}</b><span>lyftuferðir</span></div></div>
+  <div class="rm-stage${narrow?" nar":""}">
    <svg class="rm-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="Leiðakort: ${esc(segs.map(s=>s.n).join(", "))}">
-    ${rBg()}<image href="${KORT3D_SRC}" x="0" y="0" width="1913" height="1003" preserveAspectRatio="none"/><rect x="-300" y="-400" width="2600" height="1800" fill="#f4f8fc" opacity=".32"/>
+    ${rBg()}<image data-src="${KORT3D_SRC}" x="0" y="0" width="1913" height="1003" preserveAspectRatio="none"/><rect x="-300" y="-400" width="2600" height="1800" fill="#f4f8fc" opacity=".32"/>
     <g class="rm-route">${segSvg}</g>
     <g fill="none" stroke="#ffd34d" stroke-width="${fs*.2}" stroke-linecap="butt" stroke-linejoin="round" opacity=".9">${geo.map(g=>`<path class="rm-done" d="${rd(g.p)}" stroke-dasharray="${(g.L+2).toFixed(1)}" stroke-dashoffset="${(g.L+2).toFixed(1)}"/>`).join("")}</g>
     ${nodeSvg}
     <g class="rm-labels">${labSvg}</g>
     <g class="rm-marker"><circle r="${fs*1.15}" fill="#ff5a36" opacity=".25"><animate attributeName="r" values="${fs*.9};${fs*1.7};${fs*.9}" dur="1.6s" repeatCount="indefinite"/></circle><circle r="${fs*.62}" fill="#ff5a36" stroke="#fff" stroke-width="${fs*.2}"/></g>
    </svg>
-   <div class="rm-3d" hidden><canvas></canvas><div class="rm-3dl"></div><div class="rm-zoom"><button type="button" data-z="in" aria-label="Þysja inn">+</button><button type="button" data-z="out" aria-label="Þysja út">−</button><button type="button" data-z="fit" aria-label="Fylgja leiðinni">◎</button></div><div class="rm-3dhint">Dragðu til að snúa · klíptu til að þysja</div></div>
-   <div class="rm-mode" role="group" aria-label="Sýn"><button type="button" data-m="2d" aria-pressed="true">Kort</button><button type="button" data-m="3d" aria-pressed="false">3D</button></div><button type="button" class="rm-fsbtn" aria-label="Opna kortið á öllum skjánum"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+   <div class="rm-3d" hidden><div class="rm-zoom"><button type="button" data-z="in" aria-label="Þysja inn">+</button><button type="button" data-z="out" aria-label="Þysja út">−</button><button type="button" data-z="fit" aria-label="Öll leiðin eða fylgja henni eftir">◎</button></div><div class="rm-3dhint" hidden></div></div>
+   <div class="rm-mode" role="group" aria-label="Sýn"><button type="button" data-m="3d" aria-pressed="true">3D</button><button type="button" data-m="ski" aria-pressed="false">Skíðamaður</button><button type="button" data-m="kort" aria-pressed="false">Kort</button></div><button type="button" class="rm-fsbtn" aria-label="Opna kortið á öllum skjánum"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
    <div class="rm-hud"><span class="rm-clock"${opt.lunchAfter==null?" hidden":""} title="Áætlaður tími dags á leiðinni">kl. 09:00</span><span class="rm-now"></span></div>
    <div class="rm-badge" hidden>Hádegismatur</div>
+   <div class="rm-bar"><div class="rb-top"><span class="rb-t">0:00</span><div class="rb-trk" role="slider" tabindex="0" aria-label="Tímalína" aria-valuemin="0" aria-valuemax="100"><i class="rb-bg"></i><i class="rb-fg"></i><i class="rb-dot"></i><span class="rb-tip" hidden></span></div><span class="rb-t rb-t2">0:00</span></div><div class="rb-row"><button type="button" class="rb-play" aria-label="Spila eða gera hlé">❚❚</button><button type="button" data-j="-1" aria-label="Til baka um 10 sekúndur">−10 s</button><button type="button" data-j="1" aria-label="Áfram um 10 sekúndur">+10 s</button><button type="button" data-n="1" aria-label="Í næstu brekku eða lyftu">Næsta</button><button type="button" class="rb-spd" aria-label="Hraði">Hraði 1×</button></div></div>
   </div>
-  <div class="rm-legend">${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[c]} brekka</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to==="VT")?`<span><i class="lg-h"></i>Hótelið</span>`:""}${segs.some(s=>["PLB","BOU","BOB"].includes(s.f)||["PLB","BOU","BOB"].includes(s.to))?`<button type="button" class="rm-orelle">Orelle-kortið</button>`:""}</div>
+  <div class="rm-legend">${[...new Set(segs.filter(s=>s.t==="run").map(s=>s.c||"b"))].map(c=>`<span><i class="lg-${c}"></i>${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[c]} brekka</span>`).join("")}${segs.some(s=>s.t==="lift")?`<span><i class="lg-l"></i>Lyfta</span>`:""}<span class="lg-old"><i class="lg-d"></i>Búið</span><span><i class="lg-p"></i>Þú</span>${segs.some(s=>s.to==="VT")?`<span><i class="lg-h"></i>Hótelið</span>`:""}${segs.some(s=>["PLB","BOU","BOB"].includes(s.f)||["PLB","BOU","BOB"].includes(s.to))?`<button type="button" class="rm-orelle">Orelle-kortið</button>`:""}<small class="rm-cred">Landslag: IGN · Brekkur: © OpenStreetMap</small></div>
   <div class="rm-ctrl">
    <button type="button" class="rm-play" aria-label="Spila">❚❚</button>
    <input type="range" class="rm-seek" min="0" max="1000" value="0" aria-label="Staða á leiðinni">
-   <span class="rm-live"><b class="rm-km">0</b> km · <b class="rm-alt">${RN[segs[0].f][2]}</b> m</span>
+   <span class="rm-live"><b class="rm-km">0</b> km · <b class="rm-alt">${isNum(Math.round(segAlt(segs[0],0)))}</b> m</span>
   </div>
   <div class="rm-opts">
     <span class="rm-ok">Hraði</span><span class="rm-spd" role="group" aria-label="Hraði á afspilun"><button type="button" data-s="0.5">½×</button><button type="button" data-s="1">1×</button><button type="button" data-s="2">2×</button><button type="button" data-s="3">3×</button></span>
@@ -4043,11 +4101,11 @@ function mountRoute(host,segs,opt){
     <p class="rm-vnote" hidden></p>
    </div>
   <svg class="rm-prof" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")}${RN[s.to][5]?"":` · upp ${Math.max(0,RN[s.to][2]-RN[s.f][2])} m`}${LH[s.g]?` · ${LH[s.g].join("–")}`:""}`:`${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km${s.laps>1&&LAPS[s.g]?" · "+LAPS[s.g][1]+" upp á milli":""}`}</small></span>${opt.lunchAfter===i?'<span class="rs-lunch">Hádegi</span>':""}</li>`).join("")}</ol>
+  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")}${` · upp ${isNum(Math.max(0,Math.round((segAlt(s,1)-segAlt(s,0))/10)*10))} m`}${LH[s.g]?` · ${LH[s.g].join("–")}`:""}`:`${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km${s.laps>1&&LAPS[s.g]?" · "+LAPS[s.g][1]+" upp á milli":""}`}</small></span>${opt.lunchAfter===i?'<span class="rs-lunch">Hádegi</span>':""}</li>`).join("")}</ol>
  </div>`;
  // profile
  const prof=host.querySelector(".rm-prof");const cum=[0];wts.forEach(v=>cum.push(cum[cum.length-1]+v));
- const altAt=(i,u)=>RN[segs[i].f][2]+(RN[segs[i].to][2]-RN[segs[i].f][2])*u;
+ const altAt=(i,u)=>segAlt(segs[i],u);
  const amin=1300,amax=3300,Y=a=>140-(a-amin)/(amax-amin)*125;
  let pp=[];segs.forEach((s,i)=>{for(let k=0;k<=10;k++){const u=k/10;pp.push([(cum[i]+wts[i]*u)/W*1000,Y(altAt(i,u))])}});
  let grid="";[1500,2000,2500,3000].forEach(a=>{grid+=`<line x1="0" x2="1000" y1="${Y(a)}" y2="${Y(a)}" stroke="currentColor" opacity=".12" vector-effect="non-scaling-stroke"/>`});
@@ -4063,8 +4121,10 @@ function mountRoute(host,segs,opt){
  const pmLine=prof.querySelector(".pm-line"),steps=[...host.querySelectorAll(".rm-steps li")],rmls=[...host.querySelectorAll(".rm-svg .rml")];
  const cabinsEls=[...host.querySelectorAll(".cabins")];
  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- const DUR=(opt.duration||Math.min(26000,Math.max(9000,segs.length*1900)))*1.8;
- let prog=0,playing=!reduce,last=null,lunchHold=0,v3=null,SPD=1,speakHold=false,curSeg=-1,speakTimer=0,guideOn=false;
+ const DUR=Math.max((opt.duration||Math.min(26000,Math.max(9000,segs.length*1900)))*1.8,segs.reduce((q,x)=>q+(x.t==="lift"?1.6:x.km),0)*2850);
+ let prog=0,playing=!reduce,last=null,lunchHold=0,v3=null,SPD=1,speakHold=false,curSeg=-1,speakTimer=0,guideOn=false,mode="3d",curI=0,curU=0,adv=false,resume=false,again=false,scrub=false;
+ /* hraði myndbandsins frá sjónarhóli skíðamanns: margfaldari á raunhraða */
+ const SKI={.5:1.5,1:3,2:5,3:7};
  const lunchFrac=opt.lunchAfter!=null&&opt.lunchAfter<segs.length?cum[opt.lunchAfter+1]/W:null;
  function setProg(p){prog=Math.max(0,Math.min(1,p));const t=prog*W;let i=0;while(i<segs.length-1&&cum[i+1]<t)i++;const u=Math.max(0,Math.min(1,(t-cum[i])/wts[i]));
   const g=geo[i].p,f=u*(g.length-1),k=Math.min(g.length-2,Math.floor(f)),r=f-k,x=g[k][0]+(g[k+1][0]-g[k][0])*r,y=g[k][1]+(g[k+1][1]-g[k][1])*r;
@@ -4073,7 +4133,7 @@ function mountRoute(host,segs,opt){
   dones.forEach((el,j)=>{const L=geo[j].L+2;el.setAttribute("stroke-dashoffset",(j<i?0:j>i?L:L*(1-u)).toFixed(1))});
   // km & alt
   let km=0;for(let j=0;j<i;j++)if(segs[j].t==="run")km+=segs[j].km*segs[j].laps;if(segs[i].t==="run")km+=segs[i].km*segs[i].laps*u;
-  kmEl.textContent=fmtKm(Math.round(km*10)/10);altEl.textContent=isNum(altAt(i,u));
+  kmEl.textContent=fmtKm(Math.round(km*10)/10);altEl.textContent=isNum(Math.round(altAt(i,u)));
   // clock 09:00–16:15 with 1h lunch
   let minsDay=prog*(6.25*60);if(lunchFrac!=null&&prog>lunchFrac)minsDay+=60;const cm=9*60+Math.round(minsDay*(lunchFrac!=null?(6.25*60-60)/(6.25*60):1));
   clock.textContent="kl. "+String(Math.floor(cm/60)).padStart(2,"0")+":"+String(cm%60).padStart(2,"0");
@@ -4081,23 +4141,23 @@ function mountRoute(host,segs,opt){
   steps.forEach((li,j)=>{li.classList.toggle("on",j===i);li.classList.toggle("past",j<i)});
   rmls.forEach(el=>{const j=+el.dataset.i;el.classList.toggle("on",j===i);el.classList.toggle("past",j<i)});
   pmLine.setAttribute("x1",prog*1000);pmLine.setAttribute("x2",prog*1000);
-  if(v3)v3.set(i,u);
+  curI=i;curU=u;if(v3&&!adv)v3.set(i,u);bar&&bar();
   seek.value=Math.round(prog*1000);
   if(i!==curSeg){curSeg=i;if(playing&&guideOn)sayStep(i)}
  }
  function cabins(ts){cabinsEls.forEach(el=>{const i=+el.dataset.i,g=geo[i].p;let h="";for(let c=0;c<3;c++){const u=((ts/9000)+c/3)%1;const [x,y]=rAt(g,u);h+=`<rect x="${(x-fs*.3).toFixed(1)}" y="${(y+fs*.1).toFixed(1)}" width="${(fs*.6).toFixed(1)}" height="${(fs*.48).toFixed(1)}" rx="${fs*.1}" fill="${c%2?"#ff5a36":"#ffc531"}" stroke="#12263a" stroke-width="${fs*.05}"/>`}el.innerHTML=h})}
- function frame(ts){if(!host.isConnected)return;
+ function frame(ts){if(!wrap3.isConnected){if(v3)v3.dispose();return}
   if(last==null)last=ts;const dt=ts-last;last=ts;cabins(ts);
-  if(playing){
+  if(playing&&!scrub&&(rmEl.classList.contains("rm-var")||v3&&v3.own())){
    if(lunchHold>0){lunchHold-=dt;if(lunchHold<=0)badge.hidden=true}
-   else if(!speakHold){const np=prog+dt*SPD/DUR;if(lunchFrac!=null&&prog<lunchFrac&&np>=lunchFrac){setProg(lunchFrac);lunchHold=1400;badge.hidden=false;if(guideOn)speak(VL().lunch)}else setProg(np)}
-   if(prog>=1){playing=false;play.textContent="↻";play.setAttribute("aria-label","Spila aftur");if(guideOn)speak(segs[segs.length-1].to==="VT"?VL().home:VL().end)}
+   else if(!speakHold){let np=prog+dt*SPD/DUR;if(mode==="ski"){const a=v3?v3.adv(Math.min(100,dt)/1000*SKI[SPD]):null;np=!a?prog:a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0);adv=!!a}if(lunchFrac!=null&&prog<lunchFrac&&np>=lunchFrac){setProg(lunchFrac);lunchHold=1400;badge.hidden=false;if(guideOn)speak(VL().lunch)}else setProg(np);adv=false}
+   if(prog>=1){playing=false;if(v3)v3.done();play.textContent="↻";play.setAttribute("aria-label","Spila aftur");if(guideOn)speak(segs[segs.length-1].to==="VT"?VL().home:VL().end)}
   }
   requestAnimationFrame(frame)}
- play.addEventListener("click",()=>{if(prog>=1){setProg(0)}playing=!playing;play.textContent=playing?"❚❚":"▶";play.setAttribute("aria-label",playing?"Gera hlé":"Spila")});
- seek.addEventListener("input",()=>{playing=false;play.textContent="▶";badge.hidden=true;lunchHold=0;setProg(seek.value/1000)});
- steps.forEach(li=>li.addEventListener("click",()=>{playing=false;play.textContent="▶";badge.hidden=true;setProg(cum[+li.dataset.i]/W+.0001);if(guideOn)sayStep(+li.dataset.i)}));
- seek.addEventListener("change",()=>{if(guideOn)sayStep(curSeg)});
+ play.addEventListener("click",()=>{if(prog>=1){setProg(0)}playing=!playing;play.textContent=playing?"❚❚":"▶";play.setAttribute("aria-label",playing?"Gera hlé":"Spila");if(playing&&v3){if(!v3.own())setMode(mode,true);v3.play()}});
+ seek.addEventListener("input",()=>{if(playing||prog>=1)again=true;playing=false;play.textContent="▶";badge.hidden=true;lunchHold=0;setProg(seek.value/1000);if(v3)v3.seekTo()});
+ steps.forEach(li=>li.addEventListener("click",()=>{playing=mode==="ski"&&!!v3;play.textContent=playing?"❚❚":"▶";badge.hidden=true;lunchHold=0;setProg(cum[+li.dataset.i]/W+1e-7);if(v3)v3.focus();if(playing){const st=wrap3.closest(".rm-stage"),b=st.getBoundingClientRect();if(b.bottom<120||b.top>innerHeight-120)st.scrollIntoView({behavior:"smooth",block:"center"})}if(guideOn)sayStep(+li.dataset.i)}));
+ seek.addEventListener("change",()=>{if(guideOn)sayStep(curSeg);if(again){again=false;if(prog<.999)play.click()}});
  // ---- Hraði ----
  const spdBtns=[...host.querySelectorAll(".rm-spd button")];
  function setSpd(v){SPD=v;spdBtns.forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.s===v)));try{localStorage.setItem("vt-spd",String(v))}catch(e){}}
@@ -4127,24 +4187,56 @@ function mountRoute(host,segs,opt){
   if(guideOn){loadVoices();vSel.hidden=voices.length<2;vNote.hidden=!vNote.textContent;speak(stepText(Math.max(0,curSeg)),playing)}else{vSel.hidden=true;vNote.hidden=true;try{SS.cancel()}catch(e){}speakHold=false}});
  vSel.addEventListener("change",()=>{try{localStorage.setItem("vt-voice",vSel.value)}catch(e){}if(guideOn)speak(stepText(Math.max(0,curSeg)))});
 
- // 2D / 3D toggle
- const modeBtns=[...host.querySelectorAll(".rm-mode button")],svgEl=host.querySelector(".rm-svg"),wrap3=host.querySelector(".rm-3d");
+ // 3D · Skíðamaður · Kort (einfalda kortið)
+ const modeBtns=[...host.querySelectorAll(".rm-mode button")],svgEl=host.querySelector(".rm-svg"),wrap3=host.querySelector(".rm-3d"),rmEl=host.querySelector(".rm"),stageEl0=host.querySelector(".rm-stage"),hint=host.querySelector(".rm-3dhint");
  {const ob=host.querySelector(".rm-orelle");if(ob)ob.addEventListener("click",()=>{if(window.mzOpen)window.mzOpen(ORELLE_SRC,980,1002,"Brekkukort Orelle")})}
  const errEl=document.createElement("p");errEl.className="rm-err";errEl.hidden=true;host.querySelector(".rm-legend").after(errEl);
- const me={host,off(){if(v3){try{v3.dispose()}catch(e){}v3=null}if(!wrap3.hidden){wrap3.hidden=true;svgEl.style.visibility="";modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m==="2d")))}}};
- T3.live=(T3.live||[]).filter(o=>o.host.isConnected);T3.live.push(me);
- async function setMode(m,keep){modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));
-  if(m==="3d"){if(!webglOK()){modeBtns[1].disabled=true;modeBtns[1].textContent="3D ekki í boði";setMode("2d",true);return}
-   T3.live.forEach(o=>{if(o!==me)o.off()});
-   wrap3.hidden=false;svgEl.style.visibility="hidden";errEl.hidden=true;
-   if(!v3){wrap3.classList.add("loading");try{await new Promise(r=>setTimeout(r,30));v3=create3D(svgEl.closest(".rm-stage"),segs,geo,{isPlaying:()=>playing});setProg(prog)}
-    catch(e){console.error(e);v3=null;wrap3.classList.remove("loading");wrap3.hidden=true;svgEl.style.visibility="";modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m==="2d")));
-     errEl.textContent="3D-kortið náði ekki að hlaðast ("+String((e&&e.message)||"óþekkt villa").slice(0,140)+"). Ýttu aftur á 3D til að reyna aftur.";errEl.hidden=false;return}
-    wrap3.classList.remove("loading")}
-   else v3.refollow()}
-  else{wrap3.hidden=true;svgEl.style.visibility=""}
-  if(!keep)try{localStorage.setItem("vt-mode",m)}catch(e){}}
- modeBtns.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+ const HINT={"3d":"Dragðu til að snúa · klíptu til að þysja",ski:"Ýttu á myndina til að stöðva eða spila",kort:""};let hintT=0,tries=0;
+ function showSvg(on,msg){rmEl.classList.toggle("rm-var",on);svgEl.style.visibility=on?"":"hidden";if(!stageEl0.closest(".rm-fs"))svgEl.setAttribute("viewBox",on?vbK:vbT);if(on){wrap3.hidden=true;const im=svgEl.querySelector("image[data-src]");if(im){im.setAttribute("href",im.dataset.src);im.removeAttribute("data-src")}}errEl.textContent=msg||"";errEl.hidden=!msg}
+ function mark(m){modeBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===(m===undefined?mode:m))));stageEl0.classList.toggle("ski",mode==="ski");rmEl.classList.toggle("rm-skim",mode==="ski")}
+ function pause(){playing=false;play.textContent="▶";play.setAttribute("aria-label","Spila")}
+ function go(){playing=true;play.textContent="❚❚";play.setAttribute("aria-label","Gera hlé")}
+ function tip(){hint.hidden=true;clearTimeout(hintT);if(!HINT[mode])return;hint.textContent=HINT[mode];void hint.offsetWidth;hint.hidden=false;hintT=setTimeout(()=>{hint.hidden=true},5200)}
+ async function setMode(m,keep){if(m==="2d")m="kort";if(HINT[m]==null)m="3d";const ch=m!==mode||!v3;mode=m;mark();
+  if(!keep)try{localStorage.setItem("vt-syn",m)}catch(e){}
+  if(m==="kort"){hint.hidden=true;if(v3)v3.mode="kort";showSvg(true);if(resume){resume=false;go()}barSeg();return}
+  if(!Synir.ok()){mode="kort";mark();modeBtns.forEach(b=>{b.disabled=b.dataset.m!=="kort"});showSvg(true,keep?"":"Vafrinn í þessu tæki styður ekki 3D-kortin. Hér er einfalda kortið í staðinn.");barSeg();return}
+  try{if(!v3)v3=Synir.view(stageEl0,wrap3,segs,{isPlaying:()=>playing&&!scrub,at:()=>[curI,curU],parked:()=>{if(mode==="kort")return;resume=playing;if(playing)pause()},
+     lost:()=>{if(mode==="kort")return;if(tries++<3&&wrap3.isConnected)setTimeout(()=>setMode(mode,true),300);else{pause();mode="kort";mark("");showSvg(true,"3D-kortin stöðvuðust. Hér er einfalda kortið í staðinn. Ýttu á 3D eða Skíðamaður til að reyna aftur.")}},
+     seen:()=>setMode(mode,true),tap:()=>{if(mode==="ski")play.click()}});
+   if(v3.own())v3.mode=mode;
+   else{showSvg(false);wrap3.hidden=false;wrap3.classList.add("loading");const slow=setTimeout(()=>showSvg(true,"3D-kortin eru enn að hlaðast. Hér er einfalda kortið á meðan."),15000);
+    try{await v3.attach(mode)}finally{clearTimeout(slow);wrap3.classList.remove("loading")}
+    if(!wrap3.isConnected)return;v3.mode=mode;if(mode==="kort")return;if(resume){resume=false;go()}if(playing)v3.play()}
+   showSvg(false);wrap3.hidden=false;v3.refollow();if(ch||!keep)tip();barSeg();
+   if(mode==="ski"&&!keep&&!playing)play.click()}
+  catch(e){console.error(e);if(v3){v3.dispose();v3=null}if(mode==="ski")pause();mode="kort";mark("");
+   showSvg(true,"3D-kortin náðu ekki að hlaðast ("+String((e&&e.message)||"óþekkt villa").slice(0,140)+"). Hér er einfalda kortið í staðinn. Ýttu á 3D eða Skíðamaður til að reyna aftur.")}}
+ modeBtns.forEach(b=>b.addEventListener("click",()=>{tries=0;setMode(b.dataset.m)}));
+ host.querySelectorAll(".rm-zoom button").forEach(b=>b.addEventListener("click",()=>{if(!v3)return;const z=b.dataset.z;if(z==="fit")v3.fit();else v3.zoom(z==="in"?.72:1/.72)}));
+ // ---- Spilarasláin: tímalína, ±10 s, næsti liður og hraði ----
+ const rb=q=>host.querySelector(q)||stageEl0.querySelector(q),trk=rb(".rb-trk"),rT=rb(".rb-t"),rT2=rb(".rb-t2"),rBg_=rb(".rb-bg"),rFg=rb(".rb-fg"),rDot=rb(".rb-dot"),rTip=rb(".rb-tip"),rPl=rb(".rb-play"),rSp=rb(".rb-spd");
+ const vid=()=>mode==="ski"&&v3&&v3.own()&&v3.T()>0,mm=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+ /* lengd og staða í sekúndum á 1× */
+ const len=()=>vid()?v3.T()/SKI[1]:DUR/1000,at=()=>vid()?v3.time()/SKI[1]:prog*DUR/1000;
+ function barSeg(){const L=len(),P=vid()?v3.parts().map(q=>[q.t0/SKI[1]/L,q.t1/SKI[1]/L,q.ai,q.walk]):segs.map((s,i)=>[cum[i]/W,cum[i+1]/W,i,0]);
+  const g=P.map(([a,b,i,w])=>{const k=w?"#8fa3b8":segs[i].t==="lift"?"#dfe7ef":RCOL[segs[i].c]||"#2f7de1";return k+" "+(a*100).toFixed(2)+"% "+(b*100).toFixed(2)+"%"}).join(",");
+  rBg_.style.background=rFg.style.background="linear-gradient(90deg,"+g+")";bar()}
+ function bar(){if(mode!=="ski"&&!stageEl0.closest(".rm-fs"))return;const L=len(),s=at(),f=Math.max(0,Math.min(1,s/L));rT.textContent=mm(s);rT2.textContent=mm(L);rFg.style.clipPath="inset(-2px "+(100-f*100).toFixed(2)+"% -2px 0)";rDot.style.left=(f*100).toFixed(2)+"%";rPl.textContent=scrub&&again?"❚❚":play.textContent;rSp.textContent="Hraði "+(SPD===.5?"½":SPD)+"×";trk.setAttribute("aria-valuenow",Math.round(f*100));trk.setAttribute("aria-valuetext",mm(s)+", "+segs[curI].n)}
+ function jump(s){s=Math.max(0,Math.min(len(),s));lunchHold=0;badge.hidden=true;speakHold=false;
+  if(vid()){const a=v3.jump(s*SKI[1]);adv=true;setProg(a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0));adv=false}
+  else{setProg(s/len());if(v3)v3.seekTo()}
+  if(prog>=1&&!scrub)pause();else if(!playing&&play.textContent==="↻")play.textContent="▶";bar()}
+ const frac=e=>{const r=trk.getBoundingClientRect();return Math.max(0,Math.min(1,trk.closest(".rm-fs.rot")?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width))};
+ function drag(e){const f=frac(e);jump(f*len());rTip.hidden=false;rTip.textContent=shortN(segs[curI].n);const w=rTip.offsetWidth/2,W0=trk.offsetWidth;rTip.style.left=Math.max(w-34,Math.min(W0-w+34,f*W0))+"px"}
+ trk.addEventListener("pointerdown",e=>{if(e.button)return;e.preventDefault();e.stopPropagation();try{trk.setPointerCapture(e.pointerId)}catch(_){}again=playing||prog>=1;scrub=true;pause();drag(e)});
+ trk.addEventListener("pointermove",e=>{if(scrub)drag(e)});
+ const drop=()=>{if(!scrub)return;scrub=false;rTip.hidden=true;if(guideOn)sayStep(curSeg);if(again&&prog<.999)go();again=false;bar()};trk.addEventListener("pointerup",drop);trk.addEventListener("pointercancel",drop);
+ trk.addEventListener("keydown",e=>{const k={ArrowLeft:-10,ArrowRight:10,PageDown:-60,PageUp:60}[e.key];if(k){e.preventDefault();jump(at()+k)}else if(e.key===" "||e.key==="Enter"){e.preventDefault();play.click()}});
+ rPl.addEventListener("click",()=>{play.click();bar()});
+ stageEl0.querySelectorAll(".rb-row [data-j]").forEach(b=>b.addEventListener("click",()=>jump(at()+10*b.dataset.j)));
+ stageEl0.querySelector(".rb-row [data-n]").addEventListener("click",()=>{const i=Math.min(segs.length-1,curI+1);if(i===curI)return jump(len());if(vid()){const q=v3.parts().find(q=>q.ai===i);jump(q.t0/SKI[1]+.02)}else jump((cum[i]/W+1e-6)*len())});
+ rSp.addEventListener("click",()=>{const o=[1,2,3,.5];setSpd(o[(o.indexOf(SPD)+1)%4]);bar()});
  // ---- Kortið á öllum skjánum (landscape; snúið ef síminn er uppréttur) ----
  {const stageEl=host.querySelector(".rm-stage"),fsBtn=host.querySelector(".rm-fsbtn"),vb0=svgEl.getAttribute("viewBox");let fs=null,ph=null,vb=null,inner=null,rot=false,fromHist=false;
   const setVB=()=>svgEl.setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "));
@@ -4162,10 +4254,10 @@ function mountRoute(host,segs,opt){
    fs.querySelector(".rm-fs-rot").addEventListener("click",()=>{fs.classList.toggle("norot");vb=null;layout()});
    try{history.pushState({rmfs:1},"")}catch(e){}
    try{if(fs.requestFullscreen&&matchMedia("(pointer:coarse)").matches)fs.requestFullscreen({navigationUI:"hide"}).then(()=>{try{screen.orientation.lock("landscape").catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}
-   if(v3)v3.refollow()}
+   if(v3)v3.refollow();tip()}
   function close(pop){if(!fs)return;const el=fs;fs=null;removeEventListener("resize",layout);if(el._mo)el._mo.disconnect();
    try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}try{screen.orientation.unlock()}catch(e){}
-   ph.parentNode.insertBefore(stageEl,ph);ph.remove();el.remove();document.documentElement.classList.remove("rm-fs-on");svgEl.setAttribute("viewBox",vb0);vb=null;
+   ph.parentNode.insertBefore(stageEl,ph);ph.remove();el.remove();document.documentElement.classList.remove("rm-fs-on");vb=null;svgEl.setAttribute("viewBox",rmEl.classList.contains("rm-var")?vbK:vbT);
    if(!pop&&history.state&&history.state.rmfs){fromHist=true;history.back()}}
   addEventListener("popstate",()=>{if(fromHist){fromHist=false;return}if(fs)close(true)});
   document.addEventListener("fullscreenchange",()=>{if(fs&&!document.fullscreenElement&&fs._wasFs)close();if(fs&&document.fullscreenElement)fs._wasFs=true});
@@ -4184,228 +4276,119 @@ function mountRoute(host,segs,opt){
   svgEl.addEventListener("click",()=>{if(!fs&&moved<8)open()});
  }
  if(reduce){play.textContent="▶";setProg(1);cabins(0)}else setProg(0);
- {let pref=null;try{pref=localStorage.getItem("vt-mode")}catch(e){}if((pref||(opt.default3d?"3d":"2d"))==="3d"&&webglOK()){
-  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(host.isConnected)setMode("3d",true)}},{rootMargin:"80px"});io.observe(host)}else setMode("3d",true)}}
+ {let pref=null;try{pref=localStorage.getItem("vt-syn")}catch(e){}mode=HINT[pref]!=null?pref:"3d";if(mode!=="kort"&&!Synir.ok())mode="kort";mark();
+  if(mode==="kort")showSvg(true);else{showSvg(false);wrap3.hidden=false;wrap3.classList.add("loading")}
+  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(wrap3.isConnected)setMode(mode,true)}},{rootMargin:"80px"});io.observe(stageEl0)}else setMode(mode,true)}
  requestAnimationFrame(frame);
 }
 
 function homeSteps(k){return((typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[k])||[]).map(sg=>stepIs(sg).concat(LH[sg.g]?LH[sg.g][1]:""))}
 
-/* ===== 3D-flug (eigin WebGL-vél, engin ytri söfn) ===== */
-var T3={grid:null};
-function webglOK(){if(T3.ok!=null)return T3.ok;try{const c=document.createElement("canvas"),g=c.getContext("webgl")||c.getContext("experimental-webgl");T3.ok=!!g;const l=g&&g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){T3.ok=false}return T3.ok}
-function terrainCtl(){
- const P=[];const add=(x,y,a)=>P.push([x,y,a]);
- Object.values(RN).forEach(([x,y,a])=>{if(!rInO(x,y))add(x,y,a)});
- [[321,289,2734],[510,246,3051],[616,342,2705],[1040,231,3153],[1112,181,3531],[1179,160,3561],[1405,217,3266],[142,418,2250],[1635,434,2650],[1571,462,2450],[1402,564,1890],[1373,495,2100],[1046,635,2251],[1637,482,2300]].forEach(p=>add(...p));
- const line=(pts)=>{for(let i=0;i<pts.length-1;i++){const [x0,y0,a0]=pts[i],[x1,y1,a1]=pts[i+1];const n=Math.max(2,Math.round(Math.hypot(x1-x0,y1-y0)/45));for(let k=0;k<n;k++){const u=k/n;add(x0+(x1-x0)*u,y0+(y1-y0)*u,a0+(a1-a0)*u)}}add(...pts[pts.length-1])};
- line([[0,330,2600],[150,300,2700],[321,289,2734],[420,270,2900],[510,246,3051],[616,342,2705],[740,300,2900],[861,288,2952],[950,300,3000],[1040,231,3153],[1112,181,3531],[1179,160,3561],[1290,205,3300],[1405,217,3266],[1444,267,3002],[1500,295,3000],[1537,305,3000],[1630,320,3020],[1700,327,3050],[1775,318,3150],[1834,313,3200],[1865,327,3120],[1913,345,3000]]);
- line([[0,120,3300],[500,90,3400],[1000,60,3500],[1380,90,3300],[1650,150,3200],[1913,170,3200]]);
- line([[616,342,2705],[594,431,2738],[560,520,2480],[528,599,2304],[500,700,2000],[470,850,1700],[455,1003,1300]]);
- line([[1057,354,2850],[1012,452,2704],[1013,517,2573],[1040,583,2437],[1046,635,2251],[1025,700,2294],[990,850,1900],[975,1003,1500]]);
- line([[1788,402,2804],[1660,480,2450],[1560,560,2100],[1480,610,1880],[1392,641,1732]]);line([[1788,402,2804],[1750,560,2350],[1640,720,2050],[1565,850,1850],[1530,1003,1600]]);
- line([[321,289,2734],[260,380,2400],[142,418,2250],[60,520,2000],[0,560,1900]]);
- line([[223,496,1850],[190,560,1700],[178,640,1580],[165,700,1500],[150,800,1250],[140,1003,900]]);line([[261,650,1850],[290,730,1600],[331,808,1300],[320,1003,900]]);
- line([[851,487,2100],[816,542,1950],[824,638,1750],[790,741,1450],[740,885,1100],[700,1003,750]]);
- line([[1365,479,2105],[1400,560,1890],[1392,641,1732],[1370,720,1580],[1335,785,1440],[1310,1003,1000]]);
-  [[0,1003,1100],[350,1003,1000],[600,1003,900],[850,1003,1000],[1150,1003,1300],[1450,1003,1100],[1700,1003,1300],[1913,1003,1300],[1913,600,2300],[0,800,1500],[1913,800,1800]].forEach(p=>add(...p));
- return P;
-}
-function vnoise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j;const h=(a,b)=>{let n=(a*374761393+b*668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))&1023)/1023};
- const s=t=>t*t*(3-2*t);const a=h(i,j),b=h(i+1,j),c=h(i,j+1),d=h(i+1,j+1);return a+(b-a)*s(f)+(c-a)*s(g)+(a-b-c+d)*s(f)*s(g)}
-function terrainGrid(){if(T3.grid)return T3.grid;
- const P=terrainCtl(),step=8,nx=Math.ceil(1913/step)+1,ny=Math.ceil(1003/step)+1,H=new Float32Array(nx*ny);
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=i*step,y=j*step;let ws=0,as=0,hit=null;
-  for(let q=0;q<P.length;q++){const px=P[q][0],py=P[q][1];const d2=(px-x)*(px-x)+(py-y)*(py-y);if(d2<1){hit=P[q][2];break}const w=1/Math.pow(d2,1.35);ws+=w;as+=w*P[q][2]}
-  let a=hit!=null?hit:as/ws;
-  const n=vnoise(x/38,y/38)*.6+vnoise(x/14,y/14)*.3+vnoise(x/6,y/6)*.1;a+=(n-.5)*Math.min(220,Math.max(40,(a-1200)*.12));
-  H[j*nx+i]=a}
- const H0=H.slice(),hAt=(x,y)=>{const fx=Math.max(0,Math.min(nx-1.001,x/step)),fy=Math.max(0,Math.min(ny-1.001,y/step)),i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j;return H0[j*nx+i]*(1-u)*(1-v)+H0[j*nx+i+1]*u*(1-v)+H0[(j+1)*nx+i]*(1-u)*v+H0[(j+1)*nx+i+1]*u*v};
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=i*step,y=j*step,ys=skyY(x),d=ys-y;if(d<=0)continue;const k=j*nx+i;H[k]=Math.min(H[k],hAt(x,ys)+6-d*9)}
- T3.grid={step,nx,ny,H};return T3.grid}
-function altAt(x,y){const g=terrainGrid();const fx=Math.max(0,Math.min(g.nx-1.001,x/g.step)),fy=Math.max(0,Math.min(g.ny-1.001,y/g.step));const i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j;
- const h=(a,b)=>g.H[b*g.nx+a];return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v}
-var T3S=.19,T3B=700;
-function t3main(x,y,lift){return[x-956,(altAt(x,y)-T3B)*T3S+(lift||0),y-500]}
-/* Orelle-hliðin: kortið sýnir hana í innskoti frá hinni hliðinni, svo í 3D fær hún eigið landslag sem myndavélin hoppar yfir í */
-var T3O={k:2.3,z:6500,sky:[[4380,196],[4450,172],[4520,140],[4600,158],[4680,190],[4760,206],[4830,222],[4900,215],[4985,222],[5060,214],[5140,204],[5215,205],[5280,165],[5345,128],[5417,118],[5470,88],[5560,80]]};
-function oSky(X){const P=T3O.sky;if(X<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(X<=P[i][0]){const u=(X-P[i-1][0])/(P[i][0]-P[i-1][0]);return P[i-1][1]+(P[i][1]-P[i-1][1])*u}return P[P.length-1][1]}
-function oGrid(){if(T3O.g)return T3O.g;
- const P=[[4380,215,2980],[4450,190,3080],[4526,155,3200],[4600,175,3120],[4680,207,3050],[4760,224,3010],[4818,238,3000],[4880,232,3060],[4940,238,3020],[4985,240,3002],[5060,232,3060],[5140,222,3100],[5215,225,3090],[5280,190,3160],[5345,150,3210],[5417,167,3230],[5470,115,3330],[5560,100,3350],[5212,240,2960],
-  [5055,618,2350],[5341,371,2786],[5359,383,2759],[5085,665,2230],[5120,745,1950],[5000,700,2150],[4850,650,2250],[4750,700,2100],[4650,750,1950],[4650,560,2500],[4550,420,2750],[4480,330,2900],[4700,420,2680],[4900,420,2680],[5000,435,2640],[4950,518,2480],[5150,400,2740],[5250,490,2600],[5320,570,2560],[5420,560,2680],[5520,480,2800],[5530,330,2980],[5220,650,2250],[5320,710,2200],[5450,700,2350],[5550,640,2500],[4867,307,2900],[5503,295,2980],[5488,212,3130],[4785,365,2820]],
-  st=12,x0=4368,y0=52,nx=101,ny=64,H=new Float32Array(nx*ny);
- for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=x0+i*st,y=y0+j*st;let w=0,a=0;P.forEach(p=>{const d=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y)+60,q=1/Math.pow(d,1.5);w+=q;a+=q*p[2]});let h=a/w;h+=(vnoise(x/110,y/110)*.65+vnoise(x/40,y/40)*.35-.5)*110;const d=oSky(x)-y;if(d>0)h-=d*4;H[j*nx+i]=h}
- return T3O.g={x0,y0,st,nx,ny,H}}
-function oAlt(x,y){const g=oGrid(),fx=Math.max(0,Math.min(g.nx-1.001,(x*TRK-g.x0)/g.st)),fy=Math.max(0,Math.min(g.ny-1.001,(y*TRK-g.y0)/g.st)),i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j,h=(a,b)=>g.H[b*g.nx+a];return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v}
-function t3o(x,y,lift){return[(x-1697)*T3O.k,(oAlt(x,y)-T3B)*T3S+(lift||0),(y-141)*T3O.k+T3O.z]}
-function t3pos(x,y,lift){return rInO(x,y)?t3o(x,y,lift):t3main(x,y,lift)}
-/* tiny vector/matrix helpers */
-var V={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
- cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(a[0],a[1],a[2]),norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp:(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]};
-function m4persp(fov,asp,n,f){const t=1/Math.tan(fov/2);return[t/asp,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
-function m4look(e,c,up){const z=V.norm(V.sub(e,c)),x=V.norm(V.cross(up,z)),y=V.cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-V.dot(x,e),-V.dot(y,e),-V.dot(z,e),1]}
-function m4mul(a,b){const r=new Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];r[i*4+j]=s}return r}
-function m4xf(m,p){const x=p[0],y=p[1],z=p[2];const w=m[3]*x+m[7]*y+m[11]*z+m[15];return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w,(m[2]*x+m[6]*y+m[10]*z+m[14])/w,w]}
-function hex3(h){return[((h>>16)&255)/255,((h>>8)&255)/255,(h&255)/255]}
-/* geometry builders → {p:[],n:[],c:[],i:[]} */
-function gNew(){return{p:[],n:[],c:[],i:[]}}
-function gTube(g,pts,r,rad,col){const base=g.p.length/3;const N=pts.length;let prevN=null;
- for(let k=0;k<N;k++){const a=pts[Math.max(0,k-1)],b=pts[Math.min(N-1,k+1)];const t=V.norm(V.sub(b,a));let nrm=prevN?V.norm(V.sub(prevN,V.mul(t,V.dot(prevN,t)))):V.norm(V.cross(t,Math.abs(t[1])<.9?[0,1,0]:[1,0,0]));prevN=nrm;const bn=V.cross(t,nrm);
-  for(let s=0;s<rad;s++){const an=s/rad*Math.PI*2,d=V.add(V.mul(nrm,Math.cos(an)),V.mul(bn,Math.sin(an)));const q=V.add(pts[k],V.mul(d,r));g.p.push(...q);g.n.push(...d);g.c.push(...col)}}
- for(let k=0;k<N-1;k++)for(let s=0;s<rad;s++){const a=base+k*rad+s,b=base+k*rad+(s+1)%rad,c=a+rad,d=b+rad;g.i.push(a,c,b,b,c,d)}}
-function gBox(g,c,sx,sy,sz,col){const base=g.p.length/3;const F=[[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,1,0],[0,0,-1]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[0,0,-1],[1,0,0]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]];
- F.forEach(([n,u,v],f)=>{const s=[sx/2,sy/2,sz/2];const ctr=[c[0]+n[0]*s[0],c[1]+n[1]*s[1],c[2]+n[2]*s[2]];const U=[u[0]*s[0],u[1]*s[1],u[2]*s[2]],W=[v[0]*s[0],v[1]*s[1],v[2]*s[2]];
-  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>{g.p.push(ctr[0]+U[0]*a+W[0]*b,ctr[1]+U[1]*a+W[1]*b,ctr[2]+U[2]*a+W[2]*b);g.n.push(...n);g.c.push(...col)});const o=base+f*4;g.i.push(o,o+1,o+2,o,o+2,o+3)})}
-function gSphere(g,r,col){const base=g.p.length/3,R=14,S=10;for(let j=0;j<=S;j++){const v=j/S*Math.PI;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2;const n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];g.p.push(...V.mul(n,r));g.n.push(...n);g.c.push(...col)}}
- for(let j=0;j<S;j++)for(let i=0;i<R;i++){const a=base+j*(R+1)+i,b=a+R+1;g.i.push(a,b,a+1,a+1,b,b+1)}}
-function gRing(g,r0,r1,col){const base=g.p.length/3,R=32;for(let i=0;i<=R;i++){const u=i/R*Math.PI*2,c=Math.cos(u),s=Math.sin(u);g.p.push(c*r0,0,s*r0,c*r1,0,s*r1);g.n.push(0,1,0,0,1,0);g.c.push(...col,...col)}for(let i=0;i<R;i++){const a=base+i*2;g.i.push(a,a+1,a+2,a+1,a+3,a+2)}}
-function kortImg(cb){const I=T3.img;if(I&&I.complete&&I.naturalWidth){setTimeout(()=>{try{cb(I)}catch(e){}},0);return}
- if(!I){T3.cbs=[];const im=new Image();im.decoding="async";im.onload=()=>{const c=T3.cbs||[];T3.cbs=[];c.forEach(f=>{try{f(im)}catch(e){}})};im.onerror=()=>{T3.img=null};T3.img=im;im.src=KORT3D_SRC}
- T3.cbs.push(cb)}
-function gRibbon(g,p2,wd,col,lift){if(rInO(p2[0][0],p2[0][1]))wd/=T3O.k;const base=g.p.length/3,N=p2.length,W2=wd/2,E=wd*.22,offs=[-W2,-W2+E,W2-E,W2],white=[1,1,1];
- for(let k=0;k<N;k++){const a=p2[Math.max(0,k-1)],b=p2[Math.min(N-1,k+1)];const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l;
-  offs.forEach((o,j)=>{g.p.push(...t3pos(p2[k][0]+px*o,p2[k][1]+py*o,lift));g.n.push(0,1,0);g.c.push(...(j===0||j===3?white:col))})}
- for(let k=0;k<N-1;k++)for(let j=0;j<3;j++){const a=base+k*4+j,b=a+1,c=a+4,d=c+1;g.i.push(a,c,b,b,c,d)}}
-function rResample(p2,st){const out=[p2[0]];for(let k=1;k<p2.length;k++){const a=p2[k-1],b=p2[k],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));for(let j=1;j<=n;j++){const u=j/n;out.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u])}}return out}
-function create3D(stage,segs,geo,opts){
- const wrap=stage.querySelector(".rm-3d"),canvas=wrap.querySelector("canvas"),labelsEl=wrap.querySelector(".rm-3dl");
- const gl=canvas.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:false})||canvas.getContext("experimental-webgl");if(!gl)throw new Error("síminn gaf ekki WebGL-samhengi");
- const ext=gl.getExtension("OES_element_index_uint");
- const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec3 aT;uniform mat4 uVP;uniform vec3 uOff;uniform float uScale;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;
- void main(){vec3 w=aP*uScale+uOff;vW=w;vN=aN;vC=aC;vT=aT;gl_Position=uVP*vec4(w,1.0);}`;
- const fs=`#ifdef GL_FRAGMENT_PRECISION_HIGH
-precision highp float;
-#else
-precision mediump float;
-#endif
-varying vec3 vN;varying vec3 vC;varying vec3 vW;varying vec3 vT;uniform vec3 uL;uniform vec3 uCam;uniform vec3 uFog;uniform vec2 uFogR;uniform float uUnlit;uniform float uAlpha;uniform sampler2D uTex;uniform float uTexOn;
- void main(){vec3 n=normalize(vN);float d=max(dot(n,normalize(uL)),0.0);float h=.5+.5*n.y;vec3 c;
-  if(uTexOn>.5){vec3 t=texture2D(uTex,vT.xy).rgb;float l=dot(t,vec3(.3,.59,.11));t=mix(t,vec3(l),.22)*.9+.1;c=t*(.76+.36*d)*(.9+.1*h);}
-  else{vec3 lit=vC*(vec3(.5,.56,.68)*h+vec3(.3,.34,.42)*(1.0-h)+vec3(1.0,.95,.86)*d*.78);c=mix(lit,vC,uUnlit);}
-  c=mix(c,uFog,vT.z);float f=smoothstep(uFogR.x,uFogR.y,distance(vW,uCam));float al=uAlpha;if(uTexOn>.5)al*=1.0-smoothstep(.5,.94,vT.z);gl_FragColor=vec4(mix(c,uFog,f*.75),al);}`;
- function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error("shader: "+gl.getShaderInfoLog(s));return s}
- const prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(prg,0,"aP");gl.linkProgram(prg);if(!gl.getProgramParameter(prg,gl.LINK_STATUS))throw new Error("link: "+gl.getProgramInfoLog(prg));gl.useProgram(prg);
- const A={p:gl.getAttribLocation(prg,"aP"),n:gl.getAttribLocation(prg,"aN"),c:gl.getAttribLocation(prg,"aC"),t:gl.getAttribLocation(prg,"aT")};
- const U={};["uVP","uOff","uScale","uL","uCam","uFog","uFogR","uUnlit","uAlpha","uTex","uTexOn"].forEach(k=>U[k]=gl.getUniformLocation(prg,k));
- const bufs=[];
- function upload(g){const big=g.p.length/3>65535;if(big&&!ext)return null;const m={};
-  const arrs=[["p",g.p],["n",g.n],["c",g.c]];if(g.t)arrs.push(["t",g.t]);
-  arrs.forEach(([k,arr])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);m[k]=b;bufs.push(b)});
-  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?new Uint32Array(g.i):new Uint16Array(g.i),gl.STATIC_DRAW);bufs.push(ib);
-  m.i=ib;m.count=g.i.length;m.type=big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT;return m}
- function draw(m,o){if(!m)return;o=o||{};gl.uniform3fv(U.uOff,o.off||[0,0,0]);gl.uniform1f(U.uScale,o.scale||1);gl.uniform1f(U.uUnlit,o.unlit||0);gl.uniform1f(U.uAlpha,o.alpha==null?1:o.alpha);gl.uniform1f(U.uTexOn,o.tex?1:0);
-  [["p",A.p],["n",A.n],["c",A.c]].forEach(([k,loc])=>{gl.bindBuffer(gl.ARRAY_BUFFER,m[k]);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0)});
-  if(A.t>=0){if(m.t){gl.bindBuffer(gl.ARRAY_BUFFER,m.t);gl.enableVertexAttribArray(A.t);gl.vertexAttribPointer(A.t,3,gl.FLOAT,false,0,0)}else{gl.disableVertexAttribArray(A.t);gl.vertexAttrib3f(A.t,0,0,0)}}
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.i);gl.drawElements(gl.TRIANGLES,o.count==null?m.count:o.count,m.type,0)}
- // landslag: brekkukortið lagt yfir hæðarlíkanið
- // jaðar utan kortsins (500 einingar) svo landið endi ekki í beinni brún; hverfur í móðu
- const gx=[],gy=[];for(let v=-500;v<0;v+=50)gx.push(v);for(let v=0;v<1913;v+=6)gx.push(v);gx.push(1913);for(let v=1963;v<=2413;v+=50)gx.push(v);
- for(let v=-500;v<0;v+=50)gy.push(v);for(let v=0;v<1003;v+=6)gy.push(v);gy.push(1003);for(let v=1053;v<=1503;v+=50)gy.push(v);
- function mesh(gx,gy,pos,fog){const nx=gx.length,ny=gy.length,T=gNew();T.t=[];const PP=[];
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=gx[i],y=gy[j],p=pos(x,y);T.p.push(...p);PP.push(p);const mx=x<0?-x:x>1913?2*1913-x:x,my=y<0?-y:y>1003?2*1003-y:y;T.t.push(Math.max(0,Math.min(1,mx/1913)),Math.max(0,Math.min(1,my/1003)),fog(x,y))}
-  const P_=(i,j)=>PP[Math.max(0,Math.min(ny-1,j))*nx+Math.max(0,Math.min(nx-1,i))];
-  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const n=V.norm(V.cross(V.sub(P_(i,j+1),P_(i,j-1)),V.sub(P_(i+1,j),P_(i-1,j))));T.n.push(...n);
-   const x=gx[i],y=gy[j],a=PP[j*nx+i][1]/T3S+T3B;let c=[.95,.97,.99];const forest=a<1950&&vnoise(x/9,y/9)>.38-(1950-a)/900;
-   if(forest){const t=Math.min(1,(1950-a)/300);c=[.95-.6*t,.97-.52*t,.99-.6*t]}
-   if(n[1]<.72&&!forest){const t=Math.min(1,(.72-n[1])/.25)*.7;c=[c[0]*(1-t)+.5*t,c[1]*(1-t)+.55*t,c[2]*(1-t)+.62*t]}
-   T.c.push(...c)}
-  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i,b=a+1,c=a+nx,d=c+1;T.i.push(a,c,b,b,c,d)}
-  return T}
- const mTerrain=upload(mesh(gx,gy,(x,y)=>t3main(x,y),(x,y)=>{const o=Math.max(0,-x,x-1913,-y,y-1003),hz=Math.min(1,o/160);return Math.max(behindSky(Math.max(0,Math.min(1913,x)),y)*.96,hz*.97)}));
- let mOr=null;if(geo.some(g=>rInO(g.p[0][0],g.p[0][1]))){const ox=[],oy=[];for(let v=1501;v<=1891;v+=2.5)ox.push(v);for(let v=22;v<=268;v+=2.5)oy.push(v);
-  mOr=upload(mesh(ox,oy,(x,y)=>t3o(x,y),(x,y)=>{const c=v=>Math.max(0,Math.min(1,v)),cut=((x-1500.4)*129.9-(y-138.3)*77.9)/151.5;return Math.max(c((oSky(x*TRK)/TRK-y-1)/9),c((1505-x)/4),c((x-1885)/6),c((y-252)/16),y>132?c((7-cut)/7):0)*.98}))}
- let tex=null;
- kortImg(im=>{if(!alive)return;let src=im;const mx=gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048;
-  if(mx<im.naturalWidth){const c=document.createElement("canvas");c.width=Math.min(2048,mx);c.height=c.width/2;c.getContext("2d").drawImage(im,0,0,c.width,c.height);src=c}
-  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  const put=x=>{try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,x);return gl.getError()!==gl.OUT_OF_MEMORY}catch(e){return false}};
-  if(!put(src)){const c=document.createElement("canvas");c.width=2048;c.height=1024;c.getContext("2d").drawImage(im,0,0,2048,1024);src=c;if(!put(src)){gl.deleteTexture(tx);return}}
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-  const pot=(src.width&(src.width-1))===0&&(src.height&(src.height-1))===0;
-  if(pot){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}else gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  const af=gl.getExtension("EXT_texture_filter_anisotropic")||gl.getExtension("WEBKIT_EXT_texture_filter_anisotropic");if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  tex=tx;wrap.classList.add("tex")});
- // leiðin: brekkur sem borðar á landinu (hvítir kantar), lyftur sem kaplar með möstrum
- const PC3={b:0x2f7de1,r:0xe0393e,k:0x1b1f24,g:0x2aa45c};const R=gNew(),RB=gNew();const all=[],lifts=[];
- segs.forEach((s,i)=>{const p2=geo[i].p;let pts;
-  if(s.t==="lift"){const gr=p2.map(q=>t3pos(q[0],q[1])),ha=gr[0][1]+16,hb=gr[gr.length-1][1]+16;pts=gr.map((q,k)=>{const u=k/(gr.length-1);return[q[0],Math.max(ha+(hb-ha)*u-Math.sin(u*Math.PI)*6,q[1]+12),q[2]]});
-   gTube(R,pts,1.4,5,hex3(0x12263a));
-   const L=V.len(V.sub(pts[pts.length-1],pts[0])),n=Math.max(2,Math.round(L/70));
-   for(let k=0;k<=n;k++){const qi=Math.round(k/n*(pts.length-1)),q=pts[qi],gy=gr[qi][1];const h=Math.max(4,q[1]-gy);gBox(R,[q[0],gy+h/2,q[2]],1.8,h,1.8,hex3(0x31475c))}
-   lifts.push(pts)}
-  else{const q2=rInO(p2[0][0],p2[0][1])?rEven(p2,1.4):rEven(p2,3);gRibbon(RB,q2,10,hex3(PC3[s.c]||0x2f7de1),1.6);pts=q2.map(q=>t3pos(q[0],q[1],2.4))}
-  all.push(pts)});
- const vt=t3pos(RN.VT[0],RN.VT[1]);gBox(R,[vt[0],vt[1]+9,vt[2]],7,18,7,hex3(0xff5a36));gBox(R,[vt[0],vt[1]+20,vt[2]],10,4,10,hex3(0xffffff));
- const mRoute=upload(R),mRib=upload(RB);
- const TB=gNew();all.forEach(pts=>gTube(TB,pts.map(p=>[p[0],p[1]+.6,p[2]]),1.5,5,hex3(0xffd34d)));const mTrail=upload(TB);
- const MB=gNew();gSphere(MB,4.6,hex3(0xff5a36));const mBall=upload(MB);
- const HR=gNew();gRing(HR,6.5,9.5,hex3(0xff5a36));const mHalo=upload(HR);
- const CB=gNew();gBox(CB,[0,0,0],4.6,4,4.6,hex3(0xffc531));const mCab=upload(CB);const CB2=gNew();gBox(CB2,[0,0,0],4.6,4,4.6,hex3(0xff5a36));const mCab2=upload(CB2);
- // merkingar (raðað eftir mikilvægi, þær sem skarast faldar)
- const used=[...new Set(segs.flatMap(s=>[s.f,s.to]))].filter(k=>RN[k][3]&&(RN[k][4]||k===segs[0].f||k===segs[segs.length-1].to));
- labelsEl.innerHTML=used.map(k=>`<span data-k="${k}"${k==="VT"?' class="home"':""}>${esc(RN[k][3])}${RN[k][5]?"":`<small>${RN[k][2]} m</small>`}</span>`).join("");
- const first=segs[0].f,lastK=segs[segs.length-1].to;
- const lab=[...labelsEl.children].map(el=>{const k=el.dataset.k;return{el,v:t3pos(RN[k][0],RN[k][1],12),pri:k==="VT"||k===first||k===lastK?1:2}});
- const CN={b:"Blá",r:"Rauð",k:"Svört",g:"Græn"};
- const segLab=segs.map((sg,i)=>{const pts=all[i],m=pts[Math.floor(pts.length/2)];const el=document.createElement("span");el.className="sl "+(sg.t==="lift"?"lift":"run c-"+(sg.c||"b"));
-  el.innerHTML=sg.t==="lift"?`<i></i>${esc(shortN(sg.n))}`:`<i></i>${esc(shortN(sg.n))}${sg.laps>1?` <em>${sg.laps}×</em>`:""}`;el.title=sg.t==="lift"?"Lyfta":(CN[sg.c]||"");labelsEl.appendChild(el);return{el,v:[m[0],m[1]+(sg.t==="lift"?8:10),m[2]],lift:sg.t==="lift"||sg.n==="Stutt tengileið"||sg.n==="Eftir hryggnum"||segs.findIndex(q=>q.g===sg.g)!==i}});
- // myndavél: alltaf horft „framan á“ kortið eins og á brekkukortinu
- const narrowV=Math.min(wrap.clientWidth||9999,window.innerWidth||9999)<560;let yaw=.3,pitch=narrowV?.8:.74,dist=narrowV?880:800,follow=true,drag=null,tgt=null,cpos=null,yt=0;
- const YAW=1.05,clampYaw=v=>Math.max(-YAW,Math.min(YAW,v)),clampD=v=>Math.max(150,Math.min(1150,v));
- const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- const ptrs=new Map();let pinch=null;
- canvas.addEventListener("pointerdown",e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);follow=false;try{canvas.setPointerCapture(e.pointerId)}catch(_){}
-  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),dist};drag=null}else drag={x:e.clientX,y:e.clientY,yaw,pitch}});
- canvas.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pinch&&ptrs.size>=2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>10)dist=clampD(pinch.dist*pinch.d/d);return}
-  if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(wrap.closest(".rm-fs.rot")){const t=dx;dx=dy;dy=-t}yaw=clampYaw(drag.yaw-dx*.006);pitch=Math.max(.3,Math.min(1.3,drag.pitch+dy*.004))});
- const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)drag=null;else if(ptrs.size===1){const [p]=[...ptrs.values()];drag={x:p[0],y:p[1],yaw,pitch}}};
- canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
- canvas.addEventListener("wheel",e=>{e.preventDefault();dist=clampD(dist*(1+Math.sign(e.deltaY)*.1))},{passive:false});
- wrap.querySelectorAll(".rm-zoom button").forEach(b=>b.addEventListener("click",()=>{const z=b.dataset.z;if(z==="in")dist=clampD(dist*.78);else if(z==="out")dist=clampD(dist*1.28);else{follow=true;dist=narrowV?880:800;pitch=narrowV?.8:.74;yaw=.3;yt=0}}));
- let si=0,su=0,alive=true,last=performance.now();
- function at(i,u){const pts=all[i],f=u*(pts.length-1),k=Math.min(pts.length-2,Math.floor(f));return V.lerp(pts[k],pts[k+1],f-k)}
- function doneIndexCount(){let k=0;for(let j=0;j<si;j++)k+=all[j].length-1;return(k+Math.floor((all[si].length-1)*su))*30}
- const FOG=[.83,.91,.97];
- function size(el){const on=el.classList.contains("on")?1:0;if(!el["_w"+on]){el["_w"+on]=el.offsetWidth;el["_h"+on]=el.offsetHeight}return[el["_w"+on],el["_h"+on]]}
- function frame(ts){if(!alive)return;if(!stage.isConnected){dispose();return}
-  const dt=Math.min(80,ts-last);last=ts;
-  if(!wrap.hidden){
-   const W=wrap.clientWidth||600,H=wrap.clientHeight||400,dpr=Math.min(2,window.devicePixelRatio||1);
-   if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
-   gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
-   const mp=at(si,su);
-   if(follow&&!reduce&&opts.isPlaying()){yt+=dt*.00012;yaw=.3+Math.sin(yt)*.4}
-   if(tgt&&V.len(V.sub(tgt,mp))>1800){tgt=null;cpos=null}
-   tgt=tgt?V.lerp(tgt,mp,.07):mp;
-   const want=[tgt[0]+Math.sin(yaw)*Math.cos(pitch)*dist,tgt[1]+Math.sin(pitch)*dist,tgt[2]+Math.cos(yaw)*Math.cos(pitch)*dist];
-   cpos=cpos?V.lerp(cpos,want,.09):want;
-   const VP=m4mul(m4persp(.75,W/H,3,5000),m4look(cpos,tgt,[0,1,0]));
-   gl.uniformMatrix4fv(U.uVP,false,new Float32Array(VP));gl.uniform3fv(U.uL,[-.55,.7,.45]);gl.uniform3fv(U.uCam,cpos);gl.uniform3fv(U.uFog,FOG);gl.uniform2fv(U.uFogR,[dist*1.3,dist*1.3+1800]);
-   gl.disable(gl.BLEND);
-   if(tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0)}
-   draw(mTerrain,{tex:!!tex});if(mOr)draw(mOr,{tex:!!tex});
-   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(-2,-8);draw(mRib,{unlit:.55});gl.disable(gl.POLYGON_OFFSET_FILL);
-   draw(mRoute);draw(mTrail,{unlit:.6,count:doneIndexCount()});
-   lifts.forEach((pts,li)=>{for(let c=0;c<3;c++){const u=((ts/14000)+c/3+li*.17)%1,f=u*(pts.length-1),k=Math.min(pts.length-2,Math.floor(f));const q=V.lerp(pts[k],pts[k+1],f-k);draw(c%2?mCab2:mCab,{off:[q[0],q[1]-4.5,q[2]]})}});
-   const ks=Math.max(1,dist/480);draw(mBall,{off:mp,unlit:.5,scale:ks});
-   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
-   draw(mHalo,{off:[mp[0],mp[1]-2,mp[2]],scale:ks*(1+.3*Math.sin(ts/260)),unlit:1,alpha:.45});gl.depthMask(true);
-   const cand=[];
-   segLab.forEach((o,j)=>{const q=m4xf(VP,o.v);const ok=(!o.lift||j===si)&&q[3]>0&&q[0]>-1.1&&q[0]<1.1&&q[1]>-1.1&&q[1]<1.1;o.el.classList.toggle("on",j===si);o.el.classList.toggle("past",j<si);
-    if(!ok){o.el.style.display="none";return}if(j===si){const m=m4xf(VP,[mp[0],mp[1]+6,mp[2]]);cand.push({el:o.el,x:(m[0]+1)/2*W,y:(1-m[1])/2*H-14,pri:0,oy:-1});return}cand.push({el:o.el,x:(q[0]+1)/2*W,y:(1-q[1])/2*H,pri:3,oy:-.5})});
-   lab.forEach(o=>{const q=m4xf(VP,o.v);if(!(q[3]>0&&q[0]>-1.1&&q[0]<1.1&&q[1]>-1.1&&q[1]<1.1)){o.el.style.display="none";return}cand.push({el:o.el,x:(q[0]+1)/2*W,y:(1-q[1])/2*H,pri:o.pri,oy:-1.2})});
-   cand.sort((a,b)=>a.pri-b.pri);const placed=[];
-   cand.forEach(c=>{c.el.style.display="";const [w,h]=size(c.el);const l=c.x-w/2,t=c.y+c.oy*h;
-    const hit=c.pri>0&&placed.some(r=>l<r[2]+3&&l+w>r[0]-3&&t<r[3]+3&&t+h>r[1]-3);
-    if(hit){c.el.style.display="none";return}placed.push([l,t,l+w,t+h]);c.el.style.transform=`translate(${l.toFixed(0)}px,${t.toFixed(0)}px)`});
-  }
-  requestAnimationFrame(frame)}
- requestAnimationFrame(frame);
- function dispose(){alive=false;bufs.forEach(b=>gl.deleteBuffer(b));if(tex)gl.deleteTexture(tex);gl.deleteProgram(prg);const l=gl.getExtension("WEBGL_lose_context");if(l)l.loseContext()}
- return{set(i,u){si=i;su=u},refollow(){follow=true},dispose};
-}
-/* ===== Lyftustaða + tillaga morgundagsins ===== */
+/* ===== Kort, 3D og Skíðamaður: raunverulegt landslag í einni sameiginlegri vél =====
+   Landslag: IGN (RGE ALTI, LiDAR HD, BD TOPO). Brekkur: © OpenStreetMap contributors.
+   Vélin, gögnin og myndirnar (kort-*-1.*) eru sótt þegar fyrsta kortið birtist á skjánum. */
+var Synir=(function(){"use strict";
+const SRC={vel:"kort-vel-1.js",gogn:"kort-gogn-1.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",snjor:"kort-snjor-1.webp"};
+let P=null,F=null,own=null,cv=null,ov=null,c=null,CSS=[],ql=1,raf=0,okGL=null;
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,$n=v=>v.toFixed(0).replace(/(\d)(\d{3})$/,"$1.$2");
+function ok(){if(okGL!=null)return okGL;try{const q=document.createElement("canvas"),g=q.getContext("webgl2");okGL=!!g;const l=g&&g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){okGL=false}return okGL}
+function script(u){return new Promise((y,n)=>{const s=document.createElement("script");s.src=u;s.onload=()=>y();s.onerror=()=>{s.remove();n(new Error("náði ekki í "+u))};document.head.appendChild(s)})}
+function load(){return P||(P=(async()=>{await Promise.all([self.KORT?0:script(SRC.gogn),self.Fjoll?0:script(SRC.vel)]);if(!self.KORT||!self.Fjoll)throw new Error("kortagögnin vantar");
+  const a=document.createElement("canvas"),b=document.createElement("canvas");b.className="rm-ov";const f=await self.Fjoll.create(a,b,"",{files:[SRC.haed,SRC.fjaer,SRC.snjor]});
+  cv=a;ov=b;F=f;c=f.ctx;CSS=f.COL.map(q=>"rgb("+q.join()+")");ql=Math.min(devicePixelRatio||1,1.75);
+  a.addEventListener("webglcontextlost",e=>{e.preventDefault();if(cv!==a)return;const o=own;own=null;P=F=null;a.remove();b.remove();if(o)o.lost()});return f})().catch(e=>{P=null;throw e}))}
+const PV=[["Val Thorens",0,-5400],["Les Menuires",-3150,-2350],["St-Martin-de-Belleville",-5900,3900],["Méribel",-900,6250],["Méribel-Mottaret",120,3100],["Courchevel 1850",4350,7850],["Moriond 1650",5600,7950],["Village 1550",3950,8700],["Le Praz",3950,9800],["La Tania",1500,9650]];
+const FAR=[["Mont Blanc",22330,54200,4806],["Grande Casse",19450,6660,3855],["La Meije",-21290,-37830,3983]];
+const PK={"Aiguille de Péclet":3,"Cime de Caron":4,"Mont du Vallon":3,"Pointe de la Masse":3,"Mont de la Chambre":2,"Aiguille du Fruit":3,"Mont Bréquin":2,"Pointe du Bouchet":3,"Mont du Borgne":2,"Dent de Burgin":2,"Roc de Fer":2,"La Saulire":3,"Croix de Verdon":2,"Rocher de la Loze":1,"Aiguille de Polset":1,"Pointe de Thorens":2,"Roc de Tougne":1,"Tougnète":1,"Aiguille de Chanrossa":1,"Roc des Trois Marches":1,"Pointe de Rosaël":1};
+const dec=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x,y])}return o};
+/* liðir leiðarinnar -> raunverulegar línur. ai = númer liðarins í appinu */
+function build(segs){const K=self.KORT,out=[],nm=n=>String(n).replace(/\s*\([^)]*\)/g,"");
+ segs.forEach((s,i)=>{const pv=segs[i-1],nx=segs[i+1],raw=K.seg[s.g];if(!raw)throw new Error("brekku eða lyftu vantar: "+s.g);
+  const cn=s.f==="VT"&&K.con[pv&&pv.t==="lift"?s.g+"@"+pv.g:s.g];if(cn)out.push({walk:true,name:"",c:4,p:dec(cn),ai:i});
+  if(s.t==="lift")out.push({lift:1,ty:raw[0],c:4,name:nm(s.n),p:dec(raw.slice(1)),ai:i});
+  else{const a=pv?pv.g:"",b=nx?nx.g:"",V=K.var,k=s.g;out.push({name:nm(s.n),c:{g:0,b:1,r:2,k:3}[s.c]||0,laps:s.laps,p:dec(V[k+"@"+a+">"+b]||V[k+"@"+a+">"]||V[k+"@>"+b]||raw),ai:i})}});return out}
+/* --- ein sýn á hvern spilara; aðeins ein þeirra á vélina í einu --- */
+function view(stage,box,segs,hk){
+ let R=null,mode="3d",t=0,TL=null,TT=0,st="all",vis=true,dirty=true,wait=0,seg=0,top=52,bot=48,dead=false;
+ const orb={x:0,y:0,z:2400,d:9000,yaw:0,pit:.5},map={x:0,y:0,h:9000};let A=null;
+ const poster=document.createElement("canvas");poster.className="rm-poster";box.insertBefore(poster,box.firstChild);
+ const me={own:()=>own===me,get mode(){return mode},get route(){return R}};
+ function fitP(P,m){let a=1e9,b=-1e9,d=1e9,e=-1e9,z=0;for(const p of P){a=Math.min(a,p[0]);b=Math.max(b,p[0]);d=Math.min(d,p[1]);e=Math.max(e,p[1]);z+=p[2]/P.length}
+  const W=F.W||1,H=F.H||1,v=clamp((H-top-bot)/H,.35,1),off=(bot-top)/2/H,w=b-a,h=e-d,asp=W/(H*v),o={x:(a+b)/2,y:(d+e)/2,z};o.h=Math.max(h*1.22,w*1.3/asp,m||900)/v;o.d=(Math.max(w*1.02/Math.min(asp,1.4),h*.95)+(m?m*.9:1200))/Math.pow(v,.8);o.offh=off;return o}
+ function goal(){if(st==="all"||!A)return A=A||fitP([].concat(...F.route.S.map(q=>q.p3)));
+  if(st==="seg"){const q=F.route.S.find(q=>q.ai===seg&&!q.walk);if(q)return fitP(q.p3,900)}
+  if(A.d<4800)return A;const w=F.where(t).p;return{x:w[0]*.86+A.x*.14,y:w[1]*.86+A.y*.14,z:w[2],h:clamp(A.h*.42,2600,7000),d:clamp(A.d*.42,2800,7500),offh:A.offh}}
+ function ease(dt,snap){if(st==="free")return;const g=goal(),k=snap?1:1-Math.exp(-dt*(st==="follow"?1.7:3.2)),L=(a,b)=>a+(b-a)*k;const y0=map.y,h0=map.h;
+  map.h=Math.exp(L(Math.log(map.h),Math.log(g.h)));map.x=L(map.x,g.x);map.y=L(map.y,g.y+g.offh*map.h);orb.d=Math.exp(L(Math.log(orb.d),Math.log(g.d)));orb.x=L(orb.x,g.x);orb.y=L(orb.y,g.y+g.offh*orb.d*.95);orb.z=L(orb.z,g.z);orb.yaw=L(orb.yaw,0);orb.pit=L(orb.pit,.5);
+  /* staðan okkar sleppur aldrei út af skjánum þótt hratt sé farið yfir */
+  if(st==="follow"&&A&&A.d>=4800){const w=F.where(t).p,q=F.W/F.H,hx=map.h*q*.27,hy=map.h*.2,cy=map.y-g.offh*map.h,dx=orb.d*q*.19,dy=orb.d*.17,oy=orb.y-g.offh*orb.d*.95;map.x=clamp(map.x,w[0]-hx,w[0]+hx);map.y+=clamp(cy,w[1]-hy,w[1]+hy)-cy;orb.x=clamp(orb.x,w[0]-dx,w[0]+dx);orb.y+=clamp(oy,w[1]-dy,w[1]+dy)-oy}
+  if(Math.abs(map.y-y0)>map.h*2e-4||Math.abs(map.h/h0-1)>2e-4||snap)dirty=true}
+ function cam(){if(mode==="ski"){const k=F.skier(t);me.sk=k;return{e:k.e,f:k.f,roll:0,fov:F.W<F.H?1.22:.98,near:.6,pov:true,nd:k.nd}}
+  const cp=Math.cos(orb.pit),f=[-Math.sin(orb.yaw)*cp,-Math.cos(orb.yaw)*cp,-Math.sin(orb.pit)],e=[orb.x-f[0]*orb.d,orb.y-f[1]*orb.d,orb.z-f[2]*orb.d];e[2]=Math.max(e[2],F.ht(e[0],e[1])+60);return{e,f,fov:.72,near:30,dist:orb.d}}
+ /* --- merkimiðar --- */
+ const used=[];function free(x,y,w,h){for(const u of used)if(x<u[0]+u[2]&&x+w>u[0]&&y<u[1]+u[3]&&y+h>u[1])return false;return x>3&&y>3&&x+w<F.W-3&&y+h<F.H-3}
+ function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+ const font=(s,w)=>c.font=(w||650)+" "+s+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+ function text(s,x,y,sz,col,halo,w){font(sz,w);c.lineJoin="round";c.lineWidth=sz*.28;c.strokeStyle=halo;c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)}
+ function lab(p,s,o){const q=F.proj(p);if(!q||q[0]<0||q[1]<0||q[0]>F.W||q[1]>F.H)return false;if(!o.nohide&&mode!=="kort"&&F.hidden(p))return false;font(o.sz,o.w);const w=c.measureText(s).width,h=o.sz*1.25;
+  for(const a of[[-w/2,-h-7],[9,-h/2],[-w-9,-h/2],[-w/2,8]]){const x=q[0]+a[0],y=q[1]+a[1];if(!free(x-3,y-2,w+6,h+4))continue;used.push([x-5,y-3,w+10,h+6]);
+   if(o.pill){c.fillStyle=o.pill;rr(x-7,y-3,w+14,h+5,8);c.fill();if(o.ring){c.strokeStyle=o.ring;c.lineWidth=1.5;c.stroke()}c.fillStyle=o.col;font(o.sz,o.w);c.fillText(s,x,y+o.sz)}else text(s,x,y+o.sz,o.sz,o.col,o.halo,o.w);
+   if(o.dot){c.fillStyle=o.dot;c.beginPath();if(o.tri){c.moveTo(q[0],q[1]-5);c.lineTo(q[0]+5,q[1]+4);c.lineTo(q[0]-5,q[1]+4);c.closePath()}else c.arc(q[0],q[1],3.4,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.2;c.stroke()}return true}return false}
+ function marker(){const w=F.where(t),q=F.proj([w.p[0],w.p[1],w.p[2]+(w.q.lift?0:3)]);if(!q)return;c.beginPath();c.arc(q[0],q[1],15,0,7);c.fillStyle="rgba(255,90,54,.28)";c.fill();c.beginPath();c.arc(q[0],q[1],8.5,0,7);c.fillStyle="#ff5a36";c.fill();c.lineWidth=3;c.strokeStyle="#fff";c.stroke();used.push([q[0]-14,q[1]-14,28,28])}
+ function overlay(){c.setTransform(F.DPR,0,0,F.DPR,0,0);c.clearRect(0,0,F.W,F.H);used.length=0;if(mode==="ski")return hud();const RT=F.route,k3=mode!=="kort",sm=F.W<420,z=sm?.9:1;
+  used.push([0,0,F.W,top],[0,F.H-bot,F.W,bot]);if(bot>60)used.push([0,F.H-146,128,50]);if(!k3)used.push([F.W-52,top,52,50]);
+  const cur=F.where(t).q,seen=new Set,nmL=(q,on)=>{for(const f of[.5,.35,.65,.22,.8]){const p=F.at3(q,q.len*f);if(lab([p[0],p[1],p[2]+(q.lift?0:4)],q.name+(q.laps>1?" "+q.laps+"×":""),{sz:(on?14.5:13)*z,w:700,col:"#fff",pill:on?"#ff5a36":q.lift?"#26303f":CSS[q.c],ring:q.lift&&!on?"#ffcd28":"#fff",nohide:on||q.lift}))return true}return false};
+  /* hvar við erum, svo hótelið, svo aðrir liðir leiðarinnar */
+  if(!cur.walk&&!/tengileið/.test(cur.name)){marker();nmL(cur,true);seen.add(cur.name)}else marker();
+  if(F.hotel)lab(F.hotel,"Hótel Marielle",{sz:13*z,w:750,col:"#fff",pill:"#b3286a",ring:"#fff",nohide:true,dot:"#b3286a"});
+  for(const q of RT.S){if(q.walk||/tengileið/.test(q.name)||seen.has(q.name))continue;if(nmL(q,false))seen.add(q.name)}
+  for(const v of PV)lab([v[1],v[2],F.ht(v[1],v[2])+8],v[0],{sz:15*z,w:750,col:"#0b1c2e",halo:"rgba(255,255,255,.92)",dot:"#0b1c2e"});
+  const sc=k3?orb.d:map.h;for(const l of[4,3,2,1]){if(sc>16000&&l<3||sc>9500&&l<2)continue;for(const p of F.K.peaks)if(PK[p[0]]===l)lab([p[1],p[2],Math.max(F.ht(p[1],p[2]),p[3]-12)+6],p[0]+"  "+$n(p[3])+" m",{sz:12.5*z,w:600,col:"#22364c",halo:"rgba(255,255,255,.85)",dot:"#4b617a",tri:true})}
+  if(k3)for(const p of FAR)lab([p[1],p[2],p[3]],p[0]+"  "+$n(p[3])+" m",{sz:12.5*z,w:600,col:"#22364c",halo:"rgba(255,255,255,.8)",dot:"#4b617a",tri:true});
+  /* aðrar brekkur og lyftur þegar þysjað er inn */
+  if(!k3&&map.h<5200||k3&&orb.d<4200){for(const l of F.LIFT){if(!l.name||l.ty===3||l.len<500||seen.has(l.name))continue;lab(l.p[l.p.length>>1],l.name,{sz:11.5*z,w:600,col:"#26303f",halo:"rgba(255,255,255,.88)",nohide:true})}
+   for(const r of F.RUN)if(r.name&&r.len>450&&!seen.has(r.name)){const p=r.p[r.p.length>>1];if(lab([p[0],p[1],F.ht(p[0],p[1])+3],r.name,{sz:11.5*z,w:650,col:CSS[r.c],halo:"rgba(255,255,255,.92)"}))seen.add(r.name)}}
+  if(!k3){const x=F.W-28,y=top+26;c.fillStyle="rgba(255,255,255,.88)";c.beginPath();c.arc(x,y,18,0,7);c.fill();c.fillStyle="#d93030";c.beginPath();c.moveTo(x,y+13);c.lineTo(x-5,y);c.lineTo(x+5,y);c.fill();c.fillStyle="#8aa0b6";c.beginPath();c.moveTo(x,y-13);c.lineTo(x-5,y);c.lineTo(x+5,y);c.fill();font(9.5,800);c.fillStyle="#0b1c2e";c.fillText("N",x+6,y+14)}}
+ function next(i){for(let j=i+1;j<F.route.S.length;j++)if(!F.route.S[j].walk&&!/tengileið/.test(F.route.S[j].name))return F.route.S[j];return null}
+ function hud(){const k=me.sk,q=k.q,W=F.W,yT=52,big=W>=420,s1=big?17:15.5,s2=big?13:12.5;
+  const n=next(k.i),nm=k.fin?"Hótel Marielle":q.walk?(n&&!n.lift?"Að brekkunni":"Að lyftunni"):q.name,left=q.len-k.s,km=left>950?(left/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(left/10)*10)+" m";font(s1,750);const tw=c.measureText(nm).width,p2=(q.walk?"":(q.lift?"Lyfta":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",p3=k.fin?"Komin heim":p2;font(s2,600);
+  const a=$n(Math.round(F.ht(k.p[0],k.p[1])))+" m";font(s1-1,750);const al=c.measureText(a).width,w=Math.min(W-al-50,Math.max(tw,c.measureText(p3).width)+46);
+  c.fillStyle="rgba(7,18,30,.84)";rr(10,yT,w,48,12);c.fill();c.fillStyle=k.fin?"#b3286a":q.lift?"#cdd8e6":q.walk?"#ff7550":CSS[q.c];rr(19,yT+9,12,30,6);c.fill();c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=1.3;c.stroke();c.fillStyle="#fff";font(s1,750);c.fillText(nm,41,yT+21,w-41);font(s2,600);c.fillStyle="#b9c9da";c.fillText(p3,41,yT+39,w-41);
+  c.fillStyle="rgba(7,18,30,.84)";rr(W-al-30,yT,al+20,33,11);c.fill();c.fillStyle="#fff";font(s1-1,750);c.fillText(a,W-al-20,yT+22);
+  if(n&&left<650){const s="Næst: "+n.name;font(13,650);const l=c.measureText(s).width;c.fillStyle="rgba(255,117,80,.95)";rr(10,yT+54,Math.min(W-20,l+22),27,9);c.fill();c.fillStyle="#1a0a05";c.fillText(s,21,yT+72,W-42)}}
+ function draw(){if(!F||own!==me||!F.route)return;F.draw(cam(),performance.now()/1000);overlay()}
+ function size(){if(own!==me)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<20||h<20)return;const fs=!!stage.closest(".rm-fs");top=fs?54:w<560?84:52;bot=fs?84:48;if(w!==F.W||h!==F.H||F.DPR!==ql){const ch=Math.abs(w-F.W)>2||Math.abs(h-F.H)>2;F.resize(w,h,ql);A=null;if(ch&&st!=="free")ease(0,true);dirty=true}}
+ /* --- tími: vélin geymir sekúndur, appið lið og hlutfall --- */
+ function tOf(i,u){const q=TL.find(q=>q.ai===i&&!q.walk),f=TL.find(q=>q.ai===i);if(!q)return 0;return u<.001&&f?f.t0:q.t0+u*(q.t1-q.t0)}
+ me.set=(i,u)=>{seg=i;if(TL)t=tOf(i,u);dirty=true};
+ const pos=()=>{const q=TL.find(q=>t<=q.t1)||TL[TL.length-1];seg=q.ai;return{i:q.ai,u:q.walk?0:clamp((t-q.t0)/(q.t1-q.t0),0,1)*(t<TT-1e-6?.9999:1),end:t>=TT-1e-6}};
+ me.adv=dt=>{if(!TL||own!==me)return null;t=Math.min(TT,t+dt);dirty=true;return pos()};
+ me.jump=x=>{if(!TL)return null;t=clamp(x,0,TT);dirty=true;return pos()};me.time=()=>t;me.parts=()=>TL;
+ me.snap=()=>{if(own!==me||!F)return;try{draw();poster.width=cv.width;poster.height=cv.height;const x=poster.getContext("2d");x.drawImage(cv,0,0);x.drawImage(ov,0,0)}catch(e){}};
+ me.park=()=>{if(own!==me)return;me.snap();own=null;cv.remove();ov.remove();hk.parked&&hk.parked()};
+ me.attach=async(m)=>{await load();if(dead)return;R=R||build(segs);if(own!==me){if(own)own.park();own=me;box.insertBefore(cv,poster.nextSibling);cv.after(ov);F.setRoute(R);const S=F.route.S;for(let j=S.length-1;j>=0;j--)if(S[j].ai===undefined)S[j].ai=j+1<S.length?S[j+1].ai:segs.length-1;
+    const keep=TL?t:null;TL=S.map(q=>({ai:q.ai,walk:!!q.walk,t0:q.t0,t1:q.t1}));TT=F.route.T;if(keep==null&&hk.at){const a=hk.at();t=tOf(a[0],a[1])}size();A=null;if(st!=="free")ease(0,true)}me.mode=m;dirty=true;loop()};
+ Object.defineProperty(me,"mode",{get:()=>mode,set:v=>{if(v!==mode){mode=v;dirty=true}},configurable:true});
+ me.play=()=>{if(st==="all"||st==="seg"){wait=st==="all"?1.1:.2;me.pend=true}};me.focus=()=>{if(st!=="free"||mode==="ski"){st="seg";me.pend=false}dirty=true};me.done=()=>{if(st!=="free")st="all";me.pend=false;dirty=true};me.seekTo=()=>{if(st!=="free")st="follow";me.pend=false;dirty=true};
+ me.fit=()=>{me.pend=false;st=st==="all"?"follow":"all";dirty=true};me.zoom=k=>{if(st!=="free")st="free";if(mode==="kort")map.h=clamp(map.h*k,900,30000);else orb.d=clamp(orb.d*k,700,32000);dirty=true};
+ me.T=()=>TT;me.lost=()=>{TL=null;hk.lost&&hk.lost()};me.refollow=()=>{size();dirty=true};me.dispose=()=>{dead=true;if(own===me){own=null;cv.remove();ov.remove()}ro&&ro.disconnect();io&&io.disconnect()};
+ me.tick=dt=>{if(!vis||document.hidden||mode==="kort")return;const pl=hk.isPlaying();if(pl&&me.pend){wait-=dt;if(wait<=0){me.pend=false;st="follow"}}if(mode!=="ski")ease(dt);if(dirty||pl&&mode!=="ski"){dirty=false;draw()}if(pl&&dt>0){me.ac=(me.ac||0)+dt;if((me.an=(me.an||0)+1)>=30){const m=me.ac/me.an;me.ac=me.an=0;if(m>.036&&ql>.8){ql=Math.max(.8,ql*.86);size()}}}};
+ me.dirty=()=>{dirty=true};
+ const ro="ResizeObserver"in window?new ResizeObserver(()=>size()):null;if(ro)ro.observe(stage);
+ const io="IntersectionObserver"in window?new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!vis&&own!==me)hk.seen&&hk.seen();vis=v;dirty=true}):null;if(io)io.observe(stage);
+ /* --- snerting: draga, klípa, snúa. Í spjaldinu má áfram skruna síðunni lóðrétt --- */
+ const pt=new Map;let g0=null,mv=0,t0=0;const rot=()=>!!stage.closest(".rm-fs.rot"),sta=()=>{const a=[...pt.values()];return a.length>1?{x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2,d:Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1,r:Math.atan2(a[1][1]-a[0][1],a[1][0]-a[0][0]),n:2}:{x:a[0][0],y:a[0][1],d:0,r:0,n:1}};
+ box.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;if(own!==me){hk.seen&&hk.seen();return}try{box.setPointerCapture(e.pointerId)}catch(_){}if(!pt.size){mv=0;t0=e.timeStamp}pt.set(e.pointerId,[e.clientX,e.clientY]);g0=sta()});
+ const up=e=>{if(!pt.delete(e.pointerId))return;if(!pt.size&&e.type==="pointerup"&&mv<8&&e.timeStamp-t0<450)hk.tap&&hk.tap();g0=pt.size?sta():null};box.addEventListener("pointerup",up);box.addEventListener("pointercancel",up);
+ box.addEventListener("pointermove",e=>{if(!pt.has(e.pointerId)||!g0||own!==me)return;pt.set(e.pointerId,[e.clientX,e.clientY]);const n=sta();let dx=n.x-g0.x,dy=n.y-g0.y;if(rot())[dx,dy]=[dy,-dx];mv+=Math.abs(dx)+Math.abs(dy)+(n.n>1?9:0);if(mode==="ski"){g0=n;return}if(mv>6)st="free";
+  if(mode==="kort"){const k=map.h/F.H;map.x+=dx*k;map.y-=dy*k;if(n.n>1&&g0.n>1)map.h=clamp(map.h*g0.d/n.d,900,30000)}
+  else if(n.n>1){const k=orb.d*.0011,a=Math.cos(orb.yaw),b=Math.sin(orb.yaw);orb.x+=(dx*a-dy*b)*k;orb.y+=(-dx*b-dy*a)*k;if(g0.n>1){orb.d=clamp(orb.d*g0.d/n.d,700,32000);let r=n.r-g0.r;while(r>Math.PI)r-=2*Math.PI;while(r<-Math.PI)r+=2*Math.PI;orb.yaw-=r}}
+  else{orb.yaw+=dx*.0055;orb.pit=clamp(orb.pit+dy*.004,.08,1.5)}g0=n;dirty=true});
+ box.addEventListener("wheel",e=>{if(own!==me||mode==="ski")return;if(!e.ctrlKey&&!stage.closest(".rm-fs")&&st!=="free")return;e.preventDefault();me.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?16:1),-160,160)*.0022))},{passive:false});
+ return me}
+let last=0;function loop(){if(raf)return;last=0;const f=n=>{raf=0;if(!own)return;const dt=last?Math.min(.1,(n-last)/1000):0;last=n;try{own.tick(dt)}catch(e){console.error(e);const o=own;own=null;if(o)o.lost(e);return}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+return{ok,load,view,SRC}})();
+
 var LIFTN={peclet:"Funitel Péclet",cime_caron:"Cime Caron",caron:"Caron",cascades:"Cascades",grand_fond:"Grand Fond",thorens:"Funitel Thorens",portette:"Portette",bouchet:"Bouchet",peyron:"Peyron",rosael:"Rosaël",orelle_caron:"Orelle-Caron",f3v:"Funitel 3 Vallées",plein_sud:"Plein Sud",pointe_masse:"Pointe de la Masse",roc1:"Roc 1",roc2:"Roc 2",st_martin_1:"St Martin 1",st_martin_express:"St Martin Express",menuires:"Menuires",mont_chambre:"Mont de la Chambre",mont_vallon:"Mont Vallon",pas_du_lac:"Pas du Lac",saulire_express:"Saulire Express",tougnete:"Tougnète",legends:"Legends",olympic:"Olympic",plattieres:"Plattières",cote_brune:"Côte Brune",vizelle:"Vizelle",chenus:"Chenus",ariondaz:"Ariondaz"};
 var RUNN={coraia:"Coraïa",lory:"Lory",mauriennaise:"Mauriennaise",col_audzin:"Col de l'Audzin",cime:"Cime",christine:"Christine",tete_ronde:"Tête Ronde",falaise:"Falaise",fred_covili:"Fred Covili",lac_noir:"Lac Noir",bouquetin:"Bouquetin",jerusalem:"Jérusalem",combe_vallon:"Combe du Vallon",roc_de_fer:"Roc de Fer",alouette:"Alouette",mauduit:"Mauduit",biolley:"Biolley",creux:"Creux",combe_saulire:"Combe Saulire",pluviometre:"Pluviomètre"};
 var AREA_KEYS={
