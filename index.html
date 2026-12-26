@@ -36,7 +36,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="letur-mona-1.woff2" crossorigin>
-<script>(function(){var d=document.documentElement,L=localStorage,K=/^(auto|morgunn|dagur|solsetur|kvold)$/,v="auto",t="",q=/[?&]look=([a-z]+)/.exec(location.search);
+<script>(function(){var L;try{L=localStorage;L.getItem("vt-look")}catch(e){L={getItem:function(){return null},setItem:function(){}}}var d=document.documentElement,K=/^(auto|morgunn|dagur|solsetur|kvold)$/,v="auto",t="",q=/[?&]look=([a-z]+)/.exec(location.search);
 function les(k){try{return JSON.parse(L.getItem(k))}catch(e){return null}}
 if(K.test(les("vt-look")))v=les("vt-look");if(q&&K.test(q[1]))v=q[1];
 /* Gamla útlitið er í gamla.html. Sé það valið undir „Meira“ opnast það beint; náist það ekki (án nets í fyrsta sinn) opnast nýja útlitið */
