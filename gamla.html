@@ -1507,6 +1507,46 @@ ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next
 .taxar li b{font-weight:700;line-height:1.3}.taxar li small{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.4}.taxar li small:nth-of-type(2){grid-column:1}
 .box.taxar .note{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .rs-lunch{white-space:nowrap}
+/* ===== Spurðu Claude: hnappurinn í Í dag og blaðið sem opnast ===== */
+.spc-opna{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;border:0;border-radius:24px;padding:11px 20px 11px 12px;margin:0 0 16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.spc-opna[hidden],.spc[hidden],.spc [hidden]{display:none!important}
+.spc-opna:active{transform:scale(.985)}
+.spc-opna svg,.spc-m svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.spc-opna svg.s,.spc-m svg.s{display:none}
+.spc-ic{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--accent);color:var(--accent-ink)}.spc-ic svg{width:27px;height:27px}
+.spc-tx{flex:1 1 auto;min-width:0}.spc-tx b{display:block;font:700 20px/1.15 var(--display)}.spc-tx small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--muted)}
+.spc-by{flex:none;display:flex;align-items:center;gap:3px;height:30px;color:var(--accent)}.spc-by i{width:3px;height:8px;border-radius:2px;background:currentColor}
+.spc-by i:nth-child(2){height:16px}.spc-by i:nth-child(3){height:26px}.spc-by i:nth-child(4){height:14px}.spc-by i:nth-child(5){height:21px}.spc-by i:nth-child(6){height:11px}.spc-by i:nth-child(7){height:6px}
+.spc{position:fixed;inset:0;z-index:80;color:var(--ink)}
+.spc-bak{position:absolute;inset:0;background:rgba(3,10,20,.62);touch-action:none}
+.spc-k{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px + var(--kb,0px));max-width:560px;margin:0 auto;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px - var(--kb,0px));box-sizing:border-box;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:16px 18px 14px;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
+.spc-h{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px}.spc-h b{font:800 26px/1.05 var(--display)}.spc-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:18px;cursor:pointer}
+.spc-sp{position:relative;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -18px;padding:0 18px}.spc-sp{-webkit-mask-image:linear-gradient(transparent,#000 var(--ef,0px),#000 calc(100% - var(--ne,0px)),transparent);mask-image:linear-gradient(transparent,#000 var(--ef,0px),#000 calc(100% - var(--ne,0px)),transparent)}
+.spc-q{width:fit-content;max-width:88%;margin:14px 0 0 auto;border-radius:20px 20px 6px 20px;padding:10px 15px;background:var(--chip);font-size:16px;line-height:1.38;overflow-wrap:anywhere}.spc-q.bid{color:var(--muted)}
+.spc-a{margin:14px 0 4px;font-size:18px;line-height:1.46;overflow-wrap:anywhere}.spc-a p{margin:0 0 8px}.spc-a ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:7px}.spc-a li{position:relative;padding-left:18px;margin:0}.spc-a li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.spc-a a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.spc-fl{display:inline-flex;align-items:center;min-height:46px;margin:4px 0 2px;border:0;border-radius:16px;padding:0 18px;background:var(--chip);color:var(--ink);font:700 15.5px/1.1 var(--display);cursor:pointer}
+.spc-af{display:flex;margin:10px 0 0 auto}
+.spc-d{flex:none;display:grid;gap:8px;margin-top:14px}.spc-d button{border:0;border-radius:16px;padding:12px 16px;min-height:48px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px;line-height:1.3;text-align:left;cursor:pointer}
+.spc-n{flex:none;display:flex;flex-direction:column;align-items:center;gap:11px;margin:20px 0 16px}.spc-n p{margin:0;min-height:1.35em;font-size:16px;line-height:1.35;text-align:center;color:var(--ink);text-wrap:balance}
+.spc-m{position:relative;display:grid;place-items:center;width:84px;height:84px;border:0;border-radius:50%;background:var(--accent);color:var(--accent-ink);cursor:pointer;-webkit-tap-highlight-color:transparent;isolation:isolate}.spc-m svg{width:39px;height:39px}
+.spc:not([data-st="st0"]) .spc-m svg.m{display:none}.spc:not([data-st="st0"]) .spc-m svg.s{display:block}.spc[data-st="st1"] .spc-m svg.m{display:block}.spc[data-st="st1"] .spc-m svg.s{display:none}
+.spc-m svg.s rect{fill:currentColor;stroke:none}
+.spc-hr{position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--accent);opacity:0}
+.spc[data-st="st2"] .spc-hr{opacity:.28;transform:scale(calc(1.12 + var(--hl,0)*.22));transition:transform .12s linear;animation:spcAnda 1.5s ease-in-out infinite}
+@keyframes spcAnda{0%,100%{opacity:.16}50%{opacity:.38}}
+.spc[data-st="st3"] .spc-hr,.spc[data-st="st4"] .spc-hr{inset:-9px;background:none;border:4px solid var(--accent);border-top-color:transparent;border-right-color:transparent;opacity:1;animation:spcSnu 1s linear infinite}
+@keyframes spcSnu{to{transform:rotate(1turn)}}
+.spc-f{flex:none;margin:0}.spc-f>div{display:flex;gap:8px}.spc-f label{display:block;margin:14px 0 8px;font-weight:700}
+.spc-f input{flex:1 1 auto;min-width:0;height:50px;box-sizing:border-box;border:0;border-radius:16px;padding:0 16px;background:var(--chip);color:var(--ink);font:inherit;font-size:16px}.spc-f input::placeholder{color:var(--muted);opacity:1}.spc-f .btn{flex:none;min-height:50px}
+.spc:not(.ritun) #spcF,.spc.kodi #spcF,.spc.kodi .spc-d,.spc.kodi .spc-m{display:none}
+.spc-v{flex:none;margin:12px 6px 0;font-size:13px;line-height:1.38;text-align:center;text-wrap:balance;color:var(--muted)}
+.spc :focus-visible,.spc-opna:focus-visible{outline:3px solid var(--glacier);outline-offset:2px}
+/* sími á hlið: svarið vinstra megin, hljóðneminn hægra megin */
+@media (orientation:landscape) and (max-height:520px){.spc-k{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));max-width:820px;max-height:calc(100dvh - 16px - var(--kb,0px));bottom:calc(8px + var(--kb,0px));display:grid;grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:auto minmax(0,1fr) auto auto;column-gap:18px;padding:12px 16px 10px}
+ .spc-h{grid-column:1/-1}.spc-sp,.spc-d,#spcKf{grid-column:1;grid-row:2;align-self:start;max-height:100%}.spc-n{grid-column:2;grid-row:2;align-self:center;margin:6px 0}.spc-m{width:72px;height:72px}.spc-f{grid-column:1/-1;grid-row:3;margin-top:8px}#spcKf{margin:0}.spc-v{grid-column:1/-1;grid-row:4;margin-top:7px;font-size:12.5px}.spc-d{gap:6px;margin-top:8px}.spc-d button{min-height:42px;padding:8px 14px}}
+@media (max-width:350px){.spc-by{display:none}.spc-h b{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.spc-k,.spc-hr{animation:none!important}}
 /* 4 Í dag: lína að „núna“ */
 .id-tl.has-rail{position:relative;padding-left:22px}
 .id-rail{position:absolute;left:6px;width:3px;border-radius:2px;background:#D6E1EC}
@@ -1767,7 +1807,7 @@ ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="76g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="77g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -1825,6 +1865,7 @@ ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next
   <!-- DAGSKRÁ -->
   <section id="tab-idag" role="tabpanel" hidden>
     <h2 class="sec-title">Í dag</h2>
+    <button type="button" class="spc-opna" id="spcOpna" hidden></button>
     <div id="idagOut"></div>
   </section>
 
@@ -4993,6 +5034,169 @@ function renderIdag0(){const out=document.getElementById("idagOut");if(!out)retu
  {const row=out.querySelector(".id-change .chips"),sel=row&&row.querySelector('[aria-checked="true"]');if(sel)row.scrollLeft=Math.max(0,sel.offsetLeft-row.clientWidth/2+sel.offsetWidth/2)}
  out.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.day){cur=b.dataset.day;renderStrip();renderDay()}if(b.dataset.ls&&window.leidsogn)leidsogn(b.dataset.ls);showTab(b.dataset.go);scrollTo({top:document.querySelector(".wrap").offsetTop-8,behavior:"smooth"})}));
 }
+/* ===== Spurðu Claude =====
+   Talað er í símann, textinn fer til Claude og svarið kemur sem texti. Claude fær engin verkfæri í appinu og svarið er alltaf sett inn sem hreinn texti, svo ekkert getur breyst við að spyrja.
+   Á claude.ai svarar Claude á reikningi þess sem spyr. Útgefna appið talar við milliþjón (SLOD) sem geymir lykilinn. Ef hvorugt er til staðar sést hnappurinn ekki. */
+var SPURT=(function(){
+ const SLOD="https://spurdu-claude.gudnitho.workers.dev/",MAL2=window.MAL||"is",TAL={is:"is-IS",en:"en-GB",fr:"fr-FR",de:"de-DE"}[MAL2];
+ const opna=document.getElementById("spcOpna");if(!opna)return null;
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,ua=navigator.userAgent,
+  apple=/iP(hone|ad|od)/.test(ua)||(/Safari\//.test(ua)&&!/Chrom|Edg|Android/.test(ua));
+ let sample=null,leid="",hafnad=false,saga=[],stod="st0",hlust=null,stopp=null,ur=false,sidast=0,wav=false;
+ const mic='<svg class="m" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.7" y="2.6" width="6.6" height="11.6" rx="3.3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v3.4M8.6 21.4h6.8"/></svg><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.6"/></svg>';
+ opna.innerHTML=`<span class="spc-ic">${mic}</span><span class="spc-tx"><b>Spurðu Claude</b><small>Ýttu og talaðu</small></span><span class="spc-by" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>`;
+ const S=document.createElement("div");S.className="spc";S.id="spcBlad";S.hidden=true;S.setAttribute("role","dialog");S.setAttribute("aria-modal","true");S.setAttribute("aria-labelledby","spcHaus");
+ S.innerHTML=`<div class="spc-bak" data-x></div><div class="spc-k"><div class="spc-h"><b id="spcHaus">Spurðu Claude</b><button type="button" class="spc-x" data-x aria-label="Loka">✕</button></div>
+  <div class="spc-sp" id="spcSp" role="log" aria-live="polite"></div><div class="spc-d" id="spcD"></div>
+  <form class="spc-f" id="spcKf" hidden><label for="spcKo">Aðgangsorð hópsins</label><div><input id="spcKo" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="40"><button class="btn" type="button">Áfram</button></div></form>
+  <div class="spc-n"><button type="button" class="spc-m" id="spcM"><span class="spc-hr" aria-hidden="true"></span>${mic}</button><p id="spcSt" role="status"></p></div>
+  <form class="spc-f" id="spcF"><div><input id="spcT" type="text" maxlength="400" autocomplete="off" enterkeyhint="send" aria-label="Skrifaðu spurningu" placeholder="Skrifaðu spurningu"><button class="btn" type="button">Spyrja</button></div></form>
+  <p class="spc-v">Claude er gervigreind og getur haft rangt fyrir sér. Skiltið við lyftuna ræður. Svörin breyta engu í appinu.</p></div>`;
+ document.body.appendChild(S);
+ const q=i=>S.querySelector("#"+i),sp=q("spcSp"),M=q("spcM"),St=q("spcSt"),T=q("spcT"),D=q("spcD");
+ /* st0 kyrr → st1 opna hljóðnema → st2 hlusta → st3 skrifa niður → st4 hugsa → st5 svara → st0 */
+ const HV={st0:"Ýttu og talaðu",aftur:"Ýttu til að spyrja aftur",st1:"Opna hljóðnemann…",st2:"Ég hlusta… Ýttu til að ljúka.",st3:"Skrifa niður…",st4:"Hugsa…",st5:"Ýttu til að stöðva",skrifa:"Skrifaðu spurninguna hér fyrir neðan. Þú getur líka talað með hljóðnemanum á lyklaborðinu.",leyfa:"Leyfðu hljóðnemann ef síminn spyr.",athuga:"Augnablik…",rangt:"Þetta orð passaði ekki. Reyndu aftur.",lokad:"Hér er ekki hægt að tala. Opnaðu síðuna í Chrome til að nota röddina eða skrifaðu spurninguna."};
+ function stada(n,txt){stod=n;S.dataset.st=n;if(txt===VI.e_mic||txt===VI.e_daudur)hafnad=true;S.classList.toggle("ritun",leid==="texti"||hafnad);St.textContent=txt!==undefined?txt:n==="st0"?(sp.childElementCount?(leid==="texti"?"":HV.aftur):leid==="texti"?(sample?HV.lokad:HV.skrifa):HV.st0):HV[n];
+  M.hidden=leid==="texti"&&n==="st0";St.hidden=!St.textContent;M.setAttribute("aria-label",n==="st2"?"Ljúka spurningunni":n==="st0"?"Tala við Claude":"Stöðva");D.hidden=!/^st[012]$/.test(n)||!!sp.childElementCount||S.classList.contains("kodi")}
+ /* upphaf svarsins á alltaf að sjást, svo nýjasta spurningin er höfð efst. Skuggi neðst sýnir að meira er fyrir neðan */
+ const meira=()=>{sp.style.setProperty("--ne",sp.scrollHeight-sp.scrollTop-sp.clientHeight>12?"34px":"0px");sp.style.setProperty("--ef",sp.scrollTop>4?"26px":"0px")};
+ const nidur=()=>{const e=[...sp.querySelectorAll(".spc-q")].pop();sp.scrollTop=e?e.offsetTop-10:sp.scrollHeight;meira()};
+ sp.addEventListener("scroll",meira,{passive:true});
+ /* textinn verður að málsgreinum, punktum og númerum sem má hringja í. Aldrei túlkaður sem HTML */
+ function lina(el,t){const re=/(\+\d[\d\s]{7,17}\d|\b112\b)/g;let i=0,m;while(m=re.exec(t)){
+   /* 112 er neyðarnúmerið nema það sé hluti af tölu eða mælingu */
+   if(m[1]==="112"&&(/[\d.,:+-]\s?$/.test(t.slice(0,m.index))||/^(\s?(cm|mm|m|km|m.n|kr|€|%|°|x)(?![a-z\u00c0-\u024f])|[.,:]\d)/i.test(t.slice(m.index+3))))continue;
+   el.append(t.slice(i,m.index));const a=document.createElement("a");a.href="tel:"+m[1].replace(/[^\d+]/g,"");a.textContent=m[1];el.append(a);i=m.index+m[1].length}el.append(t.slice(i))}
+ function setja(el,txt){const hr=txt.replace(/\[\[[^\]]*(\]\]?)?/g,"").replace(/\*\*|^#+ /gm,"");el.textContent="";let ul=null;hr.split("\n").forEach(l=>{l=l.trim();if(!l){ul=null;return}const p=/^[•\-–]\s+/.test(l);
+   if(p){if(!ul){ul=document.createElement("ul");el.append(ul)}const li=document.createElement("li");lina(li,l.replace(/^[•\-–]\s+/,""));ul.append(li)}else{ul=null;const e=document.createElement("p");lina(e,l);el.append(e)}})}
+ const FL={idag:"Í dag",dagskra:"Dagskrá",heim:"Leiðsögn",vedur:"Veður",lyftur:"Lyftur & myndavélar",veitingar:"Matur & Après",marielle:"Hotel Marielle",svaedid:"Svæðið",laera:"Læra á svæðið",hopur:"Hópurinn",pakk:"Pakklisti"};
+ function flipi(el,txt){const m=/\[\[(\w+)\]\]/.exec(txt),t=m&&FL[m[1]]&&m[1];if(!t)return;const b=document.createElement("button");b.type="button";b.className="spc-fl";b.textContent=FL[t]+" →";
+  b.addEventListener("click",()=>{loka();showTab(t);const w=document.querySelector(".wrap");if(w)scrollTo({top:w.offsetTop-8,behavior:"smooth"})});el.append(b)}
+ function baeta(c,t){const d=document.createElement("div");d.className=c;d.textContent=t||"";sp.append(d);nidur();return d}
+ /* það sem breytist: klukkan, dagurinn, svæðin sem eru valin núna og veðrið */
+ function nuna(vedur){const d=parisDate(),ix=DAYS.findIndex(x=>x.date===d),w=typeof wxData!=="undefined"&&wxData,m=parisNow();
+  const o={dags:d,vikudagur:new Date(d+"T12:00:00Z").toLocaleDateString("en",{weekday:"long",timeZone:"UTC"}),klukkan:String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+  if(ix>=0)o.dagur_ferdar=(ix+1)+"/"+DAYS.length;else if(d>DAYS[DAYS.length-1].date)o.ferdin="buin";else o.dagar_i_brottfor=Math.round((Date.parse(DAYS[0].date)-Date.parse(d))/864e5);
+  o.skidadagar=DAYS.filter(x=>x.zone==="SKI").map(x=>({dags:x.date,svaedi:areaOf(x).chip,stada:planShared[x.id]?"valid_fyrir_hopinn":planLocal[x.id]?"valid_i_thessum_sima":x.free?"frjalst_val_hugmynd":"tillaga"}));
+  if(vedur&&w)o.vedur=Object.assign({},w,{sources:undefined,hist:undefined});return o}
+ const net=()=>navigator.onLine!==false;
+ const VI={e_net:"Ekkert netsamband. Reyndu aftur þegar netið er komið. Dagskráin og leiðsögnin virka án nets.",e_margar:"Of margar spurningar í einu. Reyndu aftur eftir smá stund.",e_kvoti:"Claude-kvótinn á þessum reikningi er búinn í bili.",e_neitar:"Claude getur ekki svarað þessu.",e_annad:"Ekki náðist í Claude. Reyndu aftur.",e_samband:"Ekki náðist samband. Netið gæti verið of veikt hér. Reyndu aftur.",e_leyfi:"Claude fékk ekki leyfi til að svara hér.",
+  e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
+ class Villa extends Error{constructor(k){super(k);this.k=k}}
+ /* leið 1: claude.ai */
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-77.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
+  const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
+  try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}
+  catch(e){const c=e&&e.code;throw new Villa(c==="cancelled"?"e_haett":c==="rate_limited"?(e.reason==="usage_limit"?"e_kvoti":"e_margar"):c==="refused"?"e_neitar":/^(not_granted|sampling_disabled|not_declared|capability)/.test(c||"")?"e_leyfi":net()?"e_annad":"e_net")}}
+ /* leið 2: milliþjónn útgefna appsins */
+ async function viaThjon(b,skrifa,signal,heyrt){let r,tm=0;
+  /* á veiku neti er ekki beðið endalaust: 35 sek eftir svari og 25 sek á milli orða */
+  const ac=new AbortController(),vakt=s=>{clearTimeout(tm);if(s)tm=setTimeout(()=>ac.abort(),s*1000)},slitnadi=()=>{vakt(0);return new Villa(signal.aborted?"e_haett":net()?"e_samband":"e_net")};signal.addEventListener("abort",()=>ac.abort());vakt(35);
+  try{r=await fetch(SLOD,{method:"POST",signal:ac.signal,headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({kodi:store.get("vt-spc",""),mal:MAL2,nuna:nuna(false),saga},{spurning:b.spurning,hljod:b.hljod,gerd:b.gerd}))})}catch(e){throw slitnadi()}
+  if(!r.ok){vakt(0);let v={};try{v=await r.json()}catch(e){}throw new Villa(r.status===401?"e_kodi":r.status===429?"e_margar":"e_"+(v.villa||"annad"))}
+  const R=r.body.getReader(),U=new TextDecoder();let buf="",ut="",til="";
+  try{for(;;){vakt(25);const{value,done}=await R.read();if(done)break;buf+=U.decode(value,{stream:true}).replace(/\r/g,"");let i;
+   while((i=buf.indexOf("\n\n"))>=0){const l=buf.slice(0,i).split("\n").filter(x=>x.startsWith("data:")).map(x=>x.slice(5)).join("");buf=buf.slice(i+2);if(!l)continue;let e;try{e=JSON.parse(l)}catch(x){continue}
+    if(e.type==="tal")heyrt(e.text);else if(e.type==="content_block_delta"&&e.delta&&e.delta.type==="text_delta"){ut+=e.delta.text;skrifa(ut)}else if(e.type==="message_delta"&&e.delta)til=e.delta.stop_reason||til;else if(e.type==="error")throw new Villa(/rate|overload/.test((e.error||{}).type||"")?"e_margar":"e_annad")}}}
+  catch(e){if(e instanceof Villa){vakt(0);throw e}throw slitnadi()}
+  vakt(0);if(til==="refusal")throw new Villa("e_neitar");if(!ut.trim())throw new Villa("e_annad");return ut}
+ /* ef netið bregst er spurningin geymd, svo enginn þurfi að endurtaka hana */
+ function aftur(b,el){const t=document.createElement("button");t.type="button";t.className="spc-fl spc-af";t.textContent="Reyna aftur";t.addEventListener("click",()=>{if(stopp||hlust||stod!=="st0")return;el.concat(t).forEach(x=>x&&x.remove());spyrja(b)});sp.append(t);D.hidden=true;nidur()}
+ async function spyrja(b){if(stod==="st4"||stod==="st5")return;if(!sample&&!SLOD)return stada("st0",VI.e_leyfi);if(b.spurning){b.spurning=b.spurning.trim().slice(0,400);if(!b.spurning)return stada("st0",VI.e_ekkert)}
+  sp.querySelectorAll(".spc-af").forEach(x=>x.remove());if(!net()){const q=b.spurning?baeta("spc-q",b.spurning):null;stada("st0",VI.e_net);aftur(b,[q]);return}
+  if(Date.now()-sidast>6e5)saga=[];
+  let sv=null,Q=b.spurning?baeta("spc-q",b.spurning):null,spurt=b.spurning||"";const ac=new AbortController();stopp=()=>ac.abort();stada(b.hljod?"st3":"st4");
+  const syna=t=>{if(!sv){sv=baeta("spc-a");sv.setAttribute("aria-busy","true");stada("st5")}setja(sv,t);nidur()},heyrt=t=>{spurt=t;Q=baeta("spc-q",t);stada("st4")};
+  try{const t=sample?await viaClaude(b,syna,ac.signal):await viaThjon(b,syna,ac.signal,heyrt);syna(t);sv.removeAttribute("aria-busy");flipi(sv,t);nidur();saga.push([spurt.slice(0,400),t.replace(/\[\[\w*\]\]/g,"").trim().slice(0,900)]);saga=saga.slice(-3);sidast=Date.now();stada("st0")}
+  catch(e){const k=e instanceof Villa?e.k:"e_annad";if(!(e instanceof Villa))console.error(e);
+   if(k==="e_haett")stada("st0");else if(k==="e_ekkert"&&b.v&&b.v.daud)daudur();else if(k==="e_kodi"){if(Q)Q.remove();const o=store.get("vt-spc","");store.set("vt-spc","");kodi(b,o)}
+   else if(k==="e_snid"&&b.blob&&!wav){wav=true;stopp=null;return senda(b.blob,b.v)}
+   else if(k==="e_leyfi"){sample=null;if(!SLOD)opna.hidden=true;stada("st0",VI.e_leyfi)}else{stopp=null;stada("st0",VI[k]||VI.e_annad);if(/^e_(net|samband|margar|annad)$/.test(k))aftur(spurt?{spurning:spurt}:b,[Q,sv])}}
+  stopp=null}
+ /* hnappurinn og Enter eru tengd beint, svo þetta virki líka í römmum sem loka fyrir eyðublöð */
+ const senda1=(id,g)=>{const f=q(id),i=f.querySelector("input");f.addEventListener("submit",e=>{e.preventDefault();g()});f.querySelector("button").addEventListener("click",g);i.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();g()}})};
+ /* Enginn þarf að slá neitt inn. Ef Guðni lokar þjóninum með aðgangsorði (KODI) biður appið um það einu sinni í hverjum síma */
+ let bida=null;function kodi(b,rangt){bida=b;q("spcKf").hidden=false;S.classList.add("kodi");stada("st0",rangt?HV.rangt:"Sláðu inn aðgangsorðið. Það þarf bara einu sinni.");q("spcKo").focus()}
+ let athugar=false;senda1("spcKf",async()=>{const v=q("spcKo").value.trim().toLowerCase();if(!v||athugar)return;if(!net())return stada("st0",VI.e_net);
+  /* orðið er athugað strax, svo enginn tali til einskis */
+  athugar=true;stada("st0",HV.athuga);let r=null;try{r=await fetch(SLOD,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({kodi:v,profa:1})})}catch(e){}athugar=false;if(S.hidden||!S.classList.contains("kodi"))return;
+  if(!r||!r.ok)return stada("st0",!r?(net()?VI.e_samband:VI.e_net):r.status===401?HV.rangt:r.status===429?VI.e_margar:VI.e_annad);
+  store.set("vt-spc",v);q("spcKo").blur();q("spcKf").hidden=true;S.classList.remove("kodi");const b=bida;bida=null;if(b)spyrja(b);else{stada("st0");hlusta()}});
+ /* talið: talgreining vafrans (Android) eða upptaka sem milliþjónninn skrifar niður (iPhone) */
+ function hlustaSR(){const r=new SR();let t="",vi="",el=null;r.lang=TAL;r.interimResults=true;r.continuous=false;r.maxAlternatives=1;stada("st1");abending(r);
+  const ti=setTimeout(()=>{try{r.stop()}catch(e){}setTimeout(()=>{if(hlust!==r)return;hlust=null;leid=SLOD&&!sample&&upptaka()?"mr":"texti";stada("st0")},2500)},25000);
+  r.onaudiostart=r.onstart=()=>{hafnad=false;if(hlust===r)stada("st2")};
+  r.onresult=e=>{t="";for(let i=0;i<e.results.length;i++){const x=e.results[i][0].transcript.trim();t=x.toLowerCase().startsWith(t.toLowerCase())?x:(t+" "+x).trim()}if(!el){el=baeta("spc-q bid");D.hidden=true}el.textContent=t;nidur()};
+  r.onerror=e=>{vi=e.error||"e_annad"};
+  r.onend=()=>{clearTimeout(ti);if(el)el.remove();if(hlust!==r)return;hlust=null;
+   if(t)return spyrja({spurning:t});
+   if(/not-allowed|audio-capture/.test(vi)&&!sample){stada("st0",VI.e_mic);return}
+   if(/not-allowed|service|audio-capture|language|network/.test(vi)){if(SLOD&&!sample&&upptaka()){leid="mr";stada("st0");return}if(vi==="network"&&!net()){stada("st0",VI.e_net);return}leid="texti";stada("st0");T.focus();return}
+   stada("st0",vi==="aborted"?undefined:VI.e_ekkert)};
+  hlust=r;try{r.start()}catch(e){hlust=null;leid="texti";stada("st0")}}
+ const AC=window.AudioContext||window.webkitAudioContext,upptaka=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.MediaRecorder||AC));
+ function abending(h){setTimeout(()=>{if(hlust===h&&!h.leyft&&stod==="st1")St.textContent=HV.leyfa},1200)}
+ /* Í appi á heimaskjá iPhone getur hljóðneminn skilað dauðri rás þegar hann er opnaður í annað sinn. Í þeim símum (vt-spc-g) er rásinni haldið opinni á meðan appið er á skjánum */
+ let ras=null;const sleppa=()=>{if(ras)ras.getTracks().forEach(t=>t.stop());ras=null},
+  lifir=s=>{const t=s&&s.getAudioTracks()[0];return!!t&&t.readyState==="live"&&!t.muted};
+ function daudur(){if(apple)store.set("vt-spc-g",1);stada("st0",VI.e_daudur)}
+ async function opnaMic(){if(lifir(ras))return ras;sleppa();const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}),t=s.getAudioTracks()[0];ras=s;
+  if(t&&t.muted)await new Promise(j=>{const x=setTimeout(j,700);t.addEventListener("unmute",()=>{clearTimeout(x);j()},{once:true})});return s}
+ /* Upptakan er gerð á tvo vegu í einu: MediaRecorder (lítil skrá) og hrátt hljóð til vara, því MediaRecorder bregst stundum í appi á heimaskjá */
+ async function hlustaMR(){const h={},ac=AC?new AC():null,vekja=()=>{if(ac&&ac.state!=="running"&&ac.resume)ac.resume().catch(()=>{})};hlust=h;stada("st1");abending(h);vekja();
+  let m=null,B=[],P=[],an=null,bf,ut=[],heyrdi=0,thogn=0,golf=.012,n=0,t0=Date.now();
+  const slita=()=>{ut.forEach(x=>{x.onaudioprocess=null;try{x.disconnect()}catch(e){}});ut=[];an=null;if(m){m.ondataavailable=m.onstop=null;try{if(m.state!=="inactive")m.stop()}catch(e){}}m=null},
+   buid=()=>{clearInterval(h.ti);clearTimeout(h.lok);slita();if(!(apple&&store.get("vt-spc-g",0)))sleppa();if(ac)ac.close().catch(()=>{});M.style.removeProperty("--hl")},
+   styrkur=()=>{if(!an||ac.state!=="running")return-1;an.getFloatTimeDomainData(bf);let x=0;for(let i=0;i<bf.length;i++)x+=bf[i]*bf[i];return Math.sqrt(x/bf.length)};
+  function taka(st){B=[];P=[];if(ac)try{const s=ac.createMediaStreamSource(st),a=ac.createAnalyser(),p=ac.createScriptProcessor(4096,1,1);a.fftSize=1024;bf=new Float32Array(1024);p.onaudioprocess=e=>P.push(new Float32Array(e.inputBuffer.getChannelData(0)));s.connect(a);s.connect(p);p.connect(ac.destination);ut=[s,a,p];an=a}catch(e){console.error(e)}
+   if(window.MediaRecorder)try{const o=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"],ty=(apple?["audio/mp4"].concat(o):o).find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x));
+    m=new MediaRecorder(st,ty?{mimeType:ty,audioBitsPerSecond:32000}:{});m.ondataavailable=e=>{if(e.data&&e.data.size)B.push(e.data)};m.onstop=klara;m.start()}catch(e){console.error(e);m=null}}
+  function klara(){if(h.lokid)return;h.lokid=true;const sek=(Date.now()-t0)/1000,gerd=m&&m.mimeType||"audio/mp4",sr=ac&&ac.sampleRate,maelt=n>0;buid();if(hlust!==h)return;hlust=null;
+   const hratt=P.some(x=>x.some(y=>y!==0)),bl=new Blob(B,{type:gerd}),v={P:hratt?P:null,sr,daud:maelt&&!hratt};
+   if(!heyrdi&&hratt)return stada("st0",VI.e_ekkert);
+   /* alger þögn í skránni þýðir að hljóðneminn er dauður. Þá er ekkert sent */
+   if(bl.size>=Math.max(400,sek*(v.daud?1200:250)))return senda(bl,v);
+   if(hratt)return senda(null,v);daudur()}
+  h.stop=()=>{if(m&&m.state!=="inactive"){h.lok=setTimeout(klara,1500);try{m.stop()}catch(e){klara()}}else klara()};h.abort=()=>{h.lokid=true;if(hlust===h)hlust=null;buid()};
+  try{for(let i=0;i<2;i++){const st=await opnaMic();h.leyft=1;if(hlust!==h)return h.lokid||h.abort();vekja();t0=Date.now();taka(st);
+    /* „Ég hlusta“ kemur ekki fyrr en hljóð berst í raun. Þögul rás er opnuð aftur einu sinni */
+    let s=-1;for(let k=0;k<18&&s<=0;k++){await new Promise(j=>setTimeout(j,50));if(hlust!==h)return h.lokid||h.abort();s=styrkur()}
+    if(s!==0||i)break;slita();sleppa()}}
+  catch(e){console.error(e);if(hlust!==h)return h.lokid||buid();h.lokid=true;hlust=null;buid();return stada("st0",VI.e_mic)}
+  if(!m&&!ut.length){h.abort();return stada("st0",VI.e_mic)}
+  /* þögn í 1,4 sek eftir að eitthvað heyrðist lýkur upptökunni, annars hámark 20 sek. Ef ekki er hægt að mæla hljóðið er ýtt til að ljúka */
+  const t1=Date.now();h.ti=setInterval(()=>{const s=Date.now()-t1,x=styrkur();if(x>=0){n++;if(x>0)h.hljod=1;else if(!h.hljod&&s>3500)return h.stop();if(n<5)golf=Math.max(.006,Math.min(.03,x*1.3));M.style.setProperty("--hl",Math.min(1,x*9).toFixed(2));if(x>Math.max(.012,golf*2)){heyrdi++;thogn=0}else thogn+=100;
+    if(heyrdi>1&&thogn>1400)return h.stop();if(!heyrdi&&s>8000)return h.stop()}else{vekja();if(s>1500)heyrdi=1}if(s>20000)h.stop()},100);
+  hafnad=false;stada("st2")}
+ const b64=b=>new Promise((j,n)=>{const f=new FileReader();f.onload=()=>j(String(f.result).split(",")[1]||"");f.onerror=()=>n(new Villa("e_annad"));f.readAsDataURL(b)});
+ /* 16 kHz WAV, úr hráa hljóðinu eða úr skránni ef þjónninn las ekki snið hennar */
+ async function iWav(b,v){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;let a;
+  if(v&&v.P){let i=0;a=new OC(1,1,16000).createBuffer(1,v.P.reduce((s,x)=>s+x.length,0),v.sr);const d=a.getChannelData(0);v.P.forEach(x=>{d.set(x,i);i+=x.length})}else{const t=new AC();a=await t.decodeAudioData(await b.arrayBuffer());t.close()}
+  const o=new OC(1,Math.ceil(a.duration*16000),16000),s=o.createBufferSource();s.buffer=a;s.connect(o.destination);s.start();const x=(await o.startRendering()).getChannelData(0),w=new DataView(new ArrayBuffer(44+x.length*2)),c=(i,t)=>{for(let k=0;k<t.length;k++)w.setUint8(i+k,t.charCodeAt(k))};
+  c(0,"RIFF");w.setUint32(4,36+x.length*2,true);c(8,"WAVEfmt ");w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,16000,true);w.setUint32(28,32000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);c(36,"data");w.setUint32(40,x.length*2,true);for(let i=0;i<x.length;i++)w.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true);return new Blob([w.buffer],{type:"audio/wav"})}
+ async function senda(blob,v){stada("st3");try{const s=!blob||wav?await iWav(blob,v):blob;stod="st0";await spyrja({hljod:await b64(s),gerd:s.type,blob:blob||s,v})}catch(e){console.error(e);stada("st0",VI.e_annad)}}
+ function hlusta(){if(leid==="texti"){T.focus();return}T.blur();if(leid==="mr")hlustaMR();else hlustaSR()}
+ M.addEventListener("click",()=>{if(stod==="st2"&&hlust){hlust.stop();return}if(stod==="st1"&&hlust){const h=hlust;hlust=null;try{h.abort()}catch(e){}stada("st0");return}if(stopp){stopp();return}if(stod==="st0")hlusta()});
+ senda1("spcF",()=>{const t=T.value.trim();if(!t||stopp)return;if(hlust){const h=hlust;hlust=null;try{h.abort()}catch(x){}}T.value="";T.blur();spyrja({spurning:t})});
+ /* dæmin fylgja ferðinni */
+ function daemi(){const d=parisDate(),m=parisNow(),x=DAYS.find(x=>x.date===d);return d<DAYS[0].date?["Hvenær eigum við að mæta á flugvöllinn?","Hverju má ég ekki gleyma heima?","Hvernig er snjórinn í Val Thorens?"]:!x||x.date===DAYS[7].date?["Hvenær fer rútan á flugvöllinn?","Hvað er langt á milli fluganna?"]:x.zone!=="SKI"?["Hvenær getum við innritað okkur?","Hvað á ég að gera ef ég fæ hausverk?","Hvernig verður veðrið á morgun?"]:m<14*60?["Hvenær þurfum við að leggja af stað heim?","Hvar borðum við í hádeginu?","Er von á nýjum snjó?"]:m<17*60?["Hvenær fer síðasta lyftan heim?","Hvernig kemst ég heim á Marielle?","Hvar er après í dag?"]:["Klukkan hvað er kvöldmaturinn?","Hvernig verður veðrið á morgun?","Hvert er best að fara á morgun?"]}
+ function daemiHTML(){D.textContent="";daemi().forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.addEventListener("click",()=>{if(hlust){const h=hlust;hlust=null;try{h.abort()}catch(e){}}if(!stopp)spyrja({spurning:t})});D.append(b)})}
+ const vv=window.visualViewport,kb=()=>{if(!vv||S.hidden)return;S.style.setProperty("--kb",Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+"px")};if(vv){vv.addEventListener("resize",kb);vv.addEventListener("scroll",kb)}
+ let ytt=false;
+ function opnast(){if(!S.hidden)return;S.hidden=false;document.documentElement.classList.add("spc-op");daemiHTML();stada("st0");kb();ytt=false;if(!apple)try{history.pushState({spc:1},"");ytt=true}catch(e){}if(sample)fraedi().catch(()=>{});
+  if(leid!=="texti")hlusta();else if(matchMedia("(hover:hover)").matches)T.focus()}
+ function loka(pop){if(S.hidden)return;const h=hlust;hlust=null;if(h)try{h.abort()}catch(e){}if(stopp){stopp();stopp=null}S.hidden=true;S.classList.remove("kodi");q("spcKf").hidden=true;bida=null;document.documentElement.classList.remove("spc-op");stod="st0";if(pop!==true&&ytt&&history.state&&history.state.spc){ur=true;history.back()}ytt=false;opna.focus({preventScroll:true})}
+ addEventListener("popstate",()=>{if(ur){ur=false;return}if(!S.hidden)loka(true)});
+ S.addEventListener("click",e=>{if(e.target.closest("[data-x]"))loka()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!S.hidden)loka()});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)return;if(hlust){const h=hlust;hlust=null;try{h.abort()}catch(e){}stada("st0")}sleppa()});
+ opna.addEventListener("click",opnast);
+ async function kveikja(){
+  if(window.claude&&window.claude.use){try{sample=await window.claude.use("sample")}catch(e){}if(sample){let s="";try{const p=await window.claude.use("permissions");s=p?await p.state("speech"):""}catch(e){}leid=SR&&!/unavailable|denied/.test(String(s))?"sr":"texti"}}
+  if(!sample){if(!SLOD)return;leid=SR&&!apple?"sr":upptaka()?"mr":SR?"sr":"texti"}
+  if(leid==="texti")opna.querySelector("small").textContent="Svör um allt í ferðinni";opna.hidden=false}
+ kveikja();
+ return{opna:opnast,loka,nuna}})();
 function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go]").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===t||(b.dataset.go==="more"&&["apres","veitingar","marielle","hopur","svaedid","laera","slopes","pakk","lyftur"].includes(t))?"page":"false")})}
 (function(){const sh=document.getElementById("msheet");
  const open=()=>{sh.hidden=false;const f=sh.querySelector(".msheet-grid button");if(f)f.focus()},close=()=>{sh.hidden=true};

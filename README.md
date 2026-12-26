@@ -9,7 +9,7 @@ Opna: https://gudnitho.github.io/VT27/
 ## Útlit
 VT27-skiltið stendur í snjónum fyrir framan raunverulegt þorpið og Aiguille de Péclet, í fjórum birtum: morgunn, dagur, sólsetur og kvöld. Birtan fylgir klukkunni í Val Thorens nema notandinn velji sjálfur undir „Meira“; valið geymist í símanum (`vt-look`). Birturnar eru CSS-breytur undir `html[data-look="…"]`; svið forsíðunnar (`svid-*.webp`), hausar undirsíðna (`haus-*.webp`), letrið (`letur-mona-1.woff2`) og vélin (`utlit-1.js`) eru geymd með appinu svo allt virki án nets. Merkið er í lögum í `merki-1.js` fyrir opnunina og sú skrá er aðeins sótt þegar appið er opnað af heimaskjá.
 
-Gamla útlitið er í `gamla.html` (með `mal-xx-76g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
+Gamla útlitið er í `gamla.html` (með `mal-xx-77g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
 
 ## Leiðsagnarkortin
 `kort-vel-5.js` teiknar kortin í skjákorti símans (WebGL2) úr `kort-gogn-4.js` (brekkur, lyftur og hús), `kort-haed-1.png` (hæðir, 20 m), `kort-form-1.webp` (smáform landsins úr mælingum IGN, 6 m), `kort-thekja-1.webp` (skógur, klettar, brekkur og himinsýn), `kort-fjaer-1.png` (fjöllin í fjarska), `kort-tre-1.webp` (tré) og `kort-madur-1.png` (leiðsögumaðurinn). Birtan fylgir útlitinu (morgunn, dagur, sólsetur, kvöld). Ráði sími ekki við nýju vélina tekur `kort-vel-4.js` með `kort-snjor-1.webp` sjálfkrafa við. Þegar kortaskrá er breytt fær hún nýtt númer í heitinu, því síminn geymir kortin milli útgáfa.
@@ -20,3 +20,8 @@ Gamla útlitið er í `gamla.html` (með `mal-xx-76g.js`). Notandinn velur það
 Tékklistinn (`vt-tekk`) er geymdur í hverjum síma fyrir sig. Hann hreinsast ef tímum dagsins er breytt.
 
 „Er gott að fara til Courchevel?“ (`MAT`) sækir spá Open-Meteo fyrir Saulire og Côte Brune og metur vind, skyggni, snjókomu, kulda, lyftustöðu og tíma dags. Mörkin fyrir vind eru 45 km/klst (fyrirvari) og 65 (mælt á móti). Án nets er síðasta spá notuð (`vt-cospa`), annars dagsspáin í `wx.json`. Ef `wx.json` inniheldur `courchevel: {date, text, at}` fyrir daginn birtist sá texti líka.
+
+## Spurðu Claude
+Hnappurinn efst í „Í dag“ (`SPURT`) tekur við tali, sendir spurninguna til Claude og sýnir svarið sem hreinan texta. Claude fær engin verkfæri, svo svarið getur engu breytt. Á Android sér vafrinn um að skrifa talið niður; á iPhone er stutt upptaka send á milliþjóninn (Cloudflare Workers, `spurdu-claude`), sem skrifar hana niður, geymir lykilinn að Claude og vistar ekkert. Enginn þarf að slá neitt inn. Ef leyndarmálið `KODI` er sett á milliþjóninn biður appið hvern síma einu sinni um það orð (`vt-spc`).
+
+`claude.txt` er það sem Claude veit: reglurnar um svörin og gögn ferðarinnar, tekin úr appinu sjálfu við smíði. Milliþjónninn sækir hana og `wx.json` héðan, svo **þegar efni appsins breytist þarf að smíða `claude.txt` aftur**. Símanúmer og nöfn fólksins í hópnum eru viljandi ekki í henni.
