@@ -9,7 +9,14 @@ Opna: https://gudnitho.github.io/VT27/
 ## Útlit
 VT27-skiltið stendur í snjónum fyrir framan raunverulegt þorpið og Aiguille de Péclet, í fjórum birtum: morgunn, dagur, sólsetur og kvöld. Birtan fylgir klukkunni í Val Thorens nema notandinn velji sjálfur undir „Meira“; valið geymist í símanum (`vt-look`). Birturnar eru CSS-breytur undir `html[data-look="…"]`; svið forsíðunnar (`svid-*.webp`), hausar undirsíðna (`haus-*.webp`), letrið (`letur-mona-1.woff2`) og vélin (`utlit-1.js`) eru geymd með appinu svo allt virki án nets. Merkið er í lögum í `merki-1.js` fyrir opnunina og sú skrá er aðeins sótt þegar appið er opnað af heimaskjá.
 
-Gamla útlitið er í `gamla.html` (með `mal-xx-75g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
+Gamla útlitið er í `gamla.html` (með `mal-xx-76g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
 
 ## Leiðsagnarkortin
 `kort-vel-5.js` teiknar kortin í skjákorti símans (WebGL2) úr `kort-gogn-4.js` (brekkur, lyftur og hús), `kort-haed-1.png` (hæðir, 20 m), `kort-form-1.webp` (smáform landsins úr mælingum IGN, 6 m), `kort-thekja-1.webp` (skógur, klettar, brekkur og himinsýn), `kort-fjaer-1.png` (fjöllin í fjarska), `kort-tre-1.webp` (tré) og `kort-madur-1.png` (leiðsögumaðurinn). Birtan fylgir útlitinu (morgunn, dagur, sólsetur, kvöld). Ráði sími ekki við nýju vélina tekur `kort-vel-4.js` með `kort-snjor-1.webp` sjálfkrafa við. Þegar kortaskrá er breytt fær hún nýtt númer í heitinu, því síminn geymir kortin milli útgáfa.
+
+## Dagskráin
+`AREAS` eru dagarnir sex (tímar og texti), `frame()` bætir morgni og kvöldi við alla daga og `PLANS` eru sömu leiðir fyrir kortið. Í `PLANS` eru stoppin með: `d1100+25` er drykkjarpása kl. 11:00 í 25 mín, `m1400+60` hádegismatur, `f1600` frjáls tími til kl. 16 og `a1645+20` après þar til farið er niður kl. 16:45. Klukkan í spilaranum er reiknuð út frá þessu og opnunartíma lyftanna (`aaetlun`). **Breytist dagskráin þarf að breyta bæði `AREAS` og `PLANS`.** Hver dagur endar á frjálsum tíma í Val Thorens sem er svigrúmið ef eitthvað tefst.
+
+Tékklistinn (`vt-tekk`) er geymdur í hverjum síma fyrir sig. Hann hreinsast ef tímum dagsins er breytt.
+
+„Er gott að fara til Courchevel?“ (`MAT`) sækir spá Open-Meteo fyrir Saulire og Côte Brune og metur vind, skyggni, snjókomu, kulda, lyftustöðu og tíma dags. Mörkin fyrir vind eru 45 km/klst (fyrirvari) og 65 (mælt á móti). Án nets er síðasta spá notuð (`vt-cospa`), annars dagsspáin í `wx.json`. Ef `wx.json` inniheldur `courchevel: {date, text, at}` fyrir daginn birtist sá texti líka.

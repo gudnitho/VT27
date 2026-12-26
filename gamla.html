@@ -1453,6 +1453,60 @@ html.wl-open{overflow:hidden}
 .ddsnow{position:fixed;inset:0;z-index:99990;pointer-events:none}
 /* 3 fróðleiksmolar */
 #factBox{perspective:1100px}
+/* ===== tékklisti dagsins ===== */
+.tekk-h{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px;margin:0 0 8px}.tekk-h>.tekk-n{grid-row:2;grid-column:1/-1}
+.tekk-h.id-tlh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0}.tekk-h.id-tlh>b{font:inherit;text-transform:inherit}.tekk-h.id-tlh>.tekk-n,.tekk-h.id-tlh>.tekk-x{letter-spacing:0;text-transform:none}.tekk-h.id-tlh>.tekk-n{color:#4A6079;font:500 13px/1.2 var(--body)}.tekk-h.id-tlh>.tekk-x{color:#0B4A8F;font-size:13px}
+.tekk-h>b{font:900 24px/1.1 var(--poster);text-transform:uppercase}
+.tekk-n{color:var(--muted);font-size:14px}.tekk-h.id-tlh>.tekk-n{margin-right:auto}
+.tekk-x{all:unset;box-sizing:border-box;cursor:pointer;font:700 14px/1.2 var(--display);color:var(--glacier);padding:12px 0 12px 12px;margin:-12px 0}
+.tekk-x[hidden]{display:none}.tekk-x:focus-visible{outline:3px solid var(--accent);border-radius:8px}
+ol[data-tekk]>li{cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative}
+ol.timeline[data-tekk]>li{grid-template-columns:56px 28px 1fr;gap:10px}
+ol.id-tl[data-tekk]>li{grid-template-columns:46px 28px 1fr auto;gap:9px;align-items:start}
+.tk{all:unset;box-sizing:border-box;position:relative;-webkit-tap-highlight-color:transparent;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 38%,transparent);display:grid;place-items:center;cursor:pointer;transition:background .16s,box-shadow .16s;margin-top:-1px}
+.id-tl .tk{box-shadow:inset 0 0 0 2px #93A9C2;margin-top:-2px}
+.tk::after{content:"";position:absolute;inset:-9px}
+.tk svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .2s ease-out}
+.tk[aria-checked="true"],.id-tl .tk[aria-checked="true"]{background:#15935A;box-shadow:none}.tk[aria-checked="true"] svg{stroke-dashoffset:0}
+.tk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+li.just>.tk{animation:tkpop .38s cubic-bezier(.3,1.7,.5,1)}@keyframes tkpop{0%{transform:scale(.72)}60%{transform:scale(1.16)}100%{transform:none}}
+ol[data-tekk]>li.buid{opacity:1}ol[data-tekk]>li.buid>:not(.tk),ol[data-tekk]>li.past>:not(.tk){opacity:.5}
+.id-tl[data-tekk]>li.past{opacity:1}
+ol.timeline[data-tekk]>li.next{background:color-mix(in srgb,var(--accent) 13%,transparent);border-radius:14px;margin:2px -10px;padding:10px;border-top-color:transparent}
+ol.timeline[data-tekk]>li.next+li{border-top-color:transparent}
+em.tk-n{font:700 12px/1.3 var(--display);font-style:normal;color:var(--accent);white-space:nowrap}
+.id-tl em.tk-n{color:#C2410C}
+ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next .d strong{padding-right:92px}
+@media (prefers-reduced-motion:reduce){li.just>.tk{animation:none}.tk svg{transition:none}}
+/* ===== mat á aðstæðum í Courchevel ===== */
+.comat h3{margin:0 0 10px}
+.cm-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cm-b .btn{text-align:center;padding:13px 10px;background:var(--chip);color:var(--ink);min-height:52px;font-size:15px;text-wrap:balance}
+.cm-b .btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}.cm-b .btn:disabled{opacity:.7;cursor:default}
+.cm-w{margin:14px 0 2px;color:var(--muted)}
+.cm-r{margin-top:16px;--l0:#15935A;--l1:#D07A00;--l2:#D43A2F;--lx:#5C7FA8}
+.cm-t{display:flex;align-items:center;gap:12px}
+.cm-t small{display:block;color:var(--muted);font-size:14px;line-height:1.3}.cm-t b{display:block;font:700 21px/1.18 var(--display);letter-spacing:-.005em;margin-top:2px}
+.cm-r i{flex:0 0 auto;display:grid;place-items:center;border-radius:50%;width:24px;height:24px;background:var(--lx)}.cm-r i.l0{background:var(--l0)}.cm-r i.l1{background:var(--l1)}.cm-r i.l2{background:var(--l2)}
+.cm-r i svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.cm-t>i{width:46px;height:46px}.cm-t>i svg{width:29px;height:29px;stroke-width:3}
+.cm-s{margin:10px 0 0;font-size:16px}
+.cm-k{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 4px}
+.cm-k>div{display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--chip);border-radius:14px;padding:9px 4px 9px;min-width:0}
+.cm-k small{color:var(--muted);font-size:12.5px;line-height:1.2;font-variant-numeric:tabular-nums}.cm-k svg{width:38px;height:38px;overflow:visible}
+.cm-k b{font:700 17px/1.15 var(--display);font-variant-numeric:tabular-nums}.cm-k span{font:700 14px/1.2 var(--display);font-variant-numeric:tabular-nums;color:var(--muted);border-radius:8px;padding:2px 7px;margin-top:2px}
+.cm-k span.l1{background:var(--l1);color:#fff}.cm-k span.l2{background:var(--l2);color:#fff}
+.cm-k p{grid-column:1/-1;margin:1px 2px 0;color:var(--muted);font-size:13px;line-height:1.35}
+.box ul.cm-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cm-l li{display:flex;gap:10px;align-items:flex-start;margin:0}.cm-l li i{margin-top:-1px}.cm-l li span{min-width:0;line-height:1.42}.cm-l li b{display:block;font-weight:700;line-height:1.35}
+.cm-h{margin:14px 0 0;border-radius:14px;padding:12px 14px;background:var(--chip);line-height:1.45}.cm-h b{display:block;font-weight:700}
+.cm-r>.note{margin:12px 0 0}
+/* ===== leigubílar ===== */
+.taxar p{margin:0}.box.taxar ul{list-style:none;margin:8px 0 0;padding:0}
+.taxar li{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:12px 0;margin:0;border-top:1px solid var(--line)}
+.taxar li b{font-weight:700;line-height:1.3}.taxar li small{grid-column:1/-1;color:var(--muted);font-size:14px;line-height:1.4}.taxar li small:nth-of-type(2){grid-column:1}
+.box.taxar .note{margin:4px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.rs-lunch{white-space:nowrap}
 /* 4 Í dag: lína að „núna“ */
 .id-tl.has-rail{position:relative;padding-left:22px}
 .id-rail{position:absolute;left:6px;width:3px;border-radius:2px;background:#D6E1EC}
@@ -1713,7 +1767,7 @@ html.wl-open{overflow:hidden}
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="75g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="76g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -1803,11 +1857,12 @@ html.wl-open{overflow:hidden}
       <h3>Ef þú missir af síðustu lyftu</h3>
       <ul>
         <li>Láttu hópinn vita strax og farðu að næstu lyftustöð — starfsfólk veit hvað er opið.</li>
-        <li>Leigubíll yfir fjallið til Val Thorens er langur og dýr; deilið bíl ef fleiri eru strandaglópar.</li>
+        <li>Leigubíll til Val Thorens er langur og dýr. Númerin eru hér fyrir neðan; deilið bíl ef fleiri eru strandaglópar.</li>
         <li>Lokatímar lyfta breytast eftir dögum og veðri. Tímarnir hér eru varkárar viðmiðanir.</li>
         <li>Slys eða neyð: <b>112</b>, og látið næsta lyftuvörð vita.</li>
       </ul>
     </div>
+    <div id="taxHeim"></div>
     <figure class="box homemap" style="padding:10px">
       <h3 style="margin:2px 4px 8px">Yfirlitskort: lykillyfturnar heim frá Courchevel og Méribel</h3>
       <a href="#" class="mapOpen" aria-label="Opna kortið í fullri upplausn"><img src="kort-heim-2.jpg" alt="3 Vallées kort með leiðinni heim merktri: Verdons og Vizelle upp á Saulire, Marcassin og Aigle til Mottaret, Plattières, Côte Brune og Pluviomètre til Val Thorens; varaleiðir um Tougnète, Col de la Loze og Mont de la Chambre" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px"></a>
@@ -2118,7 +2173,7 @@ html.wl-open{overflow:hidden}
     <div class="ls-panel" data-p="apres" hidden>
 
     <div class="box" style="margin-bottom:14px"><h3>Dagskrá vikunnar 6.–13. janúar</h3><p style="margin:0">Barirnir birta vikudagskrána á Instagram stuttu fyrir hverja viku. Hún kemur hér þegar hún liggur fyrir í byrjun janúar.</p></div>
-    <p class="sub" style="margin-top:-6px">Hópurinn hittist um kl. 16:30. Hér eru tímar, staðsetning og hvar dagskráin er birt. Barirnir birta vikudagskrána á Instagram, oft með stuttum fyrirvara.</p>
+    <p class="sub" style="margin-top:-6px">Hópurinn hittist um kl. 16:15. Hér eru tímar, staðsetning og hvar dagskráin er birt. Barirnir birta vikudagskrána á Instagram, oft með stuttum fyrirvara.</p>
 
     <div class="box apres" id="ap-folie">
       <div class="ap-h"><div><h3>La Folie Douce</h3><span class="ap-where">Í brekkunni undir Plein Sud / Pionniers, ofan við þorpið</span></div><span class="ap-tag">Fyrsta val</span></div>
@@ -2221,10 +2276,10 @@ html.wl-open{overflow:hidden}
       <p style="margin:6px 0 4px"><b>Ef þið farið samt:</b></p>
       <ul style="margin-top:0">
         <li><b>Ákvörðun í Mottaret um kl. 10:15.</b> Ef Saulire er lokuð eða vindurinn eykst, haldið ykkur Méribel-megin og takið Méribel-plan í staðinn.</li>
-        <li><b>Snúið heim úr Courchevel ekki seinna en kl. 14:00</b> og verið komin í Mottaret fyrir kl. 15:30.</li>
+        <li><b>Leggið af stað heim frá Moriond um kl. 13:15, í síðasta lagi kl. 13:30</b> (kl. 14:00 ef þið eruð í 1850), og verið komin í Mottaret fyrir kl. 15:30.</li>
         <li><b>Bætir í vind um hádegi? Farið strax heim</b>, jafnvel án hádegismatar. Betra að borða í Méribel en að missa af síðustu lyftu.</li>
         <li><b>Allir fara saman yfir</b>, og fullorðinn er síðastur í hverjum hópi.</li>
-        <li><b>Hafið símanúmer leigubíls í Courchevel í símanum</b> til öryggis og hleðslubanka með.</li>
+        <li><b>Vistið númer leigubíls í símann</b> til öryggis, þau eru neðar á síðunni, og hafið hleðslubanka með.</li>
       </ul>
       <p class="note" style="margin:0">Á morgun-tillagan í appinu tekur tillit til þessa. Ef Courchevel hentar ekki á laugardag, skiptið á honum og Méribel-degi.</p>
     </details>
@@ -2833,39 +2888,45 @@ const AREAS={
  vt:{id:"vt",zone:"VT",chip:"Val Thorens",title:"Val Thorens – bestu brekkurnar",
   sub:"Heimasvæðið: Péclet-jökullinn, Cime Caron í 3200 m og langar rauðar með stórkostlegu útsýni.",
   items:[
-   ["09:00","Funitel Péclet","Christine (rauð) og Tête Ronde (blá) af Péclet-jöklinum."],
-   ["10:30","Caron + Cime Caron (3200 m)","Cairn (blá) niður að Caron-kláfnum, sem er um 200 m neðan við þorpið, og svo Caron- og Cime Caron-kláfarnir upp. Fyrst Col de l'Audzin, sem endar við Cime Caron-kláfinn, og aftur upp. Svo Cime (rauð) og Fond (blá) alla leið heim í þorpið. Kláfurinn gengur um kl. 9:30–15:45 í janúar. Stoppið í drykk á Caron 3200 á toppnum og njótið útsýnisins."],
-   ["12:15","Cascades-stólalyftan","Upp og stuttan spöl niður Dalles (blá) að Chalet de la Marine."],
-   ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
-   ["13:45","2 Combes eða Dalles","2 Combes (græn) eða Dalles (blá) frá hádegisstaðnum niður í þorpið."],
-   ["14:30","2 Lacs + Grand Fond","2 Lacs-kláfurinn upp og Lagopède (blá) yfir að Funitel Grand Fond. Fyrst Falaise (rauð), sem endar aftur við Grand Fond, og svo Chamois og Fond (bláar) heim í þorpið."]],
+   ["09:15","Funitel Péclet","Christine (rauð) af Péclet-jöklinum, aftur upp og svo Tête Ronde (blá)."],
+   ["10:30","Caron + Cime Caron (3200 m)","Cairn (blá) niður að Caron-kláfnum, sem er um 200 m neðan við þorpið, og svo Caron- og Cime Caron-kláfarnir upp. Cime Caron gengur um kl. 9:30–15:45 í janúar."],
+   ["11:00","Drykkjarpása á Caron 3200","Á toppnum með útsýni allan hringinn."],
+   ["11:30","Col de l'Audzin, Cime og Fond","Fyrst Col de l'Audzin (rauð), sem endar við Cime Caron-kláfinn, og aftur upp. Svo Cime (rauð) og Fond (blá) alla leið heim í þorpið."],
+   ["12:30","2 Lacs + Grand Fond","2 Lacs-kláfurinn upp og Lagopède (blá) yfir að Funitel Grand Fond. Fyrst Falaise (rauð), sem endar aftur við Grand Fond, og svo Chamois og Fond (bláar) heim í þorpið."],
+   ["13:45","Cascades-stólalyftan","Upp og stuttan spöl niður Dalles (blá) að Chalet de la Marine."],
+   ["14:00","Hádegismatur","Sjá tillögur hér fyrir neðan."],
+   ["15:00","Frjáls tími til lokunar","Dalles (blá) niður í þorpið og svo skíðið þið það sem ykkur langar þar til lyfturnar loka. Péclet gengur til kl. 16:15 og Plein Sud til kl. 16:45."]],
   runs:[["r","Col de l'Audzin","Löng rauð frá Cime Caron með útsýni yfir allan Belleville-dalinn"],["r","Cime","Ný rauð frá toppi Cime Caron (3200 m) í átt að þorpinu"],["r","Christine","Rauð af Péclet-jöklinum"],["b","Tête Ronde","Breið blá af Péclet"],["r","Falaise","Löng rauð frá Col de Rosaël"],["b","Chamois","Blá frá Col de Rosaël, heim í þorpið um Fond"],["k","Combe de Caron","Fræga svarta brekkan — fyrir þá sterkustu"]],
-  lunches:["marine","caron3200","pepe","peclet","lacs","fruitiere"],
-  tips:["Cime Caron er besti útsýnisstaðurinn í Val Thorens — farið snemma ef það er heiðskírt.","Í þoku sést lítið hér uppi; þá er betra að velja Méribel."]},
+  lunches:["marine","fruitiere","caron3200","pepe","peclet","lacs"],
+  tips:["Cime Caron er besti útsýnisstaðurinn í Val Thorens — farið snemma ef það er heiðskírt.","La Fruitière á La Folie Douce er með seinna borðhald kl. 14. Þar eru hádegismaturinn og après á sama stað.","Í þoku sést lítið hér uppi; þá er betra að velja Méribel."]},
  orelle:{id:"orelle",zone:"VT",chip:"Val Thorens + Orelle",title:"Orelle – Lory, Coraïa og Mauriennaise",
   sub:"Fjórði dalurinn: hæsta brekka 3 Vallées frá 3230 m og langar leiðir niður í Plan Bouchet.",
   items:[
    ["09:00","Cascades + Portette + Funitel Thorens","Cascades-stólalyftan upp, 2 Combes (græn) að Portette-stólalyftunni og svo Funitel Thorens upp á Col de Thorens (3002 m). Thorens opnar um kl. 9:30."],
    ["09:45","Lory","Blá niður í Plan Bouchet Orelle-megin."],
    ["10:15","Peyron-stólalyftan + Bouchet-stólalyftan","Upp á Sommet des 3 Vallées (3230 m) og 2× Coraïa. Hún endar við neðri stöð Bouchet, svo seinni ferðin kostar bara eina lyftu."],
-   ["11:30","Rosaël","Peyron (blá) niður í Plan Bouchet, Rosaël-stólalyftan upp á Col de Rosaël og Mauriennaise (rauð) niður."],
-   ["12:15","Orelle-Caron-kláfurinn","Upp á Cime Caron (3200 m)."],
-   ["12:30","Hádegismatur","Sjá tillögur hér fyrir neðan."],
-   ["14:00","Col de l'Audzin","Col de l'Audzin (rauð) og Gentiane (blá) niður að Caron-stöðinni og Cairn-kláfurinn upp í þorpið."],
-   ["15:00","Funitel Péclet","Christine (rauð) niður í þorpið í lok dags."]],
+   ["11:15","Drykkjarpása í Plan Bouchet","Peyron (blá) niður í Plan Bouchet. Chalet Chinal Donat er við lyfturnar."],
+   ["11:45","Rosaël + Orelle-Caron","Rosaël-stólalyftan upp á Col de Rosaël, Mauriennaise (rauð) niður og Orelle-Caron-kláfurinn upp á Cime Caron (3200 m)."],
+   ["12:30","Col de l'Audzin, Cime og Fond","Fyrst Col de l'Audzin (rauð), sem endar við Cime Caron-kláfinn, og aftur upp. Svo Cime (rauð) og Fond (blá) alla leið heim í þorpið."],
+   ["13:30","Funitel Péclet","Upp í 3000 m, þar sem hádegisstaðurinn er."],
+   ["14:00","Hádegismatur","Sjá tillögur hér fyrir neðan."],
+   ["15:00","Frjáls tími til lokunar","Christine (rauð) niður í þorpið og svo skíðið þið það sem ykkur langar þar til lyfturnar loka. Péclet gengur til kl. 16:15 og Plein Sud til kl. 16:45."]],
   runs:[["r","Coraïa","Hæsta brekka 3 Vallées frá 3230 m — löng og með einstöku útsýni"],["b","Lory","Blá frá Col de Thorens niður í Plan Bouchet"],["r","Mauriennaise","Rauð frá Col de Rosaël niður í Plan Bouchet"],["r","Col de l'Audzin","Rauð frá Cime Caron niður að Caron-svæðinu"],["k","Combe Rosaël","Svört frá Cime Caron fyrir þá sterkustu"]],
-  lunches:["caron3200","caron","peclet","lacs"],
+  lunches:["peclet","caron3200","caron","lacs"],
   tips:["Bouchet og Cime Caron loka í roki — veljið þennan dag í góðu veðri.","Auðveld leið heim: Rosaël-stólalyftan upp og Chamois og Fond (bláar) alla leið í þorpið.","Brettafólk: haldið hraða á flatari köflunum neðst í Coraïa og Lory."]},
  menuires:{id:"menuires",zone:"VT",chip:"Les Menuires",title:"Les Menuires og Pointe de la Masse",
-  sub:"Fred Covili, Lac Noir og Bouquetin af Pointe de la Masse (2804 m), hádegi á Roc Seven og langar bláar niður til St Martin.",
+  sub:"Fred Covili og Bouquetin af Pointe de la Masse (2804 m), langar bláar af 3 Marches og síðbúinn hádegismatur á Roc Seven.",
   items:[
    ["09:00","Cairn og Boulevard Cumin","Bláar niður dalinn beint að Pointe de la Masse-kláfnum í Les Menuires."],
-   ["09:45","Pointe de la Masse-kláfurinn","Fred Covili (rauð), Lac Noir (svört) og Bouquetin (blá) — ein ferð í hverri. Allar enda aftur við kláfinn."],
-   ["12:00","Doron + Roc 1","Doron-stólalyftan upp, Montagnette (græn) niður á Croisette og Roc 1-kláfurinn upp að Roc Seven."],
-   ["12:30","Hádegismatur","Roc Seven — sjá tillögur hér fyrir neðan."],
-   ["13:30","Roc 2 → Grand Lac, Pelozet og Biolley","Bláar frá 3 Marches (2704 m) alla leið niður til St Martin."],
-   ["14:30","St Martin 1-lyftan + St Martin Express-stólalyftan","Upp á Tougnète og Gros Tougne (blá) og Violette (græn) niður til Les Menuires. Ekki seinna en kl. 14:45."],
-   ["15:30","Menuires-lyftan + Mont de la Chambre-stólalyftan","Upp og Pluviomètre (blá) heim til Val Thorens."]],
+   ["09:30","Pointe de la Masse-kláfurinn","Fred Covili (rauð), sem endar aftur við kláfinn, og svo aftur upp."],
+   ["10:15","Drykkjarpása á Le 2800","Á toppi Pointe de la Masse, þar sem sést til Mont Blanc."],
+   ["10:45","Bouquetin","Löng blá niður. Þau sem treysta sér taka Lac Noir (svört) í staðinn. Báðar enda við kláfinn."],
+   ["11:15","Doron + Roc 1 + Roc 2","Doron-stólalyftan upp, Montagnette (græn) niður á Croisette og svo Roc 1-kláfurinn og Roc 2-stólalyftan upp á 3 Marches (2704 m)."],
+   ["12:00","Grand Lac og Pelozet","Bláar niður að St Martin Express-stólalyftunni, upp á Tougnète og Gros Tougne (blá) og Violette (græn) niður til Les Menuires. Ef þið eruð á undan áætlun bætið þið Biolley (blá) við, alla leið niður til St Martin. Það er um hálftími."],
+   ["13:30","Roc 1-kláfurinn","Aftur upp að Roc Seven."],
+   ["13:45","Hádegismatur","Sjá tillögur hér fyrir neðan."],
+   ["14:45","Heim um Mont de la Chambre","Violette (græn) niður, Menuires- og Mont de la Chambre-stólalyfturnar upp og Pluviomètre (blá) heim til Val Thorens. Mont de la Chambre lokar um kl. 16:25."],
+   ["15:45","Frjáls tími til lokunar","Svigrúm dagsins. Ef allt hefur gengið vel náið þið 1–2 ferðum í viðbót hér heima, til dæmis í Plein Sud. Ef eitthvað hefur tafist eigið þið tímann til góða."]],
   runs:[["r","Fred Covili","Breið og krefjandi rauð, 2,4 km og 641 m fall — kennd við heimamanninn og heimsbikarsigurvegarann"],["k","Lac Noir","Svört og brött á austurhlíð Masse — fyrir þá sem treysta sér"],["b","Bouquetin","Löng og þægileg blá af Pointe de la Masse"],["b","Grand Lac og Pelozet","Bláar frá 3 Marches niður að St Martin Express"],["b","Biolley","Blá síðasta spölinn niður til St Martin"],["b","Pluviomètre","Blá heim til Val Thorens"]],
   lunches:["roc7","pepe","le2800","bouche","etoile"],
   tips:["Pointe de la Masse er einn besti útsýnisstaður 3 Vallées.","Masse-hliðin heldur snjónum vel — skíðið hana fyrir hádegi."]},
@@ -2873,38 +2934,44 @@ const AREAS={
   sub:"Combe du Vallon frá 2952 m og útsýnið af Roc de Fer.",
   items:[
    ["09:00","Plein Sud-stólalyftan + Funitel 3 Vallées","Upp á Col de la Chambre (2850 m) og Lac de la Chambre (blá) niður í Plan des Mains."],
-   ["10:00","Mont Vallon-kláfurinn","3× Combe du Vallon (rauð). Hún endar við Mûres Rouges-stólalyftuna, sem fer aftur upp að kláfnum."],
-   ["12:15","Hádegismatur","Mûres Rouges-stólalyftan upp að Plan des Mains. Sjá fleiri tillögur hér fyrir neðan."],
-   ["13:30","Ours og Truite","Ours (blá) niður til Mottaret og Truite (græn) áfram til Méribel. Ours er flöt á köflum."],
-   ["14:15","Legends- og Olympic-stólalyfturnar","Legends upp, Gélinotte (blá) yfir að Olympic og upp á Roc de Fer (2294 m). Roc de Fer (blá) niður til Méribel."],
-   ["15:00","Tougnète 1-kláfurinn","Upp að miðstöðinni og Perdrix (græn) niður til Mottaret."],
-   ["15:30","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."]],
+   ["10:00","Mont Vallon-kláfurinn","Combe du Vallon (rauð). Hún endar við Mûres Rouges-stólalyftuna, sem fer aftur upp að kláfnum."],
+   ["10:45","Drykkjarpása á Le Plan des Mains","Við neðri stöð Mont Vallon-kláfsins."],
+   ["11:15","Combe du Vallon aftur","Önnur ferð með Mont Vallon-kláfnum."],
+   ["11:45","Ours og Truite","Ours (blá) niður til Mottaret og Truite (græn) áfram til Méribel. Ours er flöt á köflum."],
+   ["12:30","Legends- og Olympic-stólalyfturnar","Legends upp, Gélinotte (blá) yfir að Olympic og upp á Roc de Fer (2294 m). Roc de Fer (blá) niður til Méribel."],
+   ["13:15","Tougnète 1-kláfurinn","Upp að miðstöðinni og Perdrix (græn) niður til Mottaret."],
+   ["13:45","Hádegismatur","Sjá tillögur hér fyrir neðan."],
+   ["14:45","Heim: Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."],
+   ["15:45","Frjáls tími til lokunar","Svigrúm dagsins. Ef allt hefur gengið vel náið þið 1–2 ferðum í viðbót hér heima, til dæmis í Plein Sud. Ef eitthvað hefur tafist eigið þið tímann til góða."]],
   runs:[["r","Combe du Vallon","Ein lengsta rauða brekka 3 Vallées, um 1.000 m fall frá 2952 m"],["b","Lac de la Chambre","Blá frá útsýnisstaðnum Col de la Chambre"],["b","Roc de Fer","Blá frá útsýnisstaðnum Roc de Fer"],["b","Ours","Blá niður skóginn til Mottaret, flöt á köflum"]],
-  lunches:["plandesmains","beefbar","monchu","pierres","mottaret","rondpoint","blanchot"],
-  tips:["Skógurinn fyrir neðan Mottaret er besti staðurinn í þoku.","Heimferðin er fasti dagsins: komin í Mottaret ekki seinna en 15:30."]},
+  lunches:["mottaret","plandesmains","monchu","beefbar","pierres","rondpoint","blanchot"],
+  tips:["Skógurinn fyrir neðan Mottaret er besti staðurinn í þoku.","Heimferðin er fasti dagsins: leggið af stað úr Mottaret um kl. 14:45, í síðasta lagi kl. 15:30.","Ef Legends eða Olympic er lokuð takið þið eina ferð í viðbót í Combe du Vallon og skíðið Ours beint niður í hádegismatinn í Mottaret."]},
  me2:{id:"me2",zone:"ME",chip:"Méribel · Saulire",title:"Méribel – Saulire, Mauduit og St Martin",
-  sub:"Útsýnið af Saulire, Mauduit niður í Méribel og hádegi á leiðinni til St Martin.",
+  sub:"Útsýnið af Saulire, Mauduit niður í Méribel og síðbúinn hádegismatur á Tougnète.",
   items:[
    ["09:00","Plein Sud-stólalyftan + Funitel 3 Vallées","Upp á Col de la Chambre og Lac de la Chambre (blá) niður. Plan des Mains-stólalyftan upp og Sittelle og Martre (bláar) til Mottaret."],
-   ["10:30","Pas du Lac-kláfurinn","Upp á Saulire (2738 m) og Mauduit (rauð) niður í Méribel."],
-   ["11:15","Saulire Express","Aftur upp. Biche (blá) og Blanchot (græn) niður að Altiport, svo Forêt (græn) og Doron (blá) niður í þorpið."],
-   ["12:15","Tougnète 1 + 2","Kláfur og svo stólalyfta upp á Tougnète. Maya Altitude er við Crêtes-brautina rétt við toppinn."],
-   ["12:45","Hádegismatur","Sjá tillögur hér fyrir neðan."],
-   ["14:00","Crêtes, Jérusalem og Biolley","Bláar niður til St Martin, svo St Martin 1-lyftan og St Martin Express-stólalyftan upp á Tougnète aftur og Gros Tougne (blá) og Violette (græn) niður til Les Menuires."],
-   ["15:30","Menuires-lyftan + Mont de la Chambre-stólalyftan","Pluviomètre (blá) heim til Val Thorens."]],
+   ["10:15","Pas du Lac-kláfurinn","Upp á Saulire (2738 m) og Mauduit (rauð) niður í Méribel."],
+   ["11:00","Drykkjarpása á Les Pierres Plates","Saulire Express aftur upp. Af toppnum sést yfir alla dalina."],
+   ["11:30","Biche, Marmotte og Doron","Bláar alla leið niður í Méribel-þorpið."],
+   ["12:15","Tougnète 1 + 2","Kláfur og svo stólalyfta upp á Tougnète."],
+   ["12:30","Crêtes, Jérusalem og Biolley","Bláar niður til St Martin, svo St Martin 1-kláfurinn og St Martin Express-stólalyftan aftur upp á Tougnète. Ef klukkan er orðin 13:00 sleppið þið hringnum og farið beint í mat."],
+   ["13:45","Hádegismatur","Sjá tillögur hér fyrir neðan."],
+   ["14:45","Heim um Mont de la Chambre","Gros Tougne (blá) og Violette (græn) niður til Les Menuires, Menuires- og Mont de la Chambre-stólalyfturnar upp og Pluviomètre (blá) heim til Val Thorens. Mont de la Chambre lokar um kl. 16:25."],
+   ["15:45","Frjáls tími til lokunar","Svigrúm dagsins. Ef allt hefur gengið vel náið þið 1–2 ferðum í viðbót hér heima, til dæmis í Plein Sud. Ef eitthvað hefur tafist eigið þið tímann til góða."]],
   runs:[["r","Mauduit","Löng rauð frá Saulire alla leið niður í Méribel"],["b","Biche","Blá frá Saulire"],["b","Sittelle","Blá niður til Mottaret"],["b","Jérusalem","Blá af Tougnète í átt að St Martin"],["b","Biolley","Blá niður til St Martin"]],
   lunches:["maya","beefbar","laloy","monchu","pierres","blanchot","rondpoint"],
-  tips:["Saulire er einn besti útsýnisstaður 3 Vallées — þar sést yfir alla dalina.","Farið frá St Martin ekki seinna en kl. 14:45."]},
+  tips:["Saulire er einn besti útsýnisstaður 3 Vallées — þar sést yfir alla dalina.","Leggið af stað heim af Tougnète ekki seinna en kl. 15:15."]},
  co:{id:"co",zone:"CO",chip:"Courchevel",title:"Courchevel – Creux, Combe Saulire og Signal",
   sub:"Best á laugardegi þegar fáir eru í brekkunum. Löng Creux-brautin, Combe Saulire og útsýnið af Signal.",
   items:[
    ["09:00","Plein Sud-stólalyftan + Funitel 3 Vallées","Lac de la Chambre og Ours (bláar) niður til Mottaret."],
-   ["10:15","Pas du Lac-kláfurinn","Upp á Saulire (2738 m)."],
+   ["10:15","Pas du Lac-kláfurinn","Áður en farið er upp er ákveðið hvort haldið er áfram: ef Saulire er lokuð eða farið að hvessa takið þið Méribel-planið. Annars upp á Saulire (2738 m)."],
    ["10:30","Combe Saulire","Rauð niður að Vizelle-kláfnum og beint upp aftur. Sleppið þessari ferð ef þið eruð á eftir áætlun."],
    ["11:00","Creux","Löng blá frá Saulire alla leið niður Creux-dalinn. Roc Mugnier-stólalyftan upp, rétt hjá Signal (2250 m), og Ariondaz og Marquis (bláar) niður til Moriond."],
-   ["12:00","Hádegismatur á Cucina Angelina","Á Portetta-hótelinu í Moriond. Pantið borð fyrir 15 fyrirfram."],
-   ["13:30","LEGGJA AF STAÐ HEIM","Ariondaz-kláfurinn upp og Petites Bosses (græn) og blá tengileið að Aiguille du Fruit-stólalyftunni. Svo Marmottes-stólalyftan upp á hrygginn við Saulire og Marcassin og Aigle (rauðar) niður til Mottaret. Það þarf ekki að fara um 1850."],
-   ["15:15","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."]],
+   ["12:00","Hádegismatur á Cucina Angelina","Á Portetta-hótelinu í Moriond. Pantið borð fyrir 15 fyrirfram. Hér er borðað snemma svo heimferðin sé örugg."],
+   ["13:15","LEGGJA AF STAÐ HEIM","Í síðasta lagi kl. 13:30. Ariondaz-kláfurinn upp og Petites Bosses (græn) og blá tengileið að Aiguille du Fruit-stólalyftunni. Svo Marmottes-stólalyftan upp á hrygginn við Saulire og Marcassin og Aigle (rauðar) niður til Mottaret. Það þarf ekki að fara um 1850."],
+   ["14:30","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."],
+   ["15:30","Frjáls tími til lokunar","Svigrúm dagsins. Ef allt hefur gengið vel náið þið 1–2 ferðum í viðbót hér heima, til dæmis í Plein Sud. Ef eitthvað hefur tafist eigið þið tímann til góða."]],
   runs:[["b","Creux","Ein lengsta brekka Courchevel, frá Saulire niður Creux-dalinn"],["r","Combe Saulire","Rauð og nýtroðin á morgnana"],["b","Ariondaz og Marquis","Bláar frá Signal-svæðinu niður til Moriond"],["b","Altiport","Blá úr Creux yfir til 1850, ef þið farið þangað í staðinn"],["g","Lac Bleu","Græn frá Chenus niður til 1850"]],
   lunches:["angelina","caphorn","creux","soucoupe","belair","pierres","chaletpierres"],
   tips:["Krefst þess að Saulire sé opin — ef vindur eða þoka, veljið annað svæði.","Lokatími tengilyftna er fasti dagsins — athugið hann um morguninn."]}
@@ -2914,7 +2981,8 @@ function frame(a){return[
  ["07:00","Morgunmatur á Hotel Marielle","Hlaðborð kl. 7:00–10:00."],
  ["08:50","Hittast við skíðageymsluna","Út þegar lyfturnar opna, um kl. 9."],
  ...a.items,
- ["16:30","Après","La Folie Douce eða Bar Le 360 — báðir í brekkunum rétt ofan við þorpið."],
+ ["16:15","Après á La Folie Douce","Plein Sud-stólalyftan upp, síðasta ferð um kl. 16:45, og örstutt niður á staðinn. Bar Le 360 er hinn kosturinn."],
+ ["16:45","Síðasta ferðin niður á Marielle","Plein Sud (blá) alla leið heim að hótelinu áður en brekkan lokar."],
  ["20:00","Kvöldmatur á hótelinu","Líklega um kl. 20."]]}
 
 const DAYS=[
@@ -2991,7 +3059,35 @@ function renderStrip(){
 }
 const PC={g:"g",b:"b",r:"r",k:"k"};
 const WDF={Mið:"Miðvikudagur",Fim:"Fimmtudagur",Fös:"Föstudagur",Lau:"Laugardagur",Sun:"Sunnudagur",Mán:"Mánudagur",Þri:"Þriðjudagur"};
-function tl(items){return `<ol class="timeline">${items.map(([t,h,txt,p],ix)=>`<li style="--i:${ix}"><span class="t">${esc(t)||"—"}</span><div class="d"><strong>${esc(h)}</strong>${txt?`<span>${esc(txt)}</span>`:""}${p?`<div class="pistes">${p.map(([c,n])=>`<span class="p ${PC[c]}"><i></i>${esc(n)}</span>`).join("")}</div>`:""}</div></li>`).join("")}</ol>`}
+/* ===== Tékklisti: hakað er við það sem er búið. Geymt í símanum fyrir hvern dag og svæði.
+   Tímarnir í dagskránni eru undirskrift listans, svo hökin detta út ef dagskránni er breytt ===== */
+var tekkD=store_get("vt-tekk",{})||{};
+function tekkMin(x){return mins(x[0])+(x[4]==="is"?60:0)}
+function tekkListi(d){const a=areaOf(d);return a?frame(a):d.items}
+function tekkLyk(d){const a=areaOf(d);return d.id+(a?"|"+a.id:"")}
+function tekkGeyma(){try{localStorage.setItem("vt-tekk",JSON.stringify(tekkD))}catch(e){}}
+/* ix = hökuð atriði, n = næsta atriði. Næst er fyrsta atriðið á eftir síðasta haki. Ef klukkan er komin vel fram úr hökunum ræður hún */
+function tekkStada(d,items){const q=tekkD[tekkLyk(d)],ix=q&&q.s===items.map(x=>x[0]).join()&&Array.isArray(q.i)?q.i.filter(i=>i>=0&&i<items.length):[],live=d.date===parisDate(),now=parisNow(),N=items.length;let k=0,n=-1;
+ if(live){k=items.findIndex(x=>tekkMin(x)>now);if(k<0)k=N}
+ if(ix.length){const h=Math.max(...ix)+1;n=live&&k-h>1?k:h}else if(live)n=k;
+ const a=ix.length>0||live;return{ix,n:n>=0&&n<N?n:-1,live,now,virk:a,cls:i=>ix.includes(i)?"buid":!a||n<0?"":i<n?"past":i===n?"next":""}}
+function tekkEftir(x,s){const m=tekkMin(x)-s.now;return s.live&&m>0?"eftir {t}".replace("{t}",m>=60?Math.floor(m/60)+" klst"+(m%60?" "+m%60+" mín":""):m+" mín"):"Næst"}
+function tekkHnappur(h,b){return `<button type="button" class="tk" role="checkbox" aria-checked="${b}" aria-label="${esc(h)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.6l4.3 4.3 8.8-9.4"/></svg></button>`}
+function tekkTala(d,items,s){return s.ix.length>=items.length?"Allt búið":s.ix.length?"{n} af {m} búið".replace("{n}",s.ix.length).replace("{m}",items.length):"Hakið við það sem er búið"}
+function tekkHaus(d,items,s,cls,t){return `<div class="tekk-h ${cls||""}" data-tekk-h="${d.id}"><b>${t}</b><span class="tekk-n">${tekkTala(d,items,s)}</span><button type="button" class="tekk-x"${s.ix.length?"":" hidden"}>Hreinsa</button></div>`}
+function tekkNuna(items,s){const x=s.virk?items[s.n]:null;if(!x)return"";const e=tekkEftir(x,s);return `<span>Næst</span><b>kl. ${esc(x[0])} · ${esc(x[1])}</b>${e==="Næst"?"":`<em>${esc(e)}</em>`}`}
+/* uppfærir bara hökin og litina, svo hvorki kortið né síðan hoppi */
+function tekkSyna(d){const items=tekkListi(d),s=tekkStada(d,items);
+ document.querySelectorAll(`ol[data-tekk="${d.id}"]`).forEach(ol=>{[...ol.querySelectorAll(":scope > li")].forEach((li,i)=>{const c=s.cls(i);["buid","past","next"].forEach(k=>li.classList.toggle(k,k===c));const b=li.querySelector(".tk");if(b)b.setAttribute("aria-checked",String(c==="buid"));const e=li.querySelector("em.tk-n");if(e)e.remove();if(c==="next")li.insertAdjacentHTML("beforeend",`<em class="tk-n">${esc(tekkEftir(items[i],s))}</em>`)})});
+ document.querySelectorAll(`[data-tekk-h="${d.id}"]`).forEach(h=>{h.querySelector(".tekk-n").textContent=tekkTala(d,items,s);h.querySelector(".tekk-x").hidden=!s.ix.length});
+ document.querySelectorAll(`[data-tekk-nu="${d.id}"]`).forEach(h=>{const t=tekkNuna(items,s);h.innerHTML=t;h.hidden=!t})}
+document.addEventListener("click",e=>{if(!e.target.closest)return;
+ const x=e.target.closest(".tekk-x");if(x){const d=DAYS.find(q=>q.id===x.closest("[data-tekk-h]").dataset.tekkH);delete tekkD[tekkLyk(d)];tekkGeyma();tekkSyna(d);return}
+ const li=e.target.closest("ol[data-tekk] > li");if(!li||e.target.closest("a"))return;const sel=window.getSelection&&String(getSelection());if(sel)return;
+ const d=DAYS.find(q=>q.id===li.parentNode.dataset.tekk),items=tekkListi(d),i=[...li.parentNode.querySelectorAll(":scope > li")].indexOf(li),ix=tekkStada(d,items).ix.slice(),b=ix.indexOf(i);
+ if(b<0)ix.push(i);else ix.splice(b,1);if(ix.length)tekkD[tekkLyk(d)]={s:items.map(q=>q[0]).join(),i:ix};else delete tekkD[tekkLyk(d)];tekkGeyma();tekkSyna(d);
+ if(b<0){li.classList.add("just");setTimeout(()=>li.classList.remove("just"),420);try{if(navigator.vibrate&&matchMedia("(pointer:coarse)").matches)navigator.vibrate(12)}catch(q){}}});
+function tl(items,d){const s=d?tekkStada(d,items):null;return `${d?tekkHaus(d,items,s,"","Dagskrá dagsins"):""}<ol class="timeline"${d?` data-tekk="${d.id}"`:""}>${items.map(([t,h,txt,p],ix)=>{const c=d?s.cls(ix):"";return `<li style="--i:${ix}" class="${c}"><span class="t">${esc(t)||"—"}</span>${d?tekkHnappur(h,c==="buid"):""}<div class="d"><strong>${esc(h)}</strong>${txt?`<span>${esc(txt)}</span>`:""}${p?`<div class="pistes">${p.map(([c,n])=>`<span class="p ${PC[c]}"><i></i>${esc(n)}</span>`).join("")}</div>`:""}</div>${c==="next"?`<em class="tk-n">${esc(tekkEftir(items[ix],s))}</em>`:""}</li>`}).join("")}</ol>`}
 function lunchHTML(l){return l?`<div class="lunch"><div class="lunch-k">Hádegismatur</div><h3>${esc(l.name)}</h3><p class="lunch-w">${esc(l.where)}</p><p>${esc(l.tip)}</p>${l.alt?`<p class="lunch-alt"><b>Varakostur:</b> ${esc(l.alt)}</p>`:""}</div>`:""}
 function lunchesHTML(keys){if(!keys||!keys.length)return"";
  return `<section class="lunches box"><div class="lunch-k">Hádegismatur · tillögur</div><ul class="lrows">${keys.map((k,i)=>{const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
@@ -3004,7 +3100,7 @@ function renderDay(){
  const meet=`<div class="meet"><span class="lab">Morgunmatur</span><span class="val">Allir saman á Marielle — þar er planið ákveðið</span></div>`;
  if(!a){
   $("#daycard").innerHTML=`<span class="sign zone-TR">${esc(d.sign)}</span><h2>${esc(d.title)}</h2>
-   <p class="sub">${WDF[d.dw]} ${d.dn}. janúar — ${esc(d.sub)}</p>${tl(d.items)}${tipsHTML(d.tips)}${calHTML()}`;
+   <p class="sub">${WDF[d.dw]} ${d.dn}. janúar — ${esc(d.sub)}</p>${tl(d.items,d)}${tipsHTML(d.tips)}${calHTML()}`;
  }else{
   $("#daycard").innerHTML=`<span class="sign zone-${free?"TR":a.zone}">Skíðadagur ${d.n}</span>
    <div class="picker" role="radiogroup" aria-label="Svæði dagsins">
@@ -3015,16 +3111,18 @@ function renderDay(){
    <h2>${free?"Hugmynd: ":""}${esc(a.title)}</h2>
    <p class="sub">${WDF[d.dw]} ${d.dn}. janúar — ${esc(a.sub)}</p>
    <div id="dayStatus"></div>
-   ${a.id==="co"&&document.getElementById("coWarn")?document.getElementById("coWarn").innerHTML:""}
+   ${a.id==="co"?(typeof MAT!=="undefined"&&MAT?MAT.kassi():"")+(document.getElementById("coWarn")?document.getElementById("coWarn").innerHTML:""):""}
    <div class="rmap" id="rmap"></div>
    ${meet}
-   ${tl(frame(a))}
+   ${tl(frame(a),d)}
    <div class="box runs"><h3>Bestu brekkurnar</h3><ul class="runlist">${a.runs.map(([c,n,x])=>`<li><span class="p ${c}"><i></i>${esc(n)}</span><span>${esc(x)}</span></li>`).join("")}</ul></div>
    ${lunchesHTML(a.lunches)}
+   ${typeof TAXAR!=="undefined"&&TAXAR&&(a.zone==="CO"||a.zone==="ME")?taxarHTML(a.zone):""}
    ${tipsHTML(a.tips)}${calHTML()}`;
   $("#daycard").querySelectorAll(".achip").forEach(b=>b.addEventListener("click",()=>chooseArea(d,b.dataset.a)));
   if(typeof AREA_KEYS!=="undefined"&&AREA_KEYS)renderDayStatus();
-  if(typeof PLANS!=="undefined"&&PLANS&&PLANS[a.id])mountRoute($("#rmap"),PLANS[a.id].segs,{lunchAfter:PLANS[a.id].lunchAfter,default3d:true});
+  if(typeof PLANS!=="undefined"&&PLANS&&PLANS[a.id])mountRoute($("#rmap"),PLANS[a.id].segs,{stopp:PLANS[a.id].stopp,default3d:true});
+  if(typeof MAT!=="undefined"&&MAT)MAT.syna();
  }
  const dc=$("#daycard");dc.classList.remove("anim");void dc.offsetWidth;dc.classList.add("anim");
 }
@@ -3550,7 +3648,7 @@ try{const emb=JSON.parse($("#wxEmbed").textContent);renderWx(emb)}catch(e){}
  var claudeWx=fetch("wx.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(j){
   if(j&&j.updated&&Array.isArray(j.resorts)&&(!emb.updated||new Date(j.updated)>=new Date(emb.updated))){emb=j;if(j.answers){window.wxAnswers=j.answers;window.wxAnswersAt=j.updated}renderWx(j)}
   if(j&&Array.isArray(j.hist)){window.HIST_EXTRA=j.hist;try{window.renderSnowHist&&renderSnowHist()}catch(e){}}
-  if(j&&(j.suggest||j.status)){wxData=Object.assign({},wxData||{},j.suggest?{suggest:j.suggest}:{},j.status?{status:j.status}:{});if(typeof AREA_KEYS!=="undefined"&&AREA_KEYS){try{renderSuggest();renderDayStatus();renderLiftBoard()}catch(e){}}}});
+  if(j&&(j.suggest||j.status)){wxData=Object.assign({},wxData||{},j.suggest?{suggest:j.suggest}:{},j.status?{status:j.status}:{},j.courchevel?{courchevel:j.courchevel}:{});if(typeof AREA_KEYS!=="undefined"&&AREA_KEYS){try{renderSuggest();renderDayStatus();renderLiftBoard()}catch(e){}}}});
  claudeWx.then(function(){return Promise.all(jobs)}).then(function(res){
   var now=parisHour(),embAge=emb.updated?(Date.now()-new Date(emb.updated).getTime())/36e5:999,fresh=embAge<36;
   var out=JSON.parse(JSON.stringify(emb));
@@ -3595,7 +3693,7 @@ var HOME={
  meribel:{name:"Méribel-þorpið",sub:"Chaudanne, Altiport, Rond Point",zone:"ME",leave:"15:00",route:["ME","MO","MC","VT"],alt:"Ef Plattières eða Côte Brune er lokuð: Tougnète 1 og 2 alla leið upp, Gros Tougne (blá) og Violette (græn) niður til Les Menuires, svo Menuires- og Mont de la Chambre-stólalyfturnar og Pluviomètre heim."},
  saulire:{name:"Toppur Saulire",sub:"Á hryggnum milli Méribel og Courchevel",zone:"ME",leave:"15:00",route:["SA","MO","MC","VT"],alt:"Auðveldari leið: Biche og Marmotte (bláar) og Doron (blá) niður í Méribel, svo Tougnète 1-kláfurinn og Perdrix (græn) til Mottaret. Hún er lengri, svo leggið af stað ekki seinna en kl. 14:30."},
  c1850:{name:"Courchevel 1850",sub:"Aðalþorp Courchevel",zone:"CO",leave:"14:00",route:["C18","SA","MO","MC","VT"],alt:"Ef Saulire er lokuð: Chenus-kláfurinn, Loze Est (græn) og Arolles (blá) að Dou des Lanches-stólalyftunni upp á Col de la Loze. Þaðan Boulevard de la Loze, Marmotte og Doron (bláar) niður í Méribel."},
- moriond:{name:"Courchevel Moriond (1650)",sub:"Le Bel Air, Ariondaz",zone:"CO",leave:"13:45",route:["MOR","C18","SA","MO","MC","VT"],alt:"Ef Marmottes er lokuð: af toppi Aiguille du Fruit er Altiport (blá) að Suisses-stólalyftunni, sem fer líka upp á hrygginn við Saulire."},
+ moriond:{name:"Courchevel Moriond (1650)",sub:"Le Bel Air, Ariondaz",zone:"CO",leave:"13:30",route:["MOR","C18","SA","MO","MC","VT"],alt:"Ef Marmottes er lokuð: af toppi Aiguille du Fruit er Altiport (blá) að Suisses-stólalyftunni, sem fer líka upp á hrygginn við Saulire."},
  chambre:{name:"Col de la Chambre / 3 Marches",sub:"Efst milli Val Thorens og Méribel",zone:"VT",leave:"16:00",route:["MC","VT"],alt:"Þið þurfið að vera uppi á Col de la Chambre (2850 m). 3 Marches er neðar: þaðan er Alouette (rauð) niður að Côte Brune-kláfnum, eða 3 Marches (blá) og Violette (græn) til Les Menuires."},
  masse:{name:"La Masse",sub:"Pointe de la Masse, Fred Covili, Lac Noir",zone:"VT",leave:"15:15",route:["PM","LM","MC","VT"]},
  bruyeres:{name:"Bruyères-lyfturnar",sub:"Bruyères 1 og 2 upp á hrygginn",zone:"VT",leave:"15:45",route:["LM","MC","VT"]},
@@ -4135,14 +4233,21 @@ var LAPS={combevallon:[2,"Mûres Rouges- og Mont Vallon-lyfturnar"],coraia:[1,"B
 function S(t,f,to,n,c,km,laps,g){return{t,f,to,n,c:c||null,km:km||0,laps:laps||1,g:g||null}}
 function sgSeg(id,laps){const a=SG[id];return a[0]?S("lift",a[1],a[2],a[3],null,0,1,id):S("run",a[1],a[2],a[3],a[4],a[5],laps||1,id)}
 function X(s){return s.trim().split(/\s+/).map(q=>{const m=q.split("*");return sgSeg(m[0],+m[1]||1)})}
+/* Dagsleiðir með stoppum: d = drykkjarpása, m = hádegismatur, f = frjáls tími, a = après.
+   d og m: áætlaður tími + lengd í mínútum. f og a: tíminn þegar lagt er af stað aftur (+ lágmarksdvöl) */
+function PL(s){const st=[],q=[];s.trim().split(/\s+/).forEach(w=>{const m=/^([dmfa])(\d\d)(\d\d)(?:\+(\d+))?$/.exec(w);if(m)st.push({a:q.length-1,k:m[1],kl:+m[2]*60+ +m[3],l:+m[4]||0});else q.push(w)});return{stopp:st,segs:X(q.join(" "))}}
 var PLANS={
- vt:{lunchAfter:12,segs:X("peclet christine peclet teteronde cairnrun caron cime audzin cime cimea fond cascades dalles1 dalles2 lacs lagopede1 grandfond falaise grandfond chamois")},
- orelle:{lunchAfter:12,segs:X("cascades combes2p portette thorens lory peyron peylink bouchet coraia*2 peyblue rosael maurienne orcaron audzin gentiane cairn peclet christine")},
- menuires:{lunchAfter:10,segs:X("cairnrun cumin masse covili masse lacnoir masse bouquetinr doron montagnette roc1 r1r2 roc2 grandlac1 biolley stmartin1 smexpress grostougne menuires mdlc pluvio")},
- me1:{lunchAfter:6,segs:X("pleinsud pstf3v f3v lacchambre mvallon combevallon*3 mrouges ours truite legends legoly olympic rdf1 tougnete1 perdrix plattieres placb cotebrune pluvio")},
- me2:{lunchAfter:15,segs:X("pleinsud pstf3v f3v lacchambre pdmains sittelle pasdulac mauduit saulirex biche blanchot foret doronrun tougnete1 tougnete2 cretes1 jersm stmartin1 smexpress grostougne menuires mdlc pluvio")},
- co:{lunchAfter:11,segs:X("pleinsud pstf3v f3v lacchambre ours pasdulac combesaul vizelle creux rocmugnier ariondazr marquis ariondaz ptbosses aigfruit aftmmb marmottes ridge marcassin plattieres placb cotebrune pluvio")}
+ vt:PL("peclet christine peclet teteronde cairnrun caron cime d1100+25 audzin cime cimea fond lacs lagopede1 grandfond falaise grandfond chamois cascades dalles1 m1400+60 dalles2 f1600 pleinsud pstfdv a1645+20 fdvvt"),
+ orelle:PL("cascades combes2p portette thorens lory peyron peylink bouchet coraia*2 peyblue d1115+25 rosael maurienne orcaron audzin cime cimea fond peclet m1400+60 christine f1600 pleinsud pstfdv a1645+20 fdvvt"),
+ menuires:PL("cairnrun cumin masse covili masse d1015+25 bouquetinr doron montagnette roc1 r1r2 roc2 grandlac1 smexpress grostougne roc1 m1345+60 violette menuires mdlc pluvio f1600 pleinsud pstfdv a1645+20 fdvvt"),
+ me1:PL("pleinsud pstf3v f3v lacchambre mvallon combevallon mrouges d1045+25 mvallon combevallon mrouges ours truite legends legoly olympic rdf1 tougnete1 perdrix m1345+60 plattieres placb cotebrune pluvio f1600 pleinsud pstfdv a1645+20 fdvvt"),
+ me2:PL("pleinsud pstf3v f3v lacchambre pdmains sittelle pasdulac mauduit saulirex d1100+25 biche marmotte doronrun tougnete1 tougnete2 cretes1 jersm stmartin1 smexpress m1345+60 grostougne menuires mdlc pluvio f1600 pleinsud pstfdv a1645+20 fdvvt"),
+ co:PL("pleinsud pstf3v f3v lacchambre ours pasdulac combesaul vizelle creux rocmugnier ariondazr marquis m1200+75 ariondaz ptbosses aigfruit aftmmb marmottes ridge marcassin plattieres placb cotebrune pluvio f1600 pleinsud pstfdv a1645+20 fdvvt")
 };
+/* áætluð klukka dagsins: 12 mín á lyftu með bið og 2 + 4,5 mín á km í brekku, hópurinn hinkrar eftir öllum. Skilar [byrjun, endir] hverrar leiðar */
+function aaetlun(segs,stopp){let t=540;const T=[];segs.forEach((s,i)=>{const h=LH[s.g];if(s.t==="lift"&&h)t=Math.max(t,mins(h[0]));const a=t;
+  if(s.t==="lift")t+=12;else{t+=(2+4.5*s.km)*s.laps;if(s.laps>1&&LAPS[s.g])t+=12*LAPS[s.g][0]*(s.laps-1)}
+  T.push([a,t]);const q=stopp.find(x=>x.a===i);if(q){q.fra=q.k==="d"||q.k==="m"?Math.max(t,q.kl):t;t=q.k==="d"||q.k==="m"?q.fra+q.l:Math.max(t+q.l,q.kl);q.til=t}});return T}
 var HOMESEGS={
  chambre:X("pluvio"),
  masse:X("bouquetinr doron mdlc pluvio"),
@@ -4251,6 +4356,8 @@ function mountRoute(host,segs,opt){
  const vbK=[x0,y0,w,h].map(v=>v.toFixed(0)).join(" "),hT=narrow?w/.86:h,vbT=[x0,y0+(h-hT)/2,w,hT].map(v=>v.toFixed(0)).join(" ");
  // stats
  const st=planStats(segs);
+ /* stopp dagsins og áætluð klukka */
+ const ST=(opt.stopp||[]).map(q=>Object.assign({},q)),KT=aaetlun(segs,ST),klm=m=>String(Math.floor(Math.round(m)/60)).padStart(2,"0")+":"+String(Math.round(m)%60).padStart(2,"0");
  // svg
  let segSvg="";
  segs.forEach((s,i)=>{const d=rd(geo[i].p);
@@ -4288,7 +4395,7 @@ function mountRoute(host,segs,opt){
    </svg>
    <div class="rm-3d" hidden><div class="rm-zoom"><button type="button" data-z="in" aria-label="Þysja inn">${ZIC('<path d="M12 5v14M5 12h14"/>')}</button><button type="button" data-z="out" aria-label="Þysja út">${ZIC('<path d="M5 12h14"/>')}</button><button type="button" data-z="fit" aria-label="Öll leiðin eða fylgja henni eftir">${ZIC('<circle cx="12" cy="12" r="7"/><path d="M12 2v3.4M12 18.6V22M2 12h3.4M18.6 12H22"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>')}</button></div><div class="rm-3dhint" hidden></div></div>
    <div class="rm-mode" role="group" aria-label="Sýn"><button type="button" data-m="3d" aria-pressed="true">3D</button><button type="button" data-m="ski" aria-pressed="false">Skíðamaður</button><button type="button" data-m="kort" aria-pressed="false">Kort</button></div><button type="button" class="rm-fsbtn" aria-label="Opna kortið á öllum skjánum"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-   <div class="rm-hud"><span class="rm-clock"${opt.lunchAfter==null?" hidden":""} title="Áætlaður tími dags á leiðinni">kl. 09:00</span><span class="rm-now"></span></div>
+   <div class="rm-hud"><span class="rm-clock"${opt.stopp?"":" hidden"} title="Áætlaður tími dags á leiðinni">kl. 09:00</span><span class="rm-now"></span></div>
    <div class="rm-badge" hidden>Hádegismatur</div>
    <div class="rm-nu"><div class="nu-s"><i></i><div><b></b><small></small></div><em hidden></em></div><span class="nu-x" hidden></span></div>
    <div class="rm-bar"><div class="rb-top"><span class="rb-t">0:00</span><div class="rb-trk" role="slider" tabindex="0" aria-label="Tímalína" aria-valuemin="0" aria-valuemax="100"><i class="rb-pr"></i><i class="rb-pf"></i><i class="rb-bg"></i><i class="rb-fg"></i><i class="rb-dot"></i><span class="rb-tip" hidden></span></div><span class="rb-t rb-t2">0:00</span></div><div class="rb-row"><button type="button" class="rb-play" aria-label="Spila eða gera hlé">${RIC.pause}</button><button type="button" data-j="-1" aria-label="Til baka um 10 sekúndur">−10 s</button><button type="button" data-j="1" aria-label="Áfram um 10 sekúndur">+10 s</button><button type="button" data-n="1" class="rb-n" aria-label="Í næstu brekku eða lyftu"><span>Næsta</span><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5 5.4v13.2c0 1 1.1 1.5 1.9.9l8.6-6.6c.6-.5.6-1.3 0-1.8L6.9 4.5C6.1 3.9 5 4.4 5 5.4Z"/><rect x="16.8" y="4" width="3.2" height="16" rx="1.3"/></svg></button><button type="button" class="rb-spd" aria-label="Hraði"><span class="sp-k">Hraði </span><span class="sp-v">1×</span></button></div></div><i class="rm-lina"></i><div class="rm-pp" aria-hidden="true"></div><i class="rm-ins"></i>
@@ -4306,7 +4413,7 @@ function mountRoute(host,segs,opt){
     <p class="rm-vnote" hidden></p>
    </div>
   <svg class="rm-prof" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")}${` · upp ${isNum(Math.max(0,Math.round((segAlt(s,1)-segAlt(s,0))/10)*10))} m`}${LH[s.g]?` · ${LH[s.g].join("–")}`:""}`:`${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km${s.laps>1&&LAPS[s.g]?" · "+LAPS[s.g][1]+" upp á milli":""}`}</small></span>${opt.lunchAfter===i?'<span class="rs-lunch">Hádegi</span>':""}</li>`).join("")}</ol>
+  <ol class="rm-steps">${segs.map((s,i)=>`<li data-i="${i}"><span class="rs-ic ${s.t}">${s.t==="lift"?STEPICON.lift:STEPICON.run}</span><span class="rs-tx"><b>${esc(s.n)}</b><small>${s.t==="lift"?`${esc(RN[s.f][3]||"")} → ${esc(RN[s.to][3]||"")}${` · upp ${isNum(Math.max(0,Math.round((segAlt(s,1)-segAlt(s,0))/10)*10))} m`}${LH[s.g]?` · ${LH[s.g].join("–")}`:""}`:`${{b:"Blá",r:"Rauð",k:"Svört",g:"Græn"}[s.c]||""} · ${s.laps>1?s.laps+"× ":""}${fmtKm(s.km)} km${s.laps>1&&LAPS[s.g]?" · "+LAPS[s.g][1]+" upp á milli":""}`}</small></span>${(q=>q?`<span class="rs-lunch">${{d:"Drykkur",m:"Hádegi",f:"Frjálst",a:"Après"}[q.k]}${q.k==="f"?"":" "+klm(q.fra)}</span>`:"")(ST.find(q=>q.a===i))}</li>`).join("")}</ol>
  </div>`;
  // profile
  const prof=host.querySelector(".rm-prof");const cum=[0];wts.forEach(v=>cum.push(cum[cum.length-1]+v));
@@ -4330,7 +4437,7 @@ function mountRoute(host,segs,opt){
  let prog=0,playing=!reduce,last=null,lunchHold=0,v3=null,SPD=1,speakHold=false,curSeg=-1,speakTimer=0,guideOn=false,mode="3d",curI=0,curU=0,adv=false,resume=false,again=false,scrub=false;
  /* hraði myndbandsins frá sjónarhóli skíðamanns: margfaldari á raunhraða */
  const SKI={.5:1.5,1:3,2:5,3:7};
- const lunchFrac=opt.lunchAfter!=null&&opt.lunchAfter<segs.length?cum[opt.lunchAfter+1]/W:null;
+ ST.forEach(q=>{q.p=cum[q.a+1]/W});
  function setProg(p){prog=Math.max(0,Math.min(1,p));const t=prog*W;let i=0;while(i<segs.length-1&&cum[i+1]<t)i++;const u=Math.max(0,Math.min(1,(t-cum[i])/wts[i]));
   const g=geo[i].p,f=u*(g.length-1),k=Math.min(g.length-2,Math.floor(f)),r=f-k,x=g[k][0]+(g[k+1][0]-g[k][0])*r,y=g[k][1]+(g[k+1][1]-g[k][1])*r;
   marker.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
@@ -4339,9 +4446,7 @@ function mountRoute(host,segs,opt){
   // km & alt
   let km=0;for(let j=0;j<i;j++)if(segs[j].t==="run")km+=segs[j].km*segs[j].laps;if(segs[i].t==="run")km+=segs[i].km*segs[i].laps*u;
   kmEl.textContent=fmtKm(Math.round(km*10)/10);altEl.textContent=isNum(Math.round(altAt(i,u)));
-  // clock 09:00–16:15 with 1h lunch
-  let minsDay=prog*(6.25*60);if(lunchFrac!=null&&prog>lunchFrac)minsDay+=60;const cm=9*60+Math.round(minsDay*(lunchFrac!=null?(6.25*60-60)/(6.25*60):1));
-  clock.textContent="kl. "+String(Math.floor(cm/60)).padStart(2,"0")+":"+String(cm%60).padStart(2,"0");
+  clock.textContent="kl. "+klm(KT[i][0]+(KT[i][1]-KT[i][0])*u);
   nowEl.textContent=(segs[i].t==="lift"?"↑ ":"↓ ")+shortN(segs[i].n);
   steps.forEach((li,j)=>{li.classList.toggle("on",j===i);li.classList.toggle("past",j<i)});
   rmls.forEach(el=>{const j=+el.dataset.i;el.classList.toggle("on",j===i);el.classList.toggle("past",j<i)});
@@ -4355,7 +4460,7 @@ function mountRoute(host,segs,opt){
   if(last==null)last=ts;const dt=ts-last;last=ts;cabins(ts);
   if(playing&&!scrub&&(rmEl.classList.contains("rm-var")||v3&&v3.own())){
    if(lunchHold>0){lunchHold-=dt;if(lunchHold<=0)badge.hidden=true}
-   else if(!speakHold){let np=prog+dt*SPD/DUR;if(mode!=="kort"&&!rmEl.classList.contains("rm-var")){const a=v3?v3.adv(Math.min(100,dt)/1000*(mode==="ski"?SKI[SPD]:SPD)):null;np=!a?prog:a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0);adv=!!a}if(lunchFrac!=null&&prog<lunchFrac&&np>=lunchFrac){setProg(lunchFrac);lunchHold=1400;badge.hidden=false;if(guideOn)speak(VL().lunch)}else setProg(np);adv=false}
+   else if(!speakHold){let np=prog+dt*SPD/DUR;if(mode!=="kort"&&!rmEl.classList.contains("rm-var")){const a=v3?v3.adv(Math.min(100,dt)/1000*(mode==="ski"?SKI[SPD]:SPD)):null;np=!a?prog:a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0);adv=!!a}const q=ST.find(q=>prog<q.p&&np>=q.p&&q.p<1);if(q){setProg(q.p);lunchHold=1500;badge.textContent={d:"Drykkjarpása",m:"Hádegismatur",f:"Frjáls tími",a:"La Folie Douce"}[q.k];clock.textContent="kl. "+klm(q.fra);badge.hidden=false;bar&&bar();if(guideOn)speak(VL()[q.k])}else setProg(np);adv=false}
    if(prog>=1){playing=false;if(v3)v3.done();spl("again");if(guideOn)speak(segs[segs.length-1].to==="VT"?VL().home:VL().end)}
   }
   requestAnimationFrame(frame)}
@@ -4375,7 +4480,7 @@ function mountRoute(host,segs,opt){
  const SS=window.speechSynthesis;let voices=[];
  const CW={is:{b:"blá",r:"rauð",k:"svört",g:"græn"},en:{b:"blue",r:"red",k:"black",g:"green"}};
  function curVoice(){return voices.find(x=>x.voiceURI===vSel.value)}
- function VL(){const v=curVoice();const is=!v||/^is/i.test(v.lang);return is?{is:true,lunch:"Hádegismatur. Njótið vel.",home:"Þið eruð komin heim á Hotel Marielle. Vel gert!",end:"Leiðinni er lokið."}:{is:false,lunch:"Lunch break. Enjoy.",home:"You are back at Hotel Marielle. Well done!",end:"End of route."}}
+ function VL(){const v=curVoice();const is=!v||/^is/i.test(v.lang);return is?{is:true,d:"Drykkjarpása. Skál.",m:"Hádegismatur. Njótið vel.",f:"Frjáls tími í Val Thorens þar til lyfturnar loka.",a:"La Folie Douce. Njótið, og svo er það síðasta ferðin heim.",home:"Þið eruð komin heim á Hotel Marielle. Vel gert!",end:"Leiðinni er lokið."}:{is:false,d:"Time for a drink.",m:"Lunch break. Enjoy.",f:"Free skiing in Val Thorens until the lifts close.",a:"La Folie Douce. Enjoy, then the last run home.",home:"You are back at Hotel Marielle. Well done!",end:"End of route."}}
  function stepText(i){const sg=segs[i];if(!sg)return"";const L=VL(),to=(RN[sg.to]&&RN[sg.to][3])||"",fr=(RN[sg.f]&&RN[sg.f][3])||"";
   if(L.is)return (sg.t==="lift"?"Lyfta. ":"Brekka. ")+stepIs(sg,true)[1].replace(/ \((blá|rauð|svört|græn|bláar|rauðar|grænar)\)/g,", $1,");
   return sg.t==="lift"?`Lift. Take ${sg.n}, from ${fr} up to ${to}.`:`Run. Ski ${sg.n}${sg.c&&CW.en[sg.c]?", a "+CW.en[sg.c]+" run":""}, down to ${to}${sg.laps>1?". Do it "+sg.laps+" times":""}.`}
@@ -4439,7 +4544,7 @@ function mountRoute(host,segs,opt){
   rBg_.style.background=rFg.style.background="linear-gradient(90deg,"+g+")";nuK="";bar()}
  /* spjaldið á einfalda kortinu reiknast úr leiðinni sjálfri, annars úr vélinni */
  function nuna(){let q=vid()?v3.nu():null;if(!q){const s=segs[curI],l=s.t==="lift",km=l?null:s.km*(1-curU),n=segs[curI+1];q={n:shortN(s.n),c:l?"#cdd8e6":RCOL[s.c]||"#2f7de1",s:(l?"Lyfta":({g:"Græn",b:"Blá",r:"Rauð",k:"Svört"}[s.c]||"Blá")+(s.laps>1?" · "+s.laps+" ferðir":"")+" · "+(km>.95?km.toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(km*100)*10)+" m")+" eftir")+" · "+isNum(Math.round(altAt(curI,curU)))+" m",x:n&&curU>.72?shortN(n.n):""}}
-  const kl=opt.lunchAfter==null?"":clock.textContent,k=[q.n,q.c,q.s,q.x,kl].join("|");if(k===nuK)return;nuK=k;nuB.textContent=q.n;nuI.style.setProperty("--c",q.c);nuS.textContent=q.s;nuE.hidden=!kl;nuE.textContent=kl;nuX.hidden=!q.x;nuX.textContent=q.x?"Næst: "+q.x:""}
+  const kl=opt.stopp?clock.textContent:"",k=[q.n,q.c,q.s,q.x,kl].join("|");if(k===nuK)return;nuK=k;nuB.textContent=q.n;nuI.style.setProperty("--c",q.c);nuS.textContent=q.s;nuE.hidden=!kl;nuE.textContent=kl;nuX.hidden=!q.x;nuX.textContent=q.x?"Næst: "+q.x:""}
  function bar(){if(mode!=="ski"&&!inFs())return;const L=len(),s=at(),f=Math.max(0,Math.min(1,s/L));rT.textContent=mm(s);rT2.textContent=mm(L);stageEl0.style.setProperty("--f",(f*100).toFixed(2)+"%");rSpV.textContent=(SPD===.5?"½":SPD)+"×";trk.setAttribute("aria-valuenow",Math.round(f*100));trk.setAttribute("aria-valuetext",mm(s)+", "+segs[curI].n);nuna()}
  function jump(s,smooth){s=Math.max(0,Math.min(len(),s));lunchHold=0;badge.hidden=true;speakHold=false;
   if(vid()){const a=v3.jump(s*v3.rate(),smooth);adv=true;setProg(a.end?1:(cum[a.i]+wts[a.i]*a.u)/W+(a.u===0&&a.i?1e-7:0));adv=false}
@@ -4662,11 +4767,11 @@ return{ok,load,view,SRC}})();
 var LIFTN={peclet:"Funitel Péclet",cime_caron:"Cime Caron",caron:"Caron",cascades:"Cascades",grand_fond:"Grand Fond",thorens:"Funitel Thorens",portette:"Portette",bouchet:"Bouchet",peyron:"Peyron",rosael:"Rosaël",orelle_caron:"Orelle-Caron",f3v:"Funitel 3 Vallées",plein_sud:"Plein Sud",pointe_masse:"Pointe de la Masse",roc1:"Roc 1",roc2:"Roc 2",st_martin_1:"St Martin 1",st_martin_express:"St Martin Express",menuires:"Menuires",mont_chambre:"Mont de la Chambre",mont_vallon:"Mont Vallon",pas_du_lac:"Pas du Lac",saulire_express:"Saulire Express",tougnete:"Tougnète",legends:"Legends",olympic:"Olympic",plattieres:"Plattières",cote_brune:"Côte Brune",vizelle:"Vizelle",chenus:"Chenus",ariondaz:"Ariondaz"};
 var RUNN={coraia:"Coraïa",lory:"Lory",mauriennaise:"Mauriennaise",col_audzin:"Col de l'Audzin",cime:"Cime",christine:"Christine",tete_ronde:"Tête Ronde",falaise:"Falaise",fred_covili:"Fred Covili",lac_noir:"Lac Noir",bouquetin:"Bouquetin",jerusalem:"Jérusalem",combe_vallon:"Combe du Vallon",roc_de_fer:"Roc de Fer",alouette:"Alouette",mauduit:"Mauduit",biolley:"Biolley",creux:"Creux",combe_saulire:"Combe Saulire",pluviometre:"Pluviomètre"};
 var AREA_KEYS={
- vt:{lifts:["peclet","caron","cime_caron","cascades","grand_fond"],runs:["christine","tete_ronde","col_audzin","cime","falaise"]},
- orelle:{lifts:["cascades","portette","thorens","peyron","bouchet","rosael","orelle_caron"],runs:["lory","coraia","mauriennaise","col_audzin"]},
- menuires:{lifts:["pointe_masse","roc1","roc2","st_martin_1","st_martin_express","mont_chambre"],runs:["fred_covili","lac_noir","bouquetin","biolley","pluviometre"]},
+ vt:{lifts:["peclet","caron","cime_caron","cascades","grand_fond","plein_sud"],runs:["christine","tete_ronde","col_audzin","cime","falaise"]},
+ orelle:{lifts:["cascades","portette","thorens","peyron","bouchet","rosael","orelle_caron","cime_caron","peclet"],runs:["lory","coraia","mauriennaise","col_audzin","cime","christine"]},
+ menuires:{lifts:["pointe_masse","roc1","roc2","st_martin_express","menuires","mont_chambre"],runs:["fred_covili","bouquetin","pluviometre"]},
  me1:{lifts:["plein_sud","f3v","mont_vallon","legends","olympic","tougnete","plattieres","cote_brune"],runs:["combe_vallon","roc_de_fer","pluviometre"]},
- me2:{lifts:["plein_sud","f3v","pas_du_lac","saulire_express","tougnete","st_martin_express","mont_chambre"],runs:["mauduit","jerusalem","biolley","pluviometre"]},
+ me2:{lifts:["plein_sud","f3v","pas_du_lac","saulire_express","tougnete","st_martin_1","st_martin_express","menuires","mont_chambre"],runs:["mauduit","jerusalem","biolley","pluviometre"]},
  co:{lifts:["plein_sud","f3v","pas_du_lac","vizelle","ariondaz","plattieres","cote_brune"],runs:["creux","combe_saulire","pluviometre"]}
 };
 var CLOCK='<svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.2V6l2.4 1.5"/></svg>';
@@ -4708,6 +4813,73 @@ function renderLiftBoard(){
  box.innerHTML=AREA_ORDER.map(k=>{const A=AREAS[k],K=AREA_KEYS[k];return `<div class="lb-area" data-k="${k}"><div class="lb-h"><i class="lb-dot z-${A.zone}"></i>${esc(A.chip)}</div><div>${K.lifts.map(x=>stateChip(LIFTN[x],(st.lifts||{})[x])).join("")}</div></div>`}).join("")+SCKEY+(st.updated?`<p class="note" style="margin:8px 0 0">Staðan ${fmt(new Date(st.updated).getTime())} · <a href="https://www.les3vallees.com/en/live/lifts-and-trails-opening" target="_blank" rel="noopener">sjá í beinni</a></p>${st.updated&&(Date.now()-new Date(st.updated).getTime())/36e5>20?`<p class="note" style="margin:6px 0 0;color:#B45309">⚠ Þessi staða er orðin gömul og gæti hafa breyst. Athugið Les 3 Vallées-appið.</p>`:""}`:"");
 }
 
+/* ===== Er gott að fara til Courchevel? Mat á aðstæðum í dag eða á morgun =====
+   Spáin er sótt fyrir Saulire og Côte Brune þegar ýtt er á hnappinn. Án nets er síðasta spá í símanum notuð, annars dagsspáin sem fylgir appinu.
+   Vindmörkin: kláfar og stólalyftur hægja oftast á sér við 40–65 km/klst og stöðvast við 60–75 (viðmið svissnesku samgöngustofnunarinnar) */
+var MAT=(function(){
+ const U=p=>"https://api.open-meteo.com/v1/forecast?latitude="+p[0]+"&longitude="+p[1]+"&elevation="+p[2]+"&timezone=Europe%2FParis&past_days=1&forecast_days=3&hourly=",TINDAR=[[45.383,6.612,2720],[45.319,6.58,2846]],A1="temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m",A2=",visibility,cloud_cover_low,cloud_cover_700hPa,wind_speed_700hPa";
+ const DW=["Sun","Mán","Þri","Mið","Fim","Fös","Lau"],LEID=["plein_sud","f3v","pas_du_lac","plattieres","cote_brune"],AUKA=["vizelle","ariondaz"];
+ let spa=null,nidur=null,val=-1,bid=0;try{spa=JSON.parse(localStorage.getItem("vt-cospa"))}catch(e){}
+ const num=v=>typeof v==="number"&&isFinite(v),dag=n=>{const t=new Date(parisDate()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)},S=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>o[k]),kl=h=>String(h).padStart(2,"0")+":00",hv=t=>{const d=new Date(t);return fmt(d.getTime())};
+ function eitt(u){const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),9000);return fetch(u,c?{signal:c.signal}:{}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error("wx");return r.json()}).then(j=>{if(!j||!j.hourly||!j.hourly.time)throw new Error("wx");return j.hourly})}
+ function saekja(){const n=TINDAR.map(p=>eitt(U(p)+A1+A2).catch(()=>eitt(U(p)+A1)));return Promise.all([n[0],n[1].catch(()=>null)]).then(h=>{spa={at:Date.now(),h};try{localStorage.setItem("vt-cospa",JSON.stringify(spa))}catch(e){}return spa})}
+ /* klukkustundir dagsins d á bilinu a–b */
+ const kls=(H,d,a,b)=>H.time.map((t,i)=>[i,t.slice(0,10),+t.slice(11,13)]).filter(x=>x[1]===d&&x[2]>=a&&x[2]<=b),g=(H,k,i)=>H[k]?H[k][i]:null;
+ function mest(H,d,a,b){let v=null,k=0;kls(H,d,a,b).forEach(([i,,h])=>{const q=Math.max(num(g(H,"wind_gusts_10m",i))?g(H,"wind_gusts_10m",i):-1,num(g(H,"wind_speed_700hPa",i))?g(H,"wind_speed_700hPa",i):-1,num(g(H,"wind_speed_10m",i))?g(H,"wind_speed_10m",i):-1);if(q>=0&&(v===null||q>v)){v=q;k=h}});return v===null?null:[Math.round(v),k]}
+ const sum=(H,l)=>l.reduce((q,[i])=>q+(num(g(H,"snowfall",i))?g(H,"snowfall",i):0),0);
+ /* tákn fyrir veðurkóða */
+ const ic=c=>!num(c)?null:c===0?"sol":c<=2?"lettskyjad":c===3?"skyjad":c===45||c===48?"thoka":(c>=71&&c<=77)||c===85||c===86?"snjokoma":c>=51?"rigning":"skyjad";
+ function meta(n){const d=dag(n),wd=new Date(d+"T12:00:00Z").getUTCDay(),R=[],add=(l,k,h,t)=>R.push({l,k,h,t}),nu=n?0:parisNow();let tafla=null,heimild="",hv0="";
+  const lifandi=spa&&spa.h&&kls(spa.h[0],d,9,16).length>6?spa:null;
+  if(!n&&nu>10*60+15)add(2,"timi","Tíminn",S("Klukkan er {k}. Til Courchevel þarf að leggja af stað um kl. 9 svo heimferðin sé örugg.",{k:String(Math.floor(nu/60)).padStart(2,"0")+":"+String(nu%60).padStart(2,"0")}));
+  else if(!n&&nu>9*60+30)add(1,"timi","Tíminn","Þið eruð á eftir áætlun. Sleppið Combe Saulire og farið beint í Creux.");
+  if(lifandi){const [H,C]=lifandi.h,fra=!n&&nu>600&&nu<840?Math.floor(nu/60):9,a=mest(H,d,Math.max(10,fra),15),b=C?mest(C,d,fra,16):null,T=!b||a&&a[0]>=b[0]?[a,"Saulire"]:[b,"Côte Brune"];
+   if(T[0]){const o={v:T[0][0],s:T[1],k:kl(T[0][1])};if(o.v>=65)add(2,"vindur","Vindur",S("Hviður gætu náð {v} km/klst á {s} um kl. {k}. Í slíkum vindi stöðvast kláfar og stólalyftur oft.",o));else if(o.v>=45)add(1,"vindur","Vindur",S("Hviður gætu náð {v} km/klst á {s} um kl. {k}. Þá geta lyfturnar á hryggnum hægt á sér eða stöðvast.",o));else add(0,"vindur","Vindur",S(o.v<30?"Hægur. Hviður verða mest um {v} km/klst á Saulire og Côte Brune.":"Innan marka. Hviður verða mest um {v} km/klst á Saulire og Côte Brune.",o))}
+   const l=kls(H,d,Math.max(10,fra),14),thoka=l.filter(([i])=>[45,48].includes(g(H,"weather_code",i))||num(g(H,"visibility",i))&&g(H,"visibility",i)<1000).length,sky=l.filter(([i])=>num(g(H,"visibility",i))&&g(H,"visibility",i)<3000||g(H,"cloud_cover_700hPa",i)>=90&&g(H,"cloud_cover_low",i)>=80).length,sol=l.filter(([i])=>num(g(H,"weather_code",i))&&g(H,"weather_code",i)<=2).length;
+   if(thoka>=3)add(2,"skyggni","Skyggni","Þoka á Saulire stóran hluta dagsins. Báðar hliðar eru ofan skógarmarka, svo þið sæjuð lítið á leiðinni.");else if(thoka||sky>=3)add(1,"skyggni","Skyggni","Ský liggja nálægt toppnum, svo ljósið getur orðið flatt eða þoka komið á Saulire.");else if(l.length)add(0,"skyggni","Skyggni",sol*2>=l.length?"Bjart og gott skyggni á Saulire.":"Skýjað en gott skyggni á Saulire.");
+   const s=Math.round(sum(H,kls(H,d,9,16))),f=dag(n-1),nott=Math.round(sum(H,kls(H,f,17,23).concat(kls(H,d,0,8))));
+   if(s>=10)add(2,"snjor","Snjókoma",S("Spáð er {n} cm yfir daginn. Snjóflóðavarnir geta haldið lyftum og brautum lokuðum.",{n:s}));else if(s>=3)add(1,"snjor","Snjókoma",S("Spáð er {n} cm yfir daginn. Skyggnið versnar á meðan snjóar.",{n:s}));else add(0,"snjor","Snjókoma",s?S("Aðeins {n} cm í spánni yfir daginn.",{n:s}):"Engin snjókoma í spánni yfir daginn.");
+   if(nott>=25)add(1,"nysnjor","Nýr snjór",S("{n} cm í spánni nóttina á undan. Þá opnar Saulire oft seinna vegna snjóflóðavarna.",{n:nott}));else if(nott>=2)add(0,"nysnjor","Nýr snjór",S("{n} cm í spánni nóttina á undan.",{n:nott}));
+   let kael=null;l.forEach(([i])=>{const t=g(H,"temperature_2m",i),v=g(H,"wind_speed_10m",i);if(num(t)){const w=num(v)&&v>4.8&&t<=10?13.12+.6215*t-11.37*Math.pow(v,.16)+.3965*t*Math.pow(v,.16):t;if(kael===null||w<kael)kael=w}});
+   if(kael!==null&&kael<=-22)add(1,"kuldi","Kuldi",S("Vindkæling fer niður í {t}° á Saulire. Klæðið ykkur vel.",{t:Math.round(kael)}));
+   tafla=[10,12,14,16].map(h=>{const x=kls(H,d,h,h)[0];if(!x)return null;const i=x[0];return[kl(h),ic(g(H,"weather_code",i)),g(H,"temperature_2m",i),num(g(H,"wind_gusts_10m",i))?g(H,"wind_gusts_10m",i):g(H,"wind_speed_10m",i)]}).filter(Boolean);hv0=S("Spá Open-Meteo {t}",{t:hv(lifandi.at)})}
+  else{const r=wxData&&(wxData.resorts||[]).find(x=>x.id==="co"),f=r&&(r.forecast||[]).find(x=>x.day===DW[wd]),gam=wxData&&wxData.updated?(Date.now()-new Date(wxData.updated).getTime())/36e5:999;
+   if(!f||gam>60)return null;
+   const o={v:f.wind,n:f.snow_cm};if(num(f.wind)){if(f.wind>=50)add(2,"vindur","Vindur",S("Allt að {v} km/klst á toppunum. Í slíkum vindi stöðvast kláfar og stólalyftur oft.",o));else if(f.wind>=35)add(1,"vindur","Vindur",S("Allt að {v} km/klst á toppunum. Þá geta lyfturnar á hryggnum hægt á sér eða stöðvast.",o));else add(0,"vindur","Vindur",S(f.wind<25?"Hægur, mest um {v} km/klst á toppunum.":"Innan marka, mest um {v} km/klst á toppunum.",o))}
+   if(f.icon==="thoka")add(2,"skyggni","Skyggni","Þoka á Saulire stóran hluta dagsins. Báðar hliðar eru ofan skógarmarka, svo þið sæjuð lítið á leiðinni.");else if(f.icon==="snjokoma")add(1,"skyggni","Skyggni","Snjókomu er spáð, svo skyggnið getur orðið lélegt á Saulire.");else if(f.icon)add(0,"skyggni","Skyggni",f.icon==="sol"||f.icon==="lettskyjad"?"Bjart og gott skyggni á Saulire.":"Skýjað en gott skyggni á Saulire.");
+   if(num(f.snow_cm)){if(f.snow_cm>=15)add(2,"snjor","Snjókoma",S("Spáð er {n} cm yfir daginn. Snjóflóðavarnir geta haldið lyftum og brautum lokuðum.",o));else if(f.snow_cm>=5)add(1,"snjor","Snjókoma",S("Spáð er {n} cm yfir daginn. Skyggnið versnar á meðan snjóar.",o));else add(0,"snjor","Snjókoma",f.snow_cm?S("Aðeins {n} cm í spánni yfir daginn.",o):"Engin snjókoma í spánni yfir daginn.")}
+   hv0=S("Dagsspá {t}",{t:hv(wxData.updated)})}
+  /* snjór sem er kominn: alltaf sagt frá honum */
+  const co=wxData&&(wxData.resorts||[]).find(x=>x.id==="co"),lv=co&&(co.levels||[])[1],sn=lv&&lastSnowTxt(lv,co);if(sn)add(-1,"sidast","Í brekkunum",sn+(num(lv.depth_cm)?". "+S("Snjódýpt {n} cm á Saulire.",{n:lv.depth_cm}):"."));
+  const av=Math.max(0,...((wxData&&wxData.resorts)||[]).map(x=>num(x.avalanche)?x.avalanche:0));if(av>=4)add(1,"flod","Snjóflóðahætta",S("{n} af 5 utan brauta. Þá opna efstu lyfturnar oft seinna.",{n:av}));
+  /* lyfturnar yfir og heim */
+  const st=wxData&&wxData.status,L=st&&st.lifts;if(L&&st.updated){const idag=new Date(st.updated).toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})===parisDate(),lok=k=>k.filter(x=>L[x]==="closed").map(x=>LIFTN[x]),a=lok(LEID),b=lok(AUKA);
+   if(idag){if(a.length)add(n?1:2,"lyftur","Lyftur",S(n?"Lokað í dag: {x}. Óvíst er hvort það opnar á morgun, og án þess er leiðin lokuð.":"Lokað í dag: {x}. Þá er leiðin yfir og heim ekki öll opin.",{x:a.join(", ")}));else if(b.length)add(1,"lyftur","Lyftur",S("Lokað í dag: {x}. Þið komist samt yfir og heim, en leiðin breytist.",{x:b.join(", ")}));else if(LEID.every(x=>L[x]==="open"||L[x]==="planned"))add(0,"lyftur","Lyftur",n?"Allar lykillyftur yfir og heim eru opnar eða á áætlun í dag. Athugið þær aftur í fyrramálið.":"Allar lykillyftur yfir og heim eru opnar eða á áætlun.");heimild=S("lyftustaða {t}",{t:hv(st.updated)})}}
+  if(wd===6)add(0,"laug","Laugardagur","Skiptidagur á hótelunum, svo fáir eru í brekkunum.");
+  const raud=R.filter(x=>x.l===2),gul=R.filter(x=>x.l===1),l=raud.length||gul.length>2?2:gul.length?1:0,f=(raud[0]||gul[0]||{}).k,ras={timi:0,lyftur:1,vindur:2,skyggni:3,snjor:4,nysnjor:5,flod:6,kuldi:7};
+  R.sort((x,y)=>(y.l-x.l)||0);
+  const setn=l===0?"Aðstæður eru góðar og leiðin heim lítur vel út.":l===1?{vindur:"Fylgist vel með vindinum, sérstaklega eftir hádegi.",skyggni:"Skyggnið gæti orðið lélegt á leiðinni yfir.",snjor:"Snjókoman getur tafið ykkur og spillt skyggninu.",nysnjor:"Reiknið með að Saulire opni seinna en venjulega.",flod:"Reiknið með að efstu lyfturnar opni seinna en venjulega.",lyftur:"Lyfturnar ráða úrslitum. Metið þetta aftur að morgni.",kuldi:"Það verður kalt á hryggnum.",timi:"Tíminn er naumur."}[f]
+   :!raud.length?"Of margt er óvisst til að treysta á leiðina heim.":{vindur:"Of mikil hætta er á að Saulire eða Côte Brune loki og þið komist ekki heim á skíðum.",skyggni:"Skyggnið verður of lélegt til að njóta dagsins og rata örugglega heim.",snjor:"Snjókoman er of mikil til að treysta á lyfturnar heim.",lyftur:"Leiðin yfir og heim er ekki öll opin.",timi:"Það er orðið of seint að leggja af stað."}[f];
+  const rad=l===0?"Leggið af stað kl. 9, verið í Mottaret um kl. 10:15 og farið heim frá Moriond kl. 13:15.":l===1?"Ákveðið endanlega í Mottaret um kl. 10:15. Ef Saulire er lokuð eða farið að hvessa takið þið Méribel-planið í staðinn.":f==="timi"?"Metið aðstæður á morgun í staðinn.":f==="lyftur"?"Veljið annað svæði og metið aftur í fyrramálið.":raud.length&&f==="vindur"?"Haldið ykkur í Belleville-dalnum, í Val Thorens eða Les Menuires. Þaðan komist þið heim þótt hryggurinn loki.":"Méribel hentar betur, þar gefur skógurinn skyggni. Geymið Courchevel fyrir betri dag.";
+  const c=wxData&&wxData.courchevel,ml=window.MAL&&window.MAL!=="is"?"text_"+window.MAL:"text",cl=c&&c.date===d&&c[ml]?{t:c[ml],at:c.at}:null;
+  return{n,l,R,setn,rad,tafla,wd,cl,heim:[hv0,heimild].filter(Boolean).join(" · ")}}
+ const TK={0:'<path d="M5.5 12.6l4.3 4.3 8.8-9.4"/>',1:'<path d="M12 6.2v7.2M12 17.6v.2"/>',2:'<path d="M7 7l10 10M17 7L7 17"/>',"-1":'<path d="M12 5v14M5.9 8.5l12.2 7M18.1 8.5l-12.2 7"/>'},tk=l=>`<i class="l${l<0?"x":l}"><svg viewBox="0 0 24 24" aria-hidden="true">${TK[l]}</svg></i>`;
+ function html(m){if(!m)return `<p class="note">Engin spá náðist núna. Prófið aftur þegar þið eruð í netsambandi.</p>`;
+  return `<div class="cm-r l${m.l}"><div class="cm-t">${tk(m.l)}<div><small>${m.n?"Á morgun":"Í dag"} · ${WDF[DW[m.wd]]}</small><b>${["Já, ég mæli með því","Já, en með fyrirvara","Nei, ég mæli á móti því"][m.l]}</b></div></div>
+   <p class="cm-s">${esc(m.setn)}</p>
+   ${m.tafla&&m.tafla.length>2?`<div class="cm-k" role="img" aria-label="Spá fyrir Saulire yfir daginn">${m.tafla.map(([k,i,t,v])=>`<div><small>${k}</small>${iconSVG(i)}<b>${num(t)?Math.round(t)+"°":"–"}</b><span class="${num(v)?v>=65?"l2":v>=45?"l1":"":""}">${num(v)?Math.round(v):"–"}</span></div>`).join("")}<p>Saulire, 2.738 m. Neðsta talan er vindur í hviðum, km/klst.</p></div>`:""}
+   <ul class="cm-l">${m.R.map(x=>`<li>${tk(x.l)}<span><b>${esc(x.h)}</b> ${esc(x.t)}</span></li>`).join("")}</ul>
+   <p class="cm-h"><b>Ráð</b> ${esc(m.rad)}</p>${m.cl?`<p class="cm-h cl"><b>Claude${m.cl.at?" · "+esc(hv(m.cl.at)):""}</b> ${esc(m.cl.t)}</p>`:""}
+   <p class="note">${esc(m.heim)}<br>Þetta er mat eftir spá. Staða lyftanna að morgni ræður alltaf.</p></div>`}
+ function syna(){const o=document.getElementById("coMat");if(!o)return;const u=o.querySelector(".cm-u");o.querySelectorAll("[data-mat]").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.mat===val));b.disabled=!!bid});if(val<0){u.innerHTML="";return}u.innerHTML=bid?`<p class="cm-w">Sæki nýjustu spá fyrir Saulire og Côte Brune…</p>`:html(meta(val))}
+ function kassi(){return `<section class="box comat" id="coMat"><h3>Er gott að fara til Courchevel?</h3><div class="cm-b"><button type="button" class="btn" data-mat="0">Meta aðstæður í dag</button><button type="button" class="btn" data-mat="1">Meta aðstæður á morgun</button></div><div class="cm-u" aria-live="polite"></div></section>`}
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mat]");if(!b||bid)return;val=+b.dataset.mat;if(spa&&Date.now()-spa.at<9e5){syna();return}bid=1;syna();const t0=Date.now();if(!nidur)nidur=saekja().catch(()=>{}).then(()=>{nidur=null});nidur.then(()=>new Promise(r=>setTimeout(r,Math.max(0,450-(Date.now()-t0))))).then(()=>{bid=0;syna()})});
+ return{kassi,syna,meta}})();
+/* ===== Leigubílar heim frá Courchevel og Méribel (númer staðfest á vefjum fyrirtækjanna 26. desember 2026) ===== */
+var TAXAR=[["G'Taxi Méribel","+33 6 09 52 78 52","Á líka 20 sæta bíl, svo þið gætuð öll farið saman. Allan sólarhringinn, líka á WhatsApp."],["Alpes Taxis Transports","+33 6 60 75 32 10","Sinnir bæði Courchevel og Méribel, með 7, 8 og 19 sæta bíla. Allan sólarhringinn á veturna.","+33 4 79 00 47 37"],["3 Valleys Private Driver","+33 6 88 37 03 25","Allt að 8 í bíl og verðið er fyrir bílinn, ekki á mann. Allan sólarhringinn, líka á WhatsApp."],["Transfer Courchevel","+33 6 69 30 23 57","Allt að 7 í bíl. Allan sólarhringinn."]];
+function taxarHTML(z){const sim=t=>`<a class="lr-tel" href="tel:${t.replace(/\s/g,"")}">☎︎ ${t}</a>`;
+ return `<section class="box taxar"><h3>${z==="CO"?"Leigubíll heim frá Courchevel":z==="ME"?"Leigubíll heim frá Méribel":"Leigubílar heim frá Courchevel og Méribel"}</h3><p>Ef þið missið af síðustu lyftu er ekið um Moûtiers, um 1¼–1½ klst til Val Thorens. Hringið strax, því bílarnir fyllast þegar lyftur loka óvænt.</p><ul>${(z==="CO"?[1,0,2,3]:z==="ME"?[0,1,2]:[1,0,2,3]).map(i=>{const [n,t,x,t2]=TAXAR[i];return `<li><b>${esc(n)}</b>${sim(t)}<small>${esc(x)}</small>${t2?`<small>Skrifstofan</small>${sim(t2)}`:""}</li>`}).join("")}</ul><p class="note">Algengt verð er 150–200 € á 8 manna bíl, svo um 300–400 € fyrir 15 manns í tveimur bílum. Spyrjið fyrst um 19–20 sæta bíl og semjið um fast verð áður en lagt er af stað.</p></section>`}
+{const e=document.getElementById("taxHeim");if(e)e.innerHTML=taxarHTML()}
 /* villa í einum hluta má ekki stöðva allt appið */
 [renderDay,renderHome,renderSuggest,renderLiftBoard].forEach(f=>{try{f()}catch(e){console.error(e);if(window.vtErr)vtErr(e)}});
 
@@ -4775,13 +4947,13 @@ document.querySelectorAll(".mapOpen").forEach(el=>el.addEventListener("click",e=
 })();
 
 /* ===== Í dag + neðri valstika ===== */
-var IDAG_HOME={vt:"vt",orelle:"orelle",co:"c1850",me1:"montvallon",me2:"meribel",menuires:"menuires"};
+var IDAG_HOME={vt:"vt",orelle:"orelle",co:"moriond",me1:"mottaret",me2:"tougnete",menuires:"menuires"};
 function nextSkiDay(){const t=typeof todayStr!=="undefined"?todayStr:new Date().toISOString().slice(0,10);const ski=DAYS.filter(d=>d.zone==="SKI");return ski.find(d=>d.date>=t)||ski[ski.length-1]}
 function parisDate(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
-/* hvaða dag Í dag sýnir: daginn í dag á ferðinni (eftir kl. 17 á skíðadegi og eftir kvöldmat fyrsta kvöldið: morgundaginn), annars fyrsta skíðadaginn */
+/* hvaða dag Í dag sýnir: daginn í dag á ferðinni (eftir kl. 18 á skíðadegi og eftir kvöldmat fyrsta kvöldið: morgundaginn), annars fyrsta skíðadaginn */
 function idagPick(){const pd=parisDate(),pm=parisNow();let ix=DAYS.findIndex(x=>x.date===pd),mode="today";
  if(ix<0){if(pd<DAYS[0].date){ix=DAYS.findIndex(x=>x.zone==="SKI");mode="first"}else{ix=DAYS.length-1;mode="after"}}
- else if(ix<DAYS.length-1&&((DAYS[ix].zone==="SKI"&&pm>=17*60)||(ix===0&&pm>=19*60))){ix++;mode="tomorrow"}
+ else if(ix<DAYS.length-1&&((DAYS[ix].zone==="SKI"&&pm>=18*60)||(ix===0&&pm>=19*60))){ix++;mode="tomorrow"}
  return{d:DAYS[ix],mode}}
 function idagItems(d,a){const items=(a?frame(a):d.items).map(x=>x.slice());
  if(a)items.forEach(x=>{if(x[1]==="Hádegismatur"&&a.lunches&&LUNCH[a.lunches[0]]){const l=LUNCH[a.lunches[0]];x[2]=l.name+" · "+l.where}});return items}
@@ -4790,28 +4962,24 @@ function renderIdag0(){const out=document.getElementById("idagOut");if(!out)retu
  const {d,mode}=idagPick(),a=areaOf(d),free=dayFree(d);
  const long=WDF[d.dw]||d.dw;
  const lab={today:"Í dag",tomorrow:"Á morgun",first:"Fyrsti skíðadagur",after:"Síðasti dagurinn"}[mode]+" · "+long+" "+d.dn+". jan"+(d.zone==="SKI"?" · Skíðadagur "+d.n:"");
- const items=idagItems(d,a),now=parisNow(),live=mode==="today";
- /* 5. sæti "is" = klukkan er íslensk, klukkutíma á eftir Frakklandi */
- const at=x=>mins(x[0])+(x[4]==="is"?60:0);
- let nextIx=-1;if(live)nextIx=items.findIndex(x=>/^\d\d:\d\d$/.test(x[0])&&at(x)>now);
- const fm=m=>m>=60?Math.floor(m/60)+" klst "+(m%60?m%60+" mín":""):m+" mín";
- const rows=items.map((x,i)=>{const isT=/^\d\d:\d\d$/.test(x[0]);const past=live&&isT&&(nextIx<0||i<nextIx);const nx=i===nextIx;
-  return `<li class="${past?"past":""}${nx?" next":""}"><span class="t">${esc(x[0])}</span><span class="x"><b>${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:""}</span>${nx?`<em>eftir ${fm(at(x)-now)}</em>`:""}</li>`}).join("");
+ const items=idagItems(d,a);
+ const S=tekkStada(d,items),nu=tekkNuna(items,S);
+ const rows=items.map((x,i)=>{const c=S.cls(i);
+  return `<li class="${c}"><span class="t">${esc(x[0])}</span>${tekkHnappur(x[1],c==="buid")}<span class="x"><b>${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:""}</span>${c==="next"?`<em class="tk-n">${esc(tekkEftir(x,S))}</em>`:""}</li>`}).join("");
  const sug=(typeof wxData!=="undefined"&&wxData&&wxData.suggest&&wxData.suggest.date===d.date&&AREAS[wxData.suggest.area]&&parisDate()>="2027-01-04")?wxData.suggest:null;
  const isShared=!!planShared[d.id],isLocal=!isShared&&!!planLocal[d.id];
  const hk=a&&!free&&typeof IDAG_HOME!=="undefined"&&IDAG_HOME?IDAG_HOME[a.id]:null,leave=(hk&&HOME[hk]&&HOME[hk].leave)||"—";
  const lunch=free?"—":(a&&a.lunches&&LUNCH[a.lunches[0]])?LUNCH[a.lunches[0]].name:"—";
- const nxt=nextIx>=0?items[nextIx]:null;
  out.innerHTML=`<section class="id-day">
    <span class="id-top"><span><span class="id-k">${esc(lab)}</span><span class="id-name" style="display:block">${esc(dayTitle(d))}</span><span class="id-sub">${esc(free?"Ekkert svæði er ákveðið. Veljið hér fyrir neðan eftir veðri og stemningu.":a?a.sub:d.sub)}</span></span>
    <span class="id-date"><b>${d.dn}</b><span>${esc(d.dw)}</span></span></span>
-   ${nxt?`<div class="id-now"><span>Næst</span><b>kl. ${esc(nxt[0])} · ${esc(nxt[1])}</b><em>eftir ${fm(at(nxt)-now)}</em></div>`:""}
-   ${a?`<span class="id-stats"><div><span>Fyrsta lyfta</span><b>09:00</b></div><div><span>Hádegi</span><b class="sm">${esc(lunch)}</b></div><div class="warm"><span>Heim fyrir</span><b>${esc(leave)}</b></div></span>
+   <div class="id-now" data-tekk-nu="${d.id}"${nu?"":" hidden"}>${nu}</div>
+   ${a?`<span class="id-stats"><div><span>Fyrsta lyfta</span><b>${esc(a.items[0][0])}</b></div><div><span>Hádegi</span><b class="sm">${esc(lunch)}</b></div><div class="warm"><span>Heim fyrir</span><b>${esc(leave)}</b></div></span>
    <div class="id-change"><div class="id-ck">Breyta plani dagsins <span>${isShared?"· valið fyrir hópinn":isLocal?"· valið í þessum síma":free?"· frjálst val":"· drög"}</span></div>
     <div class="chips">${AREA_ORDER.map(k=>{const A=AREAS[k];return `<button type="button" role="radio" aria-checked="${k===a.id&&!free}" data-a="${k}" class="achip z-${A.zone}"><i></i>${esc(A.chip)}${sug&&sug.area===k?' <em class="id-tip">Tillaga</em>':""}</button>`}).join("")}</div>
     ${sug?`<p class="id-sugl"><b>Tillaga Claude:</b> ${esc(AREAS[sug.area].chip)}. Rökstuðningurinn er í Dagskrá.</p>`:""}</div>`:""}
-   <div class="id-tlh">${free?"Hugmynd: "+esc(a.chip):a?"Dagskrá dagsins":"Ferðadagurinn"}</div>
-   <ol class="id-tl">${rows}</ol>
+   ${tekkHaus(d,items,S,"id-tlh",free?"Hugmynd: "+esc(a.chip):a?"Dagskrá dagsins":"Ferðadagurinn")}
+   <ol class="id-tl" data-tekk="${d.id}">${rows}</ol>
    ${(d.date==="2027-01-06"||d.date==="2027-01-07")?`<div class="id-alt"><b>Fyrstu dagarnir í 2.300 m hæð</b>Höfuðverkur, mæði og lélegur svefn eru algeng fyrstu 1–2 sólarhringana. Drekkið vel af vatni, takið fyrsta daginn rólega og farið varlega í áfengið. Allar brekkur eru ofan skógarmarka, svo í skýjuðu verður ljósið flatt: gul eða appelsínugul linsa hjálpar.</div>`:""}
    <button type="button" class="id-go" data-go="dagskra" data-day="${d.id}">${a?"Kort, leiðarlýsing og brekkur dagsins í Dagskrá →":"Allt um daginn í Dagskrá →"}</button>
   </section>
@@ -5207,7 +5375,7 @@ try{showTab(bootTab)}catch(e){console.error(e);if(window.vtErr)vtErr(e);try{show
  const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(RM)return;
  // 1) kort rísa upp þegar þau koma inn á skjáinn
  const SEL=".box,.id-next,.id-quick button,.lcard,.home-card,.daycard,.fam,.apres,.wc-g";
- const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("mv-in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:.08}):null;
+ const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("mv-in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:0}):null;
  function arm(root){if(!io||!root)return;let n=0;root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.mv)return;el.dataset.mv="1";const r=el.getBoundingClientRect();if(r.top<innerHeight*0.9&&r.bottom>0){el.classList.add("mv-reveal");el.style.setProperty("--mv-d",Math.min(n++,6)*70+"ms");requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("mv-in")))}else{el.classList.add("mv-reveal");io.observe(el)}})}
  window.mvArm=arm;
  const mo=new MutationObserver(()=>{const sec=document.querySelector("section[role=tabpanel]:not([hidden])");arm(sec)});
