@@ -9,10 +9,10 @@ Opna: https://gudnitho.github.io/VT27/
 ## Útlit
 VT27-skiltið stendur í snjónum fyrir framan raunverulegt þorpið og Aiguille de Péclet, í fjórum birtum: morgunn, dagur, sólsetur og kvöld. Birtan fylgir klukkunni í Val Thorens nema notandinn velji sjálfur undir „Meira“; valið geymist í símanum (`vt-look`). Birturnar eru CSS-breytur undir `html[data-look="…"]`; svið forsíðunnar (`svid-*.webp`), hausar undirsíðna (`haus-*.webp`), letrið (`letur-mona-1.woff2`) og vélin (`utlit-1.js`) eru geymd með appinu svo allt virki án nets. Merkið er í lögum í `merki-1.js` fyrir opnunina og sú skrá er aðeins sótt þegar appið er opnað af heimaskjá.
 
-Gamla útlitið er í `gamla.html` (með `mal-xx-81g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
+Gamla útlitið er í `gamla.html` (með `mal-xx-82g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
 
 ## Leiðsagnarkortin
-`kort-vel-5.js` teiknar kortin í skjákorti símans (WebGL2) úr `kort-gogn-4.js` (brekkur, lyftur og hús), `kort-haed-1.png` (hæðir, 20 m), `kort-form-1.webp` (smáform landsins úr mælingum IGN, 6 m), `kort-thekja-1.webp` (skógur, klettar, brekkur og himinsýn), `kort-fjaer-1.png` (fjöllin í fjarska), `kort-tre-1.webp` (tré) og `kort-madur-1.png` (leiðsögumaðurinn). Birtan fylgir útlitinu (morgunn, dagur, sólsetur, kvöld). Ráði sími ekki við nýju vélina tekur `kort-vel-4.js` með `kort-snjor-1.webp` sjálfkrafa við. Þegar kortaskrá er breytt fær hún nýtt númer í heitinu, því síminn geymir kortin milli útgáfa.
+`kort-vel-6.js` teiknar kortin í skjákorti símans (WebGL2) úr `kort-gogn-4.js` (brekkur, lyftur og hús), `kort-haed-1.png` (hæðir, 20 m), `kort-form-1.webp` (smáform landsins úr mælingum IGN, 6 m), `kort-thekja-1.webp` (skógur, klettar, brekkur og himinsýn), `kort-fjaer-1.png` (fjöllin í fjarska), `kort-tre-1.webp` (tré) og `kort-madur-1.png` (leiðsögumaðurinn). Birtan fylgir útlitinu (morgunn, dagur, sólsetur, kvöld). Ráði sími ekki við nýju vélina tekur `kort-vel-4.js` með `kort-snjor-1.webp` sjálfkrafa við. Þegar kortaskrá er breytt fær hún nýtt númer í heitinu, því síminn geymir kortin milli útgáfa.
 
 ## Dagskráin
 `AREAS` eru dagarnir sex (tímar og texti), `frame()` bætir morgni og kvöldi við alla daga og `PLANS` eru sömu leiðir fyrir kortið. Í `PLANS` eru stoppin með: `d1100+25` er drykkjarpása kl. 11:00 í 25 mín, `m1400+60` hádegismatur, `f1600` frjáls tími til kl. 16 og `a1645+20` après þar til farið er niður kl. 16:45. Klukkan í spilaranum er reiknuð út frá þessu og opnunartíma lyftanna (`aaetlun`). **Breytist dagskráin þarf að breyta bæði `AREAS` og `PLANS`.** Hver dagur endar á frjálsum tíma í Val Thorens sem er svigrúmið ef eitthvað tefst.
@@ -33,3 +33,11 @@ Jäger- og Aperolteljarinn í „Í dag“ (`TELJA`) er fyrir þau þrettán í 
 Dagskráin og „Matur & Après“ sýna aðalatriðin og hitt er í lokuðum köflum (`KF`, `<details data-kf>`). Hvaða kaflar eru opnir er munað á meðan appið er í gangi (`KF.opid`) en ekki geymt í símanum. Kortið í „Leið dagsins í 3D“ fer ekki í gang fyrr en kaflinn er opnaður (`leidSyna`) og hættir þegar honum er lokað. `KF.fara(flipi, e)` opnar flipa og skrunar að réttum stað.
 
 Í „Matur & Après“ er svæði dagsins valið sjálfkrafa eftir sama degi og „Í dag“ sýnir (`idagPick`). `maturSvaedi` velur annað svæði og `maturSyna` opnar tiltekinn stað.
+
+## Skíðakortið og „Hvar er ég?“
+Kortaskoðarinn (`.mz`) á forsíðunni sýnir opinbera brekkukortið og skiptir yfir í 3D (`skipta`). Í 3D er sama vél og í Leiðsögn notuð í frjálsri skoðun (`Synir.skoda`): engin leið er valin, allar brekkur sjást og ýtt er á brekku eða lyftu til að sjá nafnið. Kortin á síðunni sleppa vélinni á meðan og taka við henni aftur þegar skoðarinn lokast (`vakna`).
+
+„Hvar er ég?“ (`GPSK.vakta`) fylgist með staðsetningunni á meðan kortið er opið. Hún fer hvergi úr símanum. Punkturinn er nákvæmur í 3D en u.þ.b. á teiknaða kortinu (`toArt`). Utan svæðisins er hægt að sjá sýnidæmi. Til prófana má setja `?gps=45.3829,6.6098` aftan við slóðina.
+
+## Besta svæðið
+„Besta svæðið í dag“ og „á morgun“ í Veðri (`BEST`) bera saman Val Thorens, Les Menuires, Méribel og Courchevel. Spá Open-Meteo er sótt fyrir topp og miðjar brekkur á hverju svæði þegar ýtt er á hnappinn og geymd í símanum (`vt-besta`). Skyggni vegur mest og skógurinn hjálpar í Méribel og Courchevel. Svo koma vindur á toppunum, nýr snjór, krap, kuldi, lokaðar lykillyftur (`wx.json`), fjarlægð frá hótelinu og hvað klukkan er. Vægin standa í `SV`. Án nets er dagsspáin í `wx.json` notuð, og Les Menuires þá áætlað eftir Val Thorens. „Spurðu Claude“ fær sömu röð (`besta_svaedid`).

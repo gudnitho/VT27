@@ -1007,6 +1007,41 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
 .mz.low .mz-b{width:42px;height:42px}
 .mz.low .mz-tip{bottom:max(18px,env(safe-area-inset-bottom,0px))}
 .mz.low .mz-x{right:max(12px,env(safe-area-inset-right,0px));top:12px}
+/* Skíðakortið: rofi á milli korts og 3D, „Hvar er ég?“, punkturinn og spjaldið */
+.mz-3d{position:absolute;inset:0;overflow:hidden;touch-action:none;background:linear-gradient(180deg,#5aa2e0 0%,#93c6ef 34%,#cfe6f8 58%,#e9f3fc 100%);opacity:0;pointer-events:none;transition:opacity .35s;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mz-3d[hidden]{display:none}.mz-3d.til{opacity:1;pointer-events:auto}.mz-3d:active{cursor:grabbing}
+.mz-3d canvas{position:absolute;left:0;top:0;display:block}.mz-3d canvas.rm-ov{pointer-events:none}
+.mz-val{display:none;position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:3;padding:4px;border-radius:var(--rp,999px);background:rgba(8,20,38,.88);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.mz.vid .mz-val{display:flex}
+.mz-val button{min-width:62px;height:36px;padding:0 14px;border:0;border-radius:var(--rp,999px);background:transparent;color:#fff;font:700 calc(16px*var(--ds,1))/1 var(--display);cursor:pointer;touch-action:manipulation}
+.mz-val button[aria-pressed="true"]{background:#fff;color:#0a1730}
+.mz-hv{display:none;align-items:center;gap:7px;height:46px;padding:0 15px 0 12px;border:0;border-radius:var(--rp,999px);background:#fff;color:#0a1730;font:700 calc(16px*var(--ds,1))/1 var(--display);white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.mz.vid .mz-hv{display:inline-flex}
+.mz-hv svg{flex:none;color:#1a73ff}
+.mz-hv[aria-pressed="true"]{background:#1266ee;color:#fff}.mz-hv[aria-pressed="true"] svg{color:#fff}
+.mz-hv:focus-visible,.mz-val button:focus-visible,.mz-her button:focus-visible{outline:3px solid #ffc531;outline-offset:2px}
+.mz-l3{z-index:3}.mz.vid .mz-load{top:calc(env(safe-area-inset-top,0px) + 70px)}
+.mz-tip,.mz-load{z-index:3}
+.mz-gps{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}
+.mz-gps[hidden],.mz-gps u[hidden]{display:none}
+.mz-gps i,.mz-gps b{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;box-sizing:border-box}
+.mz-gps i{background:#1a73ff;border:3.5px solid #fff;box-shadow:0 2px 10px rgba(4,20,60,.55)}
+.mz-gps b{background:rgba(26,115,255,.6);animation:mzgps 2.2s ease-out infinite}
+.mz-gps u{position:absolute;left:-19px;top:-34px;width:38px;height:34px;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(26,115,255,.75),rgba(26,115,255,0));clip-path:polygon(50% 100%,0 0,100% 0)}
+@keyframes mzgps{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+.mz-her{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 88px);z-index:4;width:max-content;max-width:min(calc(100% - 24px),390px);box-sizing:border-box;padding:13px 46px 14px 16px;border-radius:calc(18px*var(--rr,1));background:rgba(8,20,38,.93);color:#fff;font:500 15.5px/1.4 var(--body,Inter,system-ui,sans-serif);box-shadow:0 10px 30px rgba(0,0,0,.42)}
+.mz-her[hidden]{display:none}.mz-her p{margin:0;color:#fff}.mz-her p+p{margin-top:3px}
+.mz-her .mh-n{color:rgba(255,255,255,.76);font-size:13.5px}
+.mh-b{margin-top:11px}.mh-b button{height:40px;padding:0 17px;border:0;border-radius:var(--rp,999px);background:#fff;color:#0a1730;font:700 calc(16px*var(--ds,1))/1 var(--display);cursor:pointer}
+.mh-x{position:absolute;right:4px;top:4px;width:42px;height:42px;border:0;background:transparent;color:#fff;font-size:16px;cursor:pointer}
+.mh-l{display:flex;align-items:center;gap:10px}.mh-s{width:16px;height:16px;flex:none;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:mzsn .8s linear infinite}
+@keyframes mzsn{to{transform:rotate(360deg)}}
+.mz.low .mz-val{left:max(12px,env(safe-area-inset-left,0px));top:12px}
+.mz.low .mz-hv{height:42px}
+.mz.low.vid .mz-tip{bottom:max(72px,calc(env(safe-area-inset-bottom,0px) + 72px))}
+.mz.low .mz-her{left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none;bottom:max(10px,env(safe-area-inset-bottom,0px));max-width:min(calc(100% - 384px),360px)}
+@media (max-width:371px){.mz-hv{padding:0 11px 0 9px;font-size:14.5px;gap:5px}.mz.vid .mz-bar{gap:4px;padding:5px}.mz.vid:not(.low) .mz-b{width:40px;height:40px}.mz.vid:not(.low) .mz-hv{height:40px}}
+@media (prefers-reduced-motion:reduce){.mz-gps b{animation:none;opacity:0}.mz-3d{transition:none}}
 
 .svm svg{display:block;width:100%;height:auto}
 .svm .hl{transition:opacity .35s}
@@ -1502,6 +1537,24 @@ ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next
 .cm-k p{grid-column:1/-1;margin:1px 2px 0;color:var(--muted);font-size:13px;line-height:1.35}
 .box ul.cm-l{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .cm-l li{display:flex;gap:10px;align-items:flex-start;margin:0}.cm-l li i{margin-top:-1px}.cm-l li span{min-width:0;line-height:1.42}.cm-l li b{display:block;font-weight:700;line-height:1.35}
+/* Veður: besta svæðið í dag eða á morgun, fjögur svæði borin saman */
+.bs{display:flex;flex-direction:column;gap:12px}
+.bs p{margin:0}
+.bs-1{border-radius:calc(18px*var(--rr,1));padding:16px;background:var(--bg);box-shadow:0 0 0 2px var(--accent) inset}
+.bs-h{display:flex;align-items:center;gap:12px}.bs-h .wi{width:58px;height:58px;flex:none}
+.bs-h small{display:block;font-size:14px;color:var(--muted)}.bs-h b{display:block;font:800 calc(30px*var(--hs,1))/1.05 var(--head);letter-spacing:.01em}
+.bs-1>p{margin-top:10px;font-size:16.5px;line-height:1.5}.bs-1>p.bs-p{margin-top:8px;font-size:15.5px}.bs-p b{margin-right:4px}
+.bs-n{display:inline-flex;flex-wrap:wrap;gap:6px}.bs-n i{font-style:normal;font-size:14px;font-weight:600;line-height:1;padding:6px 10px;border-radius:var(--rp,999px);background:var(--chip);font-variant-numeric:tabular-nums;white-space:nowrap}.bs-n .sn{color:var(--glacier);font-weight:700}
+.bs-1>.bs-n{margin-top:12px}
+.box ol.bs-l,ol.bs-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bs-l li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--bg);border-radius:calc(16px*var(--rr,1));padding:13px 14px}
+.bs-r{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--chip);font:700 calc(15px*var(--ds,1))/1 var(--display)}
+.bs-t{display:flex;align-items:center;gap:9px}.bs-t b{font:700 calc(18px*var(--ds,1))/1.2 var(--display);display:inline-flex;align-items:center;gap:7px}
+.bs-t b i{width:10px;height:10px;border-radius:50%;background:var(--glacier)}.bs-t b i.z-ME{background:var(--green)}.bs-t b i.z-CO{background:var(--acf,var(--accent))}.bs-t b i.z-LM{background:var(--sun,#E8A200)}
+.bs-t .wi{width:32px;height:32px;margin:-4px 0 -4px auto}.bs-l .bs-n{gap:5px;margin-top:7px}.bs-l .bs-n i{font-size:13px;padding:5px 8px}
+.bs-l p{margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted)}.bs-l .ut{opacity:.75}
+.bs-c{border-radius:calc(16px*var(--rr,1));background:var(--chip)}.bs-c summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;font-weight:600}.bs-c summary::-webkit-details-marker{display:none}
+.bs-c>div{padding:0 14px 14px}.bs-c>div p+p{margin-top:10px}
 .cm-h{margin:14px 0 0;border-radius:calc(14px*var(--rr,1));padding:12px 14px;background:var(--chip);line-height:1.45}.cm-h b{display:block;font-weight:700}
 .cm-r>.note{margin:12px 0 0}
 /* ===== leigubílar ===== */
@@ -2319,11 +2372,15 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
 .rm-stage,.rm-fs{--hot:#F2520F}input{accent-color:var(--acf)!important}
 /* letur spilarans í Leiðsögn; --kf er letrið á 3D-kortunum sjálfum */
 .nu-s b{font:700 16px/1.15 var(--display);letter-spacing:-.015em}.nu-s small{font:560 12.5px/1.2 var(--display);letter-spacing:0}.nu-s em{font:680 14px/1 var(--display);letter-spacing:-.01em}.nu-x{font:680 13px/1 var(--display);letter-spacing:-.005em}.rb-t{letter-spacing:0;font-weight:640}.rb-row button{font-weight:660;font-size:13.5px;letter-spacing:-.005em}.rm-stage{--kf:Mona,"Barlow Condensed",system-ui,sans-serif}
+/* Veður: besta svæðið (v82) */
+.bs-1{background:var(--sn-btn);border-radius:24px;box-shadow:0 0 0 2px var(--acf) inset}.bs-h b{font:760 29px/1.05 var(--head);letter-spacing:-.045em;margin-top:3px}.bs-h small{font:560 14px/1.3 var(--display)}
+.bs-1 .bs-n i{background:var(--surface)}.bs-l li{background:var(--sn-btn);border-radius:20px}.bs-l li .bs-n i,.bs-r{background:var(--surface)}.bs-t b{font:700 17.5px/1.2 var(--display);letter-spacing:-.02em}.bs-r{font:700 14.5px/1 var(--display)}
+.bs-c{background:var(--sn-btn);border-radius:20px}
 </style>
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="81",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="82",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -2549,7 +2606,8 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
         <button class="btn ghost" type="button" data-q="Hvernig verður veðrið í Val Thorens og 3 Vallées á morgun?">Veðrið á morgun</button>
         <button class="btn ghost" type="button" data-q="Hvernig lítur veðrið út næstu 3 daga í Val Thorens, Méribel og Courchevel? Gefðu stutt yfirlit dag fyrir dag: sól eða skýjað, nýr snjór, hiti og vindur uppi á fjalli.">Næstu 3 dagar</button>
         <button class="btn ghost" type="button" data-q="Þarf að breyta dagskránni næstu daga vegna veðurs? Berðu svæðið sem hópurinn valdi fyrir hvern dag saman við spána og leggðu til víxl ef það borgar sig, t.d. Méribel í þoku og hátt í Val Thorens í sól.">Þarf að breyta planinu?</button>
-        <button class="btn ghost" type="button" data-q="Hvaða svæði er best að skíða á morgun miðað við veður, skyggni, vind og nýjan snjó, og hvers vegna?">Besta svæðið á morgun</button>
+        <button class="btn ghost" type="button" data-best="0" data-q="Hvaða svæði er best að skíða í dag miðað við veður, skyggni, vind og nýjan snjó, og hvers vegna?">Besta svæðið í dag</button>
+        <button class="btn ghost" type="button" data-best="1" data-q="Hvaða svæði er best að skíða á morgun miðað við veður, skyggni, vind og nýjan snjó, og hvers vegna?">Besta svæðið á morgun</button>
       </div>
       <form id="askForm">
         <label for="askText" class="note">Eða skrifaðu eigin spurningu</label>
@@ -3007,7 +3065,7 @@ setTimeout(function(){
 setTimeout(function(){
  var box=document.getElementById("askBox"),chat=document.getElementById("chat");if(!box||!chat)return;
  var AREAS=[["vt","Val Thorens","VT"],["me","Méribel","ME"],["co","Courchevel","CO"]];
- var KEY={"Veðrið í dag":"today","Veðrið á morgun":"tomorrow","Næstu 3 dagar":"next3","Þarf að breyta planinu?":"plan","Besta svæðið á morgun":"best"};
+ var KEY={"Veðrið í dag":"today","Veðrið á morgun":"tomorrow","Næstu 3 dagar":"next3","Þarf að breyta planinu?":"plan","Besta svæðið í dag":"best0","Besta svæðið á morgun":"best"};
  function W(){return (typeof wxData!=="undefined"&&wxData)?wxData:null}
  function R(id){var w=W();return w&&w.resorts?w.resorts.find(function(r){return r.id===id}):null}
  function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -3056,7 +3114,7 @@ setTimeout(function(){
   else if(key==="tomorrow")vis='<div class="wxp-grid one">'+dayCard(F[1],"Á morgun · "+(F[1]?F[1].day:""))+"</div>";
   else vis='<div class="wxp-grid">'+[1,2,3].map(function(i){return dayCard(F[i],F[i]?F[i].day:"–")}).join("")+"</div>";
   return vis+chips(r,typeof r.snow_next_cm==="number"?"<span>❄ "+r.snow_next_cm+" cm næstu daga</span>":"")+'<div class="wxp-text">'+fmtText(cap(areaText(key,id,name)))+"</div>"}
- function render(lbl){var key=KEY[lbl];if(!key)return;var w=W();
+ function render(lbl){var key=KEY[lbl];if(!key)return;if((key==="best"||key==="best0")&&window.BEST){BEST.syna(chat,key==="best"?1:0,lbl);return}var w=W();
   var at=(window.wxFresh()?window.wxAnswersAt:null)||(w&&w.updated),when="";try{when=at?fmt(new Date(at).getTime()):""}catch(e){}
   var h='<div class="wxp"><div class="wxp-h"><b>'+E(lbl)+"</b>"+(when?"<small>Uppfært "+E(when)+"</small>":"")+"</div>";
   if(!w){chat.innerHTML=h+'<p class="note">Engin veðurgögn enn.</p></div>';return}
@@ -3240,9 +3298,9 @@ setTimeout(function(){
  function demoBtns(){return'<div class="gps-demo">'+DEMO.map(function(d,i){return'<button type="button" class="lbtn" data-gpsdemo="'+i+'">'+e(d[0])+'</button>'}).join("")+'</div>'}
  function here(p,box){
   var dv=km([p.lat,p.lon],GN.VT);
-  if(dv>30){box.innerHTML='<div class="gps-card"><div class="gps-txt"><p><b>Þú ert ekki í 3 Vallées núna</b>, um '+e(dist(dv))+' frá Val Thorens.</p><p>Þegar þú ert á svæðinu sýnir þetta hvar þú ert og leiðina heim. Sjáðu sýnidæmi:</p>'+demoBtns()+'</div></div>';return}
+  if(dv>30){box.innerHTML='<div class="gps-card"><div class="gps-txt"><p><b>Þú ert ekki í 3 Vallées núna</b>, um það bil '+e(dist(dv))+' frá Val Thorens.</p><p>Þegar þú ert á svæðinu sýnir þetta hvar þú ert og leiðina heim. Sjáðu sýnidæmi:</p>'+demoBtns()+'</div></div>';return}
   var P=[p.lat,p.lon],a=toArt(P),lift=nearestLift(P),nd=nearestNode(P,true),key=N2H[nd.k],tag=p.demo?' <span class="note">(sýnidæmi)</span>':"";
-  var t='<p><b>Þú ert hér</b>'+tag+'. Næsta lyftustöð er <b>'+e(lift.n)+'</b>, um '+e(dist(lift.d))+' frá þér.</p>';
+  var t='<p><b>Þú ert hér</b>'+tag+'. Næsta lyftustöð er <b>'+e(lift.n)+'</b>, um það bil '+e(dist(lift.d))+' frá þér.</p>';
   var act="";
   if((HOMEZ[nd.k]||nd.k==="VT")&&dv<1.6){t+='<p>Þú ert í eða rétt við Val Thorens. Hótelið er í göngu- eða skíðafæri.</p>'}
   else if(key&&HOME[key]){t+='<p>Leiðin heim frá <b>'+e(HOME[key].name)+'</b> er hér fyrir neðan, með brottfarartíma.</p>';pickHome(key)}
@@ -3263,6 +3321,23 @@ setTimeout(function(){
   if(/[?&]gps=/.test(location.search))return fa();
   if(!navigator.permissions||!navigator.permissions.query)return ut(null);
   navigator.permissions.query({name:"geolocation"}).then(function(s){if(s.state==="granted")fa();else ut(null)},function(){ut(null)})})};
+ /* sama staðsetning fyrir skíðakortið: á teiknaða kortinu og í 3D */
+ function fromArt(a){function d2(k){var q=ap(k);return Math.hypot(q[0]-a[0],q[1]-a[1])}
+  var al=ctrl().filter(function(k){return!ORS[k]}),or=Object.keys(ORS).concat(Object.keys(ORX)),m=function(L){return L.reduce(function(b,k){var d=d2(k);return!b||d<b[1]?[k,d]:b},null)},ks=(m(or)[1]<m(al)[1]?or:al).sort(function(p,q){return d2(p)-d2(q)}).slice(0,8),best=null;
+  for(var i=0;i<ks.length;i++)for(var j=i+1;j<ks.length;j++)for(var k=j+1;k<ks.length;k++){var w=bary(a,ap(ks[i]),ap(ks[j]),ap(ks[k]));if(!w||Math.min(w[0],w[1],w[2])<-0.02)continue;
+   var per=d2(ks[i])+d2(ks[j])+d2(ks[k]);if(!best||per<best[0])best=[per,[ks[i],ks[j],ks[k]],w]}
+  if(best)return[0,1].map(function(n){return best[2][0]*gp(best[1][0])[n]+best[2][1]*gp(best[1][1])[n]+best[2][2]*gp(best[1][2])[n]});
+  return gp(ks[0]).slice(0,2)}
+ function heimFra(n){var key=N2H[n];if(key&&HOME[key]){KF.fara("heim",function(){return document.getElementById("homeRoute")});if(window.leidsogn)leidsogn("heim");homeSel=key;store.set("vt-home",key);renderHome()}else fromHere(n,true)}
+ window.GPSK={km:function(P){return km(P,GN.VT)},dist:dist,art:toArt,urArt:fromArt,heim:heimFra,
+  stadur:function(P){var l=nearestLift(P),n=nearestNode(P,true);return{lyfta:l.n,m:l.d,k:n.k,heima:!!HOMEZ[n.k]&&km(P,GN.VT)<1.6}},
+  /* fylgist með staðsetningunni þangað til fallinu sem kemur til baka er beitt */
+  vakta:function(ok,villa){var q=/[?&]gps=(-?[\d.]+),(-?[\d.]+)/.exec(location.search),id=null,af=false;
+   if(q){setTimeout(function(){if(!af)ok({lat:+q[1],lon:+q[2],acc:10})},60);return function(){af=true}}
+   if(!navigator.geolocation){setTimeout(function(){villa("nogeo")},0);return function(){}}
+   id=navigator.geolocation.watchPosition(function(r){var c=r.coords;ok({lat:c.latitude,lon:c.longitude,acc:Math.round(c.accuracy||0),att:c.speed>.8&&c.heading!=null&&!isNaN(c.heading)?c.heading:null})},
+    function(e){villa(e&&e.code===1?"denied":e&&e.code===3?"timeout":"unavail")},{enableHighAccuracy:true,timeout:25000,maximumAge:4000});
+   return function(){navigator.geolocation.clearWatch(id)}}};
  // hnappurinn í Heim á Marielle
  var form=document.getElementById("whereForm"),lab=form&&form.querySelector('label[for="whereText"]'),box=null;
  if(form&&lab&&!document.getElementById("gpsBtn")){
@@ -3288,12 +3363,13 @@ setTimeout(function(){
  var mapEl=document.getElementById("svMap");if(!mapEl)return;
  var HD="kort-3vallees-hd.jpg",W=5600,H=2937,MAXS=1.4,CUR=HD;
  var ov=document.createElement("div");ov.className="mz";ov.hidden=true;ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","Brekkukort Les 3 Vallées");
- ov.innerHTML='<div class="mz-in"><div class="mz-stage"><img class="mz-img" alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn" draggable="false" width="'+W+'" height="'+H+'" style="width:'+W+'px;height:'+H+'px"></div>'+
-  '<button class="mz-x" type="button" aria-label="Loka korti">✕</button>'+
-  '<div class="mz-bar"><button class="mz-b" type="button" data-z="out" aria-label="Minnka">−</button><button class="mz-b" type="button" data-z="fit" aria-label="Sýna allt kortið" style="font-size:18px">⤢</button><button class="mz-b" type="button" data-z="in" aria-label="Stækka">+</button><button class="mz-b" type="button" data-z="full" aria-label="Allur skjárinn á hlið" title="Allur skjárinn"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="11" width="19" height="10" rx="2.2"/><path d="M5 7.5A7.5 7.5 0 0 1 17.5 5M18 1.8V5.4h-3.6"/></svg></button></div>'+
-  '<div class="mz-load">Hleð kortinu í fullum gæðum…</div><div class="mz-tip"></div></div>';
+ ov.innerHTML='<div class="mz-in"><div class="mz-stage"><img class="mz-img" alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn" draggable="false" width="'+W+'" height="'+H+'" style="width:'+W+'px;height:'+H+'px"></div><div class="mz-3d" hidden></div>'+
+  '<div class="mz-val" role="group" aria-label="Kort eða 3D"><button type="button" data-v="w1" aria-pressed="true">Kort</button><button type="button" data-v="w2" aria-pressed="false">3D</button></div>'+
+  '<button class="mz-x" type="button" aria-label="Loka korti">✕</button><div class="mz-her" aria-live="polite" hidden></div>'+
+  '<div class="mz-bar"><button class="mz-hv" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg><span>Hvar er ég?</span></button><button class="mz-b" type="button" data-z="out" aria-label="Minnka">−</button><button class="mz-b" type="button" data-z="fit" aria-label="Sýna allt kortið" style="font-size:18px">⤢</button><button class="mz-b" type="button" data-z="in" aria-label="Stækka">+</button><button class="mz-b" type="button" data-z="full" aria-label="Allur skjárinn á hlið" title="Allur skjárinn"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="11" width="19" height="10" rx="2.2"/><path d="M5 7.5A7.5 7.5 0 0 1 17.5 5M18 1.8V5.4h-3.6"/></svg></button></div>'+
+  '<div class="mz-load">Hleð kortinu í fullum gæðum…</div><div class="mz-load mz-l3" hidden>Sæki fjöllin…</div><div class="mz-tip"></div></div>';
  document.body.appendChild(ov);
- var stage=ov.querySelector(".mz-stage"),img=ov.querySelector(".mz-img"),load=ov.querySelector(".mz-load"),tip=ov.querySelector(".mz-tip");var mk=document.createElement("div");mk.className="mz-mk";mk.hidden=true;mk.setAttribute("aria-hidden","true");mk.innerHTML="<i></i><b></b>";stage.appendChild(mk);var mkx=0,mky=0,fly=0,ret=null;function stopFly(){cancelAnimationFrame(fly);clearTimeout(fly)}stage.addEventListener("pointerdown",stopFly,true);stage.addEventListener("wheel",stopFly,{capture:true,passive:true});ov.querySelector(".mz-bar").addEventListener("click",stopFly,true);
+ var stage=ov.querySelector(".mz-stage"),img=ov.querySelector(".mz-img"),load=ov.querySelector(".mz-load"),tip=ov.querySelector(".mz-tip");var mk=document.createElement("div");mk.className="mz-mk";mk.hidden=true;mk.setAttribute("aria-hidden","true");mk.innerHTML="<i></i><b></b>";stage.appendChild(mk);{var g_=document.createElement("div");g_.className="mz-gps";g_.hidden=true;g_.setAttribute("aria-hidden","true");g_.innerHTML="<b></b><u hidden></u><i></i>";stage.appendChild(g_)}var mkx=0,mky=0,fly=0,ret=null;function stopFly(){cancelAnimationFrame(fly);clearTimeout(fly)}stage.addEventListener("pointerdown",stopFly,true);stage.addEventListener("wheel",stopFly,{capture:true,passive:true});ov.querySelector(".mz-bar").addEventListener("click",stopFly,true);
  var s=1,x=0,y=0,min=1,P={},pinch=null,lastTap=0,moved=0,hdLoaded=false,prevOverflow="";
  /* R = stærð sviðsins, V = staður fingurs á sviðinu (líka þegar kortinu er snúið á hlið) */
  var inn=ov.querySelector(".mz-in"),rot=0,lock=false,myFs=false,popd=false,lw=0,lh=0,touch=matchMedia("(pointer:coarse)").matches;
@@ -3302,10 +3378,11 @@ setTimeout(function(){
  function box(){ov.classList.toggle("rot",!!rot);ov.classList.toggle("ccw",rot<0);inn.style.width=rot?innerHeight+"px":"";inn.style.height=rot?innerWidth+"px":"";var r=R();ov.classList.toggle("low",r.height<520&&r.width>r.height);lw=r.width;lh=r.height}
  /* fyllir skjáinn á hlið í síma, annars sést allt kortið */
  function fill(){var r=R(),v=Math.max(r.width/W,r.height/H);fit();if(ov.classList.contains("low")&&v/min<1.25){s=v;x=(r.width-W*s)/2;y=(r.height-H*s)/2;apply()}}
- function relay(){if(ov.hidden)return;if(rot&&innerWidth>innerHeight)rot=0;var z=s>min*1.3&&lw>0,cx=(lw/2-x)/s,cy=(lh/2-y)/s;box();if(!z){fill();return}var r=R();min=Math.min(r.width/W,r.height/H);s=Math.max(min,s);x=r.width/2-cx*s;y=r.height/2-cy*s;apply()}
+ function relay(){relay1();fT=0;if(V3&&i3()&&!ov.hidden)V3.size()}
+ function relay1(){if(ov.hidden)return;if(rot&&innerWidth>innerHeight)rot=0;var z=s>min*1.3&&lw>0,cx=(lw/2-x)/s,cy=(lh/2-y)/s;box();if(!z){fill();return}var r=R();min=Math.min(r.width/W,r.height/H);s=Math.max(min,s);x=r.width/2-cx*s;y=r.height/2-cy*s;apply()}
  function setRot(v){rot=v;tip.style.opacity="0";relay()}
  function ori(k){try{return screen.orientation.lock(k)}catch(e){return Promise.reject(e)}}
- function tips(){tip.textContent=touch?(innerHeight>innerWidth?"Snúðu símanum á hlið til að fylla skjáinn":"Klíptu eða tvísmelltu til að þysja · dragðu til að færa"):"Skrunaðu eða tvísmelltu til að þysja · dragðu til að færa";tip.style.opacity=".9";clearTimeout(tips.t);tips.t=setTimeout(function(){tip.style.opacity="0"},4200)}
+ function tips(){tip.textContent=i3()?(touch?"Dragðu til að færa · klíptu til að þysja · snúðu með tveimur fingrum":"Dragðu til að færa · skrunaðu til að þysja · haltu Shift inni til að snúa"):touch?(innerHeight>innerWidth?"Snúðu símanum á hlið til að fylla skjáinn":"Klíptu eða tvísmelltu til að þysja · dragðu til að færa"):"Skrunaðu eða tvísmelltu til að þysja · dragðu til að færa";tip.style.opacity=".9";clearTimeout(tips.t);tips.t=setTimeout(function(){tip.style.opacity="0"},4200)}
  /* ef skjárinn snýst ekki sjálfur (appið læst upprétt): hallinn á símanum snýr kortinu. auto=2: valið með hnappi */
  var auto=0,tw=0,tv=0;function tilt(ev){if(ev.beta==null||ev.gamma==null||ov.hidden)return;var b=ev.beta*Math.PI/180,g=ev.gamma*Math.PI/180,gx=Math.cos(b)*Math.sin(g),gy=Math.sin(b),v=Math.abs(gx)>.8&&Math.abs(gy)<.45?(gx<0?1:-1):Math.abs(gy)>.7&&Math.abs(gx)<.4?0:null;
   if(v===null||innerWidth>innerHeight){clearTimeout(tw);tw=0;return}
@@ -3330,21 +3407,21 @@ setTimeout(function(){
  function clamp(){var r=R(),w=W*s,h=H*s;
   x=w<=r.width?(r.width-w)/2:Math.min(0,Math.max(r.width-w,x));
   y=h<=r.height?(r.height-h)/2:Math.min(0,Math.max(r.height-h,y))}
- function apply(){clamp();img.style.transform="translate3d("+x+"px,"+y+"px,0) scale("+s+")";if(!mk.hidden)mk.style.transform="translate3d("+(x+mkx*W*s)+"px,"+(y+mky*H*s)+"px,0)"}
+ function apply(){clamp();img.style.transform="translate3d("+x+"px,"+y+"px,0) scale("+s+")";if(!mk.hidden)mk.style.transform="translate3d("+(x+mkx*W*s)+"px,"+(y+mky*H*s)+"px,0)";stada2()}
  function zoomTo(ns,cx,cy){ns=Math.max(min,Math.min(MAXS,ns));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply()}
  function fit(){var r=R();min=Math.min(r.width/W,r.height/H);s=min;x=0;y=0;apply()}
  function dims(w,h){W=w;H=h;img.setAttribute("width",w);img.setAttribute("height",h);img.style.width=w+"px";img.style.height=h+"px"}
  window.mzOpen=function(src,w,h,alt,z0){stopFly();mk.hidden=true;ret=null;dims(w,h);MAXS=2.5;CUR=src;img.alt=alt||"";img.src=src;load.hidden=!!img.complete;img.onload=function(){load.hidden=true};ov.setAttribute("aria-label",alt||"Kort");
-  ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";enter();fill();if(z0&&innerHeight>innerWidth)zoomTo(min*z0,R().width/2,R().height/2);tips();ov.querySelector(".mz-x").focus()};
+  ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";enter();fill();nytt();if(z0&&innerHeight>innerWidth)zoomTo(min*z0,R().width/2,R().height/2);tips();ov.querySelector(".mz-x").focus()};
  function open(){stopFly();mk.hidden=true;mk.classList.remove("on");ret=null;
   dims(5600,2937);MAXS=1.4;CUR=HD;img.alt="Opinbert brekkukort Les 3 Vallées í fullri upplausn";ov.setAttribute("aria-label","Brekkukort Les 3 Vallées");
   var low=mapEl.querySelector("img");
   if(hdLoaded)img.src=HD;else if(low)img.src=low.src;
   ov.hidden=false;prevOverflow=document.body.style.overflow;document.body.style.overflow="hidden";
-  enter();fill();tips();
+  enter();fill();tips();nytt();
   if(!hdLoaded){load.hidden=false;var hi=new Image();hi.onload=function(){if(CUR===HD)img.src=HD;hdLoaded=true;load.hidden=true};hi.onerror=function(){load.hidden=true};hi.src=HD}
   ov.querySelector(".mz-x").focus()}
- function close(pop){if(ov.hidden)return;stopFly();ov.hidden=true;leave(pop===true);document.body.style.overflow=prevOverflow;P={};pinch=null;if(ret){try{ret.focus({preventScroll:true})}catch(_){}ret=null}}
+ function close(pop){if(ov.hidden)return;stopFly();ov.hidden=true;hreinsa();leave(pop===true);document.body.style.overflow=prevOverflow;P={};pinch=null;if(ret){try{ret.focus({preventScroll:true})}catch(_){}ret=null}}
  window.mzFocus=function(cx,cy,vw,mx,my,back){open();ret=back||null;var r=R(),ts=Math.max(min,Math.min(MAXS,Math.max(r.width/(vw*W),vw<.99?r.height/H:0)));
   if(mx!=null){var hx=Math.max(0,(r.width/2-56)/(W*ts)),hy=Math.max(0,(r.height/2-120)/(H*ts));cx=Math.min(Math.max(cx,mx-hx),mx+hx);cy=Math.min(Math.max(cy,my-hy),my+hy);mkx=mx;mky=my;mk.hidden=false;mk.classList.remove("on")}
   var land=function(){if(!mk.hidden){apply();void mk.offsetWidth;mk.classList.add("on")}};
@@ -3361,7 +3438,7 @@ setTimeout(function(){
  ov.querySelector(".mz-x").addEventListener("click",function(){close()});
  document.addEventListener("keydown",function(ev){if(!ov.hidden&&ev.key==="Escape")close()});
  ov.querySelector(".mz-bar").addEventListener("click",function(ev){var b=ev.target.closest("[data-z]");if(!b)return;var r=R(),z=b.getAttribute("data-z");
-  if(z==="full")full();else if(z==="fit")fit();else zoomTo(s*(z==="in"?1.8:1/1.8),r.width/2,r.height/2)});
+  if(z==="full")full();else if(i3()){if(z==="fit"){h3=1;laus();V3.allt()}else V3.thysja(z==="in"?.6:1/.6)}else if(z==="fit")fit();else zoomTo(s*(z==="in"?1.8:1/1.8),r.width/2,r.height/2)});
  stage.addEventListener("wheel",function(ev){ev.preventDefault();var q=V(ev);zoomTo(s*Math.exp(-ev.deltaY*0.0018),q.x,q.y)},{passive:false});
  function mid(){var k=Object.keys(P),a=P[k[0]],b=P[k[1]];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}}
  stage.addEventListener("pointerdown",function(ev){try{stage.setPointerCapture(ev.pointerId)}catch(_){}P[ev.pointerId]=V(ev);moved=0;
@@ -3369,12 +3446,88 @@ setTimeout(function(){
  stage.addEventListener("pointermove",function(ev){var p=P[ev.pointerId];if(!p)return;var q=V(ev),dx=q.x-p.x,dy=q.y-p.y;p.x=q.x;p.y=q.y;moved+=Math.abs(dx)+Math.abs(dy);
   var n=Object.keys(P).length;
   if(n>=2&&pinch){var m=mid();x+=m.x-pinch.x;y+=m.y-pinch.y;pinch.x=m.x;pinch.y=m.y;zoomTo(pinch.s*m.d/pinch.d,m.x,m.y)}
-  else if(n===1){x+=dx;y+=dy;apply()}});
+  else if(n===1){x+=dx;y+=dy;apply()}if(moved>14)laus()});
  function up(ev){if(!P[ev.pointerId])return;delete P[ev.pointerId];
   if(Object.keys(P).length<2)pinch=null;
   if(Object.keys(P).length===0&&moved<10){var t=Date.now(),r=R();
    if(t-lastTap<320){lastTap=0;if(s>min*1.6)fit();else zoomTo(Math.max(s*3,min*3),V(ev).x,V(ev).y)}else lastTap=t}}
  stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+ /* ---- 3D og „Hvar er ég?“ í skíðakortinu ---- */
+ var d3=ov.querySelector(".mz-3d"),vB=[].slice.call(ov.querySelectorAll(".mz-val button")),hv=ov.querySelector(".mz-hv"),sp=ov.querySelector(".mz-her"),gd=ov.querySelector(".mz-gps"),
+  V3=null,syn="w1",sfr=0,h3=0,reynt=0,rolegt=matchMedia("(prefers-reduced-motion:reduce)").matches,G={p:null,a:null,w:null,fylgja:false,stop:null,leit:false,demo:0,lok:0},ld3=ov.querySelector(".mz-l3"),fT=0,fR=[],stT=null;
+ function X(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function i3(){return syn==="w2"}
+ function merkja(){vB.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===syn))});ov.classList.toggle("i3d",i3());hv.setAttribute("aria-pressed",String(!!G.p&&G.fylgja))}
+ function segja(t){tip.textContent=t;tip.style.opacity=".95";clearTimeout(tips.t);tips.t=setTimeout(function(){tip.style.opacity="0"},5200)}
+ /* svæðin sem nöfnin á 3D-kortinu mega ekki lenda undir */
+ function fri(){var n=performance.now();if(n-fT<250)return fR;fT=n;fR=[];[".mz-val",".mz-x",".mz-bar",".mz-her"].forEach(function(q){var e=ov.querySelector(q);if(!e||!e.getClientRects().length)return;var r=e.getBoundingClientRect(),a=V({clientX:r.left,clientY:r.top}),b=V({clientX:r.right,clientY:r.bottom});fR.push([Math.min(a.x,b.x)-5,Math.min(a.y,b.y)-5,Math.abs(a.x-b.x)+10,Math.abs(a.y-b.y)+10])});return fR}
+ function jadar(){var low=ov.classList.contains("low");return low?[14,60,14,14]:[74,12,96,12]}
+ /* veitingastaðirnir með nafni */
+ function stadir(){if(stT)return stT;stT=[];var K=window.KORT;if(K&&K.poi&&window.rataNafn)Object.keys(K.poi).forEach(function(k){if(/^ap_/.test(k))return;var n=null;try{n=rataNafn(k)}catch(e){}if(n)stT.push([n,K.poi[k][0],K.poi[k][1]])});return stT}
+ function heim3(P){return{x:(P[1]-6.58)*78372.3,y:(P[0]-45.345)*111139.3}}
+ function ur3(x,y){return[45.345+y/111139.3,6.58+x/78372.3]}
+ /* 3D-kortið opnast þar sem horft er á teiknaða kortið */
+ function upphaf(){if(G.w&&G.fylgja)return{x:G.w.x,y:G.w.y,d:2300,yaw:0,pit:.56};
+  var r=R(),z=s>min*1.3,a=!mk.hidden?[mkx*1913,mky*1003]:z?[(r.width/2-x)/s/W*1913,(r.height/2-y)/s/H*1003]:null;
+  if(a&&window.GPSK){var q=heim3(GPSK.urArt(a));return{x:q.x,y:q.y,d:!mk.hidden?2600:Math.max(1500,Math.min(16000,r.height/s/H*1003*11)),yaw:0,pit:.56}}
+  return{x:-80,y:-5250,d:r.width<r.height?8400:7200,yaw:0,pit:.52}}
+ function skipta(v){if(v===syn||!sp)return;
+  if(v==="w1"){syn=v;sfr++;ld3.hidden=true;merkja();stage.style.visibility="";d3.classList.remove("til");
+   if(V3){if(h3){var U=V3.stada(),a=GPSK.art(ur3(U.x,U.y)),r=R();s=Math.max(min,Math.min(MAXS*.55,r.height*1003*11/(Math.max(900,U.d)*H)));x=r.width/2-a[0]/1913*W*s;y=r.height/2-a[1]/1003*H*s;h3=0}V3.syna(false)}
+   stage.appendChild(gd);apply();stada2();tips();if(G.fylgja)midja(true);kortid();return}
+  if(typeof Synir==="undefined"||!Synir.ok()){segja("Þessi vafri ræður ekki við 3D-kortið.");return}
+  stopFly();syn=v;h3=0;merkja();tip.style.opacity="0";ld3.hidden=false;d3.hidden=false;var n=++sfr,byrjun=upphaf();
+  if(!V3)V3=Synir.skoda(d3,{v:V,fri:fri,jadar:jadar,stadir:stadir,
+   pt:function(q,a){if(!i3())return;gd.hidden=!q;if(q){gd.style.transform="translate3d("+q[0].toFixed(1)+"px,"+q[1].toFixed(1)+"px,0)";att(a)}},
+   hreyft:function(){h3=1;laus()},
+   lost:function(){if(ov.hidden)return;d3.classList.remove("til");if(i3()&&reynt++<2){syn="w1";setTimeout(function(){if(!ov.hidden&&syn==="w1")skipta("w2")},350)}else if(i3()){skipta("w1");segja("3D-kortið stöðvaðist. Hér er skíðakortið í staðinn.")}}});
+  V3.vil=true;V3.elta=G.fylgja;V3.fest(byrjun).then(function(ok){if(n!==sfr||ov.hidden||!i3())return;if(!ok)throw new Error("3d");
+    ld3.hidden=true;d3.appendChild(gd);punktur();d3.classList.add("til");stage.style.visibility="hidden";tips();kortid()})
+   .catch(function(e){console.error(e);if(n!==sfr||ov.hidden)return;skipta("w1");segja(navigator.onLine===false?"3D-kortið er ekki komið í símann. Opnaðu það einu sinni þegar þú ert í netsambandi.":"3D-kortið opnaðist ekki. Hér er skíðakortið í staðinn.")})}
+ vB.forEach(function(b){b.addEventListener("click",function(){reynt=0;skipta(b.dataset.v)})});
+ function loka3(){sfr++;syn="w1";h3=0;reynt=0;d3.classList.remove("til");d3.hidden=true;stage.style.visibility="";stage.appendChild(gd);ld3.hidden=true;merkja();if(V3)V3.losa()}
+ /* ---- staðsetningin ---- */
+ function att(a){var u=gd.querySelector("u");u.hidden=a==null;if(a!=null)u.style.transform="rotate("+(a*180/Math.PI).toFixed(1)+"deg)"}
+ function stada2(){if(i3())return;gd.hidden=!G.a;if(G.a){gd.style.transform="translate3d("+(x+G.a[0]/1913*W*s)+"px,"+(y+G.a[1]/1003*H*s)+"px,0)";att(null)}}
+ function punktur(){if(V3)V3.gps(G.w&&!ov.hidden?{x:G.w.x,y:G.w.y,acc:G.p.acc||0,att:G.p.att}:null);stada2()}
+ function laus(){if(!G.fylgja)return;G.fylgja=false;if(V3)V3.elta=false;merkja()}
+ function flug(cx,cy,ts){stopFly();var r=R();function ut(){s=ts;x=r.width/2-cx*W*s;y=r.height/2-cy*H*s;apply()}if(rolegt)return ut();
+  var s0=s,ax=(r.width/2-x)/s0,ay=(r.height/2-y)/s0,bx=cx*W,by=cy*H,t0=0,T=Math.abs(ts/s0-1)<.05&&Math.hypot(ax-bx,ay-by)*s0<140?420:900;
+  function step(t){if(!t0)t0=t;var u=Math.min(1,(t-t0)/T),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,z=s0*Math.pow(ts/s0,e);s=z;x=r.width/2-(ax+(bx-ax)*e)*z;y=r.height/2-(ay+(by-ay)*e)*z;apply();if(u<1)fly=requestAnimationFrame(step)}
+  fly=requestAnimationFrame(step)}
+ /* kortið fært á punktinn */
+ function midja(fyrst){if(!G.w)return;if(i3()){if(V3){if(fyrst)V3.fara({x:G.w.x,y:G.w.y,d:Math.min(V3.stada().d,2300),pit:.56});V3.elta=true}}
+  else{var r=R(),v=Math.max(min,Math.min(MAXS,r.width/((r.width>r.height?.34:.2)*W)));flug(G.a[0]/1913,G.a[1]/1003,fyrst?Math.max(s,v):s)}}
+ function haetta(allt){if(G.stop){G.stop();G.stop=null}clearInterval(G.demo);G.demo=0;G.leit=false;if(allt){G.p=G.a=G.w=null;G.fylgja=false;G.syni=false;G.villa="";if(V3)V3.elta=false;punktur()}merkja()}
+ function ny(p){if(ov.hidden)return;var P=[p.lat,p.lon],fjar=GPSK.km(P),fyrst=!G.p;G.villa="";
+  if(fjar>30){var l=G.leit;haetta(true);if(l){G.utan=fjar;G.lok=0}kortid();return}
+  G.utan=0;G.p=p;G.w=heim3(P);G.a=GPSK.art(P);G.s=GPSK.stadur(P);
+  if(G.leit){G.leit=false;G.fylgja=true;G.lok=0;punktur();midja(true)}else{punktur();if(G.fylgja&&!i3()&&!fyrst)midja(false)}merkja();kortid()}
+ function villa(c){if(G.p||ov.hidden)return;if(c==="timeout"&&G.leit&&!G.bid){G.bid=1;return}var l=G.leit;haetta(true);if(!l)return;G.utan=0;G.villa=c;G.lok=0;kortid()}
+ function vakta(){if(!G.stop)G.stop=GPSK.vakta(ny,villa)}
+ function hvar(){if(!window.GPSK)return;G.lok=0;if(G.p){G.fylgja=true;punktur();midja(true);merkja();kortid();return}G.utan=0;G.villa="";G.bid=0;G.leit=true;vakta();kortid()}
+ hv.addEventListener("click",hvar);
+ /* sýnidæmi fyrir þá sem eru ekki komnir á svæðið: punkturinn rennir sér Marcassin (rauð) frá Saulire niður í Mottaret */
+ var LINA=[45.38122,6.60949,45.38088,6.61005,45.37994,6.60968,45.37901,6.60925,45.37813,6.60867,45.37869,6.60763,45.37934,6.60659,45.37991,6.60546,45.38053,6.60438,45.38097,6.60315,45.38038,6.60227,45.37958,6.60158,45.37939,6.60022,45.37932,6.59884,45.37934,6.59745,45.37947,6.59607,45.37988,6.59481,45.37936,6.59383,45.37838,6.59382,45.3774,6.59387,45.37642,6.59386,45.37546,6.59359,45.37458,6.59297,45.37373,6.59229,45.3729,6.59155,45.372,6.591,45.3711,6.59048,45.37091,6.58917,45.37139,6.58798,45.37186,6.58676,45.37209,6.5854,45.37224,6.58403,45.37226,6.58264,45.37209,6.58129,45.37213,6.5801];
+ function synid(){haetta(true);G.utan=0;G.syni=true;G.leit=true;var i=0,n=LINA.length/2,f=function(){var k=Math.min(i,n-1.001),j=k|0,u=k-j,q=function(m){return LINA[j*2+m]*(1-u)+LINA[j*2+2+m]*u};G.syni=true;ny({lat:q(0),lon:q(1),acc:8});i+=.42;if(i>=n)i=0};f();G.demo=setInterval(f,1000)}
+ /* spjaldið: hvar þú ert, næsta lyfta og leiðin heim */
+ function kortid(){var h="";if(!sp||G.lok&&!G.villa&&!G.utan&&!G.leit){sp.hidden=true;return}
+  if(G.leit)h='<p class="mh-l"><i class="mh-s"></i>Leita að staðsetningunni þinni…</p>';
+  else if(G.villa)h='<p>'+(G.villa==="denied"?"Appið fékk ekki leyfi til að sjá staðsetninguna. Leyfðu staðsetningu fyrir vafrann í stillingum símans og reyndu aftur.":G.villa==="timeout"?"Staðsetningin fannst ekki. Reyndu aftur, helst utandyra.":"Ekki tókst að finna staðsetninguna hér. Opnaðu appið í vafranum í símanum og reyndu aftur.")+'</p><div class="mh-b"><button type="button" data-h="s4">Sjá sýnidæmi</button></div>';
+  else if(G.utan)h='<p><b>Þú ert ekki í 3 Vallées núna</b>, um það bil '+X(GPSK.dist(G.utan))+' frá Val Thorens.</p><p class="mh-n">Á fjallinu sést punkturinn þinn hér og fylgir þér niður brekkurnar.</p><div class="mh-b"><button type="button" data-h="s4">Sjá sýnidæmi</button></div>';
+  else if(G.p)h='<p><b>Þú ert hér</b>'+(G.syni?' <span class="mh-n">(sýnidæmi)</span>':"")+'</p><p>'+(G.s.heima?"Þú ert í eða rétt við Val Thorens. Hótelið er í göngu- eða skíðafæri.":'Næsta lyfta: <b>'+X(G.s.lyfta).replace(/ (\d+)$/,'\u00a0$1')+'</b>, '+X(GPSK.dist(G.s.m)))+'</p>'+(i3()?(G.p.acc>60?'<p class="mh-n">Nákvæmni staðsetningar: ±'+G.p.acc+' m</p>':""):'<p class="mh-n">Kortið er teiknað, svo punkturinn er u.þ.b. Hann er nákvæmari í 3D.</p>')+(G.s.heima?"":'<div class="mh-b"><button type="button" data-h="s2">Leiðin heim héðan</button></div>');
+  else{sp.hidden=true;return}
+  if(sp._h!==h){sp._h=h;sp.innerHTML=h+'<button type="button" class="mh-x" data-h="s1" aria-label="Loka">✕</button>'}sp.hidden=false;tip.style.opacity="0";fT=0;if(V3)V3.dirty()}
+ sp.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-h]");if(!b)return;var k=b.dataset.h;
+  if(k==="s1"){if(G.syni||!G.p){haetta(true);G.utan=0}G.lok=1;kortid()}else if(k==="s4")synid();
+  else if(k==="s2"){var n=G.s.k,g=0,f=function(){if(g)return;g=1;removeEventListener("popstate",f);setTimeout(function(){GPSK.heim(n)},40)};if(history.state&&history.state.mz){addEventListener("popstate",f);setTimeout(f,450);close()}else{close();f()}}});
+ /* ef leyfið er þegar komið sést punkturinn strax þegar kortið er opnað, án þess að kortið færist */
+ function hljott(){if(!window.GPSK||G.stop||!navigator.permissions||!navigator.permissions.query)return;navigator.permissions.query({name:"geolocation"}).then(function(q){if(q.state==="granted"&&!ov.hidden&&!G.p&&!G.leit&&CUR===HD){G.lok=1;vakta()}},function(){})}
+ /* hnapparnir eiga bara við opinbera skíðakortið, ekki kortin af Orelle og leiðinni heim */
+ function nytt(){var a=CUR===HD;ov.classList.toggle("vid",a);G.lok=1;G.utan=0;G.villa="";merkja();kortid();stada2();if(a)hljott()}
+ function hreinsa(){haetta(true);G.utan=0;loka3();sp.hidden=true;gd.hidden=true}
+ window.mz3d=function(){if(ov.hidden)open();if(!i3())skipta("w2")};window.mzHvar=function(){if(ov.hidden)open();hvar()};
+ ov.addEventListener("keydown",function(e){if(!i3()||!V3||e.metaKey||e.ctrlKey||e.altKey)return;var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();V3.yta(k[0],k[1])}else if(e.key==="+"||e.key==="=")V3.thysja(.6);else if(e.key==="-")V3.thysja(1/.6)});
  window.addEventListener("resize",relay);
 },0);
 /* ===== Svæðið: hnappar, opinbera kortið og tölur hvers svæðis ===== */
@@ -5078,12 +5231,12 @@ function homeSteps(k){return((typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[
    Landslag: IGN (RGE ALTI, LiDAR HD, BD TOPO). Brekkur: © OpenStreetMap contributors.
    Vélin, gögnin og myndirnar (kort-*-1.*) eru sótt þegar fyrsta kortið birtist á skjánum. */
 var Synir=(function(){"use strict";
-const SRC={vel:"kort-vel-5.js",gogn:"kort-gogn-4.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",form:"kort-form-1.webp",thekja:"kort-thekja-1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
+const SRC={vel:"kort-vel-6.js",gogn:"kort-gogn-4.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",form:"kort-form-1.webp",thekja:"kort-thekja-1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
 /* ef sími ræður ekki við nýju vélina er sú eldri notuð í staðinn */
 const VARA={vel:"kort-vel-4.js",files:["kort-haed-1.png","kort-fjaer-1.png","kort-snjor-1.webp"]};
 /* birtan á kortinu fylgir útlitinu sem er valið í appinu */
 const birta=()=>document.documentElement.getAttribute("data-look")||"";
-let P=null,F=null,own=null,cv=null,ov=null,c=null,CSS=[],ql=1,raf=0,okGL=null;
+let P=null,F=null,own=null,cv=null,ov=null,c=null,CSS=[],ql=1,raf=0,okGL=null;const SYN=new Set;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,$n=v=>v.toFixed(0).replace(/(\d)(\d{3})$/,"$1.$2");
 function ok(){if(okGL!=null)return okGL;try{const q=document.createElement("canvas"),g=q.getContext("webgl2");okGL=!!g;const l=g&&g.getExtension("WEBGL_lose_context");if(l)l.loseContext()}catch(e){okGL=false}return okGL}
 function script(u){return new Promise((y,n)=>{const s=document.createElement("script");s.src=u;s.onload=()=>y();s.onerror=()=>{s.remove();n(new Error("náði ekki í "+u))};document.head.appendChild(s)})}
@@ -5199,7 +5352,7 @@ function view(stage,box,segs,hk){
  me.jump=(x,g)=>{if(!TL)return null;if(g&&mode!=="ski"&&st==="follow")glide();else from=null;move(x);return pos()};me.time=()=>mode==="ski"?t:t3;me.parts=()=>P3();
  me.snap=()=>{if(own!==me||!F)return;try{draw();poster.width=cv.width;poster.height=cv.height;const x=poster.getContext("2d");x.drawImage(cv,0,0);x.drawImage(ov,0,0)}catch(e){}};
  me.park=()=>{if(own!==me)return;me.snap();own=null;cv.remove();ov.remove();hk.parked&&hk.parked()};
- me.attach=async(m)=>{await load();if(dead)return;R=R||build(segs,hk.poi);if(own!==me){if(own)own.park();own=me;box.insertBefore(cv,poster.nextSibling);cv.after(ov);F.setRoute(R);const S=F.route.S;for(let j=S.length-1;j>=0;j--)if(S[j].ai===undefined)S[j].ai=j+1<S.length?S[j+1].ai:segs.length-1;
+ me.attach=async(m)=>{await load();if(dead||own&&own.ein)return;R=R||build(segs,hk.poi);if(own!==me){if(own)own.park();own=me;box.insertBefore(cv,poster.nextSibling);cv.after(ov);F.setRoute(R);const S=F.route.S;for(let j=S.length-1;j>=0;j--)if(S[j].ai===undefined)S[j].ai=j+1<S.length?S[j+1].ai:segs.length-1;
     const keep=TL?t:null;TL=S.map(q=>({ai:q.ai,walk:!!q.walk,post:!!q.post,t0:q.t0,t1:q.t1}));TT=F.route.T;C3=C3||chase();if(keep==null&&hk.at){const a=hk.at();me.set(a[0],a[1])}size();A=null;if(st!=="free")ease(0,true)}me.mode=m;dirty=true;loop()};
  Object.defineProperty(me,"mode",{get:()=>mode,set:v=>{if(v!==mode){mode=v;dirty=true}},configurable:true});
  me.play=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1;glide()}};me.focus=()=>{if(st!=="follow"){st="follow";off.yaw=off.pit=0;off.z=1}glide()};me.done=()=>{};me.seekTo=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1}from=null;dirty=true};
@@ -5219,10 +5372,109 @@ function view(stage,box,segs,hk){
   if(n.n>1){const k=orb.d*.0011,a=Math.cos(orb.yaw),b=Math.sin(orb.yaw);orb.x+=(dx*a-dy*b)*k;orb.y+=(-dx*b-dy*a)*k;if(g0.n>1){orb.d=clamp(orb.d*g0.d/n.d,700,32000);let r=n.r-g0.r;while(r>Math.PI)r-=2*Math.PI;while(r<-Math.PI)r+=2*Math.PI;orb.yaw-=r}}
   else{orb.yaw+=dx*.0055;orb.pit=clamp(orb.pit+dy*.004,.08,1.5)}g0=n;dirty=true});
  box.addEventListener("wheel",e=>{if(own!==me||mode==="ski")return;if(!e.ctrlKey&&!stage.closest(".rm-fs")&&st!=="free")return;e.preventDefault();me.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode===1?16:1),-160,160)*.0022))},{passive:false});
+ SYN.add(me);me.vakna=()=>{if(vis&&!dead&&own!==me&&hk.seen)hk.seen()};{const d1=me.dispose;me.dispose=()=>{SYN.delete(me);d1()}}
+ return me}
+/* --- frjáls skoðun á öllu svæðinu í skíðakortinu: sama vél, engin leið valin. Einn fingur færir, tveir þysja, snúa og halla.
+   hk: v = staða fingurs á kortinu, fri = svæði sem nöfn mega ekki lenda undir, pt = punkturinn „þú ert hér“ á skjánum, stadir = veitingastaðir, hreyft, lost --- */
+function skoda(stage,hk){
+ const FO=.72,TF=Math.tan(FO/2),PI=Math.PI,rolegt=matchMedia("(prefers-reduced-motion:reduce)").matches,me={ein:1,vil:true,own:()=>own===me};
+ const U={x:-80,y:-5300,z:2300,d:8600,yaw:0,pit:.5};let lyft=0,fl=null,dirty=true,vx=0,vy=0,ts=0,q3=0,hg=0,an=0,sid=0,gp=null,gt=null,val=null,ut=false,sidast=0;
+ const lim=()=>{U.x=clamp(U.x,-6900,7700);U.y=clamp(U.y,-12000,10600);U.d=clamp(U.d,260,38000);U.pit=clamp(U.pit,.16,1.45)};
+ /* hallinn sem þarf svo fjall skyggi ekki á staðinn sem horft er á */
+ function thorf(){let n=0;const sx=Math.sin(U.yaw),sy=Math.cos(U.yaw),cp=Math.cos(U.pit+lyft);for(const s of[.1,.2,.32,.46,.62,.8,1]){const L=U.d*s*cp,h=F.ht(U.x+sx*L,U.y+sy*L)+Math.min(60,U.d*.05);n=Math.max(n,Math.atan2(h-U.z,L))}return n+.03}
+ function cam(){const p=Math.min(1.5,U.pit+lyft),cp=Math.cos(p),f=[-Math.sin(U.yaw)*cp,-Math.cos(U.yaw)*cp,-Math.sin(p)],e=[U.x-f[0]*U.d,U.y-f[1]*U.d,U.z-f[2]*U.d];e[2]=Math.max(e[2],F.ht(e[0],e[1])+Math.min(60,U.d*.12));return{e,f,fov:FO,near:clamp(U.d*.02,4,12),dist:U.d,yf:1}}
+ /* stefna frá auganu í gegnum punkt á skjánum, og staðurinn í fjallinu sem hún hittir */
+ function stefna(px,py,C){const a=(2*px/F.W-1)*TF*F.W/F.H,b=(1-2*py/F.H)*TF,f=C.f,l=Math.hypot(f[0],f[1])||1,s0=f[1]/l,s1=-f[0]/l;return[f[0]+s0*a+s1*f[2]*b,f[1]+s1*a-s0*f[2]*b,f[2]+(s0*f[1]-s1*f[0])*b]}
+ function hittir(px,py){const C=cam(),v=stefna(px,py,C),e=C.e;let t=0;for(let i=0;i<150;i++){const x=e[0]+v[0]*t,y=e[1]+v[1]*t,z=e[2]+v[2]*t,h=z-F.ht(x,y);if(h<3)return[x,y,z];t+=Math.max(5,h*.62);if(t>U.d*4+4000)return null}return null}
+ /* staðurinn A er færður undir fingurinn */
+ function festa(A,px,py){const C=cam(),v=stefna(px,py,C);if(v[2]>-.07)return false;const t=(A[2]-C.e[2])/v[2];if(!(t>0)||t>U.d*4+4000)return false;const dx=A[0]-(C.e[0]+v[0]*t),dy=A[1]-(C.e[1]+v[1]*t);if(Math.hypot(dx,dy)>U.d*2)return false;U.x+=dx;U.y+=dy;return true}
+ function fljuga(g,T){const a={...U},b={...U,...g};vx=vy=0;b.x=clamp(b.x,-6900,7700);b.y=clamp(b.y,-12000,10600);b.d=clamp(b.d,260,38000);if(g.z==null)b.z=F.ht(b.x,b.y);while(b.yaw-a.yaw>PI)b.yaw-=2*PI;while(b.yaw-a.yaw<-PI)b.yaw+=2*PI;dirty=true;ts=performance.now();if(rolegt||T===0){Object.assign(U,b);lyft=clamp(thorf()-U.pit,0,1.1);fl=null;return}
+  const L=Math.hypot(b.x-a.x,b.y-a.y);fl={a,b,k:0,T:T||clamp(.6+L/8000,.6,2.4),h:clamp(L/(a.d+b.d)*.9-.15,0,1.4)}}
+ /* öll skíðasvæðin í einu, eins stór og þau komast á skjáinn */
+ function yfirlit(){const pit=F.W<F.H?.86:.66,sp=Math.sin(pit),cp=Math.cos(pit),asp=F.W/F.H,P=[];for(const r of F.RUN){const p=r.p[0],q=r.p[r.p.length-1];P.push([p[0],p[1],F.ht(p[0],p[1])],[q[0],q[1],F.ht(q[0],q[1])])}
+  const J=hk.jadar?hk.jadar():[70,10,90,10],X0_=-1+2*J[3]/F.W,X1_=1-2*J[1]/F.W,Y0_=-1+2*J[2]/F.H,Y1_=1-2*J[0]/F.H;let x=300,y=-700,d=2.4e4;const z=2200;
+  for(let n=0;n<16;n++){const e=[x,y+cp*d,z+sp*d];let a=9,b=-9,c0=9,c1=-9;for(const p of P){const rx=p[0]-e[0],ry=p[1]-e[1],rz=p[2]-e[2],w=-ry*cp-rz*sp,u=-rx/w/(TF*asp),v=(-ry*sp+rz*cp)/w/TF;a=Math.min(a,u);b=Math.max(b,u);c0=Math.min(c0,v);c1=Math.max(c1,v)}
+   const k=Math.max((b-a)/(X1_-X0_),(c1-c0)/(Y1_-Y0_));x-=((a+b)/2-(X0_+X1_)/2)*TF*asp*d;y-=((c0+c1)/2-(Y0_+Y1_)/2)*TF*d/sp;d*=1+(k-1)*.8}
+  return{x,y,z,d:clamp(d,4000,38000),yaw:0,pit}}
+ /* --- nöfn á kortinu --- */
+ const LT=(getComputedStyle(stage).getPropertyValue("--kf")||"").trim()||"system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",font=(s,w)=>c.font=(w||650)+" "+s+"px "+LT,BR=new Map,used=[],minni=new Map;let mt=0,mt0=0,ram=0,pkt=null,pF=null;
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{BR.clear();dirty=true});
+ const breidd=(s,z,w)=>{const k=s+"|"+z+"|"+w;let v=BR.get(k);if(v==null){font(z,w);v=c.measureText(s).width;BR.set(k,v)}return v};
+ const laust=(x,y,w,h)=>{if(x<4||y<4||x+w>F.W-4||y+h>F.H-4)return false;for(const u of used)if(x<u[0]+u[2]&&x+w>u[0]&&y<u[1]+u[3]&&y+h>u[1])return false;return true};
+ const rr=(x,y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)};
+ /* nöfn birtast mjúklega og halda sínum stað á meðan pláss er */
+ const nyr=k=>{let m=minni.get(k);if(!m||m.r<ram-1)minni.set(k,m={k:m?m.k:-1,a:sid?.15:1});else if(m.r===ram-1)m.a=Math.min(1,m.a+Math.max(.2,Math.min(1,(mt-mt0)*5)));m.r=ram;if(m.a<1)dirty=true;return m};
+ const punktar=()=>{if(pkt&&pF===F)return pkt;pF=F;const A=[.5,.38,.62,.26,.74,.14,.86],at=(P,L,z)=>A.map(f=>{let s=f*L;for(let i=1;;i++){const a=P[i-1],b=P[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(s<=l||i>=P.length-1){const k=clamp(s/(l||1),0,1),x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k;return[x,y,z?a[2]+(b[2]-a[2])*k:F.ht(x,y)+3]}s-=l}});
+  pkt=[...F.RUN.filter(r=>r.name&&r.len>240).map(r=>({n:r.name,l:r.len,c:r.c,o:r,P:at(r.p,r.len)})),...F.LIFT.filter(l=>l.name&&l.ty!==5&&l.len>240).map(l=>({n:l.name.replace("Télécabine d'Orelle-Caron","Orelle-Caron"),l:l.len*(l.ty===3?.4:1.1),ly:1,o:l,P:at(l.p,l.len,1)}))].sort((a,b)=>b.l-a.l);return pkt};
+ function skilti(s,q,o){const w=breidd(s,o.sz,o.w||700),W1=w+(o.px||13),H1=o.sz+(o.py||8),x=q[0]-W1/2+(o.dx||0)*(W1/2+12),y=q[1]-H1/2-(o.dy||0);if(!laust(x-2,y-2,W1+4,H1+4))return false;used.push([x-3,y-3,W1+6,H1+6]);const m=nyr(s);c.globalAlpha=m.a;
+  c.fillStyle="rgba(6,18,40,.24)";rr(x,y+1.8,W1,H1,H1/2);c.fill();if(o.dy>0&&!o.dx){c.fillStyle=o.ring||o.bg;c.beginPath();c.moveTo(q[0]-5.5,y+H1-1);c.lineTo(q[0]+5.5,y+H1-1);c.lineTo(q[0],q[1]-(o.dot?3:0));c.closePath();c.fill()}
+  if(o.dot){c.fillStyle=o.bg;c.beginPath();c.arc(q[0],q[1],3.6,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.4;c.stroke()}
+  c.fillStyle=o.bg;rr(x,y,W1,H1,H1/2);c.fill();c.strokeStyle=o.ring||"rgba(255,255,255,.92)";c.lineWidth=o.lw||1.3;c.stroke();font(o.sz,o.w||700);c.fillStyle=o.col||"#fff";c.fillText(s,x+(W1-w)/2,y+H1/2+o.sz*.345);c.globalAlpha=1;return true}
+ function texti(s,q,o){const w=breidd(s,o.sz,o.w),h=o.sz*1.25,st=[[-w/2,-h-7],[12,-h/2],[-w-12,-h/2],[-w/2,9]],m=nyr(s);for(let j=-1;j<4;j++){const k=j<0?m.k:j;if(k<0)continue;const x=q[0]+st[k][0],y=q[1]+st[k][1];if(!laust(x-3,y-2,w+6,h+4))continue;used.push([x-4,y-3,w+8,h+7],[q[0]-6,q[1]-6,12,12]);m.k=k;c.globalAlpha=m.a;const nt=F.birta&&F.birta().nott>.6;
+   c.fillStyle=o.dot;c.beginPath();if(o.tri){c.moveTo(q[0],q[1]-5);c.lineTo(q[0]+5,q[1]+4);c.lineTo(q[0]-5,q[1]+4);c.closePath()}else c.arc(q[0],q[1],3.4,0,7);c.fill();c.strokeStyle="#fff";c.lineWidth=1.3;c.stroke();
+   font(o.sz,o.w);c.lineJoin="round";c.lineWidth=o.sz*.3;c.strokeStyle=nt?"rgba(8,16,44,.86)":"rgba(255,255,255,.92)";c.strokeText(s,x,y+o.sz);c.fillStyle=nt?"#eaf1ff":o.col;c.fillText(s,x,y+o.sz);c.globalAlpha=1;return true}return false}
+ const a_=(p,o)=>{const q=F.proj(p);return!q||q[0]<6||q[1]<6||q[0]>F.W-6||q[1]>F.H-6||!o&&F.hidden(p)?null:q};
+ const km_=m=>m>950?(m/1000).toFixed(1).replace(".",",")+" km":Math.round(m/10)*10+" m";
+ function yfir(){c.setTransform(F.DPR,0,0,F.DPR,0,0);c.clearRect(0,0,F.W,F.H);used.length=0;mt0=mt;mt=performance.now()/1000;ram++;for(const r of hk.fri())used.push(r);
+  const z=F.W<420?.94:1,ppm=F.H/(2*TF*U.d);
+  /* brekkan eða lyftan sem ýtt var á */
+  if(val){const o=val.o,L=[];for(const p of o.p){const t=[p[0],p[1],val.ly?p[2]:F.ht(p[0],p[1])+4],q=F.proj(t);L.push(q&&!F.hidden(t)?q:null)}c.lineJoin=c.lineCap="round";for(const[lw,cl]of[[11,"rgba(255,255,255,.92)"],[6,val.ly?"#26303f":CSS[o.c]]]){c.lineWidth=lw;c.strokeStyle=cl;c.beginPath();let on=0;for(const q of L){if(!q){on=0;continue}if(on)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);on=1}c.stroke()}}
+  if(gp){const h=F.ht(gp.x,gp.y),q=F.proj([gp.x,gp.y,h+2]),R=gp.acc||0;if(q){if(R*ppm>15){c.beginPath();let on=0;for(let i=0;i<=40;i++){const a=i/40*2*PI,x=gp.x+Math.cos(a)*R,y=gp.y+Math.sin(a)*R,k=F.proj([x,y,F.ht(x,y)+3]);if(!k)continue;if(on)c.lineTo(k[0],k[1]);else c.moveTo(k[0],k[1]);on=1}c.closePath();c.fillStyle="rgba(26,115,255,.15)";c.fill();c.strokeStyle="rgba(26,115,255,.55)";c.lineWidth=1.4;c.stroke()}used.push([q[0]-15,q[1]-15,30,30]);
+    let a=null;if(gp.att!=null){const g=gp.att*PI/180,k=F.proj([gp.x+Math.sin(g)*40,gp.y+Math.cos(g)*40,h+2]);if(k)a=Math.atan2(k[0]-q[0],-(k[1]-q[1]))}hk.pt(q,a)}else hk.pt(null)}else hk.pt(null);
+  if(val){const q=a_(val.p,1)||a_(val.P[0],1);if(q)skilti(val.n+" · "+(val.ly?"Lyfta":["Græn","Blá","Rauð","Svört"][val.o.c])+" · "+km_(val.o.len),q,{sz:14*z,px:22,py:12,dy:30,bg:val.ly?"#26303f":CSS[val.o.c],ring:val.ly?"#ffcd28":"#fff",lw:1.8})}
+  if(F.hotel){const q=a_(F.hotel,1);if(q){const o={sz:(U.d>16000?11.5:13)*z,w:750,px:20,py:9,bg:"#b3286a",dot:1};skilti("Hótel Marielle",q,{...o,dy:24})||skilti("Hótel Marielle",q,{...o,dy:46})||skilti("Hótel Marielle",q,{...o,dx:1})||skilti("Hótel Marielle",q,{...o,dx:-1})}}
+  for(const v of PV){if(v[0]==="Val Thorens"&&U.d<1500)continue;const q=a_([v[1],v[2],F.ht(v[1],v[2])+8]);if(q)texti(v[0],q,{sz:(U.d>22000?12:14.5)*z,w:750,col:"#0b1c2e",dot:"#0b1c2e"})}
+  if(U.d<5600)for(const s of hk.stadir()){if(Math.abs(s[1]-U.x)>U.d||Math.abs(s[2]-U.y)>U.d*1.3)continue;const q=a_([s[1],s[2],F.ht(s[1],s[2])+9]);if(q)skilti(s[0],q,{sz:11.5*z,px:15,bg:"#0b7a5c",dy:19,dot:1})}
+  if(U.d<13500){let n=0;const M=Math.round(F.W*F.H/(U.d>6000?22000:17000)),seen=new Set(val?[val.n]:[]);for(const s of punktar()){if(n>=M)break;if(s.l*ppm<breidd(s.n,11,700)*1.55+16)continue;if(seen.has(s.n))continue;const b=s.P[0];if(Math.abs(b[0]-U.x)>U.d+s.l||Math.abs(b[1]-U.y)>U.d*1.8+s.l)continue;const m=minni.get(s.n),K=m&&m.r===ram-1&&m.k>=0?[m.k,0,1,2,3,4,5,6]:[0,1,2,3,4,5,6];
+    for(const k of K){const q=a_(s.P[k]);if(!q)continue;if(skilti(s.n,q,s.ly?{sz:11*z,bg:"#26303f",ring:"#ffcd28"}:{sz:11*z,bg:CSS[s.c]})){minni.get(s.n).k=k;seen.add(s.n);n++;break}}}}
+  for(const l of[4,3,2,1]){if(U.d>17000&&l<3||U.d>10000&&l<2)continue;for(const p of F.K.peaks)if(PK[p[0]]===l){const q=a_([p[1],p[2],Math.max(F.ht(p[1],p[2]),p[3]-12)+6]);if(q)texti(p[0]+"  "+$n(p[3])+" m",q,{sz:12*z,w:600,col:"#22364c",dot:"#4b617a",tri:1})}}
+  for(const p of FAR){const q=a_([p[1],p[2],p[3]]);if(q)texti(p[0]+"  "+$n(p[3])+" m",q,{sz:12*z,w:600,col:"#22364c",dot:"#4b617a",tri:1})}}
+ /* ýtt á brekku eða lyftu: nafn, litur og lengd */
+ function velja(px,py){let b=null,bd=22*22;for(const s of punktar()){const m=s.P[0];if(Math.hypot(m[0]-U.x,m[1]-U.y)>U.d*1.6+s.o.len)continue;let a=null;for(const p of s.o.p){const t=[p[0],p[1],s.ly?p[2]:F.ht(p[0],p[1])+3],q=F.proj(t);if(q&&a){const dx=q[0]-a[0],dy=q[1]-a[1],k=clamp(((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy||1),0,1),X=a[0]+dx*k-px,Y=a[1]+dy*k-py,D=X*X+Y*Y;if(D<bd&&!F.hidden(t)){bd=D;b={...s,p:t}}}a=q}}val=b;dirty=true}
+ function teikna(){F.draw(cam(),performance.now()/1000);yfir()}
+ /* --- snerting --- */
+ const pt=new Map;let g=null,mv=0,t0=0,tap0=0,H=[],snu=false;const vik=r=>{while(r>PI)r-=2*PI;while(r<-PI)r+=2*PI;return r};
+ const sta=()=>{const a=[...pt.values()];if(a.length<2)return{n:1,x:a[0][0],y:a[0][1]};const dx=a[1][0]-a[0][0],dy=a[1][1]-a[0][1];return{n:2,x:(a[0][0]+a[1][0])/2,y:(a[0][1]+a[1][1])/2,d:Math.hypot(dx,dy)||1,r:Math.atan2(dy,dx)}};
+ const byrja=()=>{g=pt.size?sta():null;if(!g)return;g.A=hittir(g.x,g.y);g.d0=U.d;g.y0=U.yaw;g.p0=U.pit;g.k=0;g.lx=g.x;g.ly=g.y;g.s=new Map(pt);g.h=new Set;g.t=0;H=[]};
+ stage.addEventListener("pointerdown",e=>{if(own!==me||e.target.closest("button"))return;e.preventDefault();try{stage.setPointerCapture(e.pointerId)}catch(_){}const q=hk.v(e);fl=null;vx=vy=0;if(!pt.size){mv=0;t0=e.timeStamp;snu=e.pointerType==="mouse"&&(e.button===2||e.shiftKey||e.ctrlKey||e.altKey)}pt.set(e.pointerId,[q.x,q.y]);byrja();ts=performance.now()});
+ stage.addEventListener("contextmenu",e=>e.preventDefault());
+ stage.addEventListener("pointermove",e=>{if(!pt.has(e.pointerId)||!g||own!==me)return;const q=hk.v(e);pt.set(e.pointerId,[q.x,q.y]);const n=sta(),dx=n.x-g.lx,dy=n.y-g.ly;g.lx=n.x;g.ly=n.y;mv+=Math.abs(dx)+Math.abs(dy)+(n.n>1?4:0);if(mv<7)return;ts=performance.now();dirty=true;
+  if(n.n<2){if(snu){U.yaw+=dx*.0055;U.pit+=dy*.004;lim();return}hk.hreyft();if(!(g.A&&festa(g.A,n.x,n.y))){const k=2*TF*U.d/F.H,a=Math.cos(U.yaw),b=Math.sin(U.yaw),w=dy/Math.max(.35,Math.sin(U.pit+lyft));U.x+=(dx*a-w*b)*k;U.y+=(-dx*b-w*a)*k}lim();H.push([ts,U.x,U.y]);while(H.length>2&&ts-H[0][0]>110)H.shift();return}
+  const st=Math.log(n.d/g.d),sn=vik(n.r-g.r),lo=n.y-g.y,la=n.x-g.x;
+  /* tveir fingur: báðir upp eða niður = halli, annars þysjun og snúningur. Fingurnir berast hvor í sínu lagi, svo beðið er eftir báðum */
+  if(!g.k){g.h.add(e.pointerId);g.t=g.t||ts;if(g.h.size<2&&ts-g.t<70)return;const D=[...pt].map(([i,p])=>{const o=g.s.get(i)||p;return[p[0]-o[0],p[1]-o[1]]}),[a,b]=D;
+   if(a[1]*b[1]>0&&D.every(q=>Math.abs(q[1])>9&&Math.abs(q[1])>Math.abs(q[0])*1.2))g.k=2;else if(Math.max(...D.map(q=>Math.hypot(q[0],q[1])))>16&&(Math.abs(st)>.04||Math.abs(sn)>.1||Math.abs(la)>16))g.k=1;else return}
+  if(g.k===2){U.pit=g.p0+(lo-Math.sign(lo)*16)*.006;lim();return}
+  U.d=g.d0*g.d/n.d;U.yaw=g.y0-(Math.abs(sn)>.16||g.sn?(g.sn=g.sn||Math.sign(sn)*.16,sn-g.sn):0);lim();if(g.A){festa(g.A,n.x,n.y);lim()}if(Math.hypot(la,lo)>30)hk.hreyft()});
+ const upp=e=>{if(!pt.delete(e.pointerId))return;if(pt.size){byrja();mv+=20;return}const q=hk.v(e);if(e.type==="pointerup"&&mv<7&&e.timeStamp-t0<420){if(e.timeStamp-tap0<330){tap0=0;me.thysja(.42,q.x,q.y)}else{tap0=e.timeStamp;velja(q.x,q.y)}}
+   else if(!rolegt&&H.length>1&&performance.now()-H[H.length-1][0]<60){const a=H[0],b=H[H.length-1],dt=(b[0]-a[0])/1000;if(dt>.02){vx=clamp((b[1]-a[1])/dt,-U.d*3,U.d*3);vy=clamp((b[2]-a[2])/dt,-U.d*3,U.d*3)}}g=null};
+ stage.addEventListener("pointerup",upp);stage.addEventListener("pointercancel",upp);
+ stage.addEventListener("wheel",e=>{if(own!==me)return;e.preventDefault();const q=hk.v(e),A=hittir(q.x,q.y);fl=null;U.d*=Math.exp(clamp(e.deltaY*(e.deltaMode===1?16:1),-160,160)*.0022);lim();if(A){festa(A,q.x,q.y);lim()}ts=performance.now();dirty=true},{passive:false});
+ /* --- það sem kortaskoðarinn notar --- */
+ me.thysja=(k,px,py)=>{const A=px==null?null:hittir(px,py),d=clamp((fl?fl.b.d:U.d)*k,260,38000),g={d};if(A){const s={...U};U.d=d;const z=U.z;U.z=z;if(festa(A,px,py)){g.x=U.x;g.y=U.y}Object.assign(U,s)}else if(fl){g.x=fl.b.x;g.y=fl.b.y}fljuga(g,.42)};
+ me.yta=(a,b)=>{const k=2*TF*U.d*.16,co=Math.cos(U.yaw),si=Math.sin(U.yaw);fljuga({x:U.x-(a*co-b*si)*k,y:U.y+(a*si+b*co)*k},.3);hk.hreyft()};
+ me.fara=(g,T)=>{val=null;fljuga(g,T)};me.allt=T=>{val=null;fljuga(yfirlit(),T)};me.stada=()=>({...U,...(fl?fl.b:{})});
+ me.gps=o=>{gt=o;if(!o)gp=null;else if(!gp||Math.hypot(gp.x-o.x,gp.y-o.y)>400)gp={...o};else Object.assign(gp,{acc:o.acc,att:o.att});dirty=true};me.elta=false;
+ me.syna=b=>{ut=!b;if(b){me.size();dirty=true}};me.dirty=()=>{dirty=true};me.lost=e=>hk.lost(e);me.park=()=>{if(own!==me)return;own=null;cv.remove();ov.remove();hk.lost()};
+ me.size=()=>{if(own!==me||!F||ut)return;const w=stage.clientWidth,h=stage.clientHeight;if(w<20||h<20)return;if(w!==F.W||h!==F.H||F.DPR!==ql)F.resize(w,h,ql);try{dirty=false;teikna()}catch(e){dirty=true}};
+ me.fest=async g=>{await load();if(!me.vil)return false;if(own!==me){if(own)own.park();own=me;stage.insertBefore(cv,stage.firstChild);cv.after(ov);F.setRoute(null);F.resize(stage.clientWidth,stage.clientHeight,ql)}ut=false;if(g)me.fara(typeof g==="function"?g(yfirlit):g,0);me.size();loop();return true};
+ me.losa=()=>{me.vil=false;fl=null;val=null;vx=vy=0;pt.clear();g=null;if(own===me){own=null;cv.remove();ov.remove()}SYN.forEach(v=>v.vakna())};
+ me.tick=dt=>{if(ut||document.hidden)return;const nu=performance.now();
+  if(fl){fl.k=Math.min(1,fl.k+dt/fl.T);const w=fl.k*fl.k*(3-2*fl.k),a=fl.a,b=fl.b,L=(p,q)=>p+(q-p)*w;for(const k of["x","y","z","yaw","pit"])U[k]=L(a[k],b[k]);U.d=Math.exp(L(Math.log(a.d),Math.log(b.d)))*(1+fl.h*Math.sin(PI*w));dirty=true;if(fl.k>=1)fl=null}
+  else{if(vx||vy){U.x+=vx*dt;U.y+=vy*dt;const e=Math.exp(-dt*4.2);vx*=e;vy*=e;if(Math.hypot(vx,vy)<U.d*.012)vx=vy=0;lim();dirty=true}
+   if(me.elta&&gp&&!pt.size){const k=1-Math.exp(-dt*3),dx=gp.x-U.x,dy=gp.y-U.y;if(Math.hypot(dx,dy)>1){U.x+=dx*k;U.y+=dy*k;dirty=true}}
+   const e=F.ht(U.x,U.y)-U.z;if(Math.abs(e)>.6){U.z+=e*(1-Math.exp(-dt*5));dirty=true}}
+  if(gp&&gt){const k=1-Math.exp(-dt*2.6),dx=gt.x-gp.x,dy=gt.y-gp.y;if(Math.hypot(dx,dy)>.5){gp.x+=dx*k;gp.y+=dy*k;dirty=true}}
+  const e=clamp(thorf()-U.pit,0,1.1)-lyft;if(Math.abs(e)>.004){lyft+=e*(1-Math.exp(-dt*6));dirty=true}
+  /* lyfturnar hreyfast á meðan verið er að skoða úr návígi */
+  if(U.d<1700&&nu-ts<2e4)dirty=true;
+  /* of þungt fyrir símann: minni upplausn á meðan kortið er á ferð, full upplausn þegar það stoppar */
+  if(dirty)sidast=nu;const q=q3&&nu-sidast<260?q3:ql;if(F.DPR!==q){F.resize(F.W,F.H,q);dirty=true;sidast=q===ql?0:nu}
+  if(dirty){dirty=false;teikna();if(sid&&dt>0&&dt<.3){if(dt>.04)hg++;if(++an>=30){const h=hg/an;hg=an=0;if(h>.6&&(q3||ql)>.8)q3=Math.max(.8,(q3||ql)*.8)}}sid=1}else sid=0};
  return me}
 let last=0;function loop(){if(raf)return;last=0;const f=n=>{raf=0;if(!own)return;const dt=last?Math.min(.1,(n-last)/1000):0;last=n;try{own.tick(dt)}catch(e){console.error(e);const o=own;own=null;if(o)o.lost(e);return}raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
 new MutationObserver(()=>{if(F&&F.light&&F.light(birta())&&own)own.dirty()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-look"]});
-return{ok,load,view,SRC}})();
+return{ok,load,view,skoda,SRC}})();
 
 var LIFTN={peclet:"Funitel Péclet",cime_caron:"Cime Caron",caron:"Caron",cascades:"Cascades",grand_fond:"Grand Fond",thorens:"Funitel Thorens",portette:"Portette",bouchet:"Bouchet",peyron:"Peyron",rosael:"Rosaël",orelle_caron:"Orelle-Caron",f3v:"Funitel 3 Vallées",plein_sud:"Plein Sud",pointe_masse:"Pointe de la Masse",roc1:"Roc 1",roc2:"Roc 2",st_martin_1:"St Martin 1",st_martin_express:"St Martin Express",menuires:"Menuires",mont_chambre:"Mont de la Chambre",mont_vallon:"Mont Vallon",pas_du_lac:"Pas du Lac",saulire_express:"Saulire Express",tougnete:"Tougnète",legends:"Legends",olympic:"Olympic",plattieres:"Plattières",cote_brune:"Côte Brune",vizelle:"Vizelle",chenus:"Chenus",ariondaz:"Ariondaz"};
 var RUNN={coraia:"Coraïa",lory:"Lory",mauriennaise:"Mauriennaise",col_audzin:"Col de l'Audzin",cime:"Cime",christine:"Christine",tete_ronde:"Tête Ronde",falaise:"Falaise",fred_covili:"Fred Covili",lac_noir:"Lac Noir",bouquetin:"Bouquetin",jerusalem:"Jérusalem",combe_vallon:"Combe du Vallon",roc_de_fer:"Roc de Fer",alouette:"Alouette",mauduit:"Mauduit",biolley:"Biolley",creux:"Creux",combe_saulire:"Combe Saulire",pluviometre:"Pluviomètre"};
@@ -5336,6 +5588,76 @@ var MAT=(function(){
  /* sækir spána í bakgrunni ef sú síðasta er eldri en 2 klst */
  function fersk(){if(!(spa&&Date.now()-spa.at<72e5)&&!nidur&&navigator.onLine!==false)nidur=saekja().catch(()=>{}).then(()=>{nidur=null});return nidur||Promise.resolve()}
  return{kassi,syna,meta,fersk}})();
+/* ===== Besta svæðið í dag eða á morgun: Val Thorens, Les Menuires, Méribel og Courchevel borin saman =====
+   Spáin er sótt fyrir topp og miðjar brekkur á hverju svæði. Metið er skyggni (skógurinn hjálpar í Méribel og Courchevel), vindur á toppunum, nýr snjór,
+   krap neðarlega, lokaðar lyftur og hve langt er heim. Án nets er dagsspáin sem fylgir appinu notuð. */
+var BEST=(function(){
+ /* t = toppur, m = miðja (breidd, lengd, hæð) · v = vægi toppsins · sk = skógur neðar · vi = hve fast vindurinn tekur í lyfturnar og leiðina heim · fj = fjarlægð frá hótelinu · b = góðar brekkur */
+ const SV=[{id:"vt",n:"Val Thorens",z:"VT",a:["vt"],t:[45.263,6.561,3195],m:[45.291,6.595,2560],v:.7,sk:0,vi:1,fj:2,b:["christine","tete_ronde","col_audzin","cime"]},
+  {id:"lm",n:"Les Menuires",z:"LM",a:["menuires"],t:[45.297,6.508,2804],m:[45.33,6.555,2250],v:.55,sk:.15,vi:.8,fj:0,b:["fred_covili","bouquetin","jerusalem"]},
+  {id:"me",n:"Méribel",z:"ME",a:["me1","me2"],t:[45.329,6.608,2952],m:[45.39,6.577,1850],v:.42,sk:.5,vi:1.2,fj:-2,b:["combe_vallon","roc_de_fer","mauduit"]},
+  {id:"co",n:"Courchevel",z:"CO",a:["co"],t:[45.383,6.612,2738],m:[45.405,6.64,2000],v:.42,sk:.45,vi:1.5,fj:-6,b:["creux","combe_saulire"]}];
+ const U="https://api.open-meteo.com/v1/forecast?timezone=Europe%2FParis&past_days=1&forecast_days=2&hourly=temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,visibility,cloud_cover_low,cloud_cover_700hPa",
+  slod=P=>U+["latitude","longitude","elevation"].map((k,i)=>"&"+k+"="+P.map(p=>p[i]).join(",")).join("");
+ let spa=null,nidur=null,opid=null;try{spa=JSON.parse(localStorage.getItem("vt-besta"));if(!spa||!spa.h||spa.h.length!==8)spa=null}catch(e){spa=null}
+ const num=v=>typeof v==="number"&&isFinite(v),S=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>o[k]),DW=["Sun","Mán","Þri","Mið","Fim","Fös","Lau"],hv=t=>fmt(new Date(t).getTime()),dag=n=>{const t=new Date(parisDate()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+ function na(u){const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),10000);return fetch(u,c?{signal:c.signal}:{}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error("wx");return r.json()})}
+ const gilt=x=>!!(x&&x.hourly&&x.hourly.time&&x.hourly.time.length>40);
+ function saekja(){const P=[...SV.map(s=>s.t),...SV.map(s=>s.m)];
+  return na(slod(P)).then(j=>{if(!Array.isArray(j)||j.length!==8||!j.every(gilt))throw new Error("wx");return j.map(x=>x.hourly)})
+   .catch(()=>Promise.all(SV.map(s=>na(slod([s.t])).then(x=>{if(!gilt(x))throw new Error("wx");return x.hourly}))).then(h=>[...h,null,null,null,null]))
+   .then(h=>{spa={at:Date.now(),h};try{localStorage.setItem("vt-besta",JSON.stringify(spa))}catch(e){}})}
+ function fersk(max){if(!(spa&&Date.now()-spa.at<(max||72e5))&&!nidur&&navigator.onLine!==false)nidur=saekja().catch(()=>{}).then(()=>{nidur=null});return nidur||Promise.resolve()}
+ const g=(H,k,i)=>H&&H[k]?H[k][i]:null,kls=(H,d,a,b)=>{const o=[];if(H)H.time.forEach((t,i)=>{const h=+t.slice(11,13);if(t.slice(0,10)===d&&h>=a&&h<=b)o.push(i)});return o},sum=(H,L)=>L.reduce((q,i)=>q+(num(g(H,"snowfall",i))?g(H,"snowfall",i):0),0);
+ const ic=c=>!num(c)?null:c===0?"sol":c<=2?"lettskyjad":c===3?"skyjad":c===45||c===48?"thoka":(c>=71&&c<=77)||c===85||c===86?"snjokoma":c>=51?"rigning":"skyjad";
+ /* birta og skyggni klukkustundar, 0 = sést ekkert, 1 = bjart */
+ function birta(H,i,sk){const c=g(H,"weather_code",i),v=g(H,"visibility",i);if(!num(c))return null;let L=c===45||c===48||num(v)&&v<800?0:num(v)&&v<2500||c===75||c===86?.25:c>=51||num(v)&&v<6000?.5:c===3?.74:c===2?.95:1;if(g(H,"cloud_cover_700hPa",i)>=90&&g(H,"cloud_cover_low",i)>=80)L=Math.min(L,.3);return 1-(1-L)*(1-sk)}
+ const medal=a=>{const b=a.filter(num);return b.length?b.reduce((x,y)=>x+y,0)/b.length:null},algeng=a=>{const t={};let b=null;a.filter(Boolean).forEach(x=>{t[x]=(t[x]||0)+1;if(!b||t[x]>t[b])b=x});return b};
+ const TAKNL={sol:1,lettskyjad:.95,skyjad:.74,snjokoma:.45,rigning:.4,thoka:.12},vindst=(v,k)=>!num(v)?0:-k*(v<40?0:v<55?(v-40)*.7:v<70?10.5+(v-55)*1.2:28.5+Math.min(16,(v-70)*.8));
+ function meta(n){const d=dag(n),nu=n?0:parisNow(),wd=DW[new Date(d+"T12:00:00Z").getUTCDay()],fra=!n&&nu>600?Math.min(15,Math.floor(nu/60)):9,beint=!!(spa&&kls(spa.h[0],d,9,16).length>6);
+  const w=typeof wxData!=="undefined"&&wxData||null,R=id=>w&&(w.resorts||[]).find(x=>x.id===id)||null,gam=w&&w.updated?(Date.now()-new Date(w.updated).getTime())/36e5:999;if(!beint&&gam>60)return null;
+  const st=w&&w.status,L=st&&st.lifts||{},Br=st&&st.runs||{},stad=st&&st.updated?new Date(st.updated).toLocaleDateString("sv-SE",{timeZone:"Europe/Paris"})===parisDate():false;
+  const rod=SV.map((s,k)=>{const o={id:s.id,n:s.n,z:s.z,ut:0};let lj=null,ne=null;
+   if(beint){const T=spa.h[k],M=spa.h[k+4]||T,l=kls(T,d,fra,16),a=medal(l.map(i=>birta(T,i,0))),b=medal(kls(M,d,fra,16).map(i=>birta(M,i,s.sk)));lj=a==null?null:b==null?a:a*s.v+b*(1-s.v);o.efst=a;
+    ne=Math.round(sum(M,kls(M,dag(n-1),9,23).concat(kls(M,d,0,8))));o.sn=Math.round(sum(M,kls(M,d,9,16)));
+    o.v=Math.max(-1,...l.map(i=>Math.max(num(g(T,"wind_gusts_10m",i))?g(T,"wind_gusts_10m",i):-1,num(g(T,"wind_speed_10m",i))?g(T,"wind_speed_10m",i):-1)));if(o.v<0)o.v=null;else o.v=Math.round(o.v);
+    o.t=medal(l.map(i=>g(T,"temperature_2m",i)));l.forEach(i=>{const t=g(T,"temperature_2m",i),v=g(T,"wind_speed_10m",i);if(num(t)&&num(v)&&v>4.8&&t<=10){const q=Math.round(13.12+.6215*t-11.37*Math.pow(v,.16)+.3965*t*Math.pow(v,.16));if(!num(o.kl)||q<o.kl)o.kl=q}});o.tm=Math.max(-99,...kls(M,d,fra,16).map(i=>num(g(M,"temperature_2m",i))?g(M,"temperature_2m",i):-99));if(!spa.h[k+4])o.tm-=5;o.ic=algeng(l.filter(i=>+T.time[i].slice(11,13)<16).map(i=>ic(g(T,"weather_code",i))))}
+   else{/* dagsspáin: Les Menuires er í sama dal og Val Thorens og fær spána þaðan, aðeins hlýrri */
+    const r=R(s.id==="lm"?"vt":s.id),F=r&&r.forecast||[],i=F.findIndex(x=>x.day===wd),f=F[i];if(!f)return null;const h=s.id==="lm"?2:0;o.ic=f.icon;const a=TAKNL[f.icon]==null?.7:TAKNL[f.icon];o.efst=a;lj=a*s.v+(1-(1-a)*(1-s.sk))*(1-s.v);
+    ne=i>0&&F[i-1]?Math.round(F[i-1].snow_cm||0):0;o.sn=Math.round(f.snow_cm||0);o.v=num(f.wind)?Math.round(f.wind*(s.id==="lm"?.9:1)):null;o.t=num(f.t_max)?(f.t_max+(num(f.t_min)?f.t_min:f.t_max))/2+h:null;o.tm=num(f.t_max)?f.t_max+h+3:-99}
+   o.ne=ne||0;
+   /* lokaðar lykillyftur svæðisins samkvæmt stöðu dagsins */
+   const ly=[...new Set(s.a.flatMap(x=>AREA_KEYS[x].lifts))],lok=stad?ly.filter(x=>L[x]==="closed"):[];o.lok=lok.map(x=>LIFTN[x]);
+   o.br=s.b.filter(x=>Br[x]!=="closed").slice(0,3).map(x=>RUNN[x]);
+   o.stig=50+42*((lj==null?.6:lj)-.5)*2*.9+Math.min(16,o.ne*1.3)+vindst(o.v,s.vi)-(o.tm>2?Math.min(14,(o.tm-2)*2.6):0)-(o.sn>=12?6:0)-(num(o.kl)&&o.kl<-22?Math.min(6,(-22-o.kl)*.6):0)-(n?18:36)*(ly.length?lok.length/ly.length:0)+s.fj;
+   const dj=R(s.id),sj=dj&&dj.levels&&dj.levels[0]&&dj.levels[0].depth_cm;if(num(sj)&&sj<40)o.stig-=(40-sj)*.25;
+   /* textinn: skyggni, vindur, snjór og það sem mælir á móti */
+   const tx=[],aftur=[],e=o.efst==null?.7:o.efst;tx.push(e>=.86?"Bjart og gott skyggni.":e>=.66?"Skýjað en gott skyggni.":s.sk>=.4?"Lélegt skyggni uppi en skógurinn hjálpar neðar.":e>=.4?"Flatt ljós og misjafnt skyggni.":"Þoka eða ský uppi og lélegt skyggni.");
+   if(num(o.v)){if(o.v<45)aftur.push(tx.length);tx.push(S(o.v<30?"Hægur vindur.":o.v<45?"Vindur innan marka, allt að {v} km/klst.":o.v>=55&&s.vi>1.1?"Mjög hvasst uppi, allt að {v} km/klst. Lyfturnar á leiðinni heim gætu lokað.":o.v<65?"Hvasst uppi, allt að {v} km/klst.":"Mjög hvasst uppi, allt að {v} km/klst, og lyftur gætu stöðvast.",o))}aftur.push(tx.length);
+   tx.push(o.ne>0&&o.sn>0?S("Nýr snjór {ne} cm og {sn} cm í viðbót yfir daginn.",o):o.ne>0?S("Nýr snjór {ne} cm.",o):o.sn>0?S("Snjókoma yfir daginn, um {sn} cm.",o):"Enginn nýr snjór.");
+   if(num(o.kl)&&o.kl<=-24)tx.push(S("Vindkæling niður í {kl}° uppi.",o));
+   if(o.tm>4)tx.push("Snjórinn blotnar neðarlega eftir hádegi.");if(o.lok.length)tx.push(S("Lokað í dag: {x}.",{x:o.lok.join(", ")}));
+   /* klukkan í dag: Courchevel og Méribel þurfa tíma svo heimferðin sé örugg */
+   if(!n){if(s.id==="co"&&nu>615||s.id==="me"&&nu>810){o.ut=1;tx.length=aftur.length=0;tx.push("Orðið of seint í dag. Leiðin heim tekur of langan tíma.")}else if(s.id==="me"&&nu>690)o.stig-=10}
+   o.tx=tx.join(" ");o.st=tx.filter((x,i)=>!aftur.includes(i)).join(" ");o.stig-=o.ut*200;return o}).filter(Boolean);
+  if(rod.length<2)return null;rod.sort((a,b)=>b.stig-a.stig);
+  return{n,d,wd,rod,snj:Math.max(...rod.map(x=>x.ne)),jafnt:!rod[1].ut&&rod[0].stig-rod[1].stig<3,beint,heim:beint?S("Spá Open-Meteo {t}",{t:hv(spa.at)}):S("Dagsspá {t}",{t:hv(w.updated)})}}
+ const E=x=>esc(x).replace(/(\d) (cm|km)/g,"$1\u00a0$2"),gr=x=>num(x)?Math.round(x)+"°":"–";
+ function talnir(o){return`<span class="bs-n"><i>${gr(o.t)}</i><i>${num(o.v)?o.v+"\u00a0km/klst":"–"}</i><i class="${o.ne+o.sn>0?"sn":""}">❄ ${o.ne+o.sn}\u00a0cm</i></span>`}
+ function html(m,lbl){if(!m)return'<p class="note">Engin spá náðist núna. Prófið aftur þegar þið eruð í netsambandi.</p>';const[a,...h]=m.rod,ferd=m.d<"2027-01-06";
+  const w=typeof wxData!=="undefined"&&wxData||{},sg=w.suggest&&w.suggest.date===m.d&&w.suggest.text?w.suggest.text:m.n&&!(w.suggest&&w.suggest.text&&dag(0)>="2027-01-04")&&window.wxFresh&&window.wxFresh()&&typeof (window.wxAnswers||{}).best==="string"?window.wxAnswers.best:"";
+  return`<div class="bs"><div class="bs-1"><div class="bs-h"><span class="wi">${iconSVG(a.ic||"skyjad")}</span><div><small>${m.n?"Best á morgun":"Best í dag"} · ${WDF[m.wd]}</small><b>${E(a.n)}</b></div></div>${talnir(a)}<p>${E(a.tx)}</p>${a.br.length>1?`<p class="bs-p"><b>Prófið</b> ${E(a.br.join(", "))}</p>`:""}${m.jafnt?`<p class="bs-p"><b>Næstum jafn gott</b> ${E(m.rod[1].n)}</p>`:""}</div>
+   <ol class="bs-l">${h.map((o,i)=>`<li${o.ut?' class="ut"':""}><span class="bs-r">${i+2}</span><div><div class="bs-t"><b><i class="z-${o.z}"></i>${E(o.n)}</b>${o.ut?"":`<span class="wi">${iconSVG(o.ic||"skyjad")}</span>`}</div>${o.ut?"":talnir(o)}<p>${E(o.st)}</p></div></li>`).join("")}</ol>
+   ${m.snj>=25?`<p>${E(S("Það snjóaði um {n} cm, svo efstu lyfturnar gætu opnað seinna en venjulega.",{n:m.snj}))}</p>`:""}
+   ${sg?`<details class="bs-c"><summary>Mat Claude${window.wxAnswersAt||w.updated?" · "+E(hv(window.wxAnswersAt||w.updated)):""}${KF.or}</summary><div>${E(sg).split(/\n\s*\n/).map(x=>"<p>"+x.replace(/\n/g,"<br>")+"</p>").join("")}</div></details>`:""}
+   ${dag(0)>="2027-01-04"&&m.d<="2027-01-12"?'<button type="button" class="btn ghost wxp-go" data-bs="s1">Velja svæði fyrir daginn í Dagskrá →</button>':""}
+   <p class="note">${ferd?(m.n?"Á við morgundaginn, ekki ferðadagana.":"Á við daginn í dag, ekki ferðadagana.")+" ":""}${E(m.heim)}.${m.beint?"":" Les Menuires er áætlað eftir spá Val Thorens."}<br>Hiti og mesti vindur á toppunum, og nýr snjór frá deginum áður. Þetta er mat eftir spá. Staða lyftanna að morgni ræður alltaf.</p></div>`}
+ function syna(el,n,lbl){const h=`<div class="wxp"><div class="wxp-h"><b>${E(lbl)}</b></div>`,nr=opid={};
+  const teikna=()=>{if(opid!==nr||!el.isConnected)return;let k=n,f="";if(!n&&parisNow()>945){k=1;f='<p class="note">Lyfturnar loka bráðum, svo hér er matið fyrir morgundaginn.</p>'}el.innerHTML=h+f+html(meta(k),lbl)+"</div>";
+   const b=el.querySelector('[data-bs="s1"]');if(b)b.addEventListener("click",()=>{const d=DAYS.find(x=>x.date===dag(k));if(d)cur=d.id;renderStrip();renderDay();showTab("dagskra");utlTopp()})};
+  if(spa&&Date.now()-spa.at<9e5){teikna();return}
+  el.innerHTML=h+'<p class="cm-w">Sæki nýjustu spá fyrir svæðin fjögur…</p></div>';const t0=Date.now();fersk(9e5).then(()=>new Promise(r=>setTimeout(r,Math.max(0,400-(Date.now()-t0))))).then(teikna)}
+ return{syna,meta,fersk,_s:x=>{spa=x}}})();
 /* ===== Leigubílar heim frá Courchevel og Méribel (númer staðfest á vefjum fyrirtækjanna 26. desember 2026) ===== */
 var TAXAR=[["G'Taxi Méribel","+33 6 09 52 78 52","Á líka 20 sæta bíl, svo þið gætuð öll farið saman. Allan sólarhringinn, líka á WhatsApp."],["Alpes Taxis Transports","+33 6 60 75 32 10","Sinnir bæði Courchevel og Méribel, með 7, 8 og 19 sæta bíla. Allan sólarhringinn á veturna.","+33 4 79 00 47 37"],["3 Valleys Private Driver","+33 6 88 37 03 25","Allt að 8 í bíl og verðið er fyrir bílinn, ekki á mann. Allan sólarhringinn, líka á WhatsApp."],["Transfer Courchevel","+33 6 69 30 23 57","Allt að 7 í bíl. Allan sólarhringinn."]];
 function taxarHTML(z){const sim=t=>`<a class="lr-tel" href="tel:${t.replace(/\s/g,"")}">☎︎ ${t}</a>`;
@@ -5511,12 +5833,15 @@ var SPURT=(function(){
   mat:n=>{const d=DAYS.find(x=>{const a=areaOf(x);return a&&a.id==="co"});return d&&/^[01]$/.test(n)&&[n==="0"?"Courchevel í dag: matið":"Courchevel á morgun: matið",()=>fara("dagskra","#coMat",()=>opnaDag(d),()=>{const b=el1('#coMat [data-mat="'+n+'"]');if(b)b.click()})]},
   gps:()=>el1("#gpsBtn")&&["Finna mig og leiðina heim",()=>fara("heim","#gpsBtn",()=>leidsogn("heim"),()=>el1("#gpsBtn").click())],
   kort:()=>el1("#heroMap")&&["Skíðakortið",()=>el1("#heroMap").click()],
+  fjoll:()=>window.mz3d&&["Skíðakortið í 3D",()=>mz3d()],
+  hvar:()=>window.mzHvar&&["Hvar er ég á kortinu",()=>mzHvar()],
+  best:n=>/^[01]$/.test(n)&&[n==="0"?"Besta svæðið í dag":"Besta svæðið á morgun",()=>fara("vedur","#askBox",null,()=>{const b=el1('#askBox [data-best="'+n+'"]');if(b)b.click()})],
   teljari:()=>window.TELJA&&["Jäger og Aperol",()=>TELJA.opna()],
   meira:()=>el1('.bnav [data-go="more"]')&&["Meira",()=>el1('.bnav [data-go="more"]').click()]},
-  VARA={leid:"heim",dagur:"dagskra",spila:"dagskra",mat:"dagskra",gps:"heim"};
+  VARA={leid:"heim",dagur:"dagskra",spila:"dagskra",mat:"dagskra",gps:"heim",fjoll:"svaedid",hvar:"heim",best:"vedur"};
  /* merkin í svarinu: mest tvö, og óþekktum merkjum er sleppt */
  function merki(txt){const re=/\[\[\s*(opna\s+)?([a-z]+)((?::[A-Za-z0-9_]+)*)\s*\]\]/g,U=[];let m;while(U.length<2&&(m=re.exec(txt))){const a=m[3]?m[3].slice(1).split(":"):[],k=m[2];let x=null;
-   if(OPNA[k]&&(a.length||/^(gps|kort|meira|teljari)$/.test(k)))try{x=OPNA[k](...a)}catch(e){console.error(e)}
+   if(OPNA[k]&&(a.length||/^(gps|kort|meira|teljari|fjoll|hvar)$/.test(k)))try{x=OPNA[k](...a)}catch(e){console.error(e)}
    if(!x){const t=FL[k]?k:VARA[k];if(t)x=[FL[t],()=>fara(t)]}
    if(x)U.push({t:x[0],f:x[1],o:!!m[1]})}return U}
  /* blaðinu er lokað fyrst, og beðið eftir að vefsagan jafni sig svo kortið sem opnast lokist ekki strax aftur */
@@ -5534,6 +5859,7 @@ var SPURT=(function(){
   /* næsta atriði dagsins, matið á Courchevel, pakklistinn og næsta lyfta ef staðsetning er leyfð */
   try{const x=DAYS[ix];if(x){const l=tekkListi(x),t=tekkStada(x,l);o.dagskra_i_dag={buid:t.ix.length?t.ix.map(i=>l[i][0]).join(", "):undefined,naest:t.n>=0?l[t.n][0]+" "+l[t.n][1]:undefined}}}catch(e){}
   try{const f=n=>{const t=MAT.meta(n);return t&&{nidurstada:["Já","Já, með fyrirvara","Nei"][t.l],astaeda:t.setn,rad:t.rad,atridi:t.R.map(x=>x.h+": "+x.t).join(" "),heimild:t.heim}};if(d<=DAYS[DAYS.length-1].date){const a=f(0),b=f(1);if(a||b)o.mat_courchevel={i_dag:a||undefined,a_morgun:b||undefined}}}catch(e){}
+  try{const f=n=>{const t=BEST.meta(n);return t?t.rod.map((x,i)=>(i+1)+". "+x.n+": "+x.tx):undefined};o.besta_svaedid={i_dag:m<945?f(0):undefined,a_morgun:f(1)}}catch(e){}
   try{if(d<=DAYS[0].date){const l=Object.values(PACK).flatMap((v,a)=>v.map((x,b)=>[packed[a+"-"+b],x])),e=l.filter(x=>!x[0]);o.pakklisti={buid:l.length-e.length,alls:l.length,eftir:e.length<l.length?e.map(x=>x[1]).join(", ").slice(0,1100):undefined}}}catch(e){}
   try{const t=window.TELJA&&TELJA.tolur();if(t)o.teljari=t}catch(e){}
   if(stadur&&Date.now()-stadur.at<4e5)o.stadsetning={naesta_lyfta:stadur.lyfta,fjarlaegd:stadur.fjarlaegd,naesti_stadur:stadur.stadur,heim:stadur.heim||undefined,kodi:stadur.kodi};
@@ -5543,7 +5869,7 @@ var SPURT=(function(){
   e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
  class Villa extends Error{constructor(k){super(k);this.k=k}}
  /* leið 1: claude.ai */
- let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-81.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-82.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
  async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
   const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
   try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}
@@ -5653,7 +5979,7 @@ var SPURT=(function(){
  const vv=window.visualViewport,kb=()=>{if(!vv||S.hidden)return;S.style.setProperty("--kb",Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+"px")};if(vv){vv.addEventListener("resize",kb);vv.addEventListener("scroll",kb)}
  let ytt=false,fraHn=opna;
  /* næsta lyfta fylgir spurningunni aðeins ef staðsetning er þegar leyfð og síminn er á svæðinu. Þá stendur það í blaðinu */
- function undirbua(){try{MAT.fersk()}catch(e){}const g=q("spcG");if(!window.gpsHvar)return;gpsHvar().then(v=>{stadur=v?Object.assign(v,{at:Date.now()}):null;g.hidden=!v;g.textContent=v?"Næsta lyfta: "+v.lyfta:""}).catch(()=>{})}
+ function undirbua(){try{MAT.fersk();BEST.fersk()}catch(e){}const g=q("spcG");if(!window.gpsHvar)return;gpsHvar().then(v=>{stadur=v?Object.assign(v,{at:Date.now()}):null;g.hidden=!v;g.textContent=v?"Næsta lyfta: "+v.lyfta:""}).catch(()=>{})}
  function opnast(){if(!S.hidden)return;S.hidden=false;document.documentElement.classList.add("spc-op");undirbua();daemiHTML();stada("st0");kb();ytt=false;if(!apple)try{history.pushState({spc:1},"");ytt=true}catch(e){}if(sample)fraedi().catch(()=>{});
   if(leid!=="texti")hlusta();else if(matchMedia("(hover:hover)").matches)T.focus()}
  function loka(pop){if(S.hidden)return;haettaVid();const h=hlust;hlust=null;if(h)try{h.abort()}catch(e){}if(stopp){stopp();stopp=null}S.hidden=true;S.classList.remove("kodi");q("spcKf").hidden=true;bida=null;document.documentElement.classList.remove("spc-op");stod="st0";if(pop!==true&&ytt&&history.state&&history.state.spc){ur=true;history.back()}ytt=false;fraHn.focus({preventScroll:true})}
