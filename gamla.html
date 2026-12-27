@@ -1858,7 +1858,7 @@ ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="79g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="80g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -5066,7 +5066,7 @@ function idagPick(){const pd=parisDate(),pm=parisNow();let ix=DAYS.findIndex(x=>
  return{d:DAYS[ix],mode}}
 function idagItems(d,a){const items=(a?frame(a):d.items).map(x=>x.slice());
  if(a)items.forEach(x=>{if(x[1]==="Hádegismatur"&&a.lunches&&LUNCH[a.lunches[0]]){const l=LUNCH[a.lunches[0]];x[2]=l.name+" · "+l.where}});return items}
-function renderIdag(){try{renderIdag0()}catch(e){console.error(e);if(window.vtErr)vtErr(e);const o=document.getElementById("idagOut");if(o&&!o.innerHTML)o.innerHTML='<div class="box"><h3>Í dag</h3><p>Ekki tókst að sýna daginn. Dagskráin er í flipanum Dagskrá.</p></div>'}}
+function renderIdag(){try{renderIdag0()}catch(e){console.error(e);if(window.vtErr)vtErr(e);const o=document.getElementById("idagOut");if(o&&!o.innerHTML)o.innerHTML='<div class="box"><h3>Í dag</h3><p>Ekki tókst að sýna daginn. Dagskráin er í flipanum Dagskrá.</p></div>'}if(window.TELJA)TELJA.stadur()}
 function renderIdag0(){const out=document.getElementById("idagOut");if(!out)return;
  const {d,mode}=idagPick(),a=areaOf(d),free=dayFree(d);
  const long=WDF[d.dw]||d.dw;
@@ -5390,9 +5390,14 @@ var TELJA=(function(){
  S.addEventListener("click",e=>{const b=e.target.closest("button,[data-x]");if(!b)return;const d=b.dataset;vekja();if("x"in d)loka();else if(d.b)smella(d.b,1);else if(d.m)smella(d.m,-1);else if("hver"in d)valid(d.hver);else if("skipta"in d)velja();else if("hljod"in d){hljod=hljod?0:1;store.set("vt-tel-hljod",hljod);if(hljod){vekja();setTimeout(()=>ding("a"),60)}teikna()}});
  opna.addEventListener("click",()=>opnast());
  /* nýjar tölur þegar appið er opnað eða netið kemur aftur, mest á 20 sek fresti */
- const ferskt=()=>{if(!document.hidden&&(bid.length||Date.now()-sott>2e4))samstilla()};document.addEventListener("visibilitychange",ferskt);addEventListener("online",ferskt);
- opna.hidden=false;teikna();setTimeout(ferskt,1800);
- return{opna:opnast,loka,/* fyrir „Spurðu Claude“: aðeins fjöldi, engin nöfn */tolur:()=>sk&&{jager_hopurinn:alls("j"),aperol_hopurinn:alls("a"),jager_thessi_simi:eg?fjoldi(eg,"j"):undefined,aperol_thessi_simi:eg?fjoldi(eg,"a"):undefined,upphitun_fyrir_ferd:!sk.p||undefined}}})();
+ const ferskt=()=>{if(!document.hidden&&(bid.length||Date.now()-sott>2e4))samstilla()};document.addEventListener("visibilitychange",()=>{if(!document.hidden)stadur();ferskt()});addEventListener("online",ferskt);
+ /* Á morgnana í ferðinni (kl. 5–11 í Val Thorens) skiptir dagskráin mestu og þá er spjaldið fyrir neðan hana. renderIdag kallar hingað í hvert sinn sem dagurinn er teiknaður.
+    Það sem verið er að lesa hreyfist ekki þótt spjaldið færist til fyrir ofan */
+ const efst=opna.previousElementSibling;
+ function stadur(){const d=parisDate(),m=parisNow(),D=document.querySelector("#idagOut .id-day"),vid=D&&d>=DAYS[0].date&&d<=DAYS[DAYS.length-1].date&&m>=300&&m<660?D:efst;
+  if(opna.previousElementSibling===vid)return;const y=D?D.getBoundingClientRect().top:0;vid.after(opna);if(D&&y<0)scrollBy(0,D.getBoundingClientRect().top-y)}
+ opna.hidden=false;teikna();stadur();setTimeout(ferskt,1800);
+ return{opna:opnast,loka,stadur,/* fyrir „Spurðu Claude“: aðeins fjöldi, engin nöfn */tolur:()=>sk&&{jager_hopurinn:alls("j"),aperol_hopurinn:alls("a"),jager_thessi_simi:eg?fjoldi(eg,"j"):undefined,aperol_thessi_simi:eg?fjoldi(eg,"a"):undefined,upphitun_fyrir_ferd:!sk.p||undefined}}})();
 function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go]").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===t||(b.dataset.go==="more"&&["apres","veitingar","marielle","hopur","svaedid","laera","slopes","pakk","lyftur"].includes(t))?"page":"false")})}
 (function(){const sh=document.getElementById("msheet");
  const open=()=>{sh.hidden=false;const f=sh.querySelector(".msheet-grid button");if(f)f.focus()},close=()=>{sh.hidden=true};
