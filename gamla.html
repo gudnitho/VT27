@@ -599,7 +599,7 @@ ol.timeline li{grid-template-columns:70px 1fr;position:relative}
 .lvin b{display:block;font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sun);margin-bottom:2px}
 .lpick{position:absolute;right:12px;top:12px;font:700 10px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--accent);padding:5px 7px;border-radius:999px}
 .lacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.lbtn{display:inline-flex;align-items:center;font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--chip);padding:8px 11px;border-radius:999px}
+button.lbtn{border:0;cursor:pointer}.lbtn{display:inline-flex;align-items:center;font:700 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--chip);padding:8px 11px;border-radius:999px}
 .lbtn:hover{background:color-mix(in srgb,var(--accent) 18%,var(--chip))}
 .lbtn.wa{background:#25d366;color:#05301a}
 .lbtn.lbook{background:var(--accent);color:var(--accent-ink)}
@@ -1551,10 +1551,11 @@ ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next
 /* merkið á kortinu fylgir tungumálinu */
 html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[lang="fr"] .rm-3d.loading::after{content:"Chargement des montagnes…"}html[lang="de"] .rm-3d.loading::after{content:"Berge werden geladen…"}html[lang="en"] .svm::after{content:"⤢  Enlarge map"}html[lang="fr"] .svm::after{content:"⤢  Agrandir la carte"}html[lang="de"] .svm::after{content:"⤢  Karte vergrößern"}
 /* Pakklisti */
-.pkf .check{margin:0;padding:0}.pk-h{position:relative;border-radius:50%!important;background:conic-gradient(#22A861 calc(var(--p,0)*1%),var(--chip) 0)!important}.pk-h::before{content:"";position:absolute;inset:4.5px;border-radius:50%;background:var(--surface)}
-.pk-h b{position:relative;font:750 15px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}.pk-h svg{display:none!important}
-.pkf.done .pk-h::before{display:none}.pkf.done .pk-h{background:#15803D!important;color:#fff}.pkf.done .pk-h b{display:none}.pkf.done .pk-h svg{display:block!important;position:relative;stroke-width:2.8}
-#packlist .pkf.justdone{animation:pkdone 1.1s ease-out}#packlist .pkf.justdone .pk-h svg{animation:ckpop .5s .1s cubic-bezier(.3,1.7,.5,1) both}
+.pkf .check{margin:0;padding:0}.pk-h{position:relative;border-radius:50%!important;background:none!important}
+.kf-ic svg.pk-r{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke-width:4.4}.pk-r circle{stroke:var(--chip)}.pk-r circle+circle{stroke:#22A861;stroke-dasharray:calc(var(--p,0)*1px) 100px;transition:stroke-dasharray .45s cubic-bezier(.2,.8,.2,1)}.pkf.nul .pk-r circle+circle{stroke:none}
+.pk-h b{position:relative;font:750 15px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}.pk-k{display:none}
+.pkf.done .pk-h{background:#15803D!important;color:#fff}.pkf.done .pk-h b,.pkf.done .pk-r{display:none}.pkf.done .pk-k{display:block;position:relative;stroke-width:2.8}
+#packlist .pkf.justdone{animation:pkdone 1.1s ease-out}#packlist .pkf.justdone .pk-k{animation:ckpop .5s .1s cubic-bezier(.3,1.7,.5,1) both}
 /* Í dag */
 .id-tl>li[hidden]{display:none!important}
 .id-allt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:-4px;padding:0 16px;border:0;border-radius:999px;background:color-mix(in srgb,var(--snow-ink) 8%,transparent);color:var(--snow-ink);font:700 15.5px/1 var(--display);cursor:pointer;touch-action:manipulation}
@@ -1791,7 +1792,7 @@ html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[la
 @keyframes splrise{from{transform:scaleY(.3);opacity:0}}
 @keyframes spldraw{to{stroke-dashoffset:0}}
 @keyframes spltx{from{opacity:0;transform:translateY(16px)}}
-@media (prefers-reduced-motion:reduce){.check li.just input,#packlist .pkf.justdone,#packlist .pkf.justdone .pk-h svg,#tab-pakk.pk-all .progress div,.dday,.id-rail b::after,.pk-snow,#liftBoard .sc.ok b,.offb{animation:none}}
+@media (prefers-reduced-motion:reduce){.check li.just input,#packlist .pkf.justdone,#packlist .pkf.justdone .pk-k,#tab-pakk.pk-all .progress div,.dday,.id-rail b::after,.pk-snow,#liftBoard .sc.ok b,.offb{animation:none}}
 
 /* Dagskrá: fjallshryggur undir fyrirsögn dagsins í lit svæðisins */
 .daycard .peak{margin-top:4px;margin-bottom:12px;padding-top:14px}
@@ -2014,7 +2015,7 @@ html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[la
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="84g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="85g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -2764,7 +2765,7 @@ setTimeout(function(){
  /* Orelle-hliðin er í innskotinu á kortinu, svo hún er staðsett eftir sínum eigin punktum */
  var ORS={PLB:1,PEYt:1,BOB:1,BOU:1},ORX={oCC:[45.26387,6.56029,1546,53],oROS:[45.266,6.57535,1646,81.5],oCTH:[45.26592,6.59528,1703,81.3]};
  function gp(k){return ORX[k]||GN[k]}function ap(k){return ORX[k]?ORX[k].slice(2):RN[k]}
- function km(a,b){var dy=(a[0]-b[0])*111.2,dx=(a[1]-b[1])*78.6;return Math.sqrt(dx*dx+dy*dy)}
+ function km(a,b){var dy=(a[0]-b[0])*111.2,dx=(a[1]-b[1])*78.6,d=Math.sqrt(dx*dx+dy*dy);if(d<100)return d;/* langt í burtu skiptir bogi jarðar máli */var r=Math.PI/180,u=Math.sin((b[0]-a[0])*r/2),v=Math.sin((b[1]-a[1])*r/2);return 12742*Math.asin(Math.min(1,Math.sqrt(u*u+Math.cos(a[0]*r)*Math.cos(b[0]*r)*v*v)))}
  function xy(p){return[(p[1]-6.58)*78.6,(p[0]-45.30)*111.2]}
  function bary(P,A,B,C){var d=(B[1]-C[1])*(A[0]-C[0])+(C[0]-B[0])*(A[1]-C[1]);if(Math.abs(d)<1e-9)return null;
   var l1=((B[1]-C[1])*(P[0]-C[0])+(C[0]-B[0])*(P[1]-C[1]))/d,l2=((C[1]-A[1])*(P[0]-C[0])+(A[0]-C[0])*(P[1]-C[1]))/d;return[l1,l2,1-l1-l2]}
@@ -2777,7 +2778,7 @@ setTimeout(function(){
   var s=0,x=0,y=0;ks.slice(0,3).forEach(function(q){var w=1/Math.pow(Math.max(km(p,gp(q)),.05),2);s+=w;x+=w*ap(q)[0];y+=w*ap(q)[1]});return[x/s,y/s]}
  function nearestLift(p){var b=null;GL.forEach(function(q){var d=km(p,q);if(!b||d<b.d)b={n:q[2],d:d}});return b}
  function nearestNode(p,route){var b=null;ctrl().forEach(function(k){if(route&&(k==="FON"||k==="MTJ"))return;var d=km(p,GN[k]);if(!b||d<b.d)b={k:k,d:d}});return b}
- function dist(d){return d<1?Math.max(10,Math.round(d*100)*10)+" m":d<20?(Math.round(d*10)/10).toString().replace(".",",")+" km":String(Math.round(d)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" km"}
+ function dist(d){return d<1?Math.max(10,Math.round(d*100)*10)+" m":d<20?(Math.round(d*10)/10).toString().replace(".",",")+" km":String(d<100?Math.round(d):Math.round(d/10)*10).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" km"}
  function e(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function locate(){return new Promise(function(res,rej){
   var q=/[?&]gps=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);if(q){res({lat:+q[1],lon:+q[2],acc:10,test:1});return}
@@ -3403,7 +3404,7 @@ renderStrip();renderDay();
 let packed=store.get("vt-pack2",{});
 function renderPack(){const K=Object.entries(PACK),n=K.map(([c,it],ci)=>it.filter((x,ii)=>packed[ci+"-"+ii]).length),fyrst=n.findIndex((x,i)=>x<K[i][1].length);
  $("#packlist").innerHTML=K.map(([cat,items],ci)=>{const k="k_pk"+ci,op=KF.opid[k]===undefined?ci===fyrst:KF.opid[k];
-  return `<details class="kf pkf" data-kf="${k}"${op?" open":""}><summary><i class="kf-ic pk-h" aria-hidden="true"><b></b><svg viewBox="0 0 24 24"><path d="M5.5 12.6l4.3 4.3 8.8-9.4"/></svg></i><span class="kf-tx"><b>${esc(cat)}</b><small></small></span>${KF.or}</summary><div class="kf-in"><ul class="check">${items.map((it,ii)=>{const q=ci+"-"+ii;return `<li><input type="checkbox" id="pk${q}" data-k="${q}" ${packed[q]?"checked":""}><label for="pk${q}">${esc(it)}</label></li>`}).join("")}</ul></div></details>`}).join("");
+  return `<details class="kf pkf" data-kf="${k}"${op?" open":""}><summary><i class="kf-ic pk-h" aria-hidden="true"><svg class="pk-r" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19.6"/><circle cx="22" cy="22" r="19.6" pathLength="100"/></svg><b></b><svg class="pk-k" viewBox="0 0 24 24"><path d="M5.5 12.6l4.3 4.3 8.8-9.4"/></svg></i><span class="kf-tx"><b>${esc(cat)}</b><small></small></span>${KF.or}</summary><div class="kf-in"><ul class="check">${items.map((it,ii)=>{const q=ci+"-"+ii;return `<li><input type="checkbox" id="pk${q}" data-k="${q}" ${packed[q]?"checked":""}><label for="pk${q}">${esc(it)}</label></li>`}).join("")}</ul></div></details>`}).join("");
  $("#packlist").querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{packed[i.dataset.k]=i.checked;store.set("vt-pack2",packed);renderPack()}))}
 renderPack();
 $("#resetPack").addEventListener("click",()=>{packed={};store.set("vt-pack2",packed);Object.keys(PACK).forEach((c,i)=>{delete KF.opid["k_pk"+i]});renderPack()});
@@ -5579,7 +5580,7 @@ var SPURT=(function(){
   e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
  class Villa extends Error{constructor(k){super(k);this.k=k}}
  /* leið 1: claude.ai */
- let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-84.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-85.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
  async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
   const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
   try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}
@@ -5872,7 +5873,7 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
  function bigBurst(){if(!window.mvPuff||reduce())return;for(let k=0;k<12;k++)setTimeout(()=>mvPuff(innerWidth*(.1+Math.random()*.8),innerHeight*(.2+Math.random()*.45),14,120),k*110)}
  const hok=b=>{const a=[...b.querySelectorAll("input")];return[a.filter(x=>x.checked).length,a.length]};
  function sync(){const F=[...list.querySelectorAll(".pkf")];let n=0,d=0;
-  F.forEach(b=>{const[x,m]=hok(b);n+=m;d+=x;b.classList.toggle("done",m>0&&x===m);b.querySelector(".pk-h").style.setProperty("--p",m?x/m*100:0);b.querySelector(".pk-h b").textContent=m-x;b.querySelector("summary small").textContent=x===m?"Allt komið í tösku":x?"{n} af {m} komið".replace("{n}",x).replace("{m}",m):"{m} atriði".replace("{m}",m)});
+  F.forEach(b=>{const[x,m]=hok(b);n+=m;d+=x;b.classList.toggle("done",m>0&&x===m);b.classList.toggle("nul",!x);b.querySelector(".pk-h").style.setProperty("--p",m?x/m*100:0);b.querySelector(".pk-h b").textContent=m-x;b.querySelector("summary small").textContent=x===m?"Allt komið í tösku":x?"{n} af {m} komið".replace("{n}",x).replace("{m}",m):"{m} atriði".replace("{m}",m)});
   const all=n>0&&d===n,bar=document.getElementById("pbar"),cnt=document.getElementById("pcount");if(bar)bar.style.width=(n?d/n*100:0)+"%";
   if(cnt)cnt.textContent=all?"Allt komið í tösku. Góða ferð!":d+" af "+n+" komið í tösku";
   const sec=document.getElementById("tab-pakk");if(sec)sec.classList.toggle("pk-all",all);return all}
