@@ -49,7 +49,7 @@ Textinn getur verið brenglaður, sérstaklega íslenska og frönsk örnefni. D�
 - Dagskrá: dagarnir efst, svo tímaplan dagsins. Fyrir neðan það eru kaflar sem opnast þegar ýtt er á þá: Leið dagsins í 3D, Bestu brekkurnar, Hádegismatur, Leigubíll heim (Courchevel og Méribel) og Gott að vita. Hnappurinn „Leið dagsins í 3D“ efst opnar kortið beint. Svæði dagsins er valið undir „Breyta“ og líka í flipanum Í dag.
 - Matur & Après: sýnir veitingastaðina á svæði dagsins. Hin svæðin eru á tökkunum efst og „Sjá alla“ er neðst. Ýtt er á stað til að sjá allt um hann, og símahnappurinn hringir.
 - Skíðakortið opnast með kortamerkinu á forsíðunni. Efst er skipt á milli Kort, sem er opinbera kortið, og 3D. Í 3D er dregið með einum fingri, klipið til að þysja, snúið með tveimur og ýtt á brekku eða lyftu til að sjá nafn, lit og lengd. „Hvar er ég?“ neðst sýnir símann á kortinu í beinni, næstu lyftu og leiðina heim.
-- Veður: „Besta svæðið í dag“ og „Besta svæðið á morgun“ bera saman svæðin fjögur eftir skyggni, vindi, nýjum snjó og lokuðum lyftum.
+- Veður: efst er „Hvert er best að fara?“ með hnöppunum Í dag og Á morgun, sem bera saman svæðin fjögur eftir skyggni, vindi, nýjum snjó og lokuðum lyftum. Þar er líka „Þarf að breyta planinu?“. Fyrir neðan er eitt svæði í einu, Val Thorens, Les Menuires, Méribel eða Courchevel, og svæði dagsins er valið sjálfkrafa. Ýtt er á dag til að sjá hann nánar. Snjór fyrri ár og opinberu veðursíðurnar eru í köflum neðst.
 - Leiðbeiningar um heimaskjáinn og Slopes eru neðst í flipanum Í dag. Tungumál og útlit eru undir Meira.
 
 # Að opna staði í appinu
