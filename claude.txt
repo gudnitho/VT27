@@ -50,6 +50,12 @@ Textinn getur verið brenglaður, sérstaklega íslenska og frönsk örnefni. D�
 - Matur & Après: sýnir veitingastaðina á svæði dagsins. Hin svæðin eru á tökkunum efst og „Sjá alla“ er neðst. Ýtt er á stað til að sjá allt um hann, og símahnappurinn hringir.
 - Skíðakortið opnast með kortamerkinu á forsíðunni. Efst er skipt á milli Kort, sem er opinbera kortið, og 3D. Í 3D er dregið með einum fingri, klipið til að þysja, snúið með tveimur og ýtt á brekku eða lyftu til að sjá nafn, lit og lengd. „Hvar er ég?“ neðst sýnir símann á kortinu í beinni, næstu lyftu og leiðina heim.
 - Veður: efst er „Hvert er best að fara?“ með hnöppunum Í dag og Á morgun, sem bera saman svæðin fjögur eftir skyggni, vindi, nýjum snjó og lokuðum lyftum. Þar er líka „Þarf að breyta planinu?“. Fyrir neðan er eitt svæði í einu, Val Thorens, Les Menuires, Méribel eða Courchevel, og svæði dagsins er valið sjálfkrafa. Ýtt er á dag til að sjá hann nánar. Snjór fyrri ár og opinberu veðursíðurnar eru í köflum neðst.
+- Í dag: sýnir næstu atriði dagsins og „Allur dagurinn“ sýnir hin. Hakað er við það sem er búið.
+- Leiðsögn: „Hvar er ég?“ er efst. Þar fyrir neðan er dalur valinn (Belleville, Méribel eða Courchevel) og svo staður, og leiðin heim birtist fyrir neðan. Líka er hægt að slá inn nafn á lyftu eða brekku. Síðustu lyftur heim, ráð og símanúmer leigubíla ef síðasta lyftan er farin, og yfirlitskortið eru í köflum neðst. „Frá A til B“ er á hinum flipanum.
+- Svæðið: tryggingar, slys og öryggi, gott að vita og smá franska eru í köflum sem opnast.
+- Hotel Marielle: helstu tímar eru efst. Veitingastaðurinn og barinn, spa, skíðaþjónusta, innritun og útskráning eru í köflum.
+- Hópurinn: símanúmer allra. Leiðbeiningar um Slopes eru í köflum og myndaalbúmið neðst.
+- Pakklisti: fimm flokkar með talningu, ýtt er á flokk til að opna hann.
 - Leiðbeiningar um heimaskjáinn og Slopes eru neðst í flipanum Í dag. Tungumál og útlit eru undir Meira.
 
 # Að opna staði í appinu
@@ -224,11 +230,6 @@ Leggið af stað í síðasta lagi kl. 16:15.
 1. Skíðaðu Tête Ronde (blá) heim í Val Thorens.
 Varaleið eða gott að vita: Ef þið eruð neðst við Caron- eða Moutière-lyfturnar, til dæmis eftir Col de l'Audzin eða Combe de Caron, eruð þið um 200 m fyrir neðan þorpið. Þaðan fer Cairn-kláfurinn upp í þorpið, síðast um kl. 16:35. Af Cime Caron má líka skíða Cime (rauð) og Fond (blá) alla leið heim án lyftu.
 
-### Frá Col de la Chambre / 3 Marches (Efst milli Val Thorens og Méribel) [heim:chambre]
-Leggið af stað í síðasta lagi kl. 16:00.
-1. Skíðaðu Pluviomètre (blá) heim í Val Thorens.
-Varaleið eða gott að vita: Þið þurfið að vera uppi á Col de la Chambre (2850 m). 3 Marches er neðar: þaðan er Alouette (rauð) niður að Côte Brune-kláfnum, eða 3 Marches (blá) og Violette (græn) til Les Menuires.
-
 ### Frá Orelle-megin (Fjórði dalurinn, Plan Bouchet) [heim:orelle]
 Leggið af stað í síðasta lagi kl. 15:00.
 1. Taktu Rosaël-stólalyftuna upp á Col de Rosaël. (síðasta ferð um kl. 16:10)
@@ -249,14 +250,6 @@ Leggið af stað í síðasta lagi kl. 15:15.
 3. Taktu Mont de la Chambre-stólalyftuna upp á Col de la Chambre. (síðasta ferð um kl. 16:25)
 4. Skíðaðu Pluviomètre (blá) heim í Val Thorens.
 
-### Frá Tougnète / Mont de la Challe (Á hryggnum milli Méribel og Les Menuires) [heim:tougnete]
-Leggið af stað í síðasta lagi kl. 15:15.
-1. Skíðaðu Gros Tougne (blá) og Violette (græn) niður til Les Menuires (Croisette).
-2. Taktu Menuires-stólalyftuna upp að Mont de la Chambre-stólalyftunni. (síðasta ferð um kl. 16:40)
-3. Taktu Mont de la Chambre-stólalyftuna upp á Col de la Chambre. (síðasta ferð um kl. 16:25)
-4. Skíðaðu Pluviomètre (blá) heim í Val Thorens.
-Varaleið eða gott að vita: Hin leiðin: Dahu (rauð) og Martre (blá) niður til Mottaret, svo Plattières og Côte Brune.
-
 ### Frá St Martin de Belleville (Gamla þorpið neðst í dalnum) [heim:stmartin]
 Leggið af stað í síðasta lagi kl. 14:45.
 1. Taktu St Martin 1-kláfinn upp að St Martin Express-stólalyftunni. (síðasta ferð um kl. 16:30)
@@ -265,6 +258,19 @@ Leggið af stað í síðasta lagi kl. 14:45.
 4. Taktu Menuires-stólalyftuna upp að Mont de la Chambre-stólalyftunni. (síðasta ferð um kl. 16:40)
 5. Taktu Mont de la Chambre-stólalyftuna upp á Col de la Chambre. (síðasta ferð um kl. 16:25)
 6. Skíðaðu Pluviomètre (blá) heim í Val Thorens.
+
+### Frá Col de la Chambre / 3 Marches (Efst milli Val Thorens og Méribel) [heim:chambre]
+Leggið af stað í síðasta lagi kl. 16:00.
+1. Skíðaðu Pluviomètre (blá) heim í Val Thorens.
+Varaleið eða gott að vita: Þið þurfið að vera uppi á Col de la Chambre (2850 m). 3 Marches er neðar: þaðan er Alouette (rauð) niður að Côte Brune-kláfnum, eða 3 Marches (blá) og Violette (græn) til Les Menuires.
+
+### Frá Tougnète / Mont de la Challe (Á hryggnum milli Méribel og Les Menuires) [heim:tougnete]
+Leggið af stað í síðasta lagi kl. 15:15.
+1. Skíðaðu Gros Tougne (blá) og Violette (græn) niður til Les Menuires (Croisette).
+2. Taktu Menuires-stólalyftuna upp að Mont de la Chambre-stólalyftunni. (síðasta ferð um kl. 16:40)
+3. Taktu Mont de la Chambre-stólalyftuna upp á Col de la Chambre. (síðasta ferð um kl. 16:25)
+4. Skíðaðu Pluviomètre (blá) heim í Val Thorens.
+Varaleið eða gott að vita: Hin leiðin: Dahu (rauð) og Martre (blá) niður til Mottaret, svo Plattières og Côte Brune.
 
 ### Frá Plan des Mains / Côte Brune (Ofan við Mottaret, snjógarðurinn) [heim:plandesmains]
 Leggið af stað í síðasta lagi kl. 15:15.
@@ -403,28 +409,28 @@ Algengt verð er 150–200 € á 8 manna bíl, svo um 300–400 € fyrir 15 ma
 Hótelið, 112 og spa
 4★ hótel við brekkurnar í Quartier Soleil, á móti ESF-samkomustaðnum. Þaðan er hægt að fara út og koma inn á skíðum. Assas Hotels rekur hótelið og þar eru 83 herbergi.
 327 rue du Soleil, 73440 Val Thorens · +33 4 58 24 00 80
-
-### Skíðaþjónusta á Hotel Marielle
-• Skíðageymsla með læstum skáp fyrir hvert herbergi, innifalin. Þaðan er gengið beint út í brekku.
-• SkiShop by Skiset við innganginn. Þar er leiga, sala, brýnsla, vax og aðlögun skíðaskóa. Opið virka daga 8:30–13:00 og 15:00–19:30, um helgar 8:30–19:30. Bókun á netinu sparar tíma fyrsta morguninn og gefur afslátt.
-• Skíðaskólinn ESF hittist beint á móti hótelinu. Hópkennsla og einkatímar fyrir 13 ára og eldri.
-
-### NUXE Spa og afþreying
-• NUXE Spa: opið kl. 10:00–20:00 og frítt fyrir hótelgesti. Þar eru sauna (80°C+), gufubað (hammam) og hvíldarsvæði. Ekki þarf að bóka, bara mæta í sundfötum (stuttbuxur, ekki víðar sundskýlur).
-• Börn yngri en 16 ára mega fara í spa en aðeins í fylgd fullorðins.
-• Nudd og meðferðir þarf að bóka: spa@hotelmarielle.com eða á vefnum.
-• Engin sundlaug eða heitur pottur, samkvæmt vef hótelsins.
-• Leikherbergi, fótboltaspil, borðtennis og borðspil. Ókeypis Wi-Fi alls staðar, líka á sólpallinum.
-
-### Veitingastaðurinn og barinn
+Morgunverður – 7:00–10:00
+Kvöldverður – 18:30–21:00
+NUXE Spa – 10:00–20:00
+Innritun · Útskráning – 16:00 · 11:00
+Veitingastaðurinn og barinn: Matur, bar og útibarinn La Cabane
 • Morgunverður: hlaðborð kl. 7:00–10:00.
 • Kvöldverður (hálft fæði): hlaðborð kl. 18:30–21:00 með kjöt- og fiskstöðvum, ítölskum réttum og eftirréttum. Drykkir eru ekki innifaldir. Sýnið herbergisnúmer við innganginn. Ef við borðum kl. 20 er hlaðborðið opið í klukkutíma, svo ekki mæta seinna.
 • M Restaurant: hádegismatur kl. 12:00–14:30 með stórum sólpalli. Hægt að bóka borð.
 • M Gourmet Snack: kl. 12:00–15:00 við brekkurætur. Borgarar, croque truffe, pylsur, franskar og poke-skálar.
 • Marielle Bar: kaffi frá kl. 10:00 og après-ski frá kl. 17:00. Sólpallur með útsýni yfir brekkurnar.
 • La Cabane: útibar á snjónum kl. 10:30–19:00 með ostum, skinkuplatta og pétanque-velli. Gott fyrir après ef þið nennið ekki upp í Folie Douce.
-
-### Innritun og útskráning
+NUXE Spa og afþreying: Frítt, en nudd þarf að bóka
+• NUXE Spa: opið kl. 10:00–20:00 og frítt fyrir hótelgesti. Þar eru sauna (80°C+), gufubað (hammam) og hvíldarsvæði. Ekki þarf að bóka, bara mæta í sundfötum (stuttbuxur, ekki víðar sundskýlur).
+• Börn yngri en 16 ára mega fara í spa en aðeins í fylgd fullorðins.
+• Nudd og meðferðir þarf að bóka: spa@hotelmarielle.com eða á vefnum.
+• Engin sundlaug eða heitur pottur, samkvæmt vef hótelsins.
+• Leikherbergi, fótboltaspil, borðtennis og borðspil. Ókeypis Wi-Fi alls staðar, líka á sólpallinum.
+Skíðaþjónusta: Skíðageymsla, leiga og skíðaskóli
+• Skíðageymsla með læstum skáp fyrir hvert herbergi, innifalin. Þaðan er gengið beint út í brekku.
+• SkiShop by Skiset við innganginn. Þar er leiga, sala, brýnsla, vax og aðlögun skíðaskóa. Opið virka daga 8:30–13:00 og 15:00–19:30, um helgar 8:30–19:30. Bókun á netinu sparar tíma fyrsta morguninn og gefur afslátt.
+• Skíðaskólinn ESF hittist beint á móti hótelinu. Hópkennsla og einkatímar fyrir 13 ára og eldri.
+Innritun og útskráning: Töskugeymsla, móttaka og skutlur
 • Innritun frá kl. 16:00. Ef herbergin eru ekki tilbúin er hægt að geyma töskur og nota aðstöðuna á meðan. Móttakan er opin allan sólarhringinn.
 • Útskráning í síðasta lagi kl. 11:00. Flug- og rútutímar báða ferðadagana eru í Dagskrá.
 • Ókeypis farangursgeymsla fyrir innritun og eftir útskráningu.
@@ -625,20 +631,23 @@ Les 3 Vallées · stærsta samtengda skíðasvæði heims
 337: brekkur
 3.230: m hæst
 7 skíðaþorp í 3 dölum · 85% svæðisins ofan 1800 m
-
-### Gott að vita
-• Tryggingar – athugið fyrir brottför: Evrópska sjúkratryggingakortið (EHIC) frá Sjúkratryggingum Íslands er ókeypis og gildir í opinbera heilbrigðiskerfinu í Frakklandi. Pantið það á island.is ef það er útrunnið. Það dekkar ekki björgun af fjalli. Kortatryggingin (t.d. gull- eða platínukort) gildir oft aðeins ef ferðin var greidd með kortinu. Spyrjið bankann hvort hún nái yfir skíðaslys, sleðaflutning brekkuvarða og þyrlu. Carré Neige er slysatrygging sem hægt er að kaupa með lyftupassanum, nokkrar evrur á dag. Hún greiðir fyrir björgun í brekku og sjúkrabíl, sem kostar annars hundruð evra. Læknastofur í skíðabæjum eru oft einkareknar og rukka strax. Geymið allar kvittanir fyrir tryggingafélagið.
+🎟️ Lyftupassi: veljið alltaf Les 3 Vallées, ekki „Val Thorens–Orelle“. Sá passi gildir ekki í Méribel og Courchevel.
+Tryggingar: Athugið þær fyrir brottför
+• Evrópska sjúkratryggingakortið (EHIC) frá Sjúkratryggingum Íslands er ókeypis og gildir í opinbera heilbrigðiskerfinu í Frakklandi. Pantið það á island.is ef það er útrunnið. Það dekkar ekki björgun af fjalli.
+• Kortatryggingin (t.d. gull- eða platínukort) gildir oft aðeins ef ferðin var greidd með kortinu. Spyrjið bankann hvort hún nái yfir skíðaslys, sleðaflutning brekkuvarða og þyrlu.
+• Carré Neige er slysatrygging sem hægt er að kaupa með lyftupassanum, nokkrar evrur á dag. Hún greiðir fyrir björgun í brekku og sjúkrabíl, sem kostar annars hundruð evra.
+• Læknastofur í skíðabæjum eru oft einkareknar og rukka strax. Geymið allar kvittanir fyrir tryggingafélagið.
+Slys og öryggi: Neyðarnúmerið er 112
 • Slys í brekku: hringið í 112 (virkar í öllum símum) eða látið næsta lyftuvörð vita. Brekkuvarslan (pisteurs) kemur fyrst á staðinn.
-• Lyftur opna um kl. 9 og loka milli 16 og 16:45 í janúar. Tengilyftur milli dala loka fyrst, sjá „Síðustu lyftur heim“.
 • Sól og hæð: útfjólubláa geislunin er mjög sterk í 2300–3200 m, líka í skýjuðu. Sólarvörn 50, varasalvi og góð skíðagleraugu.
 • Hjálmur: ekki skylda fyrir fullorðna en mælt með fyrir alla. Hægt að leigja í skíðaleigunni.
+• Kranavatnið er drykkjarhæft. Fyllið á flöskuna á hótelinu á morgnana. Í þessari hæð þarf meira vatn en heima.
+Gott að vita: Lyftutímar, skutlur, kort og þjórfé
+• Lyftur opna um kl. 9 og loka milli 16 og 16:45 í janúar. Tengilyftur milli dala loka fyrst, sjá „Síðustu lyftur heim“.
 • Kort virka alls staðar, en hafið smá evrur fyrir skápa og drykkjarpeninga.
 • Ókeypis skutlur ganga um þorpið í Val Thorens, sunnudaga til föstudaga kl. 8–20 og laugardaga kl. 6:15–22. Gott ef fæturnir eru búnir í lok dags.
-• Kranavatnið er drykkjarhæft. Fyllið á flöskuna á hótelinu á morgnana. Í þessari hæð þarf meira vatn en heima.
 • Þjórfé er ekki skylda. Þjónustugjald er innifalið. Það er nóg að námunda upp ef þjónustan var góð.
-🎟️ Lyftupassi: veljið alltaf Les 3 Vallées, ekki „Val Thorens–Orelle“. Sá passi gildir ekki í Méribel og Courchevel.
-
-### Smá franska
+Smá franska: 25 setningar sem koma að gagni
 Frakkar kunna vel að meta þegar maður byrjar á frönsku, jafnvel bara „Bonjour“.
 
 ### Kurteisi
