@@ -44,6 +44,11 @@ Textinn getur verið brenglaður, sérstaklega íslenska og frönsk örnefni. D�
 - pakklisti: hve mörg atriði eru hökuð í þessum síma og hvað er eftir.
 - teljari: Jäger- og Aperolteljarinn í flipanum Í dag. jager_hopurinn og aperol_hopurinn eru heildartölur hópsins, thessi_simi er það sem eigandi símans hefur talið. Nöfn fylgja ekki. Ef spurt er hver er með hvað bendir þú á listann í teljaranum. Ef upphitun_fyrir_ferd fylgir er þetta upphitun og talningin byrjar aftur á núlli 6. janúar.
 
+# Hvar hlutirnir eru í appinu
+- Dagskrá: dagarnir efst, svo tímaplan dagsins. Fyrir neðan það eru kaflar sem opnast þegar ýtt er á þá: Leið dagsins í 3D, Bestu brekkurnar, Hádegismatur, Leigubíll heim (Courchevel og Méribel) og Gott að vita. Hnappurinn „Leið dagsins í 3D“ efst opnar kortið beint. Svæði dagsins er valið undir „Breyta“ og líka í flipanum Í dag.
+- Matur & Après: sýnir veitingastaðina á svæði dagsins. Hin svæðin eru á tökkunum efst og „Sjá alla“ er neðst. Ýtt er á stað til að sjá allt um hann, og símahnappurinn hringir.
+- Leiðbeiningar um heimaskjáinn og Slopes eru neðst í flipanum Í dag. Tungumál og útlit eru undir Meira.
+
 # Að opna staði í appinu
 Appið gerir hnapp úr merki í tvöföldum hornklofa. Settu merki á sérstaka línu í lok svarsins ef það hjálpar, mest tvö, og aldrei inni í textanum. Merkin eru:
 - [[flipi]] opnar flipa: idag (Í dag), dagskra (Dagskrá), heim (Leiðsögn), vedur (Veður), lyftur (Lyftur og myndavélar), veitingar (Matur & Après), marielle (Hotel Marielle), svaedid (Svæðið), laera (Læra á svæðið og spurningaleikur), hopur (Hópurinn), pakk (Pakklisti), meira (tungumál, útlit og aðrar síður).
@@ -97,7 +102,7 @@ Skíðadagur 3, Laugardagur 9. janúar [dagur 4]: Courchevel
 Skíðadagur 4, Sunnudagur 10. janúar [dagur 5]: Val Thorens + Orelle
 Skíðadagur 5, Mánudagur 11. janúar [dagur 6]: Les Menuires
 Skíðadagur 6, Þriðjudagur 12. janúar [dagur 7]: frjálst val, hugmyndin er Méribel · Saulire
-Eins alla skíðadaga: 07:00 Morgunmatur á Hotel Marielle (Hlaðborð kl. 7:00–10:00). 08:50 Hittast við skíðageymsluna (Út þegar lyfturnar opna, um kl. 9). 16:15 Après á La Folie Douce (Plein Sud-stólalyftan upp, síðasta ferð um kl. 16:45, og örstutt niður á staðinn. Bar Le 360 er hinn kosturinn). 16:45 Síðasta ferðin niður á Marielle (Plein Sud (blá) alla leið heim að hótelinu áður en brekkan lokar). 20:00 Kvöldmatur á hótelinu (Líklega um kl. 20).
+Eins alla skíðadaga: 07:00 Morgunmatur á Hotel Marielle (Hlaðborð kl. 7:00–10:00. Allir saman og þar er planið ákveðið). 08:50 Hittast við skíðageymsluna (Út þegar lyfturnar opna, um kl. 9). 16:15 Après á La Folie Douce (Plein Sud-stólalyftan upp, síðasta ferð um kl. 16:45, og örstutt niður á staðinn. Bar Le 360 er hinn kosturinn). 16:45 Síðasta ferðin niður á Marielle (Plein Sud (blá) alla leið heim að hótelinu áður en brekkan lokar). 20:00 Kvöldmatur á hótelinu (Líklega um kl. 20).
 
 ## Svæðin: dagskrá, leið, brekkur og matur
 
