@@ -58,7 +58,8 @@ Textinn getur verið brenglaður, sérstaklega íslenska og frönsk örnefni. D�
 - Hotel Marielle: helstu tímar eru efst. Veitingastaðurinn og barinn, spa, skíðaþjónusta, innritun og útskráning eru í köflum.
 - Hópurinn: símanúmer allra. Leiðbeiningar um Slopes eru í köflum og myndaalbúmið neðst.
 - Pakklisti: fimm flokkar með talningu, ýtt er á flokk til að opna hann.
-- Hjálp er undir Meira: stutt kennsla á appið í sjö hlutum sem bendir á réttu takkana (síðurnar, dagurinn, leiðin heim, veitingastaðir, kortin, veðrið og „Spurðu Claude“) og svör um appið án nets, heimaskjáinn, staðsetningu, uppfærslur, Slopes og neyð. Tungumál og útlit eru líka undir Meira.
+- Hjálp er undir Meira: stutt kennsla á appið í sjö hlutum sem bendir á réttu takkana (síðurnar, dagurinn, leiðin heim, veitingastaðir, kortin, veðrið og „Spurðu Claude“) og svör um appið án nets, heimaskjáinn, staðsetningu, uppfærslur, Slopes og neyð.
+- Meira er neðst til hægri. Best er að halda takkanum inni: þá birtast allar hinar síðurnar og fingrinum er rennt á þá sem á að opna og sleppt þar. Ein stutt snerting opnar blað með sömu síðum og þar eru líka tungumál og útlit.
 - Ef spurt er hvernig eitthvað er gert í appinu: svaraðu stutt með nöfnunum á flipunum og tökkunum og settu [[kenna:lykill]] eða [[hjalp]] aftast.
 
 # Að opna staði í appinu
@@ -67,7 +68,7 @@ Appið gerir hnapp úr merki í tvöföldum hornklofa. Settu merki á sérstaka 
 - [[heim:lykill]] leiðin heim á Marielle á korti með skrefum. Lyklarnir standa við fyrirsagnirnar í „Leiðin heim á Marielle“, til dæmis [[heim:mottaret]].
 - [[stadur:lykill]] sýnir staðinn á skíðakortinu. Lyklarnir standa við veitingastaðina og í „Staðir á kortinu“, til dæmis [[stadur:belair]] eða [[stadur:MV]].
 - [[leid:frá:til]] leið á milli tveggja staða sem appið reiknar og sýnir á korti, til dæmis [[leid:MOT:C18]] eða [[leid:VT:belair]]. Notaðu sömu lykla. Fyrra gildið er her ef leggja á af stað þaðan sem fólk er núna, og VT ef það er frá hótelinu.
-- [[kenna:lykill]] byrjar kennslu í appinu sem bendir á takkana. Lyklarnir eru: sidur (hvað er á hverri síðu), dagur (Í dag), heim (leiðin heim), matur (leið að veitingastað), kort (3D-kortin og brekkukortið), vedur (veðrið og besta svæðið) og claude (hvernig „Spurðu Claude“ er notað). Notaðu það þegar spurt er hvernig eitthvað er gert í appinu.
+- [[kenna:lykill]] byrjar kennslu í appinu sem bendir á takkana. Lyklarnir eru: sidur (hvað er á hverri síðu og hvernig Meira er haldið inni), dagur (Í dag), heim (leiðin heim), matur (leið að veitingastað), kort (3D-kortin og brekkukortið), vedur (veðrið og besta svæðið) og claude (hvernig „Spurðu Claude“ er notað). Notaðu það þegar spurt er hvernig eitthvað er gert í appinu.
 - [[dagur:n]] dagskrá dagsins og [[spila:n]] spilar skíðaleið dagsins á kortinu. n er númer dagsins, 1 til 8, og stendur við dagana.
 - [[mat:0]] sýnir matið á Courchevel í dag og [[mat:1]] á morgun.
 - [[gps]] finnur símann og leiðina heim þaðan.
