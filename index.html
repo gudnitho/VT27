@@ -1566,6 +1566,18 @@ html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[la
 @media (min-width:700px){.id-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* í mjög mjóum símum fer „eftir 20 mín“ undir textann */
 @media (max-width:339px){.id-tl[data-tekk]>li.next>em.tk-n{position:static!important;grid-column:3}.id-tl[data-tekk]>li.next .x b{padding-right:0!important}}
+/* Leiðsögn: þrír flipar og leiðin að veitingastöðum */
+#tab-heim .ls-modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tab-heim .ls-modes button{align-items:center;justify-content:flex-start;text-align:center;padding:13px 3px 14px;gap:7px}#tab-heim .ls-modes b{font-size:clamp(11.8px,3.62vw,18px);line-height:1.15;max-width:100%}#tab-heim .ls-modes small{display:none}#tab-heim .ls-modes .ls-ic{margin:0}
+@media(min-width:620px){#tab-heim .ls-modes button{align-items:flex-start;text-align:left;padding:14px}#tab-heim .ls-modes small{display:block}}
+#matLeid>div>h3{margin:0 0 10px}#matLeid .vd-s{margin:0 0 10px}
+.ml-fr{display:grid;grid-template-columns:1fr 1.14fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:var(--rp,999px);background:var(--bg)}.ml-fr button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:0 5px;border:0;border-radius:var(--rp,999px);background:none;color:var(--ink);font:700 calc(clamp(12.4px,3.6vw,14px)*var(--ds,1))/1.1 var(--display);white-space:nowrap;cursor:pointer}.ml-fr button[aria-pressed="true"]{background:var(--acf,var(--accent));color:var(--accent-ink)}.ml-fr svg{flex:none;width:17px;height:17px}.ml-x{margin:0 0 10px!important}.ml-f+.ml-x{margin:10px 0 0!important}
+.ml-l{display:flex;flex-direction:column;gap:7px}.ml-n{margin:10px 2px 0!important}
+.ml-r{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;border:0;border-radius:calc(16px*var(--rr,1));padding:10px 10px 10px 15px;background:var(--chip);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.ml-r:active{transform:scale(.99)}.ml-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}.ml-t b{font:800 calc(17px*var(--ds,1))/1.2 var(--display)}.ml-t small{font-size:13px;line-height:1.35;color:var(--muted)}.ml-r .ml-t small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.ml-r .lr-tag{margin:2px 0 1px;vertical-align:0}
+.ml-m{flex:none;max-width:84px;font:700 calc(14px*var(--ds,1))/1.2 var(--display);font-variant-numeric:tabular-nums;text-align:right}.ml-o{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.ml-h{display:flex;align-items:flex-start;gap:13px}.ml-i{flex:none;width:46px;height:46px;border-radius:calc(15px*var(--rr,1));display:grid;place-items:center;background:var(--acf,var(--accent));color:var(--accent-ink)}.ml-i svg{width:25px;height:25px}.ml-h .ml-t b{font:800 calc(22px*var(--hs,1))/1.12 var(--head)}.ml-a{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px;margin:14px 0 0}.ml-a .lbtn{margin:0;padding-left:4px;padding-right:4px;min-width:0;justify-content:center;text-align:center;white-space:nowrap}
+.ml-g{display:flex;gap:8px}.ml-gps{flex:none;width:48px;height:48px;border:0;border-radius:calc(12px*var(--rr,1));display:grid;place-items:center;background:var(--chip);color:var(--ink);cursor:pointer}.ml-gps svg{width:22px;height:22px}.ml-f{display:flex;flex-direction:column;gap:6px;margin:16px 0 0}.ml-f label{font:700 calc(13px*var(--ds,1))/1.2 var(--display);color:var(--muted)}.ml-f select{font:600 16px/1.2 var(--body);padding:12px;border-radius:calc(12px*var(--rr,1));flex:1 1 0;width:100%;min-width:0;color:var(--ink);background:var(--bg)}.ml-heim{width:100%;margin:14px 0 0}
+@media(max-width:349px){.ml-a .lbtn{font-size:13px!important}}
+
 /* Veður: eitt svæði í einu, dagur valinn á ræmunni, tölur dagsins í töflu */
 .ask>h3{margin-bottom:12px}.ask .qbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
 .ask .qbtns .btn{min-height:54px;padding-left:8px;padding-right:8px;font-size:19px;font-weight:700;text-align:center;justify-content:center}.ask .qbtns .btn.ghost{grid-column:1/-1;min-height:46px;font-size:15.5px}
@@ -2434,11 +2446,14 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
 .bs-1{background:var(--sn-btn);border-radius:24px;box-shadow:0 0 0 2px var(--acf) inset}.bs-h b{font:760 29px/1.05 var(--head);letter-spacing:-.045em;margin-top:3px}.bs-h small{font:560 14px/1.3 var(--display)}
 .bs-1 .bs-n i{background:var(--surface)}.bs-l li{background:var(--sn-btn);border-radius:20px}.bs-l li .bs-n i,.bs-r{background:var(--surface)}.bs-t b{font:700 17.5px/1.2 var(--display);letter-spacing:-.02em}.bs-r{font:700 14.5px/1 var(--display)}
 .bs-c{background:var(--sn-btn);border-radius:20px}
+/* Leiðsögn: þrír flipar */
+@media(max-width:619px){#tab-heim .ls-modes b{font-family:Mona,system-ui,sans-serif;font-stretch:94%;letter-spacing:0}}
+@media(max-width:374px){.rm-stats div{padding-left:11px;padding-right:2px}.rm-stats span{font-size:11.5px;white-space:normal;letter-spacing:0}}
 </style>
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="86",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="87",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -2512,8 +2527,9 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
   <section id="tab-heim" role="tabpanel" hidden>
     <h2 class="sec-title">Leiðsögn</h2>
     <div class="ls-modes" role="tablist" aria-label="Hvers konar leiðsögn">
-      <button type="button" role="tab" data-p="heim" aria-selected="true"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></span><b>Heim á Marielle</b><small>Segðu hvar þú ert</small></button>
       <button type="button" role="tab" data-p="ab" aria-selected="false"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg></span><b>Frá A til B</b><small>Veldu hvaðan og hvert</small></button>
+      <button type="button" role="tab" data-p="mat" aria-selected="false"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.6 2.6 0 0 0 5.2 0V3M9.6 3v18M17.6 13.4V21M17.6 3c-1.9 1.2-2.8 3.4-2.8 6.2 0 2.5 1 4.2 2.8 4.2z"/></svg></span><b>Veitinga&shy;staðir</b><small>Leiðin að matnum</small></button>
+      <button type="button" role="tab" data-p="heim" aria-selected="true"><span class="ls-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg></span><b>Heim á Marielle</b><small>Segðu hvar þú ert</small></button>
     </div>
     <div class="ls-panel" data-p="heim">
     <form id="whereForm" class="where box">
@@ -2543,6 +2559,9 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
       <p class="note" id="dlMapMsg" style="margin:6px 4px 0"></p>
       <p class="note" style="margin:6px 4px 0"><b>Vista í símann:</b> ýttu á „Vista kortið“ og staðfestu. Ef það gengur ekki, opnaðu kortið í fullri upplausn, haltu fingri á myndinni og veldu <i>„Vista í myndir“</i> (iPhone) eða <i>„Hlaða niður mynd“</i> (Android). Kortið er 6113 × 3206 px (um 4 MB) og virkar líka án netsambands á fjallinu.</p>
     </figure></div></details>
+    </div>
+    <div class="ls-panel" data-p="mat" hidden>
+    <div class="box rata" id="matLeid"><div id="mlEfni"></div><div id="mlUt" aria-live="polite"></div></div>
     </div>
     <div class="ls-panel" data-p="ab" hidden>
     <div class="box rata" id="rata">
@@ -3095,11 +3114,11 @@ setTimeout(function(){
  apply();
 },150);
 
-/* ===== Leiðsögn: Heim á Marielle / Frá A til B ===== */
+/* ===== Leiðsögn: Frá A til B / Veitingastaðir / Heim á Marielle ===== */
 setTimeout(function(){var sec=document.getElementById("tab-heim");if(!sec)return;var bs=sec.querySelectorAll(".ls-modes [data-p]"),ps=sec.querySelectorAll(".ls-panel");
- function set(p){bs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.p===p))});ps.forEach(function(x){x.hidden=x.dataset.p!==p});try{localStorage.setItem("vt-ls",p)}catch(e){}}
+ function set(p){bs.forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.p===p))});ps.forEach(function(x){x.hidden=x.dataset.p!==p});if(p==="mat"&&window.matListi)matListi();try{localStorage.setItem("vt-ls",p)}catch(e){}}
  bs.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.p)})});
- var p="heim";try{p=localStorage.getItem("vt-ls")||"heim"}catch(e){}set(p==="ab"?"ab":"heim");window.leidsogn=set;
+ var p="heim";try{p=localStorage.getItem("vt-ls")||"heim"}catch(e){}set(p==="ab"||p==="mat"?p:"heim");window.leidsogn=set;
 },0);
 
 /* ===== Matur & Après: veitingastaðir og après ski ===== */
@@ -3140,43 +3159,80 @@ setTimeout(function(){
  function dest(k){var d=DN[k];if(!d||!RN[d.n])return null;var L=(typeof LUNCH!=="undefined"&&LUNCH[k])||AP[k];if(!L)return null;
   return{k:k,n:d.n,go:d.go||"",name:L.name,where:L.where,tab:AP[k]?"apres":"eat",id:AP[k]?AP[k].id:"lc-"+k}}
  function esc2(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
- function destHead(D,a,g){return'<div class="rata-dest"><div><small>Leiðin að</small><b>'+esc2(D.name)+'</b></div><button type="button" class="rata-back" data-back="'+D.k+'">‹ Til baka</button></div>'+
-  '<p class="rata-from">'+(g?'📍 Frá staðsetningunni þinni, nálægt '+esc2(nm(a))+'.':'Frá '+esc2(nm(a))+(a==="VT"?" (hótelinu)":"")+'. Breyttu „Frá“ hér að ofan ef þú ert annars staðar, eða veldu „📍 Ég er hér“.')+'</p>'}
  function destTail(D){return'<div class="rata-last"><b>Síðasti spölurinn</b>'+(D.go?'<p>'+esc2(D.go)+'</p>':'')+'<p class="rl-w">'+esc2(D.name)+': '+esc2(D.where)+'</p></div>'}
  var IC={lift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5l18-2M12 4v5"/><rect x="6" y="9" width="12" height="9" rx="2"/><path d="M6 14h12"/></svg>',run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20L20 8M8 20l10-7"/><circle cx="15" cy="5" r="2"/></svg>',home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg>'};
- function render(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),o=document.getElementById("rataOut");if(!f||!t||!o)return;
-  var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked,D=null,gpsFrom=a==="@gps";if(gpsFrom){if(!window.GPSNODE){o.innerHTML='<p class="note" style="margin:12px 0 0">Leita að staðsetningunni þinni…</p>';return}a=window.GPSNODE}if(b&&b.charAt(0)==="@"){D=dest(b.slice(1));b=D?D.n:"VT"}var hd=D?destHead(D,a,gpsFrom):(gpsFrom?'<p class="rata-from">📍 Frá staðsetningunni þinni, nálægt '+esc2(nm(a))+'.</p>':""),tl=D?destTail(D):"";
-  try{localStorage.setItem("vt-rata",JSON.stringify([a,b,easy]))}catch(e){}
-  if(a===b){o.innerHTML=D?hd+'<p class="note" style="margin:12px 0 0">'+(a==="VT"?"Staðurinn er í Val Thorens-þorpinu, í göngufæri frá hótelinu.":"Þú ert þegar á þessum stað.")+'</p>'+tl:(gpsFrom?hd+'<p class="note" style="margin:12px 0 0">Þú ert þegar hér. Veldu annan stað í „Til“.</p>':'<p class="note" style="margin:12px 0 0">Veldu tvo ólíka staði.</p>');return}
+ function minur(p){return Math.max(5,Math.round(p.reduce(function(s,g){return s+(g.t==="lift"?10:2+(g.km||1)*4)},0)/5)*5)}
+ function timi(m){return m>=60?Math.floor(m/60)+" klst"+(m%60?" "+m%60+" mín":""):m+" mín"}
+ /* o = kassinn, id = auðkenni kortsins, D = veitingastaður ef leiðin endar þar, hd og aft = það sem stendur fyrir ofan og neðan */
+ function synaLeid(o,id,a,b,easy,D,hd,aft){var tl=(D?destTail(D):"")+(aft||"");
+  if(a===b){o.innerHTML=hd+'<p class="note" style="margin:12px 0 0">'+(D?a==="VT"?"Staðurinn er í Val Thorens-þorpinu, í göngufæri frá hótelinu.":"Þú ert þegar á þessum stað.":"Veldu tvo ólíka staði.")+'</p>'+(D&&a==="VT"?destTail(D):tl);return}
   var p=find(a,b,easy);if(!p){o.innerHTML=hd+'<p class="note" style="margin:12px 0 0">Engin leið fannst á milli þessara staða í gögnum appsins.</p>';return}
-  var lifts=p.reduce(function(s,g){return s+(g.t==="lift"?liftN(g.n):0)},0),km=p.reduce(function(s,g){return s+(g.t==="run"?g.km||0:0)},0),mins=Math.round(p.reduce(function(s,g){return s+(g.t==="lift"?10:2+(g.km||1)*4)},0)/5)*5;
-  var hard=p.filter(function(g){return g.c==="r"||g.c==="k"});
-  o.innerHTML=hd+'<p class="rata-time">Áætlaður tími: <b>~'+(mins>=60?Math.floor(mins/60)+" klst"+(mins%60?" "+mins%60+" mín":""):mins+" mín")+'</b> · '+lifts+(lifts===1?' lyfta':' lyftur')+'</p>'+
+  var lifts=p.reduce(function(s,g){return s+(g.t==="lift"?liftN(g.n):0)},0),hard=p.filter(function(g){return g.c==="r"||g.c==="k"});
+  o.innerHTML=hd+'<p class="rata-time">Áætlaður tími: <b>~'+timi(minur(p))+'</b> · '+lifts+(lifts===1?' lyfta':' lyftur')+'</p>'+
    (hard.length?'<div class="rata-warn">Á leiðinni '+(hard.some(function(g){return g.c==="k"})?"er svört brekka":"eru rauðar brekkur")+'. '+(easy?"Engin auðveldari leið fannst.":"Hakaðu við „Forðast rauðar og svartar“ til að leita að auðveldari leið.")+'</div>':"")+
-   '<div class="rmap" id="rataMap"></div>'+tl+
+   '<div class="rmap" id="'+id+'"></div>'+tl+
    '<p class="note" style="margin:10px 0 0">Tíminn er gróf áætlun án biðraða og hádegishlés. Athugið að lyfturnar séu opnar í flipanum Lyftur &amp; myndavélar.</p>';
-  try{mountRoute(document.getElementById("rataMap"),p,{aspect:1.3,duration:Math.max(4000,p.length*1200),poi:D&&D.k,poiName:D&&D.name})}catch(e){}}
+  try{mountRoute(document.getElementById(id),p,{aspect:1.3,duration:Math.max(4000,p.length*1200),poi:D&&D.k,poiName:D&&D.name})}catch(e){}}
+ function render(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),o=document.getElementById("rataOut");if(!f||!t||!o)return;
+  var a=f.value,b=t.value,easy=document.getElementById("rataEasy").checked,g=a==="@gps";if(g){if(!window.GPSNODE){o.innerHTML='<p class="note" style="margin:12px 0 0">Leita að staðsetningunni þinni…</p>';return}a=window.GPSNODE}
+  var hd=g?'<p class="rata-from">📍 Frá staðsetningunni þinni. Næsti staður: '+esc2(nm(a))+'.</p>':"";try{localStorage.setItem("vt-rata",JSON.stringify([a,b,easy]))}catch(e){}
+  if(a===b&&g){o.innerHTML=hd+'<p class="note" style="margin:12px 0 0">Þú ert þegar hér. Veldu annan stað í „Til“.</p>';return}
+  synaLeid(o,"rataMap",a,b,easy,null,hd,"")}
  function init(){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo");if(!f||!t)return;
   var opts=GROUPS.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].filter(function(k){return RN[k]}).map(function(k){return'<option value="'+k+'">'+nm(k)+(k==="VT"?" (hótelið)":"")+'</option>'}).join("")+'</optgroup>'}).join("");
   f.innerHTML=opts;t.innerHTML=opts;var sv=["VT","SA",false];try{var x=JSON.parse(localStorage.getItem("vt-rata"));if(x&&RN[x[0]]&&RN[x[1]])sv=x}catch(e){}
   f.value=sv[0];t.value=sv[1];if(!f.value)f.value="VT";if(!t.value)t.value=f.value==="SA"?"VT":"SA";document.getElementById("rataEasy").checked=!!sv[2];
   f.onchange=t.onchange=document.getElementById("rataEasy").onchange=render;
-  document.getElementById("rataSwap").onclick=function(){var v=f.value,w=t.value;if(v==="@gps"){v=window.GPSNODE||"VT";if(!t.querySelector('option[value="'+v+'"]'))v="VT"}if(w&&w.charAt(0)==="@"){var D=dest(w.slice(1));w=D&&f.querySelector('option[value="'+D.n+'"]')?D.n:"VT"}f.value=w;t.value=v;render()};
+  document.getElementById("rataSwap").onclick=function(){var v=f.value,w=t.value;if(v==="@gps"){v=window.GPSNODE||"VT";if(!t.querySelector('option[value="'+v+'"]'))v="VT"}f.value=w;t.value=v;render()};
   render()}
  init();
- window.rataTo=function(k){var D=dest(k),f=document.getElementById("rataFrom"),t=document.getElementById("rataTo");if(!D||!f||!t)return false;
-  var g=document.getElementById("rataDestGrp");if(!g){g=document.createElement("optgroup");g.id="rataDestGrp";g.label="Áfangastaður";t.insertBefore(g,t.firstChild)}
-  g.innerHTML='<option value="@'+k+'">'+esc2(D.name)+'</option>';f.value="VT";t.value="@"+k;render();return true};
+ /* ===== Veitingastaðir í Leiðsögn: staður valinn og leiðin þangað ===== */
+ var ML={k:"",fra:"VT",easy:false,sv:"",dag:"",gt:0},MS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>',MG=function(){return window.maturHopar||[]},MF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.6 2.6 0 0 0 5.2 0V3M9.6 3v18M17.6 13.4V21M17.6 3c-1.9 1.2-2.8 3.4-2.8 6.2 0 2.5 1 4.2 2.8 4.2z"/></svg>';
+ function mlSv(k){if(AP[k])return"vt";var g=MG().find(function(g){return g.k.indexOf(k)>=0});return g?g.id:"vt"}
+ function mlFra(){return ML.fra==="@gps"?window.GPSNODE||"VT":ML.fra}
+ function mlMin(k){var D=dest(k),a=mlFra(),p;if(D.n===a)return 0;p=find(a,D.n,ML.easy);return p?minur(p):null}
+ function mlTimi(m){return m===null?"":m?"~"+timi(m):mlFra()==="VT"?"Í göngufæri":"Þú ert hér"}
+ function mlRod(k,m){var D=dest(k),L=typeof LUNCH!=="undefined"&&LUNCH[k];if(!D)return"";
+  return'<button type="button" class="ml-r" data-ml="'+k+'"><span class="ml-t"><b>'+esc2(D.name)+'</b><small>'+esc2(D.where)+'</small>'+(L&&L.pick?'<em class="lr-tag ok">Sterkur valkostur</em>':AP[k]?'<em class="lr-tag">Après</em>':"")+'</span><span class="ml-m">'+mlTimi(m)+'</span><svg class="ml-o" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>'}
+ /* svæði dagsins er opið þar til annað er valið */
+ function mlDagsins(){var D=window.maturDagur?maturDagur():null,x=D?D.d.id+D.g:"";if(x!==ML.dag){ML.dag=x;ML.sv=D?D.g:"vt"}if(!ML.sv)ML.sv="vt"}
+ function mlListi(){var o=document.getElementById("mlEfni");if(!o)return;mlDagsins();var G=MG(),g=G.find(function(g){return g.id===ML.sv})||G[0];if(!g)return;ML.k="";document.getElementById("mlUt").innerHTML="";
+  var ks=g.k.filter(dest),T={};if(g.id==="vt")ks=ks.concat(Object.keys(AP).filter(dest));
+  /* sterkustu kostirnir fyrst, svo aðrir staðir og après, og það næsta efst í hverjum hópi */
+  var hop=function(k){return AP[k]?2:LUNCH[k]&&LUNCH[k].pick?0:1},t=function(k){return T[k]===null?1e4:T[k]};ks.forEach(function(k){T[k]=mlMin(k)});ks.sort(function(a,b){return hop(a)-hop(b)||t(a)-t(b)});
+  o.innerHTML='<h3>Hvar viltu borða?</h3><div class="ml-fr" role="group" aria-label="Hvaðan"><button type="button" data-mlfra="VT" aria-pressed="'+(ML.fra!=="@gps")+'">'+(ML.fra==="@gps"||ML.fra==="VT"?"Frá hótelinu":esc2(nm(ML.fra)))+'</button><button type="button" data-mlfra="@gps" aria-pressed="'+(ML.fra==="@gps")+'">'+MS+'Þaðan sem ég er</button></div><p class="rata-warn ml-x" id="mlX" hidden></p><div class="vd-s" role="group" aria-label="Svæði">'+G.map(function(x){return'<button type="button" data-mlsv="'+x.id+'" aria-pressed="'+(x.id===g.id)+'"><i class="z-'+x.id.toUpperCase()+'"></i>'+esc2(x.name.split(" & ")[0])+'</button>'}).join("")+'</div><div class="ml-l">'+ks.map(function(k){return mlRod(k,T[k])}).join("")+'</div><p class="note ml-n">'+(ML.fra==="VT"?"Tíminn er áætlaður á skíðum frá hótelinu.":ML.fra==="@gps"?"Tíminn er áætlaður á skíðum þaðan sem þú ert.":"Tíminn er áætlaður á skíðum. Upphafsstaður: "+esc2(nm(ML.fra))+".")+'</p>';}
+ function mlOpt(){return'<option value="@gps">📍 Ég er hér</option>'+GROUPS.map(function(g){return'<optgroup label="'+g[0]+'">'+g[1].filter(function(k){return RN[k]}).map(function(k){return'<option value="'+k+'">'+nm(k)+(k==="VT"?" (hótelið)":"")+'</option>'}).join("")+'</optgroup>'}).join("")}
+ function mlStadur(){var o=document.getElementById("mlEfni"),D=dest(ML.k),L=typeof LUNCH!=="undefined"&&LUNCH[ML.k];if(!o||!D)return mlListi();ML.sv=mlSv(ML.k);
+  o.innerHTML='<div class="ml-h"><span class="ml-i">'+MF+'</span><span class="ml-t"><small>Leiðin að</small><b>'+esc2(D.name)+'</b><small>'+esc2(D.where)+'</small></span></div>'+
+   '<div class="lacts ml-a"><button type="button" class="lbtn" data-mlannan>‹ Til baka</button>'+(L&&L.tel?'<a class="lbtn" href="tel:'+esc2(L.tel.replace(/\s/g,""))+'">Hringja</a>':"")+'<button type="button" class="lbtn" data-back="'+D.k+'">Um staðinn</button></div>'+
+   '<div class="ml-f"><label for="mlFra">Leiðin byrjar hér</label><span class="ml-g"><select id="mlFra">'+mlOpt()+'</select><button type="button" class="ml-gps" data-mlfra="@gps" aria-label="Þaðan sem ég er">'+MS+'</button></span></div><p class="rata-warn ml-x" id="mlX" hidden></p><label class="rata-easy"><input type="checkbox" id="mlEasy"'+(ML.easy?" checked":"")+'> Forðast rauðar og svartar brekkur þar sem hægt er</label>';
+  var f=document.getElementById("mlFra");if(!f.querySelector('option[value="'+ML.fra+'"]')){var n=document.createElement("option");n.value=ML.fra;n.textContent=nm(ML.fra);f.appendChild(n)}f.value=ML.fra;
+  f.onchange=function(){if(f.value==="@gps")return mlGps();ML.fra=f.value;mlNota();mlLeid()};document.getElementById("mlEasy").onchange=function(){ML.easy=this.checked;mlLeid()};mlLeid()}
+ function mlLeid(){var u=document.getElementById("mlUt"),D=dest(ML.k),a=mlFra();if(!u||!D)return;
+  synaLeid(u,"mlKort",a,D.n,ML.easy,D,(ML.fra==="@gps"?'<p class="rata-from">📍 Frá staðsetningunni þinni. Næsti staður: '+esc2(nm(a))+'.</p>':""),'<button type="button" class="btn ghost ml-heim" data-mlheim="'+D.n+'">Leiðin heim þaðan</button>')}
+ /* staðsetning símans, notuð í listanum og á staðnum sjálfum. Það sem er sýnt helst þar til staðsetningin er fundin og utan svæðisins er miðað við hótelið */
+ function mlNota(t){var x=document.getElementById("mlX");if(x){x.innerHTML=t||"";x.hidden=!t}}
+ function mlGps(){var til=function(t){ML.fra="VT";if(ML.k)mlStadur();else mlListi();mlNota(t)};if(!window.GPSK||!GPSK.finna)return til("Ekki tókst að finna staðsetninguna. Miðað er við hótelið.");
+  mlNota("Leita að staðsetningunni þinni…");
+  GPSK.finna().then(function(p){var P=[p.lat,p.lon];if(GPSK.km(P)>30)return til("Þú ert ekki í 3 Vallées núna. Miðað er við hótelið.");window.GPSNODE=GPSK.stadur(P).k;ML.fra="@gps";ML.gt=Date.now();if(ML.k)mlStadur();else mlListi()},function(c){til(esc2(GPSK.villa(c)))})}
+ /* k = lykill veitingastaðar, fra = staður eða "@gps" */
+ window.matVelja=function(k,fra){if(!dest(k))return false;ML.k=k;if(fra==="@gps"&&window.GPSNODE){ML.fra="@gps";ML.gt=Date.now()}else if(fra&&RN[fra]&&RN[fra][3])ML.fra=fra;else if(!fra)ML.fra="VT";mlStadur();return true};
+ window.matListi=function(){if(!ML.k)mlListi();if(ML.fra==="@gps"&&Date.now()-ML.gt>18e4)mlGps()};
+ function mlUpp(){var r=document.getElementById("matLeid");if(r)KF.ad(r)}
+ {const t=document.getElementById("matLeid");if(t)t.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ml],[data-mlsv],[data-mlfra],[data-mlannan],[data-mlheim]");if(!b)return;
+  if(b.dataset.mlfra){e.preventDefault();if(b.dataset.mlfra==="@gps")mlGps();else{ML.fra="VT";mlListi()}}else if(b.dataset.ml){ML.k=b.dataset.ml;mlStadur();mlUpp()}else if(b.dataset.mlsv){ML.sv=b.dataset.mlsv;mlListi();var q=t.querySelector('[data-mlsv="'+ML.sv+'"]');if(q)q.focus({preventScroll:true})}
+  else if(b.dataset.mlheim){var n=b.dataset.mlheim;if(window.leidsogn)leidsogn("ab");window.rataLeid(n,"VT");var r=document.getElementById("rata");if(r)KF.ad(r)}
+  else{mlListi();mlUpp()}})}
+ {const q=document.querySelector('#tab-heim .ls-panel[data-p="mat"]');if(q&&!q.hidden)mlListi()}
  /* notað af „Spurðu Claude“: nafn staðar, hvar hann er á skíðakortinu og leið á milli staða. a = staður eða "@gps" */
- window.rataNafn=function(k){var D=dest(k);return D?D.name:RN[k]&&RN[k][3]||""};
+ window.rataMatur=function(k){return!!dest(k)};window.rataNafn=function(k){var D=dest(k);return D?D.name:RN[k]&&RN[k][3]||""};
  window.rataHnit=function(k){var D=dest(k),n=D?D.n:k;return RN[n]&&RN[n][3]?[RN[n][0]/1913,RN[n][1]/1003]:null};
- window.rataLeid=function(a,b){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),D=dest(b);if(!f||!t||!D&&!(RN[b]&&RN[b][3]))return false;
+ window.rataLeid=function(a,b){var f=document.getElementById("rataFrom"),t=document.getElementById("rataTo"),D=dest(b);if(D)return window.matVelja(b,a);if(!f||!t||!(RN[b]&&RN[b][3]))return false;
   function val(e,k){var o=e.querySelector('option[value="'+k+'"]');if(!o){var g=e.querySelector(".rata-fleiri");if(!g){g=document.createElement("optgroup");g.className="rata-fleiri";g.label="Aðrir staðir";e.appendChild(g)}o=document.createElement("option");o.value=k;o.textContent=nm(k);g.appendChild(o)}e.value=k}
-  if(D){if(!window.rataTo(b))return false}else val(t,b);
+  val(t,b);
   if(a==="@gps"&&f.querySelector('option[value="@gps"]')){f.value="@gps";f.dispatchEvent(new Event("change"));return true}
   val(f,RN[a]&&RN[a][3]?a:"VT");render();return true};
- function goRoute(k){if(!dest(k))return;showTab("heim");if(window.leidsogn)leidsogn("ab");window.rataTo(k);
-  setTimeout(function(){var r=document.getElementById("rata");if(r)scrollTo({top:r.getBoundingClientRect().top+scrollY-12,behavior:"smooth"})},380)}
+ function goRoute(k){if(!dest(k))return;window.matVelja(k);if(window.leidsogn)leidsogn("mat");KF.fara("heim",function(){return document.getElementById("matLeid")})}
  function goBack(k){var D=dest(k);if(!D)return;if(window.maturSet)maturSet(D.tab);if(D.tab==="eat"&&window.maturSyna)maturSyna(k);KF.fara("veitingar",function(){return document.getElementById(D.id)})}
  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-route],[data-back]");if(!b)return;
   if(b.dataset.route){e.preventDefault();goRoute(b.dataset.route)}else if(b.dataset.back){e.preventDefault();goBack(b.dataset.back)}});
@@ -3251,7 +3307,7 @@ setTimeout(function(){
   if(best)return[0,1].map(function(n){return best[2][0]*gp(best[1][0])[n]+best[2][1]*gp(best[1][1])[n]+best[2][2]*gp(best[1][2])[n]});
   return gp(ks[0]).slice(0,2)}
  function heimFra(n){var key=N2H[n];if(key&&HOME[key]){KF.fara("heim",function(){return document.getElementById("homeRoute")});if(window.leidsogn)leidsogn("heim");homeSel=key;store.set("vt-home",key);renderHome()}else fromHere(n,true)}
- window.GPSK={km:function(P){return km(P,GN.VT)},dist:dist,art:toArt,urArt:fromArt,heim:heimFra,
+ window.GPSK={finna:locate,villa:errText,km:function(P){return km(P,GN.VT)},dist:dist,art:toArt,urArt:fromArt,heim:heimFra,
   stadur:function(P){var l=nearestLift(P),n=nearestNode(P,true);return{lyfta:l.n,m:l.d,k:n.k,heima:!!HOMEZ[n.k]&&km(P,GN.VT)<1.6}},
   /* fylgist með staðsetningunni þangað til fallinu sem kemur til baka er beitt */
   vakta:function(ok,villa){var q=/[?&]gps=(-?[\d.]+),(-?[\d.]+)/.exec(location.search),id=null,af=false;
@@ -3529,7 +3585,7 @@ setTimeout(function(){
  /* nýr dagur eða annað svæði valið: byrjað aftur á svæði dagsins */
  function dagsins(){const D=dagur(),k=D.d.id+D.g+D.h;if(k===lyk)return;lyk=k;velja(D.g)}
  dagsins();{const t=document.getElementById("tab-veitingar");if(window.MutationObserver)new MutationObserver(()=>{if(!t.hidden)dagsins()}).observe(t,{attributes:true,attributeFilter:["hidden"]})}
- window.maturSvaedi=v=>{dagsins();velja(v)};
+ window.maturSvaedi=v=>{dagsins();velja(v)};window.maturHopar=G;window.maturDagur=dagur;if(window.matListi)matListi();
  /* einn staður opnaður, líka þótt hann sé á öðru svæði en valið er */
  window.maturSyna=k=>{const g=hop(k),e=document.getElementById("lc-"+k);if(!g||!e)return null;if(window.maturSet)maturSet("eat");dagsins();if(val!=="all"&&val!==g.id)velja(g.id);e.querySelector("details").open=true;return e};
  list.querySelectorAll("[data-pk]").forEach(b=>b.addEventListener("click",()=>{const e=window.maturSyna(b.dataset.pk);if(!e)return;KF.ad(e);e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")}));
@@ -5806,7 +5862,7 @@ var SPURT=(function(){
    g=()=>{const x=e();if(!x||!x.getClientRects().length){if(n++<14)setTimeout(g,150);return}addEventListener("touchstart",h,{once:true,passive:true});skruna();if(svo)setTimeout(svo,700);setTimeout(()=>{removeEventListener("touchstart",h);if(!snert&&sel&&!el1(".rm-fs"))skruna()},1150)};setTimeout(g,sel?460:0)}
  const OPNA={
   heim:k=>HOME[k]&&["Leiðin heim: "+HOME[k].name,()=>fara("heim","#homeRoute",()=>{leidsogn("heim");pickHome(k)})],
-  leid:(a,b)=>window.rataNafn&&b&&rataNafn(b)&&["Leiðin að: "+rataNafn(b),()=>fara("heim","#rata",()=>{leidsogn("ab");rataLeid(a==="her"?"@gps":a,b)})],
+  leid:(a,b)=>window.rataNafn&&b&&rataNafn(b)&&["Leiðin að: "+rataNafn(b),()=>{const m=rataMatur(b);fara("heim",m?"#matLeid":"#rata",()=>{rataLeid(a==="her"?"@gps":a,b);leidsogn(m?"mat":"ab")})}],
   stadur:k=>{const h=window.mzFocus&&window.rataHnit&&rataHnit(k);return h&&["Á kortinu: "+rataNafn(k),()=>mzFocus(h[0],h[1],.26,h[0],h[1],opna)]},
   dagur:n=>{const d=dagur(n);return d&&[WDF[d.dw]+" "+d.dn+". janúar",()=>fara("dagskra","#daycard",()=>opnaDag(d))]},
   spila:n=>{const d=dagur(n),a=d&&areaOf(d);return a&&["Spila leiðina: "+a.chip,()=>fara("dagskra","#rmap",()=>{KF.opid.k_kort=true;opnaDag(d)},()=>{const b=el1("#rmap .rm-fsbtn");if(b)b.click()})]},
@@ -5849,7 +5905,7 @@ var SPURT=(function(){
   e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
  class Villa extends Error{constructor(k){super(k);this.k=k}}
  /* leið 1: claude.ai */
- let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-86.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-87.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
  async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
   const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
   try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}
