@@ -2438,7 +2438,7 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="85",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="86",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -2450,6 +2450,15 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
   var u=location.search.replace(/([?&])mal=[a-z]{2}(&|$)/,function(_,a,b){return b?a:""});
   if(u!==location.search)location.replace(location.pathname+u+location.hash);else location.reload()};
  window.MAL=SKRA[m]&&!x?m:"is";
+ /* Vindur: gögnin og textarnir eru í km/klst. Á íslensku er sýnt í metrum á sekúndu, hin málin halda sínu. vindT breytir tölu og vindM texta */
+ window.vindT=function(v){return Math.round(window.MAL==="is"?v/3.6:v)};
+ window.vindM=function(t){if(window.MAL!=="is"||!t)return t;
+  var e="\u00a0m/s",n=function(x){x=parseFloat(String(x).replace(",","."));return x>0?Math.max(1,Math.round(x/3.6)):0};
+  return String(t).replace(/^0[ \u00a0]km\/klst.*$/,"logn")
+   .replace(/(^|[^\d.,])(\d{1,3}(?:,\d)?)( ?[–-] ?| til )(\d{1,3}(?:,\d)?)[ \u00a0]?km\/(?:klst|h)/g,function(_,f,a,m,b){a=n(a);b=n(b);return f+(a===b?"":a+m)+b+e})
+   .replace(/milli (\d{1,3}(?:,\d)?) og (\d{1,3}(?:,\d)?)[ \u00a0]?km\/(?:klst|h)/g,function(_,a,b){a=n(a);b=n(b);return(a===b?"um ":"milli "+a+" og ")+b+e})
+   .replace(/(\d{1,3}(?:,\d)?)[ \u00a0]?km\/(?:klst|h)/g,function(_,a){return n(a)+e})
+   .replace(/km\/klst/g,"m/s")};
  if(window.MAL==="is")return;
  d.documentElement.lang=m;
  d.write('<script defer src="'+SKRA[m]+'" onerror="malVilla()"><\/script><template id="isl">')})();
@@ -3935,8 +3944,8 @@ var VEDR=(function(){
  function dagar(r){const F=(r.forecast||[]).slice(0,7),a=aldur(r),i=a<0||a>6?-1:F.findIndex(f=>f.day===DW[new Date(parisDate()+"T12:00:00Z").getUTCDay()]),o=F.slice(i<0?0:i);o.nu=i>=0;return o}
  /* svör Claude úr veðuruppfærslunni, aðeins ef þau eru frá því í dag */
  function svar(k){const a=window.wxAnswers;return a&&window.wxFresh&&window.wxFresh()&&a[k]!=null?a[k]:null}
- function texti(s){if(!s)return"";let o="";String(s).split(/\n\s*\n/).forEach(b=>{const L=b.split("\n").map(x=>x.trim()).filter(Boolean),p=L.filter(x=>/^[•\-]\s/.test(x)),q=L.filter(x=>!/^[•\-]\s/.test(x));if(q.length)o+="<p>"+q.map(x=>esc(x)).join("<br>")+"</p>";if(p.length)o+="<ul>"+p.map(x=>{x=x.replace(/^[•\-]\s+/,"");const m=x.match(/^([^:]{2,40}):\s*(.+)$/);return"<li>"+(m?"<b>"+esc(m[1])+"</b> "+esc(m[2]):esc(x))+"</li>"}).join("")+"</ul>"});return o}
- function setning(f,sky,idag){const s=sky||f&&ICONNAME[wxIcon(f.icon,f.sky,f.snow_cm)]||"",a=s?s.replace(/\.?$/,"."):"";if(!f)return a;const t=idag?"":Math.round(f.t_min)===Math.round(f.t_max)?deg(f.t_max):num(f.t_min)&&num(f.t_max)?deg(f.t_min)+" til "+deg(f.t_max):deg(f.t_max),n=f.snow_cm?Math.round(f.snow_cm)+" cm nýr snjór":"enginn nýr snjór",v=num(f.wind)?", vindur allt að "+Math.round(f.wind)+" km/klst":"";return(a+" "+(t?t+", ":"")+(t?n:n.charAt(0).toUpperCase()+n.slice(1))+v+".").trim()}
+ function texti(s){if(!s)return"";let o="";String(vindM(s)).split(/\n\s*\n/).forEach(b=>{const L=b.split("\n").map(x=>x.trim()).filter(Boolean),p=L.filter(x=>/^[•\-]\s/.test(x)),q=L.filter(x=>!/^[•\-]\s/.test(x));if(q.length)o+="<p>"+q.map(x=>esc(x)).join("<br>")+"</p>";if(p.length)o+="<ul>"+p.map(x=>{x=x.replace(/^[•\-]\s+/,"");const m=x.match(/^([^:]{2,40}):\s*(.+)$/);return"<li>"+(m?"<b>"+esc(m[1])+"</b> "+esc(m[2]):esc(x))+"</li>"}).join("")+"</ul>"});return o}
+ function setning(f,sky,idag){const s=sky||f&&ICONNAME[wxIcon(f.icon,f.sky,f.snow_cm)]||"",a=s?s.replace(/\.?$/,"."):"";if(!f)return a;const t=idag?"":Math.round(f.t_min)===Math.round(f.t_max)?deg(f.t_max):num(f.t_min)&&num(f.t_max)?deg(f.t_min)+" til "+deg(f.t_max):deg(f.t_max),n=f.snow_cm?Math.round(f.snow_cm)+" cm nýr snjór":"enginn nýr snjór",v=num(f.wind)?vindM(", vindur allt að "+Math.round(f.wind)+" km/klst"):"";return(a+" "+(t?t+", ":"")+(t?n:n.charAt(0).toUpperCase()+n.slice(1))+v+".").trim()}
  /* snjóstikan undir hverjum degi: talan er ofan við snjóinn eða inni í honum, aldrei á mörkunum */
  const stika=(s,m)=>{const p=(s||0)/m;return!s?0:Math.round(p<.5?12+p*32:72+(p-.5)*56)};
  const nb=s=>String(s).replace(/(\d) (cm|km|m)\b/g,"$1\u00a0$2");
@@ -3944,7 +3953,7 @@ var VEDR=(function(){
  function tafla(r){const L=(r.levels||[]).slice(0,2);if(!L.length)return"";const nyt=fersk(),hd=L.map(l=>{const m=/^(.*?) (\d[\d.,\u00a0]*) ?m$/.exec(l.name||"");return`<th scope="col">${esc(m?m[1]:l.name||"")}${m?`<small>${esc(m[2])}\u00a0m</small>`:""}</th>`}).join("");
   const rod=(h,a,s)=>a.some(Boolean)?`<tr><th scope="row">${h}${s?`<small>${s}</small>`:""}</th>${a.map(x=>`<td>${x||"–"}</td>`).join("")}</tr>`:"",hiti=(l,t,i)=>(l.live||nyt)&&num(t)?`<span class="vd-c">${tk(i,l)}<b>${deg(t)}</b></span>`:"";
   const sn=L.map(l=>{const t=lastSnowTxt(l,r),c=/(\d+)\s*cm/.exec(t||""),d=/\(([^()]*)\)\s*$/.exec(t||"");return c?`<b>${c[1]}\u00a0cm</b>${d?`<small>${esc(d[1])}</small>`:""}`:""});
-  const h=`${rod("Morgun",L.map(l=>hiti(l,l.temp_am,l.icon_am)))}${rod("Síðdegis",L.map(l=>hiti(l,l.temp_pm,l.icon_pm)))}${rod("Vindur",L.map(l=>(l.live||nyt)&&l.wind?esc(nb(l.wind)):""))}${rod("Nýr snjór",L.map(l=>l.live&&num(l.fresh_cm)?`<b>${nb(cm(l.fresh_cm))}</b>`:""),"24 klst, spálíkan")}${rod("Snjódýpt",L.map(l=>num(l.depth_cm)?`<b>${nb(cm(l.depth_cm))}</b>`:""),measTxt(r).replace(/^ · /,""))}${rod("Síðasta snjókoma",sn)}`;return h?`<table class="vd-t"><thead><tr><td></td>${hd}</tr></thead><tbody>${h}</tbody></table>`:""}
+  const h=`${rod("Morgun",L.map(l=>hiti(l,l.temp_am,l.icon_am)))}${rod("Síðdegis",L.map(l=>hiti(l,l.temp_pm,l.icon_pm)))}${rod("Vindur",L.map(l=>(l.live||nyt)&&l.wind?esc(nb(vindM(l.wind))):""))}${rod("Nýr snjór",L.map(l=>l.live&&num(l.fresh_cm)?`<b>${nb(cm(l.fresh_cm))}</b>`:""),"24 klst, spálíkan")}${rod("Snjódýpt",L.map(l=>num(l.depth_cm)?`<b>${nb(cm(l.depth_cm))}</b>`:""),measTxt(r).replace(/^ · /,""))}${rod("Síðasta snjókoma",sn)}`;return h?`<table class="vd-t"><thead><tr><td></td>${hd}</tr></thead><tbody>${h}</tbody></table>`:""}
  function haettur(r){const av=num(r.avalanche)?r.avalanche:((wxData.resorts||[]).find(x=>num(x.avalanche))||{}).avalanche,k=num(av)&&av>=1&&av<=5?av:0;
   return k||num(r.freezing_m)?`<div class="vd-f">${k?`<span class="risk"><b class="r${k}">${k}</b>Snjóflóðahætta (1–5)</span>`:""}${num(r.freezing_m)?`<span class="risk">Frostmark: ${Math.round(r.freezing_m)}\u00a0m</span>`:""}</div>`:""}
  /* textinn sem fylgir deginum: allt sem Claude skrifaði um svæðið og daginn */
@@ -3973,7 +3982,7 @@ function renderWx(w){
  if(!w.resorts.some(r=>r.id==="lm"))try{const g=JSON.parse(localStorage.getItem("vt-lmspa"));if(g&&Date.now()-g.at<48*36e5){const r=g.r;if(g.dags!==parisDate())r.levels.forEach(l=>{l.live=0;l.temp_am=l.temp_pm=l.wind=l.fresh_cm=null});r.sott=g.at;w=Object.assign({},w,{resorts:[...w.resorts.slice(0,1),r,...w.resorts.slice(1)]})}}catch(e){}
  wxData=w;setSnowFromWx(w);if(window.utlVedur)setTimeout(function(){utlVedur(wxData)},0);if(typeof AREA_KEYS!=="undefined"&&AREA_KEYS){try{renderSuggest();renderDayStatus();renderLiftBoard()}catch(e){}}
  const upd=w.updated?new Date(w.updated):null;
- $("#wxSummary").innerHTML=`<p class="wx-note">${esc(w.note||"")}</p><p class="wx-upd">Uppfært ${upd&&!isNaN(upd)?fmt(upd.getTime()):"–"}${w.season?" · "+esc(w.season):""}</p>`;
+ $("#wxSummary").innerHTML=`<p class="wx-note">${esc(vindM(w.note||""))}</p><p class="wx-upd">Uppfært ${upd&&!isNaN(upd)?fmt(upd.getTime()):"–"}${w.season?" · "+esc(vindM(w.season)):""}</p>`;
  VEDR.teikna();
 }
 
@@ -4279,7 +4288,7 @@ function heimVal(){const o=$("#homePick");if(!o)return;
  if(homeSel&&homeSel!==heimDalVid){heimDalVid=homeSel;const i=HOME_GROUPS.findIndex(g=>g[1].includes(homeSel));if(i>=0)heimDal=i}
  let d=heimDal;if(d<0){d=0;try{const a=areaOf(idagPick().d);if(a)d=a.zone==="ME"?1:a.zone==="CO"?2:0}catch(e){}}
  o.innerHTML=`<div class="hv-d" role="group" aria-label="Dalur">${HOME_DAL.map(([n,x],i)=>`<button type="button" data-dal="${i}" aria-pressed="${i===d}"><b>${esc(n)}</b><small>${esc(x)}</small></button>`).join("")}</div>
-  <div class="chips" role="radiogroup" aria-label="Hvar ertu?">${HOME_GROUPS[d][1].map(k=>`<button type="button" class="achip z-${HOME[k].zone}" role="radio" aria-checked="${k===homeSel}" data-h="${k}"><i></i>${esc(HOME[k].name)}</button>`).join("")}</div>`;
+  <div class="chips" role="radiogroup" aria-label="Hvar ertu?">${HOME_GROUPS[d][1].map(k=>`<button type="button" class="achip z-${HOME[k].zone}" role="radio" aria-checked="${k===homeSel}" data-h="${k}"${/^Courchevel /.test(HOME[k].name)?` aria-label="${esc(HOME[k].name)}"`:""}><i></i>${esc(HOME[k].name.replace(/^Courchevel /,""))}</button>`).join("")}</div>`;
  o.querySelectorAll("[data-dal]").forEach(b=>b.addEventListener("click",()=>{heimDal=+b.dataset.dal;renderHomeVal();const n=o.querySelector('[data-dal="'+heimDal+'"]');if(n)n.focus({preventScroll:true})}))}
 /* aðeins valið teiknað aftur, svo kortið og leiðin fyrir neðan haldist kyrr */
 function renderHomeVal(){heimVal();$("#homePick").querySelectorAll("[data-h]").forEach(b=>b.addEventListener("click",()=>pickHome(b.dataset.h)))}
@@ -5473,7 +5482,7 @@ function renderSuggest(){
  const d=DAYS.find(x=>x.date===sg.date);const tripEnd="2027-01-13";if(!d||sg.date>tripEnd||sg.date<new Date().toISOString().slice(0,10)||new Date().toISOString().slice(0,10)<"2027-01-04"){box.hidden=true;return}
  const A=AREAS[sg.area];const chosen=d.zone==="SKI"&&!dayFree(d)?areaOf(d):null;const same=chosen&&chosen.id===sg.area;
  const lyk="k_tillaga-"+sg.date,op=KF.opid[lyk]===undefined?!same||sg.date>parisDate()||parisNow()<540:KF.opid[lyk];
- box.hidden=false;box.innerHTML=`<details class="sg-d" data-kf="${lyk}"${op?" open":""}><summary><span class="sg-k">Tillaga Claude · ${WDF[d.dw]} ${d.dn}. jan</span><span class="achip z-${A.zone}"><i></i>${esc(A.chip)}</span>${KF.or}</summary><p>${esc(sg.text||"")}</p></details>
+ box.hidden=false;box.innerHTML=`<details class="sg-d" data-kf="${lyk}"${op?" open":""}><summary><span class="sg-k">Tillaga Claude · ${WDF[d.dw]} ${d.dn}. jan</span><span class="achip z-${A.zone}"><i></i>${esc(A.chip)}</span>${KF.or}</summary><p>${esc(vindM(sg.text||""))}</p></details>
   ${d.zone==="SKI"?(same?`<span class="sg-done">✓ Þetta svæði er valið fyrir daginn</span>`:`<button type="button" class="btn" id="sgApply">Velja ${esc(A.chip)} fyrir daginn</button>`):""}`;
  const b=document.getElementById("sgApply");if(b)b.addEventListener("click",()=>{cur=d.id;chooseArea(d,sg.area);renderSuggest()});
 }
@@ -5490,7 +5499,7 @@ var MAT=(function(){
  const U=p=>"https://api.open-meteo.com/v1/forecast?latitude="+p[0]+"&longitude="+p[1]+"&elevation="+p[2]+"&timezone=Europe%2FParis&past_days=1&forecast_days=3&hourly=",TINDAR=[[45.383,6.612,2720],[45.319,6.58,2846]],A1="temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m",A2=",visibility,cloud_cover_low,cloud_cover_700hPa,wind_speed_700hPa";
  const DW=["Sun","Mán","Þri","Mið","Fim","Fös","Lau"],LEID=["plein_sud","f3v","pas_du_lac","plattieres","cote_brune"],AUKA=["vizelle","ariondaz"];
  let spa=null,nidur=null,val=-1,bid=0;try{spa=JSON.parse(localStorage.getItem("vt-cospa"))}catch(e){}
- const num=v=>typeof v==="number"&&isFinite(v),dag=n=>{const t=new Date(parisDate()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)},S=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>o[k]),kl=h=>String(h).padStart(2,"0")+":00",hv=t=>{const d=new Date(t);return fmt(d.getTime())};
+ const num=v=>typeof v==="number"&&isFinite(v),dag=n=>{const t=new Date(parisDate()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)},S=(t,o)=>vindM(t.replace(/\{(\w+)\}/g,(m,k)=>o[k])),kl=h=>String(h).padStart(2,"0")+":00",hv=t=>{const d=new Date(t);return fmt(d.getTime())};
  function eitt(u){const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),9000);return fetch(u,c?{signal:c.signal}:{}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error("wx");return r.json()}).then(j=>{if(!j||!j.hourly||!j.hourly.time)throw new Error("wx");return j.hourly})}
  function saekja(){const n=TINDAR.map(p=>eitt(U(p)+A1+A2).catch(()=>eitt(U(p)+A1)));return Promise.all([n[0],n[1].catch(()=>null)]).then(h=>{spa={at:Date.now(),h};try{localStorage.setItem("vt-cospa",JSON.stringify(spa))}catch(e){}return spa})}
  /* klukkustundir dagsins d á bilinu a–b */
@@ -5537,9 +5546,9 @@ var MAT=(function(){
  function html(m){if(!m)return `<p class="note">Engin spá náðist núna. Prófið aftur þegar þið eruð í netsambandi.</p>`;
   return `<div class="cm-r l${m.l}"><div class="cm-t">${tk(m.l)}<div><small>${m.n?"Á morgun":"Í dag"} · ${WDF[DW[m.wd]]}</small><b>${["Já, ég mæli með því","Já, en með fyrirvara","Nei, ég mæli á móti því"][m.l]}</b></div></div>
    <p class="cm-s">${esc(m.setn)}</p>
-   ${m.tafla&&m.tafla.length>2?`<div class="cm-k" role="img" aria-label="Spá fyrir Saulire yfir daginn">${m.tafla.map(([k,i,t,v])=>`<div><small>${k}</small>${iconSVG(i)}<b>${num(t)?Math.round(t)+"°":"–"}</b><span class="${num(v)?v>=65?"l2":v>=45?"l1":"":""}">${num(v)?Math.round(v):"–"}</span></div>`).join("")}<p>Saulire, 2.738 m. Neðsta talan er vindur í hviðum, km/klst.</p></div>`:""}
+   ${m.tafla&&m.tafla.length>2?`<div class="cm-k" role="img" aria-label="Spá fyrir Saulire yfir daginn">${m.tafla.map(([k,i,t,v])=>`<div><small>${k}</small>${iconSVG(i)}<b>${num(t)?Math.round(t)+"°":"–"}</b><span class="${num(v)?v>=65?"l2":v>=45?"l1":"":""}">${num(v)?vindT(v):"–"}</span></div>`).join("")}<p>${vindM("Saulire, 2.738 m. Neðsta talan er vindur í hviðum, km/klst.")}</p></div>`:""}
    <ul class="cm-l">${m.R.map(x=>`<li>${tk(x.l)}<span><b>${esc(x.h)}</b> ${esc(x.t)}</span></li>`).join("")}</ul>
-   <p class="cm-h"><b>Ráð</b> ${esc(m.rad)}</p>${m.cl?`<p class="cm-h cl"><b>Claude${m.cl.at?" · "+esc(hv(m.cl.at)):""}</b> ${esc(m.cl.t)}</p>`:""}
+   <p class="cm-h"><b>Ráð</b> ${esc(m.rad)}</p>${m.cl?`<p class="cm-h cl"><b>Claude${m.cl.at?" · "+esc(hv(m.cl.at)):""}</b> ${esc(vindM(m.cl.t))}</p>`:""}
    <p class="note">${esc(m.heim)}<br>Þetta er mat eftir spá. Staða lyftanna að morgni ræður alltaf.</p></div>`}
  function syna(){const o=document.getElementById("coMat");if(!o)return;const u=o.querySelector(".cm-u");o.querySelectorAll("[data-mat]").forEach(b=>{b.setAttribute("aria-pressed",String(+b.dataset.mat===val));b.disabled=!!bid});if(val<0){u.innerHTML="";return}u.innerHTML=bid?`<p class="cm-w">Sæki nýjustu spá fyrir Saulire og Côte Brune…</p>`:html(meta(val))}
  function kassi(){return `<section class="box comat" id="coMat"><h3>Er gott að fara til Courchevel?</h3><div class="cm-b"><button type="button" class="btn" data-mat="0">Meta aðstæður í dag</button><button type="button" class="btn" data-mat="1">Meta aðstæður á morgun</button></div><div class="cm-u" aria-live="polite"></div></section>`}
@@ -5559,7 +5568,7 @@ var BEST=(function(){
  const U="https://api.open-meteo.com/v1/forecast?timezone=Europe%2FParis&past_days=1&forecast_days=2&hourly=temperature_2m,snowfall,weather_code,wind_speed_10m,wind_gusts_10m,visibility,cloud_cover_low,cloud_cover_700hPa",
   slod=P=>U+["latitude","longitude","elevation"].map((k,i)=>"&"+k+"="+P.map(p=>p[i]).join(",")).join("");
  let spa=null,nidur=null,opid=null;try{spa=JSON.parse(localStorage.getItem("vt-besta"));if(!spa||!spa.h||spa.h.length!==8)spa=null}catch(e){spa=null}
- const num=v=>typeof v==="number"&&isFinite(v),S=(t,o)=>t.replace(/\{(\w+)\}/g,(m,k)=>o[k]),DW=["Sun","Mán","Þri","Mið","Fim","Fös","Lau"],hv=t=>fmt(new Date(t).getTime()),dag=n=>{const t=new Date(parisDate()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+ const num=v=>typeof v==="number"&&isFinite(v),S=(t,o)=>vindM(t.replace(/\{(\w+)\}/g,(m,k)=>o[k])),DW=["Sun","Mán","Þri","Mið","Fim","Fös","Lau"],hv=t=>fmt(new Date(t).getTime()),dag=n=>{const t=new Date(parisDate()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
  function na(u){const c=window.AbortController?new AbortController():null,t=setTimeout(()=>c&&c.abort(),10000);return fetch(u,c?{signal:c.signal}:{}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error("wx");return r.json()})}
  const gilt=x=>!!(x&&x.hourly&&x.hourly.time&&x.hourly.time.length>40);
  function saekja(){const P=[...SV.map(s=>s.t),...SV.map(s=>s.m)];
@@ -5602,13 +5611,13 @@ var BEST=(function(){
   if(rod.length<2)return null;rod.sort((a,b)=>b.stig-a.stig);
   return{n,d,wd,rod,snj:Math.max(...rod.map(x=>x.ne)),jafnt:!rod[1].ut&&rod[0].stig-rod[1].stig<3,beint,heim:beint?S("Spá Open-Meteo {t}",{t:hv(spa.at)}):S("Dagsspá {t}",{t:hv(w.updated)})}}
  const E=x=>esc(x).replace(/(\d) (cm|km)/g,"$1\u00a0$2"),gr=x=>num(x)?Math.round(x)+"°":"–";
- function talnir(o){return`<span class="bs-n"><i>${gr(o.t)}</i><i>${num(o.v)?o.v+"\u00a0km/klst":"–"}</i><i class="${o.ne+o.sn>0?"sn":""}">❄ ${o.ne+o.sn}\u00a0cm</i></span>`}
+ function talnir(o){return`<span class="bs-n"><i>${gr(o.t)}</i><i>${num(o.v)?vindM(o.v+"\u00a0km/klst"):"–"}</i><i class="${o.ne+o.sn>0?"sn":""}">❄ ${o.ne+o.sn}\u00a0cm</i></span>`}
  function html(m){if(!m)return'<p class="note">Engin spá náðist núna. Prófið aftur þegar þið eruð í netsambandi.</p>';const[a,...h]=m.rod,ferd=m.d<"2027-01-06";
   const w=typeof wxData!=="undefined"&&wxData||{},sg=w.suggest&&w.suggest.date===m.d&&w.suggest.text?w.suggest.text:m.n&&!(w.suggest&&w.suggest.text&&dag(0)>="2027-01-04")&&window.wxFresh&&window.wxFresh()&&typeof (window.wxAnswers||{}).best==="string"?window.wxAnswers.best:"";
   return`<div class="bs"><div class="bs-1"><div class="bs-h"><span class="wi">${iconSVG(a.ic||"skyjad")}</span><div><small>${m.n?"Best á morgun":"Best í dag"} · ${WDF[m.wd]}</small><b>${E(a.n)}</b></div></div>${talnir(a)}<p>${E(a.tx)}</p>${a.br.length>1?`<p class="bs-p"><b>Prófið</b> ${E(a.br.join(", "))}</p>`:""}${m.jafnt?`<p class="bs-p"><b>Næstum jafn gott</b> ${E(m.rod[1].n)}</p>`:""}</div>
    <ol class="bs-l">${h.map((o,i)=>`<li${o.ut?' class="ut"':""}><span class="bs-r">${i+2}</span><div><div class="bs-t"><b><i class="z-${o.z}"></i>${E(o.n)}</b>${o.ut?"":`<span class="wi">${iconSVG(o.ic||"skyjad")}</span>`}</div>${o.ut?"":talnir(o)}<p>${E(o.st)}</p></div></li>`).join("")}</ol>
    ${m.snj>=25?`<p>${E(S("Það snjóaði um {n} cm, svo efstu lyfturnar gætu opnað seinna en venjulega.",{n:m.snj}))}</p>`:""}
-   ${sg?`<details class="bs-c"><summary>Mat Claude${window.wxAnswersAt||w.updated?" · "+E(hv(window.wxAnswersAt||w.updated)):""}${KF.or}</summary><div>${E(sg).split(/\n\s*\n/).map(x=>"<p>"+x.replace(/\n/g,"<br>")+"</p>").join("")}</div></details>`:""}
+   ${sg?`<details class="bs-c"><summary>Mat Claude${window.wxAnswersAt||w.updated?" · "+E(hv(window.wxAnswersAt||w.updated)):""}${KF.or}</summary><div>${E(vindM(sg)).split(/\n\s*\n/).map(x=>"<p>"+x.replace(/\n/g,"<br>")+"</p>").join("")}</div></details>`:""}
    ${dag(0)>="2027-01-04"&&m.d<="2027-01-12"?'<button type="button" class="btn ghost wxp-go" data-bs="s1">Velja svæði fyrir daginn í Dagskrá →</button>':""}
    <p class="note">${ferd?(m.n?"Á við morgundaginn, ekki ferðadagana.":"Á við daginn í dag, ekki ferðadagana.")+" ":""}${E(m.heim)}.${m.rod.some(x=>x.aetl)?" Les Menuires er áætlað eftir spá Val Thorens.":""}<br>Hiti og mesti vindur á toppunum, og nýr snjór frá deginum áður. Þetta er mat eftir spá. Staða lyftanna að morgni ræður alltaf.</p></div>`}
  function syna(el,n){const h='<div class="wxp">',nr=opid={};
@@ -5840,7 +5849,7 @@ var SPURT=(function(){
   e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
  class Villa extends Error{constructor(k){super(k);this.k=k}}
  /* leið 1: claude.ai */
- let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-85.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-86.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
  async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
   const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
   try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}

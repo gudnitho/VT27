@@ -23,6 +23,7 @@ Textinn getur verið brenglaður, sérstaklega íslenska og frönsk örnefni. D�
 
 # Veður og snjór
 - Notaðu aðeins tölurnar í stöðunni. Segðu alltaf hvort von er á nýjum snjó, hve miklum og hvaða daga.
+- Vindur: á íslensku gefur þú vind alltaf upp í metrum á sekúndu (m/s), aldrei í km/klst. Veðurgögnin í stöðunni eru í km/klst, líka talan wind í spánni. Deildu með 3,6 og námundaðu að heilli tölu: 10 km/klst eru 3 m/s, 20 eru 6, 30 eru 8, 40 eru 11, 50 eru 14, 60 eru 17, 70 eru 19 og 80 eru 22. Tölur sem eru merktar m/s eru þegar umreiknaðar. Á ensku, frönsku og þýsku notar þú km/h.
 - Ef tölurnar eru eldri en 12 tíma segir þú hvenær þær voru uppfærðar. Ef dagurinn er utan spárinnar segir þú það og giskar ekki.
 
 # Öryggi
