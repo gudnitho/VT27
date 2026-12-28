@@ -9,7 +9,7 @@ Opna: https://gudnitho.github.io/VT27/
 ## Útlit
 VT27-skiltið stendur í snjónum fyrir framan raunverulegt þorpið og Aiguille de Péclet, í fjórum birtum: morgunn, dagur, sólsetur og kvöld. Birtan fylgir klukkunni í Val Thorens nema notandinn velji sjálfur undir „Meira“; valið geymist í símanum (`vt-look`). Birturnar eru CSS-breytur undir `html[data-look="…"]`; svið forsíðunnar (`svid-*.webp`), hausar undirsíðna (`haus-*.webp`), letrið (`letur-mona-1.woff2`) og vélin (`utlit-1.js`) eru geymd með appinu svo allt virki án nets. Merkið er í lögum í `merki-1.js` fyrir opnunina og sú skrá er aðeins sótt þegar appið er opnað af heimaskjá.
 
-Gamla útlitið er í `gamla.html` (með `mal-xx-87g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
+Gamla útlitið er í `gamla.html` (með `mal-xx-88g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
 
 ## Leiðsagnarkortin
 `kort-vel-6.js` teiknar kortin í skjákorti símans (WebGL2) úr `kort-gogn-4.js` (brekkur, lyftur og hús), `kort-haed-1.png` (hæðir, 20 m), `kort-form-1.webp` (smáform landsins úr mælingum IGN, 6 m), `kort-thekja-1.webp` (skógur, klettar, brekkur og himinsýn), `kort-fjaer-1.png` (fjöllin í fjarska), `kort-tre-1.webp` (tré) og `kort-madur-1.png` (leiðsögumaðurinn). Birtan fylgir útlitinu (morgunn, dagur, sólsetur, kvöld). Ráði sími ekki við nýju vélina tekur `kort-vel-4.js` með `kort-snjor-1.webp` sjálfkrafa við. Þegar kortaskrá er breytt fær hún nýtt númer í heitinu, því síminn geymir kortin milli útgáfa.
@@ -50,3 +50,6 @@ Kortaskoðarinn (`.mz`) á forsíðunni sýnir opinbera brekkukortið og skiptir
 Síminn sækir spá Open-Meteo fyrir svæðin fjögur í hvert sinn sem appið er opnað (`PTS`). Tölurnar á ræmunni eiga við toppana. Les Menuires er ekki í `wx.json` og því er engin mæld snjódýpt þar, en ef svæði með `id: "lm"` er bætt við `resorts` birtist hún. Síðasta spá þess er geymd í símanum í tvo sólarhringa (`vt-lmspa`).
 
 **Vindur er í km/klst í öllum gögnum, textum og útreikningum.** Á íslensku er honum breytt í m/s um leið og hann er sýndur (`vindM` breytir texta og `vindT` tölu, efst í skránni). Hin málin sýna km/h. Nýr texti með vindi þarf því að fara í gegnum `vindM`.
+
+## Hjálp
+Hjálparsíðan (`HJALP`, flipinn `hjalp` undir „Meira“) er listi af sjö stuttum kennslum og kaflar um appið án nets, heimaskjáinn, staðsetningu, uppfærslur, Slopes og 112. Hver kennsla er listi af skrefum í `KL`: `q` er hluturinn sem bent er á, `t` og `x` textinn, `p` merkir að ýta eigi á hlutinn og `u` opnar það sem þarf áður. **Breytist takki eða heiti sem kennslan bendir á þarf að laga skrefið líka.** Finnist hlutur ekki er skrefinu sleppt. Kennslan breytir hvorki hökum, dagskrá né stillingum og setur Leiðsögn og kortasýnina aftur eins og þær voru. Það sem er búið er geymt í símanum (`vt-hjalp`). „Spurðu Claude“ getur byrjað kennslu með `[[kenna:heim]]`.

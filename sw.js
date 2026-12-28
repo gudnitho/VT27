@@ -1,12 +1,12 @@
 /* Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
    en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
-var C="vt27-v87";
+var C="vt27-v88";
 /* Kort, myndir og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
    Þegar mynd eða korti er skipt út fær það nýtt skráarheiti og gamla skráin hreinsast út. */
 var K="vt27-kort-1";
 var CORE=["./","./index.html","./manifest.webmanifest","./icon-192.png","./apple-touch-icon.png","./wx.json","./utlit-1.js"];
 /* útlitið: letur, svið forsíðunnar í fjórum birtum, hausar undirsíðna og merkið í opnuninni */
-var L=["morgunn","dagur","solsetur","kvold"],H="heim marielle hopur vedur stika lyftur veitingar svaedid laera pakk d6 d7 d8 d9 d10 d11 d12 d13".split(" "),UTLIT=["./letur-mona-1.woff2","./merki-1.js"];
+var L=["morgunn","dagur","solsetur","kvold"],H="heim marielle hopur vedur stika lyftur veitingar svaedid laera pakk hjalp d6 d7 d8 d9 d10 d11 d12 d13".split(" "),UTLIT=["./letur-mona-1.woff2","./merki-1.js"];
 L.forEach(function(l){["b","f","s"].forEach(function(x){UTLIT.push("./svid-"+x+"-"+l+"-1.webp")})});
 L.forEach(function(l){H.forEach(function(h){UTLIT.push("./haus-"+h+"-"+l+"-1.webp")})});
 for(var n=6;n<14;n++)UTLIT.push("./haus-g"+n+"-1.webp");
@@ -16,9 +16,9 @@ var MAPS=UTLIT.concat(["./kort-heim-2.jpg","./kort-3d-2.jpg","./kort-3vallees.jp
  /* fjallakortin: vél, gögn, hæðir, fjarlæg fjöll, smáform landsins, þekja, tré og skíðamaður */
  "./kort-vel-6.js","./kort-gogn-4.js","./kort-haed-1.png","./kort-fjaer-1.png","./kort-form-1.webp","./kort-thekja-1.webp","./kort-tre-1.webp","./kort-madur-1.png"]);
 /* önnur mál: sótt þegar þau eru valin og geymd eftir það. Þýðingin fær nýtt númer í hverri útgáfu */
-var SEINNA=BREITT.concat(["./mal-en-87.js","./kort-heim-en-1.jpg","./kort-heim-hd-en-1.jpg","./mal-fr-87.js","./kort-heim-fr-1.jpg","./kort-heim-hd-fr-1.jpg","./mal-de-87.js","./kort-heim-de-1.jpg","./kort-heim-hd-de-1.jpg",
+var SEINNA=BREITT.concat(["./mal-en-88.js","./kort-heim-en-1.jpg","./kort-heim-hd-en-1.jpg","./mal-fr-88.js","./kort-heim-fr-1.jpg","./kort-heim-hd-fr-1.jpg","./mal-de-88.js","./kort-heim-de-1.jpg","./kort-heim-hd-de-1.jpg",
  /* þýðingar gamla útlitsins */
- "./mal-en-87g.js","./mal-fr-87g.js","./mal-de-87g.js",
+ "./mal-en-88g.js","./mal-fr-88g.js","./mal-de-88g.js",
  /* eldri kortavél, aðeins sótt ef sími ræður ekki við þá nýju */
  "./kort-vel-4.js","./kort-snjor-1.webp"]);
 function isMap(u){return u.origin===location.origin&&/\/(kort|mal|svid|haus|letur|merki)-[^\/]+\.(jpg|png|webp|js|woff2)$/.test(u.pathname)}
