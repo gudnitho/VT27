@@ -2051,7 +2051,7 @@ html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[la
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="88g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="89g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -5023,7 +5023,7 @@ function homeSteps(k){return((typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[
    Landslag: IGN (RGE ALTI, LiDAR HD, BD TOPO). Brekkur: © OpenStreetMap contributors.
    Vélin, gögnin og myndirnar (kort-*-1.*) eru sótt þegar fyrsta kortið birtist á skjánum. */
 var Synir=(function(){"use strict";
-const SRC={vel:"kort-vel-6.js",gogn:"kort-gogn-4.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",form:"kort-form-1.webp",thekja:"kort-thekja-1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
+const SRC={vel:"kort-vel-7.js",gogn:"kort-gogn-4.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",form:"kort-form-1.webp",thekja:"kort-thekja-1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
 /* ef sími ræður ekki við nýju vélina er sú eldri notuð í staðinn */
 const VARA={vel:"kort-vel-4.js",files:["kort-haed-1.png","kort-fjaer-1.png","kort-snjor-1.webp"]};
 /* birtan á kortinu fylgir útlitinu sem er valið í appinu */
@@ -5042,7 +5042,7 @@ const FAR=[["Mont Blanc",22330,54200,4806],["Grande Casse",19450,6660,3855],["La
 const PK={"Aiguille de Péclet":3,"Cime de Caron":4,"Mont du Vallon":3,"Pointe de la Masse":3,"Mont de la Chambre":2,"Aiguille du Fruit":3,"Mont Bréquin":2,"Pointe du Bouchet":3,"Mont du Borgne":2,"Dent de Burgin":2,"Roc de Fer":2,"La Saulire":3,"Croix de Verdon":2,"Rocher de la Loze":1,"Aiguille de Polset":1,"Pointe de Thorens":2,"Roc de Tougne":1,"Tougnète":1,"Aiguille de Chanrossa":1,"Roc des Trois Marches":1,"Pointe de Rosaël":1};
 const dec=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x,y])}return o};
 /* liðir leiðarinnar -> raunverulegar línur. ai = númer liðarins í appinu */
-function build(segs,poi){const K=self.KORT,out=[],nm=n=>String(n).replace(/\s*\([^)]*\)/g,"");
+function build(segs,poi){const K=self.KORT,out=[],CIME=[-1543,-9022,12,-34,-22,-6,-24,11,-24,25,-13,47,-16,6,-41,2,-34,7,-25,15,-12,17,-2,24,23,23,46,69,8,6,12,1,10,-5,32,-46,109,-66,32,-35,46,-57,14,-10,72,-26,65,-5,14,4,74,51,38,35,54,90,16,32,17,77,6,13,10,7,22,0,58,-33,15,-5,44,-2,55,2,38,11,55,7,41,18,18,19,22,34,-2,20,-5,12,-16,12,-127,47,-34,21,-119,100,-5,12,7,14,14,19,31,22,49,32,24,5,22,-2,121,-53,27,0,24,7,16,14,16,35,18,44,9,47,11,15,26,8,56,4,67,25,55,6,15,11,20,34,13,12,97,28,19,13,15,61,2,21,30,89,12,21,28,21,59,31,17,31,67,211];if(K.var&&!K.var["cimea@cime>"])K.var["cimea@cime>"]=CIME;const nm=n=>String(n).replace(/\s*\([^)]*\)/g,"");
  segs.forEach((s,i)=>{const pv=segs[i-1],nx=segs[i+1],raw=K.seg[s.g];if(!raw)throw new Error("brekku eða lyftu vantar: "+s.g);
   const cn=s.f==="VT"&&K.con[pv&&pv.t==="lift"?s.g+"@"+pv.g:s.g];if(cn)out.push({walk:true,name:"",c:4,p:dec(cn),ai:i});
   if(s.t==="lift")out.push({lift:1,ty:raw[0],c:4,name:nm(s.n),p:dec(raw.slice(1)),ai:i});
@@ -5062,7 +5062,7 @@ function view(stage,box,segs,hk){
  let C3=null;
  function blur(a,r){r=Math.max(1,Math.round(r));for(let k=0;k<3;k++){const n=a.length,p=new Float64Array(n+1),o=new Float64Array(n);for(let i=0;i<n;i++)p[i+1]=p[i]+a[i];for(let i=0;i<n;i++){const w=Math.min(r,i,n-1-i);o[i]=(p[i+w+1]-p[i-w])/(2*w+1)}a=o}return a}
  /* stutt stopp við lyftuhúsið áður en lagt er af stað: tími í lið -> staða á línunni (og til baka) */
- const DV=2.3,SM=.008,wf=(q,u)=>{if(!q.dv)return u;const k=q.dv;return u<k?SM*u/k:SM+(1-SM)*Math.pow((u-k)/(1-k),1.3)},wb=(q,u)=>{if(!q.dv)return u;const k=q.dv;return u<SM?k*u/SM:k+(1-k)*Math.pow((u-SM)/(1-SM),1/1.3)};
+ const DV=2.3,SM=.008,wf=(q,u)=>{if(q.sn)return F.hlut(q.k,u);if(!q.dv)return u;const k=q.dv;return u<k?SM*u/k:SM+(1-SM)*Math.pow((u-k)/(1-k),1.3)},wb=(q,u)=>{if(q.sn)return F.tima(q.k,u);if(!q.dv)return u;const k=q.dv;return u<SM?k*u/SM:k+(1-k)*Math.pow((u-SM)/(1-SM),1/1.3)};
  function chase(){const S=F.route.S,DT=.1,tl=[];let a=1.4; /* stutt bið við upphafspunktinn */ for(const q of S){const d=q.post?clamp(q.len/45,2,5):q.walk?Math.max(.8,q.len/110):q.lift?clamp(q.len/250,3.5,10)+DV:Math.max(2.2,q.len/125);tl.push({ai:q.ai,walk:!!q.walk,post:!!q.post,dv:q.lift?DV/d:0,t0:a,t1:a+=d})}
   const home=!!F.route.fin,stad=!home&&!!(hk.poi&&F.K.poi&&F.K.poi[hk.poi]),T=a+(home?6:stad?6.5:2),n=Math.ceil(T/DT)+2,X=new Float64Array(n),Y=new Float64Array(n),Z=new Float64Array(n),U=new Float64Array(n),V=new Float64Array(n),D=new Float64Array(n),B=new Float64Array(n);let k=0;
   for(let m=0;m<n;m++){const t=Math.min(T,m*DT);while(k<S.length-1&&t>tl[k].t1)k++;const q=S[k],e=t>a,p=F.at3(q,wf(tl[k],clamp((t-tl[k].t0)/(tl[k].t1-tl[k].t0),0,1))*q.len);X[m]=p[0];Y[m]=p[1];Z[m]=p[2];const nx=S[k+1],stq=!e&&(q.lift&&t-tl[k].t0<DV+.5||nx&&nx.lift&&tl[k].t1-t<1.5),top_=!e&&q.lift&&tl[k].t1-t<1.3;/* nær við lyftustöðvar og veitingastaðinn sjálfan */D[m]=e&&home?300:stad&&(e||q.post)?150:stad&&k>=S.length-2&&a-t<1.6?420:stq?120:top_?420:q.lift?1150:q.walk?800:1000;B[m]=e&&home?.2:stad&&(e||q.post)?.3:stq?.27:q.lift?.36:.39}
@@ -5075,6 +5075,7 @@ function view(stage,box,segs,hk){
   for(let m=0;m<n;m++){const cx=Math.cos(H[m]),cy=Math.sin(H[m]);let need=B[m];for(const s of[.06,.12,.2,.3,.42,.56,.72,.88,1,1.1]){const L=d[m]*s,h=F.ht(x[m]-cx*L,y[m]-cy*L)+(s<.15?8:s<.5?25:60)*Math.min(1,d[m]/620);need=Math.max(need,Math.atan2(h-z[m],L)+.04)}P[m]=Math.min(1.2,need)}
   const Q=new Float64Array(n);for(let m=0;m<n;m++){let b=0;for(let i=Math.max(0,m-9);i<=Math.min(n-1,m+9);i++)b=Math.max(b,P[i]);Q[m]=b}
   return{tl,T,n,DT,x,y,z,H,d,P:blur(Q,7)}}
+ const hv=()=>{if(mode==="ski"||!C3)return F.where(t);const L=C3.tl;let j=L.findIndex(q=>t3<=q.t1);if(j<0)j=L.length-1;const q=F.route.S[j],c=L[j],s=wf(c,clamp((t3-c.t0)/(c.t1-c.t0||1),0,1))*q.len;return{i:j,q,s,p:F.at3(q,s)}};
  const off={yaw:0,pit:0,z:1};let from=null,fk=0;
  function goal(){if(st==="all"){A=A||fitP([].concat(...F.route.S.map(q=>q.p3)));return{x:A.x,y:A.y+A.offh*A.d*.95,z:A.z,d:A.d,yaw:0,pit:.5}}
   const r=C3,q=clamp(tC()/r.DT,0,r.n-1.001),i=q|0,f=q-i,g=k=>k[i]*(1-f)+k[i+1]*f,h=g(r.H),D=g(r.d)*(F.W<F.H*1.15?1.12:1),cx=Math.cos(h),cy=Math.sin(h),d=clamp(D*off.z,120,9000),l=d*.17;
@@ -5083,8 +5084,8 @@ function view(stage,box,segs,hk){
   if(from){fk=Math.min(1,fk+dt/1.3);const w=fk*fk*(3-2*fk),L=(a,b)=>a+(b-a)*w;let y0=from.yaw;while(y0-g.yaw>Math.PI)y0-=2*Math.PI;while(y0-g.yaw<-Math.PI)y0+=2*Math.PI;orb.x=L(from.x,g.x);orb.y=L(from.y,g.y);orb.z=L(from.z,g.z);orb.d=Math.exp(L(Math.log(from.d),Math.log(g.d)));orb.yaw=L(y0,g.yaw);orb.pit=L(from.pit,g.pit);dirty=true;if(fk>=1)from=null}
   else Object.assign(orb,g)}
  const glide=()=>{from={...orb};fk=0;dirty=true};
- function cam(){if(mode==="ski"){const k=F.skier(t);me.sk=k;return{e:k.e,f:k.f,roll:0,fov:F.W<F.H?1.22:.98,near:.6,pov:true,nd:k.nd,vs:clamp((ins?44:108)/F.H,0,.32),gd:k.q.lift&&!k.fin?null:F.W<F.H*.95?{i:k.i,s:k.s,t,D:11.5,A:1.7}:{i:k.i,s:k.s,t,D:9.4,A:3.7},lf:k.q.lift&&k.s>14&&k.q.len-k.s>16?1+(k.q.ty||0):0}}
-  const cp=Math.cos(orb.pit),f=[-Math.sin(orb.yaw)*cp,-Math.cos(orb.yaw)*cp,-Math.sin(orb.pit)],e=[orb.x-f[0]*orb.d,orb.y-f[1]*orb.d,orb.z-f[2]*orb.d];e[2]=Math.max(e[2],F.ht(e[0],e[1])+60);const w=F.where(t);return{e,f,fov:.72,near:12,dist:orb.d,cur:F.route.S.indexOf(w.q),fr:w.s/w.q.len}}
+ function cam(){if(mode==="ski"){const k=F.skier(t);me.sk=k;return{e:k.e,f:k.f,roll:0,fov:(F.W<F.H?1.22:.98)*(1-.22*(k.adh||0)),near:.6,pov:true,nd:k.nd,vs:clamp((ins?44:108)/F.H,0,.32),gd:k.q.lift&&!k.fin&&!k.sn?null:F.W<F.H*.95?{i:k.i,s:k.s,t,D:11.5,A:1.7}:{i:k.i,s:k.s,t,D:9.4,A:3.7},lf:k.lf!==undefined?k.lf:k.q.lift&&k.s>14&&k.q.len-k.s>16?1+(k.q.ty||0):0,sn:k.sn,sv:k.sv}}
+  const cp=Math.cos(orb.pit),f=[-Math.sin(orb.yaw)*cp,-Math.cos(orb.yaw)*cp,-Math.sin(orb.pit)],e=[orb.x-f[0]*orb.d,orb.y-f[1]*orb.d,orb.z-f[2]*orb.d];e[2]=Math.max(e[2],F.ht(e[0],e[1])+60);const w=hv();return{e,f,fov:.72,near:12,dist:orb.d,cur:F.route.S.indexOf(w.q),fr:w.s/w.q.len}}
  /* --- merkimiðar --- */
  const used=[];function free(x,y,w,h){for(const u of used)if(x<u[0]+u[2]&&x+w>u[0]&&y<u[1]+u[3]&&y+h>u[1])return false;return x>3&&y>3&&x+w<F.W-3&&y+h<F.H-3}
  function rr(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
@@ -5106,11 +5107,11 @@ function view(stage,box,segs,hk){
  function takn(q){c.strokeStyle=c.fillStyle="#fff";c.lineCap=c.lineJoin="round";
   if(q.lift){c.lineWidth=1.5;c.beginPath();c.moveTo(-7,-6.4);c.lineTo(7,-8);c.stroke();c.beginPath();c.moveTo(0,-7);c.lineTo(0,-2.4);c.stroke();if(q.ty===2){c.lineWidth=2;c.beginPath();c.moveTo(-3.6,-2.4);c.lineTo(-3.6,4);c.lineTo(3.4,4);c.lineTo(4.8,7);c.stroke();c.lineWidth=1.5;c.beginPath();c.moveTo(-3.6,-2.4);c.lineTo(0,-2.4);c.stroke()}else{rr(-5,-2.6,10,9,2.4);c.fill()}}
   else{c.beginPath();c.arc(3.1,-6.3,2.1,0,7);c.fill();c.lineWidth=2.7;c.beginPath();c.moveTo(1.2,-3.2);c.lineTo(-2.3,.5);c.lineTo(1.5,2.6);c.lineTo(-.2,6);c.stroke();c.lineWidth=1.7;c.beginPath();c.moveTo(1,-2.6);c.lineTo(5,-.3);c.stroke();c.lineWidth=1.5;c.beginPath();c.moveTo(-6.4,4.9);c.lineTo(5.8,8.7);c.stroke()}}
- function marker(){const w=F.where(t),q=F.proj([w.p[0],w.p[1],w.p[2]+(w.q.lift?0:3)]);if(!q)return;const pl=hk.isPlaying(),u=pl?(performance.now()/1900)%1:.25;c.beginPath();c.arc(q[0],q[1],14+15*u,0,7);c.fillStyle="rgba(255,90,54,"+(.36*(1-u)).toFixed(3)+")";c.fill();
+ function marker(){const w=hv(),q=F.proj([w.p[0],w.p[1],w.p[2]+(w.q.lift?0:3)]);if(!q)return;const pl=hk.isPlaying(),u=pl?(performance.now()/1900)%1:.25;c.beginPath();c.arc(q[0],q[1],14+15*u,0,7);c.fillStyle="rgba(255,90,54,"+(.36*(1-u)).toFixed(3)+")";c.fill();
   c.beginPath();c.arc(q[0],q[1]+1.5,15.2,0,7);c.fillStyle="rgba(6,18,40,.28)";c.fill();c.beginPath();c.arc(q[0],q[1],13.6,0,7);c.fillStyle="#fff";c.fill();c.beginPath();c.arc(q[0],q[1],11.4,0,7);c.fillStyle="#f2520f";c.fill();c.save();c.translate(q[0],q[1]);c.scale(.92,.92);takn(w.q);c.restore();used.push([q[0]-17,q[1]-17,34,34])}
  function overlay(){c.setTransform(F.DPR,0,0,F.DPR,0,0);c.clearRect(0,0,F.W,F.H);used.length=0;mt=performance.now()/1000;if(mode==="ski")return;const RT=F.route,k3=mode!=="kort",sm=F.W<420,z=sm?.9:1;
   used.push([0,0,F.W,top],[0,F.H-bot,F.W,bot]);if(ins){if(ins[3])used.push([0,0,ins[3],F.H]);used.push([F.W-ins[1]-66,0,ins[1]+66,F.H])}else used.push([0,F.H-56,142,56],[F.W-56,F.H-56,56,56]);
-  const w0=F.where(t),cur=w0.q,seen=new Set,nmL=(q,on)=>{/* nafnið við lyftuhúsið sjálft áður en lagt er af stað */for(const f of q.lift&&k3&&(!on||w0.s<q.len*SM*1.6)?[0,.5,.35,.65,.22,.8]:[.5,.35,.65,.22,.8]){const p=F.at3(q,q.len*f);if(lab([p[0],p[1],p[2]+(q.lift?f?0:on?17:5:on?9:4)],q.name+(q.laps>1?" "+q.laps+"×":""),{sz:(on?14.5:13)*z,w:700,col:"#fff",pill:on?"#ff5a36":q.lift?"#26303f":CSS[q.c],ring:q.lift&&!on?"#ffcd28":"#fff",nohide:on||q.lift}))return true}return false};
+  const w0=hv(),cur=w0.q,seen=new Set,nmL=(q,on)=>{/* nafnið við lyftuhúsið sjálft áður en lagt er af stað */for(const f of q.lift&&k3&&(!on||w0.s<q.len*SM*1.6)?[0,.5,.35,.65,.22,.8]:[.5,.35,.65,.22,.8]){const p=F.at3(q,q.len*f);if(lab([p[0],p[1],p[2]+(q.lift?f?0:on?17:5:on?9:4)],q.name+(q.laps>1?" "+q.laps+"×":""),{sz:(on?14.5:13)*z,w:700,col:"#fff",pill:on?"#ff5a36":q.lift?"#26303f":CSS[q.c],ring:q.lift&&!on?"#ffcd28":"#fff",nohide:on||q.lift}))return true}return false};
   /* hvar við erum, svo hótelið, svo aðrir liðir leiðarinnar */
   if(!cur.walk&&!/tengileið/.test(cur.name)){marker();nmL(cur,true);seen.add(cur.name)}else marker();
   if(hk.poi&&F.K.poi&&F.K.poi[hk.poi]){const p=F.K.poi[hk.poi];lab([p[0],p[1],F.ht(p[0],p[1])+15],hk.poiName||"Staðurinn",{sz:14*z,w:750,col:"#fff",pill:"#0b7a5c",ring:"#fff",nohide:true,dot:"#0b7a5c"})}
@@ -5126,8 +5127,8 @@ function view(stage,box,segs,hk){
    for(const r of F.RUN)if(r.name&&r.len>450&&!seen.has(r.name)){const p=r.p[r.p.length>>1];if(lab([p[0],p[1],F.ht(p[0],p[1])+3],r.name,{sz:11.5*z,w:650,col:CSS[r.c],halo:"rgba(255,255,255,.92)"}))seen.add(r.name)}}}
  function next(i){for(let j=i+1;j<F.route.S.length;j++)if(!F.route.S[j].walk&&!/tengileið/.test(F.route.S[j].name))return F.route.S[j];return null}
  /* upplýsingar í núspjaldið */
- me.nu=()=>{if(!TL||own!==me||!F.route)return null;const w=mode==="ski"?F.skier(t):F.where(t),fin=mode==="ski"?w.fin:!!F.route.fin&&t>F.route.fin,k=w,q=k.q,n=next(k.i),nm=fin?"Hótel Marielle":q.post?hk.poiName||"Að staðnum":q.walk?(n&&!n.lift?"Að brekkunni":"Að lyftunni"):q.name,left=Math.max(0,q.len-k.s),km=left>950?(left/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(left/10)*10)+" m",
-  p2=(q.walk?"":(q.lift?"Lyfta":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",p3=fin?"Komin heim":q.post?"Síðasti spölurinn · "+km:p2;
+ me.nu=()=>{if(!TL||own!==me||!F.route)return null;const w=mode==="ski"?F.skier(t):hv(),fin=mode==="ski"?w.fin:!!F.route.fin&&t>F.route.fin,k=w,q=k.q,n=next(k.i),nm=fin?"Hótel Marielle":q.post?hk.poiName||"Að staðnum":q.walk?(n&&!n.lift?"Að brekkunni":"Að lyftunni"):q.name,left=Math.max(0,q.len-k.s),km=left>950?(left/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(left/10)*10)+" m",
+  p2=(q.walk?"":(q.lift?"Lyfta":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",sn=mode==="ski"&&q.lift&&k.sn,p3=fin?"Komin heim":q.post?"Síðasti spölurinn · "+km:sn?(sn.k==="inn"?"Skíðin af og inn":sn.k==="ut"?"Út og skíðin á":sn.yfir?"Skipt um lyftu":sn.enda?"Gengið út":"Gengið inn"):p2;
   return{n:nm,c:fin?"#b3286a":q.lift?"#cdd8e6":q.walk?"#ff7550":CSS[q.c],s:p3+" · "+$n(Math.round(F.ht(k.p[0],k.p[1])))+" m",x:n&&left<650&&!fin?n.name:""}};
  me.alts=n=>{if(!TL||own!==me||!F.route)return null;const o=[],N=TN();for(let k=0;k<=n;k++){const x=k/n*N,p=F.where(clamp(mode==="ski"?x:toS(x),0,TT)).p;o.push(p[2])}return o};
  function draw(){if(!F||own!==me||!F.route)return;F.draw(cam(),performance.now()/1000);overlay()}
@@ -5136,7 +5137,7 @@ function view(stage,box,segs,hk){
  /* t er alltaf tími vélarinnar (skíðamaðurinn); í 3D er sama leið spiluð á eigin tímalínu, C3 */
  const P3=()=>mode==="ski"?TL:C3.tl,TN=()=>mode==="ski"?TT:C3.T;let t3=0;const tC=()=>t3;
  function tIn(L,i,u){const q=L.find(q=>q.ai===i&&!q.walk),f=L.find(q=>q.ai===i);if(!q)return 0;return u<.001&&f?(i?f.t0:0):q.t0+wb(q,u)*(q.t1-q.t0)}
- const last=()=>TL[TL.length-1].t1,to3=x=>{const j=TL.findIndex(q=>x<=q.t1);if(j<0)return Math.min(C3.T,C3.tl[C3.tl.length-1].t1+(x-last()));const q=TL[j],c=C3.tl[j];return c.t0+wb(c,clamp((x-q.t0)/(q.t1-q.t0||1),0,1))*(c.t1-c.t0)},toS=x=>{const j=C3.tl.findIndex(q=>x<=q.t1);if(j<0)return Math.min(TT,last()+.01);const q=C3.tl[j],c=TL[j];return c.t0+wf(q,clamp((x-q.t0)/(q.t1-q.t0||1),0,1))*(c.t1-c.t0)};
+ const last=()=>TL[TL.length-1].t1,to3=x=>{const j=TL.findIndex(q=>x<=q.t1);if(j<0)return Math.min(C3.T,C3.tl[C3.tl.length-1].t1+(x-last()));const q=TL[j],c=C3.tl[j];return c.t0+wb(c,wf(q,clamp((x-q.t0)/(q.t1-q.t0||1),0,1)))*(c.t1-c.t0)},toS=x=>{const j=C3.tl.findIndex(q=>x<=q.t1);if(j<0)return Math.min(TT,last()+.01);const q=C3.tl[j],c=TL[j];return c.t0+wb(c,wf(q,clamp((x-q.t0)/(q.t1-q.t0||1),0,1)))*(c.t1-c.t0)};
  const pos=()=>{const L=P3(),x=mode==="ski"?t:t3,N=TN(),q=L.find(q=>x<=q.t1)||L[L.length-1];return{i:q.ai,u:q.walk?(q.post?x<N-1e-6?.9999:1:0):wf(q,clamp((x-q.t0)/(q.t1-q.t0),0,1))*(x<N-1e-6?.9999:1),end:x>=N-1e-6}};
  const move=x=>{if(mode==="ski"){t=clamp(x,0,TT);t3=to3(t)}else{t3=clamp(x,0,C3.T);t=clamp(toS(t3),0,TT)}dirty=true};
  me.set=(i,u)=>{if(TL)move(tIn(P3(),i,u))};
@@ -5145,12 +5146,12 @@ function view(stage,box,segs,hk){
  me.snap=()=>{if(own!==me||!F)return;try{draw();poster.width=cv.width;poster.height=cv.height;const x=poster.getContext("2d");x.drawImage(cv,0,0);x.drawImage(ov,0,0)}catch(e){}};
  me.park=()=>{if(own!==me)return;me.snap();own=null;cv.remove();ov.remove();hk.parked&&hk.parked()};
  me.attach=async(m)=>{await load();if(dead||own&&own.ein)return;R=R||build(segs,hk.poi);if(own!==me){if(own)own.park();own=me;box.insertBefore(cv,poster.nextSibling);cv.after(ov);F.setRoute(R);const S=F.route.S;for(let j=S.length-1;j>=0;j--)if(S[j].ai===undefined)S[j].ai=j+1<S.length?S[j+1].ai:segs.length-1;
-    const keep=TL?t:null;TL=S.map(q=>({ai:q.ai,walk:!!q.walk,post:!!q.post,t0:q.t0,t1:q.t1}));TT=F.route.T;C3=C3||chase();if(keep==null&&hk.at){const a=hk.at();me.set(a[0],a[1])}size();A=null;if(st!=="free")ease(0,true)}me.mode=m;dirty=true;loop()};
+    const keep=TL?t:null;TL=S.map((q,k)=>({ai:q.ai,walk:!!q.walk,post:!!q.post,t0:q.t0,t1:q.t1,k,sn:!!(q.hA||q.hB||q.e0||q.e1||q.kA||q.kB)}));TT=F.route.T;C3=C3||chase();if(keep==null&&hk.at){const a=hk.at();me.set(a[0],a[1])}size();A=null;if(st!=="free")ease(0,true)}me.mode=m;dirty=true;loop()};
  Object.defineProperty(me,"mode",{get:()=>mode,set:v=>{if(v!==mode){mode=v;dirty=true}},configurable:true});
  me.play=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1;glide()}};me.focus=()=>{if(st!=="follow"){st="follow";off.yaw=off.pit=0;off.z=1}glide()};me.done=()=>{};me.seekTo=()=>{if(st==="free"){st="follow";off.yaw=off.pit=0;off.z=1}from=null;dirty=true};
  /* ◎: fyrst aftur í rétta stöðu fyrir aftan, svo öll leiðin, svo aftur að elta */
  me.fit=()=>{glide();if(st==="follow"&&(Math.abs(off.yaw)+Math.abs(off.pit)>.12||Math.abs(off.z-1)>.15)){off.yaw=off.pit=0;off.z=1}else if(st==="follow")st="all";else{st="follow";off.yaw=off.pit=0;off.z=1}};
- me.zoom=k=>{if(st==="follow"){off.z=clamp(off.z*k,.3,7);dirty=true;return}st="free";orb.d=clamp(orb.d*k,700,32000);dirty=true};me.view=()=>st;me._cam=()=>{ease(0,true);return cam()};me._m=()=>F.where(t).p;
+ me.zoom=k=>{if(st==="follow"){off.z=clamp(off.z*k,.3,7);dirty=true;return}st="free";orb.d=clamp(orb.d*k,700,32000);dirty=true};me.view=()=>st;me._cam=()=>{ease(0,true);return cam()};me._m=()=>hv().p;
  me.T=()=>C3?TN():0;me.rate=()=>mode==="ski"?3:1;me.lost=()=>{TL=null;hk.lost&&hk.lost()};me.refollow=()=>{size();dirty=true};me.dispose=()=>{dead=true;if(own===me){own=null;cv.remove();ov.remove()}ro&&ro.disconnect();io&&io.disconnect()};
  me.tick=dt=>{if(!vis||document.hidden||mode==="kort")return;const pl=hk.isPlaying();if(mode!=="ski")ease(dt);if(dirty||pl&&mode!=="ski"){dirty=false;draw()}/* of þungt fyrir símann: upplausnin lækkar í þrepum. Fyrstu rammarnir eru ekki taldir, og 30 rammar á sekúndu (sparnaðarstilling) duga */if(pl&&dt>0&&dt<.3&&(me.wu=(me.wu||0)+1)>45){if(dt>.038)me.hg=(me.hg||0)+1;if((me.an=(me.an||0)+1)>=40){const h=(me.hg||0)/me.an;me.hg=me.an=0;if(h>.6&&ql>.8){ql=Math.max(.8,ql*.86);me.wu=15;size();try{localStorage.setItem("vt-ql",ql.toFixed(2))}catch(e){}}}}};
  me.dirty=()=>{dirty=true};{const v=()=>{if(!document.hidden)dirty=true};document.addEventListener("visibilitychange",v);addEventListener("pageshow",v);const d0=me.dispose;me.dispose=()=>{document.removeEventListener("visibilitychange",v);removeEventListener("pageshow",v);d0()}}
@@ -5674,7 +5675,7 @@ var SPURT=(function(){
   e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
  class Villa extends Error{constructor(k){super(k);this.k=k}}
  /* leið 1: claude.ai */
- let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-88.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-89.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
  async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
   const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
   try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}
