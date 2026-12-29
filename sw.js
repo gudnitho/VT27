@@ -1,6 +1,6 @@
 /* Vistar appið svo það opnist líka án netsambands. Nær í nýjustu útgáfu þegar net er til staðar,
    en bíður ekki lengur en í nokkrar sekúndur eftir hægu neti á fjallinu. */
-var C="vt27-v90";
+var C="vt27-v92";
 /* Kort, myndir og letur fara í sér geymslu sem lifir milli útgáfa, svo þau séu ekki sótt aftur við hverja uppfærslu.
    Þegar mynd eða korti er skipt út fær það nýtt skráarheiti og gamla skráin hreinsast út. */
 var K="vt27-kort-1";
@@ -14,14 +14,16 @@ for(var n=6;n<14;n++)UTLIT.push("./haus-g"+n+"-1.webp");
 var BREITT=L.map(function(l){return"./svid-v-"+l+"-1.webp"});
 var MAPS=UTLIT.concat(["./kort-heim-2.jpg","./kort-3d-2.jpg","./kort-3vallees.jpg","./kort-orelle.jpg","./kort-orelle-inset.jpg","./kort-heim-hd-2.jpg","./kort-3vallees-hd.jpg",
  /* fjallakortin: vél, gögn, hæðir, fjarlæg fjöll, smáform landsins, þekja, tré og skíðamaður */
- "./kort-vel-7.js","./kort-gogn-4.js","./kort-haed-1.png","./kort-fjaer-1.png","./kort-form-1.webp","./kort-thekja-1.webp","./kort-tre-1.webp","./kort-madur-1.png"]);
+ "./kort-vel-7.js","./kort-gogn-4.js","./kort-haed-1.png","./kort-fjaer-1.png","./kort-form-1.webp","./kort-thekja-1.webp","./kort-tre-1.webp","./kort-madur-1.png",
+ /* toppasafnið */
+ "./toppar-s-1.webp","./toppar-n-1.webp"]);
 /* önnur mál: sótt þegar þau eru valin og geymd eftir það. Þýðingin fær nýtt númer í hverri útgáfu */
-var SEINNA=BREITT.concat(["./mal-en-90.js","./kort-heim-en-1.jpg","./kort-heim-hd-en-1.jpg","./mal-fr-90.js","./kort-heim-fr-1.jpg","./kort-heim-hd-fr-1.jpg","./mal-de-90.js","./kort-heim-de-1.jpg","./kort-heim-hd-de-1.jpg",
+var SEINNA=BREITT.concat(["./mal-en-92.js","./kort-heim-en-1.jpg","./kort-heim-hd-en-1.jpg","./mal-fr-92.js","./kort-heim-fr-1.jpg","./kort-heim-hd-fr-1.jpg","./mal-de-92.js","./kort-heim-de-1.jpg","./kort-heim-hd-de-1.jpg",
  /* þýðingar gamla útlitsins */
- "./mal-en-90g.js","./mal-fr-90g.js","./mal-de-90g.js",
+ "./mal-en-92g.js","./mal-fr-92g.js","./mal-de-92g.js",
  /* eldri kortavél, aðeins sótt ef sími ræður ekki við þá nýju */
  "./kort-vel-4.js","./kort-snjor-1.webp"]);
-function isMap(u){return u.origin===location.origin&&/\/(kort|mal|svid|haus|letur|merki)-[^\/]+\.(jpg|png|webp|js|woff2)$/.test(u.pathname)}
+function isMap(u){return u.origin===location.origin&&/\/(kort|mal|svid|haus|letur|merki|toppar)-[^\/]+\.(jpg|png|webp|js|woff2)$/.test(u.pathname)}
 self.addEventListener("install",function(e){self.skipWaiting();
  e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE.map(function(u){return new Request(u,{cache:"reload"})}))}).then(function(){
   return caches.open(K).then(function(k){
