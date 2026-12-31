@@ -9,7 +9,7 @@ Opna: https://gudnitho.github.io/VT27/
 ## Útlit
 VT27-skiltið stendur í snjónum fyrir framan raunverulegt þorpið og Aiguille de Péclet, í fjórum birtum: morgunn, dagur, sólsetur og kvöld. Birtan fylgir klukkunni í Val Thorens nema notandinn velji sjálfur undir „Meira“; valið geymist í símanum (`vt-look`). Birturnar eru CSS-breytur undir `html[data-look="…"]`; svið forsíðunnar (`svid-*.webp`), hausar undirsíðna (`haus-*.webp`), letrið (`letur-mona-1.woff2`) og vélin (`utlit-1.js`) eru geymd með appinu svo allt virki án nets. Merkið er í lögum í `merki-1.js` fyrir opnunina og sú skrá er aðeins sótt þegar appið er opnað af heimaskjá.
 
-Gamla útlitið er í `gamla.html` (með `mal-xx-92g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
+Gamla útlitið er í `gamla.html` (með `mal-xx-93g.js`). Notandinn velur það undir „Meira“ (`vt-look` = `"gamla"`) og þá opnast appið þar. Þetta er sama appið og sömu gögnin (`wx.json`), svo **efnisbreytingar þurfa að fara í bæði útlitin og þýðingarnar**.
 
 ## Leiðsagnarkortin
 `kort-vel-7.js` teiknar kortin í skjákorti símans (WebGL2) úr `kort-gogn-4.js` (brekkur, lyftur og hús), `kort-haed-1.png` (hæðir, 20 m), `kort-form-1.webp` (smáform landsins úr mælingum IGN, 6 m), `kort-thekja-1.webp` (skógur, klettar, brekkur og himinsýn), `kort-fjaer-1.png` (fjöllin í fjarska), `kort-tre-1.webp` (tré) og `kort-madur-1.png` (leiðsögumaðurinn). Við kláfa og funitel fer hann af skíðunum, gengur inn um dyr á húsinu og kemur út uppi; vélin velur dyrnar og stæði myndavélarinnar sjálf út frá húsunum og leiðinni (`senur` í vélinni), svo ekkert þarf að skrá þegar leið bætist við. Birtan fylgir útlitinu (morgunn, dagur, sólsetur, kvöld). Ráði sími ekki við nýju vélina tekur `kort-vel-4.js` með `kort-snjor-1.webp` sjálfkrafa við. Þegar kortaskrá er breytt fær hún nýtt númer í heitinu, því síminn geymir kortin milli útgáfa.
@@ -59,3 +59,8 @@ Guðni stýrir dagsplaninu úr sínum síma (`DAGSPLAN`): svæði, mæting, hád
 
 ## Toppasafnið
 Fimmtán toppar á svæðinu (`TOPPAR`). „Ég er á toppnum“ ber staðsetningu símans saman við listann (innan við 400 m) og hakar við; líka er hægt að ýta á topp. Hver sér sína toppa og hve mörg í hópnum hafa náð þeim. Staðsetningin fer aldrei úr símanum, aðeins númer mannsins, toppurinn og tíminn fara á þjóninn. Myndirnar eru úr þrívíddarkortinu (`toppar-s-1.webp` náð, `toppar-n-1.webp` óséð, 5 × 3 reitir). Glös, kakó og toppar byrja á núlli 6. janúar 2027 kl. 03:00 UTC.
+
+## Notkun appsins
+Appið telur heimsóknir, tíma, síður, kafla og hnappa (`NOTK`). Engin nöfn fylgja: hver sími fær tilviljunarkennt númer (`vt-n-s`) sem tengist ekki nafninu í teljaranum. Heimsókn telst þegar appið er opnað, og aftur eftir hálftíma hlé. Tíminn er aðeins talinn á meðan síminn er í notkun. Tölurnar bíða í símanum (`vt-n`) þar til hann er á neti og fara þá á sama þjón og teljarinn, sem geymir samtölur á dag. Hnapparnir sem eru taldir eru í töflunni `H` í `NOTK` og heitin þeirra í `notkun-1.js`. **Bætist við síða, kafli eða hnappur þarf að setja heitið þar.**
+
+Tölurnar sér aðeins Guðni, í „Meira“ undir „Notkun appsins“, með sama leyninúmeri og dagsplanið. `notkun-1.js` er ekki sótt hjá öðrum. Hans sími er talinn sér og er ekki með í tölunum nema kveikt sé á „Telja minn síma með“.

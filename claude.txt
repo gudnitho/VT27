@@ -229,7 +229,7 @@ Best á laugardegi þegar fáir eru í brekkunum. Löng Creux-brautin, Combe Sau
 15:30 Frjáls tími til lokunar: Svigrúm dagsins. Ef allt hefur gengið vel náið þið 1–2 ferðum í viðbót hér heima, til dæmis í Plein Sud. Ef eitthvað hefur tafist eigið þið tímann til góða.
 Leið dagsins í réttri röð: Plein Sud-stólalyftan → Stutt tengileið → Funitel 3 Vallées → Lac de la Chambre (blá) → Ours (blá) → Pas du Lac-kláfurinn → Combe Saulire (rauð) → Vizelle-kláfurinn → Creux (blá) → Roc Mugnier-stólalyftan → Ariondaz (blá) → Marquis (blá) → Ariondaz-kláfurinn → Petites Bosses (græn) og blá tengileið → Aiguille du Fruit-stólalyftan → Stutt tengileið → Marmottes-stólalyftan → Eftir hryggnum (blá) → Marcassin og Aigle (rauðar) → Plattières-kláfurinn → Stutt tengileið → Côte Brune-kláfurinn → Pluviomètre (blá) → Plein Sud-stólalyftan → Plein Sud (blá) → Plein Sud (blá)
 Bestu brekkurnar: Creux (blá): Ein lengsta brekka Courchevel, frá Saulire niður Creux-dalinn. Combe Saulire (rauð): Rauð og nýtroðin á morgnana. Ariondaz og Marquis (blá): Bláar frá Signal-svæðinu niður til Moriond. Altiport (blá): Blá úr Creux yfir til 1850, ef þið farið þangað í staðinn. Lac Bleu (græn): Græn frá Chenus niður til 1850
-Hugmyndir að hádegismat: Cucina Angelina, Le Cap Horn, La Cave des Creux, La Soucoupe, Le Bel Air, Les Pierres Plates, Le Chalet de Pierres.
+Hugmyndir að hádegismat: Cucina Angelina, Le Cap Horn, La Cave des Creux, La Soucoupe, Bagatelle, Le Bel Air, The Burger Factory, Les Pierres Plates, Le Chalet de Pierres.
 Krefst þess að Saulire sé opin — ef vindur eða þoka, veljið annað svæði.
 Lokatími tengilyftna er fasti dagsins — athugið hann um morguninn.
 
@@ -590,6 +590,16 @@ Efst á Loze-lyftunni ofan við Courchevel 1850, rétt neðan við Chenus.
 Sveitalegur staður með kjöti grilluðu yfir opnum eldi.
 Meðmæli Mörtu, sem fer reglulega til 3 Vallées: Geggjaðar steikur. Í góðu veðri er veröndin frábær og útsýnið sturlað — stundum sjást flugvélar lenda og taka á loft á stuttri flugbrautinni við Altiport.
 Sími +33 4 79 08 21 34
+
+### Bagatelle [stadur:bagatelle]
+Efst á Chenus-kláfnum ofan við Courchevel 1850, um 2250 m.
+Franskur matur og Miðjarðarhafsréttir á stórum sólpalli, með tónlist og veislustemningu þegar líður á daginn. Dýr staður, opinn kl. 11–16. Hópar yfir 14 manns skrifa á events.courchevel@bagatelle.com. Minni borð eru bókuð hjá staðnum sjálfum, í fyrsta lagi 5 dögum fyrr.
+Sími +33 4 86 80 07 60. Hægt að bóka á netinu.
+
+### The Burger Factory [stadur:burger]
+50 Rue des Verdons í miðbæ Courchevel 1850, stutt frá Croisette.
+Heimagerðir hamborgarar og fljótleg afgreiðsla allan daginn. Opið alla daga kl. 11:45–22:15. Staðurinn er í þorpinu, svo skíðin eru tekin af við Croisette.
+Sími +33 4 58 83 02 30
 
 ### Après-ski
 

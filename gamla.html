@@ -741,7 +741,7 @@ table th{color:var(--muted)}
   .bnav button:focus-visible{outline:3px solid var(--glacier);outline-offset:2px}
   .msheet:not([hidden]){display:block;position:fixed;inset:0;z-index:70}
   .msheet-bg{position:absolute;inset:0;background:rgba(3,10,20,.6)}
-  .msheet-card{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:18px;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
+  .msheet-card{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:18px;max-height:calc(100dvh - 26px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
   .msheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .msheet-h b{font:800 26px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
   .msheet-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);font-size:18px;cursor:pointer}
@@ -950,7 +950,7 @@ details.cowarn:not([open]) summary h3::after{transform:rotate(-90deg)}
 .lang-foot svg{flex:none;opacity:.7}
 .msheet-l .lang-o{flex:1 1 0;min-width:0}
 @media (max-width:359px){.msheet-l .lang-o{font-size:13px;font-weight:600}}
-@media (max-width:699px) and (max-height:680px){.msheet-tip{display:none}.msheet .msheet-card{max-height:calc(100dvh - 16px);overflow-y:auto}}
+@media (max-width:699px) and (max-height:680px){.msheet-tip{display:none}}
 .lang-foot{justify-content:center;margin:34px 0 26px}
 .lang-foot .lang-o{min-width:104px}
 @media (max-width:699px){.lang-foot{display:none}}
@@ -1460,7 +1460,7 @@ html.wl-open{overflow:hidden}
 @keyframes qmout{to{opacity:0;transform:translateY(10px) scale(.85)}}
 @keyframes qmfade{from{opacity:0}to{opacity:1}}
 .msheet-grab{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);margin:-6px auto 12px}
-.msheet-card{touch-action:pan-x}
+.msheet-card{touch-action:pan-y}.msheet-grab,.msheet-h{touch-action:none}.msheet-grab{position:relative;z-index:3}.msheet-grab::after{content:"";position:absolute;inset:-12px -110px -8px}.msheet .msheet-h{position:sticky;top:0;z-index:2;margin:-8px 0 6px;padding:8px 0 6px;background:var(--surface);box-shadow:0 -20px 0 var(--surface),-12px 0 0 var(--surface),12px 0 0 var(--surface),-12px -20px 0 var(--surface),12px -20px 0 var(--surface)}.msheet-grid small{text-wrap:balance}
 .msheet-tip{margin:14px 2px 0;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
 .msheet-tip svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sprog{position:fixed;z-index:11;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,transparent,var(--spc,var(--accent)));opacity:0;transition:opacity .3s;pointer-events:none}
@@ -1768,7 +1768,7 @@ html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[la
 .dp-s{flex:none;width:100%;min-height:56px;margin-top:14px;font-size:17px;border-radius:18px;text-transform:none;letter-spacing:0}.dp-s:disabled{opacity:.6}.tel-n.vl{color:var(--accent);font-weight:600}.dpl .tel-f{margin-top:2px}
 .dp-n{margin-top:12px}.dp-n p{margin:0;font-size:16px;line-height:1.45;color:var(--muted)}.dp-n label{display:block;margin:18px 0 8px;font:700 17px/1.2 var(--display)}.dpl .dp-n input{text-align:center;font-size:24px;letter-spacing:.32em;-webkit-text-security:disc}.dpl .dp-n input::placeholder{font-size:16px;letter-spacing:0}.dp-n .btn{width:100%;min-height:56px;margin:12px 0 8px;font-size:17px;border-radius:18px;text-transform:none;letter-spacing:0}
 .dpl.numer .spc-sp{-webkit-mask-image:none;mask-image:none}
-.msheet-grid .ms-tp{grid-column:1/-1;min-height:0}
+.msheet-grid .ms-tp{grid-column:1/-1;min-height:0}.msheet-grid:has([data-notkun]:not([hidden])) .ms-tp{grid-column:auto}
 /* ===== toppasafnið ===== */
 .tp-her{flex:none;display:flex;align-items:center;gap:14px;width:100%;min-height:66px;margin-top:16px;border:0;border-radius:22px;padding:9px 18px 9px 14px;background:var(--acf,var(--accent));color:#fff;text-align:left;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}.tp-her:active{transform:scale(.98)}
 .tp-her svg{flex:none;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.tp-her b{display:block;font:800 18.5px/1.15 var(--display)}.tp-her small{display:block;margin-top:3px;font-size:14px;line-height:1.25;opacity:.92}
@@ -2096,7 +2096,7 @@ html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[la
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="92g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="93g",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -2655,6 +2655,7 @@ html[lang="en"] .rm-3d.loading::after{content:"Loading the mountains…"}html[la
       <button type="button" data-go="pakk"><span>Pakklisti</span><small>Hakaðu af</small></button>
       <button type="button" data-go="hjalp"><span>Hjálp</span><small>Lærðu á appið</small></button>
       <button type="button" class="ms-tp" data-toppar><span>Toppasafnið</span><small data-tp-tala>Hver nær flestum toppum?</small></button>
+      <button type="button" class="ms-tp" data-notkun hidden><span>Notkun appsins</span><small>Aðeins þú sérð þetta</small></button>
     </div>
     <div class="msheet-l" role="group" aria-label="Tungumál"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg><button type="button" class="lang-o" data-mal="is" lang="is">Íslenska</button><button type="button" class="lang-o" data-mal="en" lang="en">English</button><button type="button" class="lang-o" data-mal="fr" lang="fr">Français</button><button type="button" class="lang-o" data-mal="de" lang="de">Deutsch</button></div>
     <p class="msheet-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.6a1.5 1.5 0 0 1 2.3-2L9 16"/></svg>Haltu fingri á „Meira“ til að hoppa beint á síðu.</p>
@@ -2710,7 +2711,9 @@ const LUNCH={
  monchu:{vin:"Við erum mjög hrifin af þessum. Gott fyrir krakkana líka.",name:"Le Monchu",where:"Á Rhodos-brautinni (græn) í Méribel, um 1780 m",tip:"Savoie-réttir og pizzur í miðri brekku.",tel:"+33 4 79 22 46 09",web:"https://www.lemonchu-meribel.com",ig:"https://www.instagram.com/le_monchu/"},
  angelina:{pick:1,pickNote:"Ef við borðum í Courchevel",vin:"Ef ég ætti að velja einn stað í Courchevel fyrir svona hóp yrði það þessi: langir og breiðir bekkir, pizza, pasta, hamborgarar og gott tiramisu. En þetta er nánast eins langt frá Val Thorens og hægt er, svo passið heimferðartímann.",name:"Cucina Angelina",where:"Á Portetta-hótelinu, Courchevel Moriond (1650)",tip:"Ítalskur fjallamatur, grill og pizzur. Langt frá Val Thorens: leggið af stað heim ekki seinna en kl. 13:30.",tel:"+33 4 79 08 01 47",web:"https://www.sevenrooms.com/explore/portetta/reservations/create/search/",webLabel:"Bóka borð",ig:"https://www.instagram.com/portettahotel/",igLabel:"Instagram (Portetta)"},
  creux:{vin:"Mjög hrifin af þessum stað, góður matur og skemmtileg stemning.",name:"La Cave des Creux",where:"Við Altiport-brautina ofan við Courchevel 1850, um 2110 m",tip:"Savoie-réttir úr hráefni frá bændum í nágrenninu, sólpallur með útsýni. Frá Saulire er skíðað niður Creux og Lac Creux (bláar) beint inn á Altiport-brautina (blá).",tel:"+33 4 79 07 76 14",web:"https://www.cavedescreux-courchevel.com",ig:"https://www.instagram.com/lacavedescreux/"},
- soucoupe:{vin:"Geggjaðar steikur. Í góðu veðri er veröndin frábær og útsýnið sturlað — stundum sjást flugvélar lenda og taka á loft á stuttri flugbrautinni við Altiport.",name:"La Soucoupe",where:"Efst á Loze-lyftunni ofan við Courchevel 1850, rétt neðan við Chenus",tip:"Sveitalegur staður með kjöti grilluðu yfir opnum eldi.",tel:"+33 4 79 08 21 34",web:"https://www.lasoucoupecourchevel.com/",ig:"https://www.instagram.com/la_soucoupe_courchevel/",fb:"https://www.facebook.com/La-soucoupe-courchevel-104394694409291/"}
+ soucoupe:{vin:"Geggjaðar steikur. Í góðu veðri er veröndin frábær og útsýnið sturlað — stundum sjást flugvélar lenda og taka á loft á stuttri flugbrautinni við Altiport.",name:"La Soucoupe",where:"Efst á Loze-lyftunni ofan við Courchevel 1850, rétt neðan við Chenus",tip:"Sveitalegur staður með kjöti grilluðu yfir opnum eldi.",tel:"+33 4 79 08 21 34",web:"https://www.lasoucoupecourchevel.com/",ig:"https://www.instagram.com/la_soucoupe_courchevel/",fb:"https://www.facebook.com/La-soucoupe-courchevel-104394694409291/"},
+ bagatelle:{name:"Bagatelle",where:"Efst á Chenus-kláfnum ofan við Courchevel 1850, um 2250 m",tip:"Franskur matur og Miðjarðarhafsréttir á stórum sólpalli, með tónlist og veislustemningu þegar líður á daginn. Dýr staður, opinn kl. 11–16. Hópar yfir 14 manns skrifa á events.courchevel@bagatelle.com. Minni borð eru bókuð hjá staðnum sjálfum, í fyrsta lagi 5 dögum fyrr.",tel:"+33 4 86 80 07 60",web:"https://bagatelle.com/venues/courchevel/booking/",webLabel:"Bóka borð",mail:"events.courchevel@bagatelle.com",mailLabel:"Skrifa fyrir hópinn"},
+ burger:{name:"The Burger Factory",where:"50 Rue des Verdons í miðbæ Courchevel 1850, stutt frá Croisette",tip:"Heimagerðir hamborgarar og fljótleg afgreiðsla allan daginn. Opið alla daga kl. 11:45–22:15. Staðurinn er í þorpinu, svo skíðin eru tekin af við Croisette.",tel:"+33 4 58 83 02 30",web:"https://www.theburgerfactory-courchevel.com/",fb:"https://www.facebook.com/p/Burger-Factory-Courchevel-61570260519522/"}
 };
 
 /* ===== Þarf að breyta planinu? Reiknað úr spánni ef Claude hefur ekki skrifað um það í dag ===== */
@@ -2809,7 +2812,7 @@ setTimeout(function(){
   pepe:{n:"PEP",go:"Boulevard des Échauds (blá) tekur við neðst í Pluviomètre og svo La Chasse (rauð). Skálinn er um 60 m vinstra megin við La Chasse-brautina. Ef hún er lokuð gengur skutla frá Caron-kláfnum (við stóru brúna með fánunum, bílastæði P4) kl. 11:45–14:30."},
   roc7:{n:"R1",go:"Staðurinn er við efri stöð Roc 1-kláfsins."},le2800:{n:"PM",go:"Staðurinn er við efri stöð Pointe de la Masse-kláfsins."},bouche:{n:"R3M",go:"Staðurinn er á toppnum, um 100 m frá efri stöð Roc 2-stólalyftunnar."},etoile:{n:"ETO",go:"Staðurinn er við Montagnette-brautina (græn), um 450 m ofan við Croisette."},laloy:{n:"LOY",go:"Staðurinn er rétt við Biolley-brautina (blá), um 1,3 km ofan við St Martin."},
   plandesmains:{n:"PDM",go:"Staðurinn er við neðri stöð Mont Vallon-kláfsins, efst á Mûres Rouges-stólalyftunni."},pierres:{n:"SA",go:"Staðurinn er við efri stöð Pas du Lac-kláfsins, um 250 m frá efri stöð Saulire Express."},rondpoint:{n:"RPT",go:"Staðurinn er við hringtorgið Rond-point des Pistes, um 150 m frá brekkumótunum. Frá Méribel-þorpinu fer Rhodos-kláfurinn upp í miðstöðina rétt ofan við."},blanchot:{n:"BLR",go:"Lapin-brautin (blá) byrjar við Altiport. Eftir um 300 m er staðurinn um 100 m til hægri við brekkuna. Til baka: haldið áfram niður Lapin og takið Golf-stólalyftuna aftur upp að Altiport."},maya:{n:"MAY",go:"Staðurinn er við Crêtes-brautina (blá), um 450 m neðan við topp Tougnète."},mottaret:{n:"MOT",go:"Staðurinn er í verslunarkjarnanum Le Ruitor, við Truite-brautina (græn), um 200 m neðan við Pas du Lac- og Plattières-kláfana."},beefbar:{n:"RPT",go:"Le Coucou-hótelið er í Belvédère, um 80 m frá Rhodos-brautinni við Rond-point des Pistes. Frá Méribel-þorpinu fer Rhodos-kláfurinn upp í miðstöðina rétt ofan við."},monchu:{n:"MCH",go:"Staðurinn er alveg við Rhodos-brautina (græn). Frá Méribel-þorpinu er Rhodos-kláfurinn tekinn alla leið upp og Rhodos skíðuð niður."},
-  caphorn:{n:"CAP",go:"Staðurinn er um 100 m til hægri við Altiport-brautina (blá), rétt áður en komið er að flugvellinum."},belair:{n:"ARI",go:"Staðurinn er við efri stöð Ariondaz-kláfsins."},chaletpierres:{n:"CPI",go:"Staðurinn er alveg við Verdons-brautina (græn), um 700 m ofan við Croisette í Courchevel 1850."},angelina:{n:"MOR",go:"Portetta-hótelið er við brekkuræturnar, um 100 m frá neðri stöð Ariondaz-kláfsins."},creux:{n:"CRX",go:"Stuttur grænn stígur liggur til hægri út af Altiport-brautinni að staðnum, um 150 m."},soucoupe:{n:"LOZ",go:"Staðurinn er efst á Loze-stólalyftunni, rétt fyrir neðan Chenus."},
+  caphorn:{n:"CAP",go:"Staðurinn er um 100 m til hægri við Altiport-brautina (blá), rétt áður en komið er að flugvellinum."},belair:{n:"ARI",go:"Staðurinn er við efri stöð Ariondaz-kláfsins."},chaletpierres:{n:"CPI",go:"Staðurinn er alveg við Verdons-brautina (græn), um 700 m ofan við Croisette í Courchevel 1850."},angelina:{n:"MOR",go:"Portetta-hótelið er við brekkuræturnar, um 100 m frá neðri stöð Ariondaz-kláfsins."},creux:{n:"CRX",go:"Stuttur grænn stígur liggur til hægri út af Altiport-brautinni að staðnum, um 150 m."},soucoupe:{n:"LOZ",go:"Staðurinn er efst á Loze-stólalyftunni, rétt fyrir neðan Chenus."},bagatelle:{n:"CHE",go:"Staðurinn er við efri stöð Chenus-kláfsins."},burger:{n:"C18",go:"Taktu af þér skíðin við Croisette. Staðurinn er við Rue des Verdons, um 150 m frá."},
   ap_folie:{n:"FDV",go:"La Folie Douce er við bláu Plein Sud-brautina rétt neðan við topp Plein Sud-stólalyftunnar. Pionniers-stólalyftan fer líka þangað upp."},
   ap_360:{n:"B360",go:"Hann er við neðri stöðvar Portette-stólalyftunnar og Moraine-kláfsins. Einnig má taka 2 Lacs-kláfinn upp og skíða Traversée des 2 Lacs (græn) þangað."},
   ap_f7:{n:"VT",go:"Hótelið er ofar í þorpinu, um 300 m frá Marielle."}};
@@ -3221,11 +3224,11 @@ setTimeout(function(){
   {id:"vt",name:"Val Thorens",sub:"Í kringum þorpið, Péclet, Cime Caron og niður í átt að Les Menuires",c:"var(--glacier)",k:["fruitiere","caron","lacs","marine","peclet","caron3200","pepe"]},
   {id:"lm",name:"Les Menuires & St Martin",sub:"Belleville-dalurinn, á leiðinni frá Val Thorens",c:"var(--sun)",k:["roc7","bouche","le2800","etoile","laloy"]},
   {id:"me",name:"Méribel",sub:"Skógurinn, Altiport, Saulire og Tougnète",c:"var(--green)",k:["monchu","mottaret","beefbar","maya","plandesmains","rondpoint","blanchot","pierres"]},
-  {id:"co",name:"Courchevel",sub:"1850, Moriond og Col de la Loze",c:"var(--accent)",k:["angelina","soucoupe","creux","caphorn","chaletpierres","belair"]}];
+  {id:"co",name:"Courchevel",sub:"1850, Moriond og Col de la Loze",c:"var(--accent)",k:["angelina","soucoupe","creux","caphorn","chaletpierres","belair","bagatelle","burger"]}];
  /* lokað spjald sýnir nafn, stað og símahnapp; hitt sést þegar ýtt er á það */
  function card(k){const l=LUNCH[k];if(!l)return"";const telRaw=l.tel?l.tel.replace(/\s/g,""):"";
   return `<article class="lcard${l.pick?" first":""}${l.tel?" m-simi":""}" id="lc-${k}"><details><summary><span class="lc-tx"><h4>${esc(l.name)}</h4><small>${esc(l.where)}</small>${l.pick||l.vin?`<span class="lc-m">${l.pick?'<em class="lr-tag ok">Sterkur valkostur</em>':""}${l.vin?'<em class="lr-tag m">Meðmæli Mörtu</em>':""}</span>`:""}</span>${KF.or}</summary><div class="lc-in">${l.pickNote?`<p class="lpn">${esc(l.pickNote)}</p>`:""}<p class="ltip">${esc(l.tip)}</p>${l.vin?`<p class="lvin"><b>Meðmæli Mörtu</b>${esc(l.vin)}</p>`:""}${l.rec?`<p class="lvin"><b>Meðmæli</b>${esc(l.rec)}</p>`:""}
-   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn${/^Bóka/.test(l.webLabel||"")?" lbook":""}" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">${esc(l.igLabel||"Instagram")}</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}<button type="button" class="lbtn lgo" data-route="${k}">${LEID}Leiðin þangað</button></div>
+   <div class="lacts">${l.tel?`<a class="lbtn" href="tel:${esc(telRaw)}">Hringja</a>`:""}${l.web?`<a class="lbtn${/^Bóka/.test(l.webLabel||"")?" lbook":""}" href="${esc(l.web)}" target="_blank" rel="noopener">${esc(l.webLabel||"Vefsíða")}</a>`:""}${l.mail?`<a class="lbtn" href="mailto:${esc(l.mail)}">${esc(l.mailLabel||"Netfang")}</a>`:""}${l.ig?`<a class="lbtn ig" href="${esc(l.ig)}" target="_blank" rel="noopener">${esc(l.igLabel||"Instagram")}</a>`:""}${l.fb?`<a class="lbtn" href="${esc(l.fb)}" target="_blank" rel="noopener">Facebook</a>`:""}<button type="button" class="lbtn lgo" data-route="${k}">${LEID}Leiðin þangað</button></div>
    ${l.tel?`<p class="lnum"><span class="copy">${esc(l.tel)}</span></p>`:""}</div></details>${l.tel?`<a class="lc-simi" href="tel:${esc(telRaw)}" aria-label="Hringja í ${esc(l.name)}">${KF.sv("i_simi")}</a>`:""}</article>`}
  const LEID='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><path d="M18 2.5l2.5 1.5L18 5.5"/></svg>';
  const list=document.getElementById("eatList"),chips=document.getElementById("eatChips");if(!list)return;
@@ -3340,7 +3343,7 @@ const AREAS={
    ["14:30","Plattières + Côte Brune","Plattières- og Côte Brune-kláfarnir upp á Col de la Chambre og Pluviomètre (blá) heim til Val Thorens."],
    ["15:30","Frjáls tími til lokunar","Svigrúm dagsins. Ef allt hefur gengið vel náið þið 1–2 ferðum í viðbót hér heima, til dæmis í Plein Sud. Ef eitthvað hefur tafist eigið þið tímann til góða."]],
   runs:[["b","Creux","Ein lengsta brekka Courchevel, frá Saulire niður Creux-dalinn"],["r","Combe Saulire","Rauð og nýtroðin á morgnana"],["b","Ariondaz og Marquis","Bláar frá Signal-svæðinu niður til Moriond"],["b","Altiport","Blá úr Creux yfir til 1850, ef þið farið þangað í staðinn"],["g","Lac Bleu","Græn frá Chenus niður til 1850"]],
-  lunches:["angelina","caphorn","creux","soucoupe","belair","pierres","chaletpierres"],
+  lunches:["angelina","caphorn","creux","soucoupe","bagatelle","belair","burger","pierres","chaletpierres"],
   tips:["Krefst þess að Saulire sé opin — ef vindur eða þoka, veljið annað svæði.","Lokatími tengilyftna er fasti dagsins — athugið hann um morguninn."]}
 };
 /* ===== Kaflar sem opnast =====
@@ -3459,7 +3462,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 /* tabs */
 document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 function showTab(t){if(t==="apres"){t="veitingar";if(window.maturSet)maturSet("apres")}else if(t==="slopes")t="hopur";document.querySelectorAll("nav.tabs button").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===t);if(b.dataset.tab===t&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"})});
- document.querySelectorAll("section[role=tabpanel]").forEach(s=>{s.hidden=s.id!=="tab-"+t;if(!s.hidden){s.classList.remove("enter");void s.offsetWidth;s.classList.add("enter")}});store.set("vt-tab",t);if(typeof syncBnav==="function")syncBnav(t);if(t==="idag"&&typeof renderIdag==="function")renderIdag()}
+ document.querySelectorAll("section[role=tabpanel]").forEach(s=>{s.hidden=s.id!=="tab-"+t;if(!s.hidden){s.classList.remove("enter");void s.offsetWidth;s.classList.add("enter")}});store.set("vt-tab",t);if(typeof syncBnav==="function")syncBnav(t);if(t==="idag"&&typeof renderIdag==="function")renderIdag();if(window.NOTK)NOTK.sida(t)}
 const hashTab=(location.hash||"").slice(1);
 var bootTab=["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","laera","slopes","pakk","lyftur","hjalp"].includes(hashTab)?hashTab:store.get("vt-tab","idag");if(!["idag","dagskra","heim","apres","veitingar","marielle","hopur","vedur","svaedid","laera","slopes","pakk","lyftur","hjalp"].includes(bootTab))bootTab=bootTab==="myndir"?"slopes":bootTab==="vefmyndavelar"?"lyftur":"idag";
 
@@ -4240,7 +4243,7 @@ var GZ={
  saulire:{L:"",B:"Freeride Lab,Roches Grises",S:"Saulire,La Saulire,Sommet Saulire,Creux Noirs",V:"Pierres Plates,Les Pierres Plates"},
  c1850:{L:"Vizelle,Saulire,Chenus,Verdons,Jardin,Alpin,Etoiles,Étoiles,Bellecôte,Cospillot,Ferme,Altiport,Pralong,Biollay,Suisses,Marmottes,Aiguille du Fruit,Chanrossa,Sources,Rocher de l'Ombre,Loze,Plantrey,Epicéa,Epicea",
   B:"Combe Saulire,Combe de la Saulire,Creux,Lac Creux,Cave des Creux,Altipôle,Mur,Altiport,Park City,Suisses,Marquetty,Praméruel,Plan du Vah,Lac Bleu,Anémones,Coqs,Loze Est,Loze,Jantzen,Petit Dou,Dou du Midi,Jean Blanc,Arolles,Renards,Family Park,Téléphone,Pylônes,Bosses,Saulire,Grand Couloir,Jean Pachod,Chanrossa,Marmottes,Biollay,Pralong,Bellecôte,Sources,Col de la Loze",
-  S:"Courchevel,Courchevel 1850,1850,Biollay,Chenus,Col de la Loze,Altiport Courchevel,Croisette Courchevel",V:"Cap Horn,Le Cap Horn,Chalet de Pierres,Le Chalet de Pierres,La Soucoupe,Soucoupe"},
+  S:"Courchevel,Courchevel 1850,1850,Biollay,Chenus,Col de la Loze,Altiport Courchevel,Croisette Courchevel",V:"Cap Horn,Le Cap Horn,Chalet de Pierres,Le Chalet de Pierres,La Soucoupe,Soucoupe,Bagatelle,The Burger Factory,Burger Factory"},
  moriond:{L:"Ariondaz,Chapelets,Signal,Rochers,Roc Mugnier,Pyramides,Petite Bosse,Granges,Belvédère,Mickey,Petit Moriond,Grandes Combes,Roc Merlet",
   B:"Boix Vives,Bel Air,Praline,Pralinette,Grange,Marquis,Cèpes,Indiens,Gentianes,Grandes Bosses,Gdes Bosses,Petites Bosses,Easy Way,Lac Ariondaz,Montagnes Russes,Plan Mugnier,Roc Mugnier,Pyramides,Signal,Carabosse,Natural Canyon,Western Ski Park,Belvédère,Roc Merlet,Chapelets",
   S:"Courchevel Moriond,Moriond,Courchevel 1650,1650,Signal",V:"Le Bel Air,Bel Air,Cucina Angelina,Angelina,Portetta"},
@@ -5754,7 +5757,7 @@ var SPURT=(function(){
   e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
  class Villa extends Error{constructor(k){super(k);this.k=k}}
  /* leið 1: claude.ai */
- let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-92.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-93.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
  async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
   const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
   try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}
@@ -5885,7 +5888,7 @@ var SPURT=(function(){
 var HTH=(function(){
  if(window.VT_AFRIT)return null;
  const SLOD="https://teljari.gudnitho.workers.dev/vt27",hl=[],fyrst=[];let keyrir=false,tm=0,sott=0;
- const H={PRUFA:!!(window.claude&&window.claude.use),bid:store.get("vt-tel-bid",[]),sk:store.get("vt-tel",null),villa:false,hlusta:f=>hl.push(f),fyrst:f=>fyrst.push(f)};
+ const H={SLOD,PRUFA:!!(window.claude&&window.claude.use),bid:store.get("vt-tel-bid",[]),sk:store.get("vt-tel",null),villa:false,hlusta:f=>hl.push(f),fyrst:f=>fyrst.push(f)};
  if(!Array.isArray(H.bid)||H.PRUFA)H.bid=[];if(H.sk&&typeof H.sk.f!=="object")H.sk.f={};
  const lata=()=>hl.forEach(f=>{try{f()}catch(e){console.error(e);if(window.vtErr)vtErr(e)}});H.lata=lata;
  H.kalla=async(leid,b)=>{const x=new AbortController(),t=setTimeout(()=>x.abort(),9000);try{const r=await fetch(SLOD+leid,Object.assign({signal:x.signal,cache:"no-store"},b?{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)}:{})),o=await r.json().catch(()=>null);if(!o||!r.ok&&!o.villa||r.status>=500||r.status===429)throw new Error("thjonn "+r.status);return o}finally{clearTimeout(t)}};
@@ -6001,8 +6004,8 @@ var DAGSPLAN=(function(){
   <form class="spc-sp dp-n" id="dplN" novalidate><p></p><label for="dplP">Leyninúmer</label><input id="dplP" type="tel" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4–8 tölustafir"><button type="submit" class="btn"></button></form>
   <p class="tel-n" id="dplS" role="status" hidden></p>
   <button type="button" class="btn dp-s" id="dplG">Senda á hópinn</button><div class="tel-f" id="dplB"><button type="button" data-hreinsa>Hreinsa daginn</button><button type="button" data-haetta>Hætta að stýra</button></div></div>`;
- const B=BLAD(S),q=x=>S.querySelector(x),F=q("#dplF"),N=q("#dplN"),I=q("#dplP"),ST=q("#dplS"),G=q("#dplG"),K=["a","t","s","ht","h","x"];
- let forval="",sima=egStyri(),dag=DAYS[1].id,drog={},bid=store.get("vt-plan-bid",null),vinn=false,viss=0,ny=0;
+ const B=BLAD(S,()=>{eftir=null}),q=x=>S.querySelector(x),F=q("#dplF"),N=q("#dplN"),I=q("#dplP"),ST=q("#dplS"),G=q("#dplG"),K=["a","t","s","ht","h","x"];
+ let eftir=null,forval="",sima=egStyri(),dag=DAYS[1].id,drog={},bid=store.get("vt-plan-bid",null),vinn=false,viss=0,ny=0;
  const D=()=>DAYS.find(x=>x.id===dag),segja=(t,v)=>{ST.textContent=t||"";ST.hidden=!t;ST.classList.toggle("vl",!!v)},lykill=()=>store.get("vt-stjorn","");
  const venja=a=>{const L=a?frame(a):[],h=L.find(x=>x[1]==="Hádegismatur");return{t:L[1]?L[1][0]:"",ht:h?h[0]:""}},
   nuna=d=>{const g=gpD(d),o={};K.forEach(k=>{if(g[k])o[k]=g[k]});if(d.zone==="SKI"&&!o.a)o.a=dayFree(d)?"frjalst":areaOf(d).id;return o},grunnur=d=>d.zone==="SKI"?{a:d.free?"frjalst":d.def}:{},gildi=d=>d.id in drog?drog[d.id]||grunnur(d):nuna(d);/* null í drog: dagurinn verður hreinsaður */
@@ -6035,7 +6038,7 @@ var DAGSPLAN=(function(){
  N.addEventListener("submit",async e=>{e.preventDefault();const n=I.value.replace(/\D/g,"");if(vinn)return;if(n.length<4)return segja("Númerið þarf að vera 4–8 tölustafir.",true);
   /* þegar númerið er valið í fyrsta sinn er það slegið inn tvisvar, svo innsláttarvilla loki engan úti */
   if(!gp.m&&ny!==n){if(!ny){ny=n;I.value="";return segja("Sláðu það inn einu sinni enn til að staðfesta.")}ny=0;I.value="";return segja("Númerin voru ekki eins. Byrjaðu aftur.",true)}
-  vinn=true;segja("Augnablik…");try{if(HTH.PRUFA){store.set("vt-stjorn","prufa");planTaka({m:1,d:gp.d})}else{const o=await HTH.kalla("/stjorn",{n});if(o.villa)throw o;store.set("vt-stjorn",o.l);HTH.taka(o)}ny=0;I.value="";I.blur();segja("");if(forval&&AREAS[forval]){teikna();breyta(forval)}forval="";teikna();planSyna(true);if(bid)HTH.samstilla()}
+  vinn=true;segja("Augnablik…");try{if(HTH.PRUFA){store.set("vt-stjorn","prufa");planTaka({m:1,d:gp.d})}else{const o=await HTH.kalla("/stjorn",{n});if(o.villa)throw o;store.set("vt-stjorn",o.l);HTH.taka(o)}ny=0;I.value="";I.blur();segja("");if(forval&&AREAS[forval]){teikna();breyta(forval)}forval="";teikna();planSyna(true);if(bid)HTH.samstilla();if(eftir){const f=eftir;eftir=null;B.loka();setTimeout(f,350)}}
   catch(x){segja(x.villa==="rangt"?"Þetta númer passar ekki.":x.villa==="bida"?"Of margar tilraunir. Reyndu aftur eftir {n} mínútur.".replace("{n}",x.min||15):"Það þarf netsamband til að byrja. Reyndu aftur.",true);if(!x.villa)HTH.samstilla()}vinn=false});
  F.addEventListener("input",()=>breyta());
  S.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(!("haetta"in d))viss=0;
@@ -6049,7 +6052,39 @@ var DAGSPLAN=(function(){
  function opna(d,svaedi){dag=DAYS.some(x=>x.id===d)?d:(DAYS.find(x=>x.date>=parisDate())||DAYS[1]).id;segja("");ny=0;viss=0;if(!B.opna())return;forval="";teikna();F.scrollTop=0;if(svaedi&&AREAS[svaedi]){if(egStyri()){breyta(svaedi);teikna()}else forval=svaedi}HTH.samstilla()}
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-dp]");if(b)opna(b.dataset.dp)});
  sjaSima();
- return{opna,loka:B.loka}})();
+ return{opna,loka:B.loka,/* opnar númerablaðið og keyrir f þegar númerið er rétt */numer:f=>{eftir=f;opna()}}})();
+/* ===== Notkun =====
+   Telur hve oft appið er opnað og hvaða síður, kaflar og hnappar eru notaðir. Engin nöfn fylgja: síminn fær tilviljunarkennt númer (vt-n-s) sem tengist ekki nafninu í teljaranum, og þjónninn leggur bara saman tölur hvers dags.
+   Tölurnar bíða í símanum (vt-n) þangað til hann er á neti. Síðan með tölunum (notkun-1.js) er aðeins sótt þegar sá sem stýrir dagsplaninu opnar hana. */
+var NOTK=(function(){
+ if(!HTH)return null;
+ const PRUFA=HTH.PRUFA,HLE=18e5;let b=PRUFA?{}:store.get("vt-n",{}),sid="",virkt=Date.now(),sendi=false,simi=store.get("vt-n-s","");if(!b||typeof b!=="object")b={};
+ if(!PRUFA&&!/^[0-9a-f]{16}$/.test(simi)){simi=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join("");store.set("vt-n-s",simi)}
+ const tel=(k,n)=>{if(PRUFA)return;const d=parisDate(),o=b[d]=b[d]||{};o[k]=(o[k]||0)+(n||1);Object.keys(b).sort().slice(0,-12).forEach(x=>{delete b[x]});store.set("vt-n",b)};
+ /* kennslan í Hjálp flettir sjálf á milli síðna og það er ekki talið */
+ const kennt=()=>document.documentElement.classList.contains("hj-op"),sida=t=>{if(t===sid||kennt())return;sid=t;tel("s:"+t)};
+ /* heimsókn: appið opnað, eða opnað aftur eftir hálftíma hlé */
+ const heim=()=>{const n=Date.now(),l=+store.get("vt-n-t",0)||0;store.set("vt-n-t",n);if(n-l>HLE){tel("o");sid="";sida(store.get("vt-tab","idag"))}};
+ /* hnapparnir sem eru taldir: sá fyrsti sem passar gildir. Heitin eru í notkun-1.js */
+ const H=[["#spcOpna,.spc-lit","spurt"],["#spcM","hljodnemi"],["#heroMap,.mapOpen","kort"],['[data-m="3d"],[data-v="w2"]',"3d"],[".pk-spila","leid3d"],['[data-p="ab"]',"ab"],['[data-p="mat"]',"matleid"],['[data-p="heim"]',"heimleid"],["#gpsBtn,.mz-hv","hvar"],["#whereBtn","finna"],["[data-route],[data-ml]","leidmat"],[".rm-play,.rb-play","spila"],[".rm-voice","rodd"],['[data-best="0"]',"best0"],['[data-best="1"]',"best1"],
+  ["#telOpna","teljari"],[".tel-b","glas"],[".tp-her","toppurinn"],[".tp-b","topphak"],["[data-toppar]","toppar"],["#dplG","planid"],["[data-dp]","dagsplan"],["[data-call]","simanumer"],['a[href^="tel:"]',"hringt"],["a.gphotos","myndir"],['a[href*="getslopes.com"]',"slopes"],["a.music","spotify"],[".pepp-open","frodleikur"],[".tk","hak"],["#idAllt","allurdagur"],["#hwx","vedurhaus"],
+  [".lrg-b,.qz-go,#tab-laera [data-q]","spurningar"],["[data-hj]","kennsla"],["[data-mal]","mal"],["[data-utl],[data-gamla]","utlit"],[".lbook","bokabord"],["#tab-lyftur a.lbtn","myndavel"],['a[href*="les3vallees.com"]',"beint"],['#tab-pakk input[type="checkbox"]',"pakkad"],["#wlInstall","uppsett"]];
+ document.addEventListener("click",e=>{virkt=Date.now();if(kennt())return;const x=e.target.closest&&e.target.closest("button,a,summary,input");if(!x)return;
+  if(x.tagName==="SUMMARY"){const d=x.parentElement;if(d&&!d.open){const l=d.closest('[id^="lc-"]'),k=d.dataset.kf||l&&l.id;if(k)tel("k:"+k)}return}
+  const h=H.find(r=>x.matches(r[0]));if(h)tel("h:"+h[1])},true);
+ ["pointerdown","keydown","scroll"].forEach(t=>addEventListener(t,()=>{virkt=Date.now()},{passive:true,capture:true}));
+ /* tíminn er aðeins talinn á meðan síminn er í notkun */
+ setInterval(()=>{if(document.hidden)return;store.set("vt-n-t",Date.now());if(Date.now()-virkt<12e4)tel("t",15)},15e3);
+ function senda(){if(PRUFA||sendi||navigator.onLine===false||!Object.keys(b).length)return;const q=b;b={};store.set("vt-n",b);sendi=true;
+  fetch(HTH.SLOD+"/nota",{method:"POST",keepalive:true,cache:"no-store",headers:{"content-type":"text/plain"},body:JSON.stringify({s:simi,g:maStyra()?1:0,b:q})}).then(r=>{if(r.status>=500||r.status===429)throw 0})
+   .catch(()=>{for(const d in q)for(const k in q[d]){const o=b[d]=b[d]||{};o[k]=(o[k]||0)+q[d][k]}store.set("vt-n",b)}).then(()=>{sendi=false})}
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){store.set("vt-n-t",Date.now());senda()}else{virkt=Date.now();heim()}});addEventListener("pagehide",senda);addEventListener("online",senda);setTimeout(senda,7e3);setInterval(()=>{if(!document.hidden)senda()},3e5);
+ heim();
+ /* síðan með tölunum: hnappurinn er í Meira og sést aðeins hjá þeim sem stýrir */
+ const sja=()=>document.querySelectorAll("[data-notkun]").forEach(x=>{x.hidden=!maStyra()});HTH.hlusta(sja);sja();
+ document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-notkun]");if(!x)return;if(window.NOTKUN)return NOTKUN.opna();
+  const c=document.createElement("script");c.src="notkun-1.js";c.onload=()=>{if(window.NOTKUN)NOTKUN.opna()};c.onerror=()=>{c.remove();const m=x.querySelector("small");if(m)m.textContent="Það þarf netsamband til að opna þetta."};document.head.appendChild(c)});
+ return{sida,senda,bid:()=>b}})();
 /* ===== Toppasafnið =====
    Fimmtán toppar á svæðinu. Hver merkir við þá sem hann nær, annaðhvort með því að ýta á myndina eða „Ég er á toppnum“ (staðsetning símans). Topparnir eru geymdir hjá þjóni hópsins eins og teljarinn og byrja á núlli 6. janúar.
    Myndirnar eru teknar úr þrívíddarkortinu, að nóttu (n) og í sólsetri (s). Hnitin eru efri endastöðvar lyftanna í leiðsögninni (RGEO). */
@@ -6159,7 +6194,7 @@ function syncBnav(t){document.querySelectorAll(".bnav [data-go],.msheet [data-go
 (function(){const sh=document.getElementById("msheet");if(!sh)return;const card=sh.querySelector(".msheet-card");if(!card)return;
  card.insertAdjacentHTML("afterbegin",'<span class="msheet-grab" aria-hidden="true"></span>');
  let y0=null,dy=0,t0=0,id=null;
- card.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;y0=e.clientY;dy=0;t0=performance.now();id=e.pointerId;card.style.transition="none"});
+ card.addEventListener("pointerdown",e=>{if(e.target.closest("button")||!e.target.closest(".msheet-grab,.msheet-h"))return;y0=e.clientY;dy=0;t0=performance.now();id=e.pointerId;card.style.transition="none"});
  addEventListener("pointermove",e=>{if(y0==null||e.pointerId!==id)return;dy=Math.max(0,e.clientY-y0);card.style.transform="translateY("+dy+"px)"},{passive:true});
  const up=e=>{if(y0==null||e.pointerId!==id)return;const v=dy/Math.max(1,performance.now()-t0);y0=null;card.style.transition="transform .28s cubic-bezier(.2,.8,.2,1)";
   if(dy>80||v>.6){card.style.transform="translateY(110%)";setTimeout(()=>{const c=sh.querySelector("[data-close]");if(c)c.click();card.style.transition="none";card.style.transform=""},240)}else card.style.transform=""};
@@ -6566,7 +6601,7 @@ var HJALP=(function(){
    kf("k_hj3","stad","Síminn finnur mig ekki","Staðsetning og leyfi",'<ul><li>„Hvar er ég?“ virkar á skíðasvæðinu og best undir berum himni.</li><li>iPhone: Settings › Privacy &amp; Security › Location Services › Safari Websites. Veldu „While Using the App“.</li><li>Android: Chrome › ⋮ › Settings › Site settings › Location.</li></ul>')+
    kf("k_hj4","nytt","Appið virðist gamalt","Náðu í nýjustu útgáfuna",'<p style="margin:0">Lokaðu appinu alveg og opnaðu það aftur á neti. Þá sækir það nýjustu útgáfuna. Það sem þú hefur hakað við helst inni.</p>')+
    kf("k_hj5","hopur","Hvar eru hinir?","Slopes sýnir hópinn á fjallinu",'<p style="margin:0 0 12px">Allir sækja Slopes, ganga í ferðina og kveikja á „Find Me“. Þá sést hvar hinir eru á fjallinu.</p><button type="button" class="lbtn" data-hj-f="hopur|k_ho1">Opna leiðbeiningarnar</button>')+
-   kf("k_hj6","varud","Slys eða neyð","Neyðarnúmerið er 112",'<p style="margin:0 0 12px">Hringdu í 112, það virkar í öllum símum, eða láttu næsta lyftuvörð vita.</p><div class="lacts"><a class="lbtn" href="tel:112">Hringja í 112</a><button type="button" class="lbtn" data-hj-f="svaedid|k_sv2">Meira um öryggi</button></div>')}
+   kf("k_hj6","varud","Slys eða neyð","Neyðarnúmerið er 112",'<p style="margin:0 0 12px">Hringdu í 112, það virkar í öllum símum, eða láttu næsta lyftuvörð vita.</p><div class="lacts"><a class="lbtn" href="tel:112">Hringja í 112</a><button type="button" class="lbtn" data-hj-f="svaedid|k_sv2">Meira um öryggi</button></div>')+(HTH?'<p class="note" style="margin-top:18px">Appið telur hvaða síður og hnappar eru notaðir svo hægt sé að bæta það. Engin nöfn fylgja.</p>':"")}
  ut.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hj],[data-hj-f],[data-hj-i]");if(!b)return;
   if(b.dataset.hj)byrja(b.dataset.hj);else if(b.dataset.hjF){const[t,k]=b.dataset.hjF.split("|");KF.syna(k);KF.fara(t,()=>document.querySelector('[data-kf="'+k+'"]'))}else{const i=document.getElementById("wlInstall");if(i)i.click()}});
  /* ---------- kennslan sjálf ---------- */
