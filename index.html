@@ -1546,7 +1546,7 @@ ol.timeline>li>em.tk-n{position:absolute;right:10px;top:13px}ol.timeline>li.next
 .gps-btn,#whereForm #whereText{font-family:inherit}#whereForm{gap:0;margin-bottom:14px}#whereForm>h3{margin:0 0 10px}#whereForm>label.note{display:block;margin:16px 0 8px}#whereForm .row{flex-wrap:nowrap;gap:8px}#whereForm #whereText{flex:1 1 0;min-width:0}#whereForm .row .btn{flex:none;padding-left:16px;padding-right:16px}
 /* titilröndin efst má ekki liggja yfir leiðinni þegar skrunað er að henni */
 #homeRoute{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 74px)}
-.home-pick{display:block;margin:0}.hv-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 12px}
+.home-pick{display:block;margin:0}#homeOut:not(:empty){margin-bottom:12px}.hv-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 12px}
 .hv-d button{display:flex;flex-direction:column;justify-content:flex-start;gap:4px;min-width:0;min-height:64px;padding:10px 9px 9px;border:0;border-radius:calc(16px*var(--rr,1));background:var(--chip);color:var(--ink);text-align:left;font:inherit;cursor:pointer;touch-action:manipulation}
 .hv-d b{font:700 calc(15px*var(--ds,1))/1.1 var(--display)}.hv-d small{font-size:12.5px;line-height:1.25;opacity:.78;overflow-wrap:anywhere;hyphens:auto}.hv-d button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}.hv-d button[aria-pressed="true"] small{opacity:.86}
 .hv-d button:focus-visible,.id-allt:focus-visible{outline:3px solid var(--glacier);outline-offset:2px}
@@ -2527,7 +2527,7 @@ html[data-look="morgunn"] [data-h="heim"]{--m:url(haus-heim-morgunn-1.webp)}html
 
 <script>
 /* Tungumál. Íslenskan er í þessari skrá; önnur mál eru í mal-xx-N.js, búin til úr henni (mal/byggja.js). */
-(function(){var V="93",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
+(function(){var V="94",SKRA={en:"mal-en-"+V+".js",fr:"mal-fr-"+V+".js",de:"mal-de-"+V+".js"},m="is",d=document,x=false;
  function get(){try{return JSON.parse(localStorage.getItem("vt-mal"))}catch(e){return null}}
  function put(v){try{localStorage.setItem("vt-mal",JSON.stringify(v))}catch(e){}}
  var q=/[?&]mal=([a-z]{2})\b/.exec(location.search);if(q&&(q[1]==="is"||SKRA[q[1]]))put(q[1]);
@@ -3135,7 +3135,7 @@ const LUNCH={
  monchu:{vin:"Við erum mjög hrifin af þessum. Gott fyrir krakkana líka.",name:"Le Monchu",where:"Á Rhodos-brautinni (græn) í Méribel, um 1780 m",tip:"Savoie-réttir og pizzur í miðri brekku.",tel:"+33 4 79 22 46 09",web:"https://www.lemonchu-meribel.com",ig:"https://www.instagram.com/le_monchu/"},
  angelina:{pick:1,pickNote:"Ef við borðum í Courchevel",vin:"Ef ég ætti að velja einn stað í Courchevel fyrir svona hóp yrði það þessi: langir og breiðir bekkir, pizza, pasta, hamborgarar og gott tiramisu. En þetta er nánast eins langt frá Val Thorens og hægt er, svo passið heimferðartímann.",name:"Cucina Angelina",where:"Á Portetta-hótelinu, Courchevel Moriond (1650)",tip:"Ítalskur fjallamatur, grill og pizzur. Langt frá Val Thorens: leggið af stað heim ekki seinna en kl. 13:30.",tel:"+33 4 79 08 01 47",web:"https://www.sevenrooms.com/explore/portetta/reservations/create/search/",webLabel:"Bóka borð",ig:"https://www.instagram.com/portettahotel/",igLabel:"Instagram (Portetta)"},
  creux:{vin:"Mjög hrifin af þessum stað, góður matur og skemmtileg stemning.",name:"La Cave des Creux",where:"Við Altiport-brautina ofan við Courchevel 1850, um 2110 m",tip:"Savoie-réttir úr hráefni frá bændum í nágrenninu, sólpallur með útsýni. Frá Saulire er skíðað niður Creux og Lac Creux (bláar) beint inn á Altiport-brautina (blá).",tel:"+33 4 79 07 76 14",web:"https://www.cavedescreux-courchevel.com",ig:"https://www.instagram.com/lacavedescreux/"},
- soucoupe:{vin:"Geggjaðar steikur. Í góðu veðri er veröndin frábær og útsýnið sturlað — stundum sjást flugvélar lenda og taka á loft á stuttri flugbrautinni við Altiport.",name:"La Soucoupe",where:"Efst á Loze-lyftunni ofan við Courchevel 1850, rétt neðan við Chenus",tip:"Sveitalegur staður með kjöti grilluðu yfir opnum eldi.",tel:"+33 4 79 08 21 34",web:"https://www.lasoucoupecourchevel.com/",ig:"https://www.instagram.com/la_soucoupe_courchevel/",fb:"https://www.facebook.com/La-soucoupe-courchevel-104394694409291/"},
+ soucoupe:{vin:"Geggjaðar steikur. Í góðu veðri er veröndin frábær og útsýnið sturlað — stundum sjást flugvélar lenda og taka á loft á stuttri flugbrautinni við Altiport.",name:"La Soucoupe",where:"Efst á Loze-toglyftunum ofan við Courchevel 1850, rétt neðan við Chenus",tip:"Sveitalegur staður með kjöti grilluðu yfir opnum eldi.",tel:"+33 4 79 08 21 34",web:"https://www.lasoucoupecourchevel.com/",ig:"https://www.instagram.com/la_soucoupe_courchevel/",fb:"https://www.facebook.com/La-soucoupe-courchevel-104394694409291/"},
  bagatelle:{name:"Bagatelle",where:"Efst á Chenus-kláfnum ofan við Courchevel 1850, um 2250 m",tip:"Franskur matur og Miðjarðarhafsréttir á stórum sólpalli, með tónlist og veislustemningu þegar líður á daginn. Dýr staður, opinn kl. 11–16. Hópar yfir 14 manns skrifa á events.courchevel@bagatelle.com. Minni borð eru bókuð hjá staðnum sjálfum, í fyrsta lagi 5 dögum fyrr.",tel:"+33 4 86 80 07 60",web:"https://bagatelle.com/venues/courchevel/booking/",webLabel:"Bóka borð",mail:"events.courchevel@bagatelle.com",mailLabel:"Skrifa fyrir hópinn"},
  burger:{name:"The Burger Factory",where:"50 Rue des Verdons í miðbæ Courchevel 1850, stutt frá Croisette",tip:"Heimagerðir hamborgarar og fljótleg afgreiðsla allan daginn. Opið alla daga kl. 11:45–22:15. Staðurinn er í þorpinu, svo skíðin eru tekin af við Croisette.",tel:"+33 4 58 83 02 30",web:"https://www.theburgerfactory-courchevel.com/",fb:"https://www.facebook.com/p/Burger-Factory-Courchevel-61570260519522/"}
 };
@@ -3219,7 +3219,7 @@ setTimeout(function(){
  var GROUPS=[["Val Thorens og Orelle",["VT","CARb","PEC","CC","CTH","ROS","PLB","BOU"]],["Les Menuires og St Martin",["LM","PM","CHB","TOU","SM"]],["Méribel",["MOT","MV","PDM","RDF","MER","ALT","SA"]],["Courchevel",["C18","CHE","ARI","MOR","CLZ","CVI","LPR","LTA"]]];
  var edges=null;
  function build(){if(edges)return edges;edges={};Object.keys(SG).forEach(function(id){var g=sgSeg(id,1);(edges[g.f]=edges[g.f]||[]).push(g)});return edges}
- function cost(g,easy){if(g.t==="lift")return 9;var m=2+(g.km||2)*3.5;if(g.c==="r")m*=easy?2.2:1.15;if(g.c==="k")m*=easy?8:2;return m}
+ function cost(g,easy){if(g.t==="lift")return g.g==="loze"?21:9;/* toglyfta aðeins ef enginn kláfur eða stóll kemur í staðinn */var m=2+(g.km||2)*3.5;if(g.c==="r")m*=easy?2.2:1.15;if(g.c==="k")m*=easy?8:2;return m}
  function find(a,b,easy){var E=build(),dist={},prev={},done={},Q=[a];dist[a]=0;
   while(Q.length){Q.sort(function(x,y){return dist[x]-dist[y]});var u=Q.shift();if(done[u])continue;done[u]=1;if(u===b)break;
    (E[u]||[]).forEach(function(g){var d=dist[u]+cost(g,easy);if(dist[g.to]==null||d<dist[g.to]){dist[g.to]=d;prev[g.to]=g;Q.push(g.to)}})}
@@ -3236,7 +3236,7 @@ setTimeout(function(){
   pepe:{n:"PEP",go:"Boulevard des Échauds (blá) tekur við neðst í Pluviomètre og svo La Chasse (rauð). Skálinn er um 60 m vinstra megin við La Chasse-brautina. Ef hún er lokuð gengur skutla frá Caron-kláfnum (við stóru brúna með fánunum, bílastæði P4) kl. 11:45–14:30."},
   roc7:{n:"R1",go:"Staðurinn er við efri stöð Roc 1-kláfsins."},le2800:{n:"PM",go:"Staðurinn er við efri stöð Pointe de la Masse-kláfsins."},bouche:{n:"R3M",go:"Staðurinn er á toppnum, um 100 m frá efri stöð Roc 2-stólalyftunnar."},etoile:{n:"ETO",go:"Staðurinn er við Montagnette-brautina (græn), um 450 m ofan við Croisette."},laloy:{n:"LOY",go:"Staðurinn er rétt við Biolley-brautina (blá), um 1,3 km ofan við St Martin."},
   plandesmains:{n:"PDM",go:"Staðurinn er við neðri stöð Mont Vallon-kláfsins, efst á Mûres Rouges-stólalyftunni."},pierres:{n:"SA",go:"Staðurinn er við efri stöð Pas du Lac-kláfsins, um 250 m frá efri stöð Saulire Express."},rondpoint:{n:"RPT",go:"Staðurinn er við hringtorgið Rond-point des Pistes, um 150 m frá brekkumótunum. Frá Méribel-þorpinu fer Rhodos-kláfurinn upp í miðstöðina rétt ofan við."},blanchot:{n:"BLR",go:"Lapin-brautin (blá) byrjar við Altiport. Eftir um 300 m er staðurinn um 100 m til hægri við brekkuna. Til baka: haldið áfram niður Lapin og takið Golf-stólalyftuna aftur upp að Altiport."},maya:{n:"MAY",go:"Staðurinn er við Crêtes-brautina (blá), um 450 m neðan við topp Tougnète."},mottaret:{n:"MOT",go:"Staðurinn er í verslunarkjarnanum Le Ruitor, við Truite-brautina (græn), um 200 m neðan við Pas du Lac- og Plattières-kláfana."},beefbar:{n:"RPT",go:"Le Coucou-hótelið er í Belvédère, um 80 m frá Rhodos-brautinni við Rond-point des Pistes. Frá Méribel-þorpinu fer Rhodos-kláfurinn upp í miðstöðina rétt ofan við."},monchu:{n:"MCH",go:"Staðurinn er alveg við Rhodos-brautina (græn). Frá Méribel-þorpinu er Rhodos-kláfurinn tekinn alla leið upp og Rhodos skíðuð niður."},
-  caphorn:{n:"CAP",go:"Staðurinn er um 100 m til hægri við Altiport-brautina (blá), rétt áður en komið er að flugvellinum."},belair:{n:"ARI",go:"Staðurinn er við efri stöð Ariondaz-kláfsins."},chaletpierres:{n:"CPI",go:"Staðurinn er alveg við Verdons-brautina (græn), um 700 m ofan við Croisette í Courchevel 1850."},angelina:{n:"MOR",go:"Portetta-hótelið er við brekkuræturnar, um 100 m frá neðri stöð Ariondaz-kláfsins."},creux:{n:"CRX",go:"Stuttur grænn stígur liggur til hægri út af Altiport-brautinni að staðnum, um 150 m."},soucoupe:{n:"LOZ",go:"Staðurinn er efst á Loze-stólalyftunni, rétt fyrir neðan Chenus."},bagatelle:{n:"CHE",go:"Staðurinn er við efri stöð Chenus-kláfsins."},burger:{n:"C18",go:"Taktu af þér skíðin við Croisette. Staðurinn er við Rue des Verdons, um 150 m frá."},
+  caphorn:{n:"CAP",go:"Staðurinn er um 100 m til hægri við Altiport-brautina (blá), rétt áður en komið er að flugvellinum."},belair:{n:"ARI",go:"Staðurinn er við efri stöð Ariondaz-kláfsins."},chaletpierres:{n:"CPI",go:"Staðurinn er alveg við Verdons-brautina (græn), um 700 m ofan við Croisette í Courchevel 1850."},angelina:{n:"MOR",go:"Portetta-hótelið er við brekkuræturnar, um 100 m frá neðri stöð Ariondaz-kláfsins."},creux:{n:"CRX",go:"Stuttur grænn stígur liggur til hægri út af Altiport-brautinni að staðnum, um 150 m."},soucoupe:{n:"LOZ",go:"Staðurinn er efst á Loze-toglyftunum, rétt fyrir neðan Chenus."},bagatelle:{n:"CHE",go:"Staðurinn er við efri stöð Chenus-kláfsins."},burger:{n:"C18",go:"Taktu af þér skíðin við Croisette. Staðurinn er við Rue des Verdons, um 150 m frá."},
   ap_folie:{n:"FDV",go:"La Folie Douce er við bláu Plein Sud-brautina rétt neðan við topp Plein Sud-stólalyftunnar. Pionniers-stólalyftan fer líka þangað upp."},
   ap_360:{n:"B360",go:"Hann er við neðri stöðvar Portette-stólalyftunnar og Moraine-kláfsins. Einnig má taka 2 Lacs-kláfinn upp og skíða Traversée des 2 Lacs (græn) þangað."},
   ap_f7:{n:"VT",go:"Hótelið er ofar í þorpinu, um 300 m frá Marielle."}};
@@ -4945,7 +4945,7 @@ var SG={
  bdlozeb:[0,"CLZ","ALT","Boulevard de la Loze (blá) og Blanchot (græn)","b",4.4],
  tovets:[0,"C18","CVI","Tovets","r",1],
  brigues:[0,"C18","LPR","Brigues","r",2.7],
- loze:[1,"C18","LOZ","Loze-stólalyftan"],
+ loze:[1,"C18","LOZ","Loze-lyftan"],
  suisses:[1,"CRX","MMt","Suisses-stólalyftan"],
  rhodos1:[1,"MER","RHm","Rhodos-kláfurinn, upp í miðstöð"],
  saulirex1:[1,"MER","SXm","Saulire Express 1-kláfurinn"],
@@ -5370,7 +5370,7 @@ function homeSteps(k){return((typeof HOMESEGS!=="undefined"&&HOMESEGS&&HOMESEGS[
    Landslag: IGN (RGE ALTI, LiDAR HD, BD TOPO). Brekkur: © OpenStreetMap contributors.
    Vélin, gögnin og myndirnar (kort-*-1.*) eru sótt þegar fyrsta kortið birtist á skjánum. */
 var Synir=(function(){"use strict";
-const SRC={vel:"kort-vel-7.js",gogn:"kort-gogn-4.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",form:"kort-form-1.webp",thekja:"kort-thekja-1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
+const SRC={vel:"kort-vel-8.js",gogn:"kort-gogn-4.js",haed:"kort-haed-1.png",fjaer:"kort-fjaer-1.png",form:"kort-form-1.webp",thekja:"kort-thekja-1.webp",tre:"kort-tre-1.webp",madur:"kort-madur-1.png"};
 /* ef sími ræður ekki við nýju vélina er sú eldri notuð í staðinn */
 const VARA={vel:"kort-vel-4.js",files:["kort-haed-1.png","kort-fjaer-1.png","kort-snjor-1.webp"]};
 /* birtan á kortinu fylgir útlitinu sem er valið í appinu */
@@ -5392,7 +5392,7 @@ const dec=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i
 function build(segs,poi){const K=self.KORT,out=[],CIME=[-1543,-9022,12,-34,-22,-6,-24,11,-24,25,-13,47,-16,6,-41,2,-34,7,-25,15,-12,17,-2,24,23,23,46,69,8,6,12,1,10,-5,32,-46,109,-66,32,-35,46,-57,14,-10,72,-26,65,-5,14,4,74,51,38,35,54,90,16,32,17,77,6,13,10,7,22,0,58,-33,15,-5,44,-2,55,2,38,11,55,7,41,18,18,19,22,34,-2,20,-5,12,-16,12,-127,47,-34,21,-119,100,-5,12,7,14,14,19,31,22,49,32,24,5,22,-2,121,-53,27,0,24,7,16,14,16,35,18,44,9,47,11,15,26,8,56,4,67,25,55,6,15,11,20,34,13,12,97,28,19,13,15,61,2,21,30,89,12,21,28,21,59,31,17,31,67,211];if(K.var&&!K.var["cimea@cime>"])K.var["cimea@cime>"]=CIME;const nm=n=>String(n).replace(/\s*\([^)]*\)/g,"");
  segs.forEach((s,i)=>{const pv=segs[i-1],nx=segs[i+1],raw=K.seg[s.g];if(!raw)throw new Error("brekku eða lyftu vantar: "+s.g);
   const cn=s.f==="VT"&&K.con[pv&&pv.t==="lift"?s.g+"@"+pv.g:s.g];if(cn)out.push({walk:true,name:"",c:4,p:dec(cn),ai:i});
-  if(s.t==="lift")out.push({lift:1,ty:raw[0],c:4,name:nm(s.n),p:dec(raw.slice(1)),ai:i});
+  if(s.t==="lift")out.push({lift:1,ty:s.g==="loze"?3:raw[0]/* gögnin segja stóll en þetta er toglyfta */,c:4,name:nm(s.n),p:dec(raw.slice(1)),ai:i});
   else{const a=pv?pv.g:"",b=nx?nx.g:"",V=K.var,k=s.g;out.push({name:nm(s.n),c:{g:0,b:1,r:2,k:3}[s.c]||0,laps:s.laps,p:dec(V[k+"@"+a+">"+b]||V[k+"@"+a+">"]||V[k+"@>"+b]||raw),ai:i})}});
  /* síðasti spölurinn að veitingastaðnum sjálfum */
  const q=poi&&K.poi&&K.poi[poi];if(q&&out.length){const L=out[out.length-1].p,e=L[L.length-1],P=dec(q[2]);let m=0;P.forEach((p,i)=>{if(Math.hypot(p[0]-e[0],p[1]-e[1])<Math.hypot(P[m][0]-e[0],P[m][1]-e[1]))m=i});const T=[e,...P.slice(Math.min(m+(Math.hypot(P[m][0]-e[0],P[m][1]-e[1])<12?1:0),P.length-1))];let l=0;T.forEach((p,i)=>{if(i)l+=Math.hypot(p[0]-T[i-1][0],p[1]-T[i-1][1])});if(l>7)out.push({walk:true,post:1,name:"",c:4,p:T,ai:segs.length-1})}
@@ -5475,7 +5475,7 @@ function view(stage,box,segs,hk){
  function next(i){for(let j=i+1;j<F.route.S.length;j++)if(!F.route.S[j].walk&&!/tengileið/.test(F.route.S[j].name))return F.route.S[j];return null}
  /* upplýsingar í núspjaldið */
  me.nu=()=>{if(!TL||own!==me||!F.route)return null;const w=mode==="ski"?F.skier(t):hv(),fin=mode==="ski"?w.fin:!!F.route.fin&&t>F.route.fin,k=w,q=k.q,n=next(k.i),nm=fin?"Hótel Marielle":q.post?hk.poiName||"Að staðnum":q.walk?(n&&!n.lift?"Að brekkunni":"Að lyftunni"):q.name,left=Math.max(0,q.len-k.s),km=left>950?(left/1000).toFixed(1).replace(".",",")+" km":Math.max(0,Math.round(left/10)*10)+" m",
-  p2=(q.walk?"":(q.lift?"Lyfta":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",sn=mode==="ski"&&q.lift&&k.sn,p3=fin?"Komin heim":q.post?"Síðasti spölurinn · "+km:sn?(sn.k==="inn"?"Skíðin af og inn":sn.k==="ut"?"Út og skíðin á":sn.yfir?"Skipt um lyftu":sn.enda?"Gengið út":"Gengið inn"):p2;
+  p2=(q.walk?"":(q.lift?q.ty===3?"Toglyfta":"Lyfta":["Græn","Blá","Rauð","Svört"][q.c])+(q.laps>1?" · "+q.laps+" ferðir":"")+" · ")+km+" eftir",sn=mode==="ski"&&q.lift&&k.sn&&k.sn.k!=="tog"&&k.sn,p3=fin?"Komin heim":q.post?"Síðasti spölurinn · "+km:sn?(sn.k==="stoll"?sn.e?"Upp úr stólnum":"Sest í stólinn":sn.skid?sn.k==="inn"||sn.klA?"Inn í lyftuhúsið":"Út úr lyftuhúsinu":sn.k==="inn"?"Skíðin af og inn":sn.k==="ut"?"Út og skíðin á":sn.yfir?"Skipt um lyftu":sn.enda?"Gengið út":"Gengið inn"):p2;
   return{n:nm,c:fin?"#b3286a":q.lift?"#cdd8e6":q.walk?"#ff7550":CSS[q.c],s:p3+" · "+$n(Math.round(F.ht(k.p[0],k.p[1])))+" m",x:n&&left<650&&!fin?n.name:""}};
  me.alts=n=>{if(!TL||own!==me||!F.route)return null;const o=[],N=TN();for(let k=0;k<=n;k++){const x=k/n*N,p=F.where(clamp(mode==="ski"?x:toS(x),0,TT)).p;o.push(p[2])}return o};
  function draw(){if(!F||own!==me||!F.route)return;F.draw(cam(),performance.now()/1000);overlay()}
@@ -6025,7 +6025,7 @@ var SPURT=(function(){
   e_ekkert:"Ég heyrði ekkert. Ýttu og reyndu aftur.",e_mic:apple?"Hljóðneminn er ekki leyfður. Lokaðu appinu alveg, opnaðu það aftur og leyfðu hann, eða skrifaðu spurninguna.":"Hljóðneminn er ekki leyfður. Leyfðu hann í stillingum vafrans eða skrifaðu spurninguna.",e_daudur:"Hljóðneminn svarar ekki. Lokaðu appinu alveg og opnaðu það aftur, eða skrifaðu spurninguna."};
  class Villa extends Error{constructor(k){super(k);this.k=k}}
  /* leið 1: claude.ai */
- let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-93.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
+ let fr=null;const fraedi=()=>fr||(fr=new Promise((j,n)=>{if(window.SPURT_TEXTI)return j(window.SPURT_TEXTI);const s=document.createElement("script");s.src="spurt-fraedi-94.js";s.onload=()=>window.SPURT_TEXTI?j(window.SPURT_TEXTI):n(new Villa("e_annad"));s.onerror=()=>{fr=null;n(new Villa(net()?"e_annad":"e_net"))};document.head.append(s)}));
  async function viaClaude(b,skrifa,signal){const X=await fraedi();if(signal.aborted)throw new Villa("e_haett");
   const inn=[{role:"user",content:X.texti},...saga.flatMap(x=>[{role:"user",content:x[0]},{role:"assistant",content:x[1]}]),{role:"user",content:X.snid.replace("{nuna}",()=>JSON.stringify(nuna(true))).replace("{mal}",MAL2).replace("{spurning}",()=>b.spurning)}];
   try{const r=await sample(inn,{cache:false,effort:"low",signal,onText:({text})=>skrifa(text)});return r.text}
